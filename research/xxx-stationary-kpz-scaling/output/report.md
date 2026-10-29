@@ -1,6 +1,6 @@
 # Stationary KPZ research report
 
-Date: 2026-10-29. **Verdict: unresolved.** The specified infinite-temperature, infinite-volume XXX two-point limit has neither a proof nor a counterexample in this exploration. The work below sharpens the analytic target and rules out several incomplete routes to a conclusion. The derivations are not independently reviewed.
+Date: 2026-10-29. **Verdict: unresolved.** The specified infinite-temperature, infinite-volume XXX two-point limit has neither a proof nor a counterexample in this exploration. The work establishes exact transport and response constraints, an equivalent resolvent target, and explicit giant-string data for a dynamical resummation. The derivations are not independently reviewed.
 
 ## Scope
 
@@ -13,7 +13,7 @@ The question is whether one fixed \(a>0\) gives
 \int_{\mathbb R}f_{\mathrm{KPZ}}(u)\varphi(u)\,du
 \]
 
-for every complex Schwartz test, with the thermodynamic limit taken first and the exact variance-one stationary density profile specified in [the authoritative input](../input/98-xxx-stationary-kpz-scaling.md). Neither a transport exponent nor higher-current statistics decide this question. No numerical computation was used.
+for every complex Schwartz test, with the thermodynamic limit taken first and the exact variance-one stationary density profile specified in [the authoritative input](../input/98-xxx-stationary-kpz-scaling.md). Neither a transport exponent nor higher-current statistics decide this question. No numerical simulation was used; a targeted exact symbolic calculation supports the local-current result below.
 
 ## Exact analytic result
 
@@ -35,6 +35,16 @@ F(k,t)=\int\cos(\omega t)\,d\nu_k(\omega),\qquad
 
 Exact current identities give \(0\leq4\sum_xx^2C(x,t)\leq t^2/2\). These identities are compatible with KPZ scaling and do not imply convergence of spatial moments.
 
+An optimized family of separation-weighted bilocal spin charges also gives an unconditional lower bound. With \(M_2(t)=4\sum_xx^2C(x,t)\) and \(\widetilde G(z)\) the Laplace transform of the total-current correlation per site,
+
+\[
+\liminf_{z\downarrow0}\widetilde G(z)\geq\frac18,
+\qquad
+\limsup_{t\to\infty}\frac{M_2(t)}t\geq1.
+\]
+
+The [transport calculation](../work/transport-bound.md) supplies the exact finite-\(z\) bound and its variational optimizer. It excludes \(M_2=o(t)\) without assuming mixing or a finite Green–Kubo integral. The entire chosen bilocal family gives a finite optimized low-frequency bound, so proving superdiffusion requires additional operator directions or dynamical information.
+
 There is also a concrete microscopic drift-response datum. Let \(M=\sum_xS_x^z\) and \(Q_3=\sum_x\boldsymbol S_x\cdot(\boldsymbol S_{x+1}\times\boldsymbol S_{x+2})\), the conserved energy current with this sign convention. In the stationary family proportional to \(e^{\mu M+\nu Q_3}\), local product traces give
 
 \[
@@ -44,6 +54,15 @@ There is also a concrete microscopic drift-response datum. Let \(M=\sum_xS_x^z\)
 \]
 
 Thus the spin-current slope with respect to magnetization has derivative \(v_{\mathrm{spin}}'(0)=1/4\) under the energy-current bias. This constrains a proposed velocity field's normalization; it does not establish a moving KPZ profile or determine that field's self-current. The [hydrodynamic note](../work/hydrodynamic-route.md) derives conservation of \(Q_3\) and the surviving local traces.
+
+The same response extends to an all-time correlation sum rule. If \(R_{\mathrm{bias}}(x,t)=\partial_\nu C_{0,\nu}(x,t)|_{\nu=0}\), then
+
+\[
+\sum_xR_{\mathrm{bias}}(x,t)=0,\qquad
+4\sum_xxR_{\mathrm{bias}}(x,t)=\frac t4.
+\]
+
+The [boost analysis](../work/boost-identity.md) derives these identities and the microscopic lattice correction at short time. It separates a stationary-state bias by \(Q_3\) from changing the Hamiltonian to \(H+gQ_3\); those operations do not yield the same Ward identity.
 
 A more targeted result uses
 
@@ -92,7 +111,7 @@ The mapping \(X=Y=1/\lambda\), for \(\lambda>0\), connects this family directly 
 
 Extending the closure to a full spin vector still leaves \(\lambda\) free. In that vector-plus-scalar model, transverse couplings obstruct linear decoupling into independent Burgers modes even at \(\lambda=1\). Conversely, a genuine boost covariance would select \(\lambda=1\) in the longitudinal model, but such a microscopic Ward identity has not been established. These conditional statements, including their scope, are derived in [the hydrodynamic note](../work/hydrodynamic-route.md).
 
-At \(\lambda=1\), the inviscid vector closure is a Hermitian matrix Burgers equation for \(U=\phi I+\boldsymbol m\cdot\boldsymbol\sigma\). Its eigenvalue variables have radial coupling and a nonfactorizing stationary law once fluctuations are included. This provides a possible connection to matrix stochastic evolution, with no claim that it describes the quantum chain.
+At \(\lambda=1\), the vector closure is a Hermitian matrix Burgers equation for \(U=\phi I+\boldsymbol m\cdot\boldsymbol\sigma\). The [matrix analysis](../work/matrix-route.md) places the auxiliary torus equation within an existing coupled-KPZ construction and derives its Gaussian tangent-response formula. Standard matrix Cole–Hopf gives a different, one-sided nonlinearity; the tangent response also fails to preserve matrix positivity. The auxiliary triplet profile and its microscopic identification are both unresolved.
 
 ## Singular integrable limit
 
@@ -104,14 +123,58 @@ In a susceptibility-normalized continuum description, a velocity-moment projecti
 
 Retaining the residual by a Schur complement shows that its memory term has the same scaling order as frequency in the frozen giant-string hierarchy. This makes the missing dynamical elimination estimate explicit; it does not establish whether the residual changes the microscopic limiting profile.
 
+## Explicit giant-string data
+
+At infinite temperature with regulator \(e^{2hM}\), use \(\xi=(s+1)h\), \(y=hu\), and \(b=\xi\coth\xi\). The equilibrium susceptibility converges within TBA to the explicit positive density
+
+\[
+W(\xi,y)=
+\operatorname{csch}^2\xi\,(b-1)^2\,
+\frac{(b-1)y^2+(b+1)\xi^2/4}
+{2\pi(y^2+\xi^2/4)^2}.
+\]
+
+Its total mass is exactly \(1/4\), with an elementary antiderivative proving normalization. The giant velocity is \(v=-\tfrac12\partial_y\log r\), where \(r\) is the rational fraction in this expression. Pushing the normalized weight \(4W\) through \(v\) gives an even probability law with
+
+\[
+P(|v|>R)\sim\frac4{9R^2}.
+\]
+
+The [measure calculation](../work/giant-string-measure.md) proves the continuum limit and tail. Free streaming with this law cannot yield the finite-variance KPZ target. It also explains why that calculation is incomplete dynamically: inserting \(h\asymp t^{-1/3}\) into the kinetic broadening scale gives \(\sqrt{D(h)t}\asymp ht\asymp t^{2/3}\). Both streaming and broadening contribute at leading order.
+
+The [giant-string drift calculation](../work/giant-string-drift.md) establishes a complementary positive result within TBA. Under \(e^{2hM+\eta hQ_3}\),
+
+\[
+\frac{v_s^{\mathrm{eff}}(u;h,\eta h)}h
+\longrightarrow v(\xi,y)+\frac{\eta}{4}
+\]
+
+uniformly on compact giant-label sets and bounded \(\eta\). The proof includes all source strings and a uniform analytic remainder. Leading occupations and densities are unchanged; the difference in dressed scattering kernels is \(O(h\log h^{-1})\) on compact giant-label sets. The coefficient matches the exact microscopic drift response.
+
+This is a controlled equilibrium boost of the giant-string data. Extending it to arbitrary fluctuating occupation fields, their noise law, and a valid projection remains necessary. Under an additional two-field closure that inherits the common boost without omitted-mode corrections, its flux Jacobian would force \(\lambda=1\). Neither that closure nor the stationary profile has been established.
+
+## Local current projection
+
+The local density of \(Q_3\) cannot simply be used as the auxiliary slow velocity. An exact continuity calculation gives its current
+
+\[
+j_{3,x}=\frac12h_x+
+(\boldsymbol S_{x-1}\times\boldsymbol S_x)\cdot
+(\boldsymbol S_{x+1}\times\boldsymbol S_{x+2}).
+\]
+
+On the restricted Gibbs family \(e^{\mu M+\nu Q_3}\), the mean currents in density coordinates are \(j_m=(8/3)mq+O(4)\) and \(j_3=m^2/2-2q^2+O(4)\). Susceptibility normalization would give \(\lambda=-3/2\) for this naive candidate.
+
+That number is not the giant-field coupling. Retaining energy \(e\) independently changes the second relation to \(j_3=e/2-(2/3)q^2+O(3)\): the apparent \(m^2\) term is carried by an omitted energy response. A further conserved charge, tracially orthogonal to these three densities, also has nonzero linear overlap with \(j_3\). The [Hessian derivation](../work/local-current-hessian.md) and [exact Pauli calculation](../work/local-current-algebra.py) make this projection issue explicit. They do not contradict the common equilibrium giant-string boost.
+
 ## Continuation priority
 
-The strongest next direction is to control the averaged resolvent through a thermal resummation uniform in the giant-string regime. Kinetic arguments suggest string size and rapidity of order \(t^{1/3}\), with position of order \(t^{2/3}\); this scaling prescription itself has not been established as a microscopic limit here.
+The strongest next direction is to control the averaged resolvent through a thermal resummation uniform in the giant-string regime, using the explicit weight \(W\) and drift response as matching data. Kinetic arguments suggest string size and rapidity of order \(t^{1/3}\), with position of order \(t^{2/3}\); this scaling prescription itself has not been established as a microscopic dynamical limit here.
 
 Two concrete routes remain:
 
 1. Develop a thermal form-factor or resolvent representation with uniform estimates on this regime, retaining the momentum dependence needed by the exact criterion.
-2. Derive the continuum giant-string fluctuation theory with its residual slow modes, then compute its magnetization covariance or a symmetry identity that fixes it. An assumed two-field truncation is insufficient.
+2. Derive the continuum giant-string fluctuation theory with its residual slow modes and leading scattering broadening, then compute its magnetization covariance. A concrete intermediate target is to extend the finite-source dressing factorization to nonthermal perturbations of the giant sector. This could promote the equilibrium boost to a functional statement; the fluctuation law and projected memory would still need control.
 
 A negative resolution would require an actual microscopic alternative profile, leading scale, or failure of the specified distributional convergence. None of the closure obstructions supplies that result.
 
