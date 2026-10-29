@@ -83,6 +83,10 @@ For a fixed \(a>0\), the original conjecture is equivalent to
 
 for every Schwartz \(\psi\) and every \(z>0\). Positive temporal spectral measures make the converse possible: the target normalization prevents frequency mass from escaping, and weak convergence of those measures recovers the time correlation. This is an equivalence at the requested topology, not an assumption of pointwise Fourier convergence. See [the resolvent theorem](../work/resolvent-criterion.md).
 
+The [thermal-resolvent analysis](../work/thermal-resolvent.md) gives a direct microscopic representation with controlled cutoffs. In the doubled spin chain, the Liouvillian changes Pauli weight by exactly one. Its one-spin resolvent is an exact block continued fraction; even weight truncations increase from below and odd truncations decrease from above. A locality estimate controls their error. At frequency \(\varepsilon^{3/2}z\), weight cutoff \(n=O(\varepsilon^{-3/2}[1+\log(1/\delta)])\) suffices for fixed scaled accuracy \(\delta\). A separate positive spectral bound controls the discarded energy-difference window.
+
+This is an operational hierarchy at the required weak topology, but its blocks still contain arbitrary relative separations and the cutoff grows with the physical time scale. The static infinite-temperature transfer matrix's rank-one form does not collapse this dynamical problem.
+
 ## Profile information in the current memory
 
 A finite-volume Schur complement, followed by the thermodynamic limit, gives
@@ -151,7 +155,32 @@ The [giant-string drift calculation](../work/giant-string-drift.md) establishes 
 
 uniformly on compact giant-label sets and bounded \(\eta\). The proof includes all source strings and a uniform analytic remainder. Leading occupations and densities are unchanged; the difference in dressed scattering kernels is \(O(h\log h^{-1})\) on compact giant-label sets. The coefficient matches the exact microscopic drift response.
 
-This is a controlled equilibrium boost of the giant-string data. Extending it to arbitrary fluctuating occupation fields, their noise law, and a valid projection remains necessary. Under an additional two-field closure that inherits the common boost without omitted-mode corrections, its flux Jacobian would force \(\lambda=1\). Neither that closure nor the stationary profile has been established.
+The [nonthermal extension](../work/nonthermal-boost.md) proves the same common velocity shift uniformly over small bounded occupation perturbations supported on a compact giant-label shell, with arbitrary rapidity parity. This yields common-frame covariance of the deterministic giant Euler hierarchy on that class.
+
+The shift is an external fast-background datum \(b\); leading giant occupations remain unchanged. Consequently it does not alone select \(\lambda\). The explicit family \(j_m=m(\phi+b)\), \(j_\phi=(m^2+\lambda\phi^2)/2+b\phi\) is common-frame covariant for every \(\lambda\). Identifying \(b\) with the same closed slow field and eliminating separate background dependence would require additional structure.
+
+## Diffusion and critical fluctuation
+
+The [giant-diffusion calculation](../work/giant-diffusion.md) retains the full GHD occupation diffusion operator. Its dressed scattering kernel has the continuum Green representation
+
+\[
+\widehat{\mathcal T}(\xi,\xi';k)
+=2\left(-\partial_\xi^2+2\operatorname{csch}^2\xi+k^2/4\right)^{-1}(\xi,\xi').
+\]
+
+Both diagonal broadening and off-diagonal mode coupling survive at leading order. The full operator has a nonnegative pair form. For compact target labels, the small-string source edge contributes \(O(\epsilon)\), with a bound uniform before taking the field limit. Thus screened scattering controls this edge even though the free-streaming velocity law has a divergent second moment.
+
+The coefficients depend only on relative velocities and inherit the common-frame symmetry. Their Gaussian linear covariance realization is not a derivation of independent white noise for the nonlinear quantum problem. The complete spin-channel domain, the appropriate fluctuation law, and microscopic matching remain unresolved.
+
+The [critical-cell calculation](../work/critical-cell-fluctuation.md) makes one missing static step precise. On a cell \(L=\ell h^{-2}\),
+
+\[
+h\left(M_L-L\tanh h/2\right)\Longrightarrow{\cal N}(0,\ell/4)
+\]
+
+exactly by product-spin statistics. A fixed giant-label bin has only order-one particles on this cell. Independent counts with frozen dressed charges reproduce variance \(\ell/4\) but have a strictly positive fourth cumulant. There is no intermediate cell that is both small compared with \(h^{-2}\) and macroscopically occupied in each giant bin.
+
+An exact [SU(2) collective law](../work/giant-static-law.md) supplies a positive static completion for the physical block spin: the joint radius \(hS\) and magnetization \(hM\) distribution contracts to the required Gaussian. Magnetic descendants contribute at order \(h^{-1}\) and cannot be discarded on these cells. The full Yang–Yang relative entropy and finite magnetic-tilt dilation explain why available-state density and dressed charge must vary together. They constrain, but do not yet construct, a joint spatial giant-string measure.
 
 ## Local current projection
 
@@ -169,12 +198,12 @@ That number is not the giant-field coupling. Retaining energy \(e\) independentl
 
 ## Continuation priority
 
-The strongest next direction is to control the averaged resolvent through a thermal resummation uniform in the giant-string regime, using the explicit weight \(W\) and drift response as matching data. Kinetic arguments suggest string size and rapidity of order \(t^{1/3}\), with position of order \(t^{2/3}\); this scaling prescription itself has not been established as a microscopic dynamical limit here.
+The strongest direct target is the averaged resolvent through the positive operator-weight hierarchy, with its controlled cutoffs retained. The giant-string route now has nonthermal frame covariance, a full diffusion form, and explicit collective static constraints. These do not establish the microscopic scaling limit or select the stationary profile.
 
 Two concrete routes remain:
 
-1. Develop a thermal form-factor or resolvent representation with uniform estimates on this regime, retaining the momentum dependence needed by the exact criterion.
-2. Derive the continuum giant-string fluctuation theory with its residual slow modes and leading scattering broadening, then compute its magnetization covariance. A concrete intermediate target is to extend the finite-source dressing factorization to nonthermal perturbations of the giant sector. This could promote the equilibrium boost to a functional statement; the fluctuation law and projected memory would still need control.
+1. Evaluate or sharply bound the growing-weight block fraction in the near-degenerate spectral window, using integrability to improve on the general locality cutoff. Any reduction must retain the momentum dependence required by the exact criterion.
+2. Construct the joint giant-state fluctuation law and nonlinear magnetization functional consistent with the SU(2) cell law and full entropy contraction. Then control the streaming, complete diffusion or projected-memory dynamics in the spin channel, and compare its covariance with the specified profile. The external frame parameter must remain distinct from an assumed closed slow velocity.
 
 A negative resolution would require an actual microscopic alternative profile, leading scale, or failure of the specified distributional convergence. None of the closure obstructions supplies that result.
 
