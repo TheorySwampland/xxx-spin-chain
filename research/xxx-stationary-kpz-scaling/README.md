@@ -39,6 +39,14 @@ The most direct current reduction is [the conditional profile theorem](work/kpz-
 | [Mixed current cancellation](work/mixed-current-cancellation.md) | Exact RLL overlaps of the difference current gain $O((a/b)^2)$ on giant probes | Derived initial matrix-element cancellation |
 | [Mixed current source Gram](work/mixed-current-source-gram.md) | Complete equal-time source Gram distinguishes signed overlap cancellation from a positive resolvent bound | Derived remaining estimate |
 | [Fused current source](work/fused-current-source.md) | Clock calibration cancels the leading full operator term of the fused-probe source | Derived projected-source improvement; physical remainder unresolved |
+| [Target-channel elimination](work/target-channel-elimination.md) | The complementary two-target channel has inverse norm $O(a^2\log a)$ uniformly in the probe family | Derived exact Schur reduction; effective-source order matters |
+| [Physical-channel rank bound](work/physical-channel-rank-bound.md) | Auxiliary tensor-rank growth controls the actual probe channel and its spin source | Derived quantitative channel bound |
+| [Current-weight source lift](work/current-weight-source-lift.md) | Quadratic source cancellation survives the physical-channel lift, with higher Pauli weights retained | Derived signed-pairing bound; contact term unresolved |
+| [Difference-current Fejér criterion](work/difference-current-fejer.md) | Momentum-uniform current averaging would freeze the difference flow | Conditional criterion; compatible diagonal required |
+| [Fixed-carrier current bound](work/fixed-carrier-current-bound.md) | The moving triangular primitive has squared norm $O_b(n^{5/3}+n^2k^2)$ | Derived quantitative primitive bound |
+| [Parity-source contraction](work/parity-source-contraction.md) | The emitted even source contracts with squared norm $O(L^5r^2c^{-4})$ | Derived input to the $5/3$ primitive exponent |
+| [Discrete current map](work/discrete-current-map.md) | Any all-iteration difference-current Fejér constant is at least $c_b\log a$ | Derived obstruction to constants uniform in auxiliary size |
+| [Comoving transfer dispersion](work/comoving-transfer-dispersion.md) | Exact phase shows energy-current dispersion after drift subtraction and an extra residual-charge suppression | Derived equilibrium expansion; kinetic predictions conditional |
 | [KPZ profile reduction](work/kpz-profile-reduction.md) | Two explicit hypotheses imply the original profile, with physical scale $a=b/\sqrt[3]{3}$ | Conditional implication; both hypotheses open |
 | [Anchor resolvent](work/anchor-resolvent.md) | Exact span Jacobi representation and momentum-uniform cutoff; shift-depth closure obstruction | Derived representation; tail Weyl function missing |
 | [Weak-field transfer](work/weak-field-transfer.md) | Finite-field and zero-field weak correlations agree if \(h(t)^2t\to0\) | Derived microscopic comparison |
@@ -141,6 +149,11 @@ The most direct current reduction is [the conditional profile theorem](work/kpz-
 | [Continuum carrier drift](work/continuum-carrier-drift.md) | Direct classical residual closure gives the transformation-index Euler velocity $4\xi^2/3$ | Derived continuum Euler limit |
 | [Continuum spin-chain packet](work/continuum-spin-chain-packet.md) | Ward identity and variance saturation identify physical long-wave spin with selected Ishimori spin | Derived all-time observable equivalence |
 | [Ishimori–Ablowitz–Ladik map](work/ishimori-ablowitz-ladik.md) | Discrete Hasimoto coordinates retain phase and reconstruct the physical noise | Derived coordinate identification at the Cauchy endpoint |
+| [Axial stochasticization](work/axial-stochasticization.md) | Independent azimuthal averaging changes the two-point function and freezes on Hamiltonian time | Derived obstruction to a scalar Markov replacement |
+| [Pair Koopman spectrum](work/pair-koopman-spectrum.md) | Exact rotational decomposition retains all phases of the two-spin vertex | Derived pair spectrum; many-bond dynamics unresolved |
+| [Periodic spin spectral measure](work/periodic-spin-spectral-measure.md) | Action-angle frequencies and reconstructed spin weights give a positive covariance measure | Derived finite-ring representation; thermodynamic limit missing |
+| [Potapov spin ensemble](work/potapov-spin-ensemble.md) | Positive matrix spectral data have an explicit iid-spin law, reconstruction and closed time evolution | Derived finite-ring stationary integral |
+| [Potapov kernel comparison](work/potapov-kernel-comparison.md) | Exact matrix growth kernel has a singular Wishart interpretation and an explicit time-intertwining defect | Derived kernel and boundary obstruction |
 | [Ablowitz–Ladik spectral law](work/ablowitz-ladik-spectral-law.md) | Exact transfer increment law and Lyapunov exponent under the iid Cauchy state | Derived stationary spectral formula |
 | [Regularized current resolvent](work/regularized-current-resolvent.md) | Time-integrated current variance is at most $CT\sqrt{\log(e+T)}$ | Derived long-time bound; KPZ scale unresolved |
 

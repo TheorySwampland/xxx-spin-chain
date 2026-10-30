@@ -173,6 +173,22 @@ flowchart LR
 
 The remaining corner estimate has a positive spectral formulation in [the joint-charge comparison](../work/joint-charge-resolvent.md). Exact mixed RLL contractions cancel the leading difference-current overlap on giant probes. A [fused-source expansion](../work/fused-current-source.md) also cancels its leading full probe-operator term after the clock calibration. These statements do not yet control the positive physical-current Schur remainder. The classical profile is also unproved here; the related primary studies give numerical evidence, including [Das–Kulkarni–Spohn–Dhar](https://arxiv.org/abs/1906.02760) and [Krajnik–Prosen](https://arxiv.org/abs/1909.03799).
 
+The current comparison now has a quantitative sufficient test. At the fixed probe size $b=2$, subtract its integer translation velocity $5$ and average the difference current for $n$ iterations of the resulting automorphism $\Psi$. The [exact gauge](../work/difference-current-fejer.md) and [parity contraction](../work/parity-source-contraction.md) give a [moving primitive bound](../work/fixed-carrier-current-bound.md)
+
+\[
+\|b_n^{\rm mov}(k)\|^2\leq C(n^{5/3}+n^2k^2).
+\]
+
+If the still-unproved current estimate $\|n^{-1}\sum_{r<n}\Psi(k)^rj_{D_a}(k)\|^2\leq C_a/n$ holds on the selected scales, then choosing $n\asymp\delta^{-2}L$ and $|k|\leq P\delta^2$ bounds the difference-flow freezing defect by
+
+\[
+\rho_{\delta,a}\leq C_{P,z}\left[C_a/L+\delta^{2/3}L^{5/3}+\delta^4L^2\right].
+\]
+
+Thus $C_{a_\delta}\ll L_\delta\ll\delta^{-2/5}$ would suffice on the same diagonal as quantum-to-classical matching. Separate fixed-$a$ and fixed-positive-label limits do not establish that compatibility. The [discrete current map](../work/discrete-current-map.md) proves $C_a\geq c\log a$ for an all-iteration version; it supplies no upper bound and does not directly constrain a bound restricted to the selected late scale. The [exact comoving phase](../work/comoving-transfer-dispersion.md) starts in the energy-current direction, with large-string velocity of order $m^{-2}$. Proposed screening times and $a^2$ current constants derived from this dispersion still require kinetic assumptions.
+
+At the finite-channel level, [target elimination](../work/target-channel-elimination.md) has a uniform inverse bound $Ca^2\log(2a)$, and the [physical source lift](../work/current-weight-source-lift.md) retains the leading quadratic cancellation while controlling higher Pauli weights. These results sharpen the actual source estimate. They leave an overlapping-support contact contribution and the full positive long-lag current estimate unresolved.
+
 ## A finite-momentum constraint on the target
 
 The [momentum-dependent charge construction](../work/momentum-charge-dressing.md) gives exact comparisons for the projected memory $\mathcal K(k,z)$, using $\mathcal K(0,z)=4\widetilde G(z)$ and the bounded anchor-changing generator. In particular, with $v(k)=2\sqrt2|\sin(k/2)|$ and $w=\sqrt{z^2+v(k)^2}$,
@@ -375,6 +391,16 @@ The [selected logarithmic flow](../work/sequential-ishimori-flow.md) has collisi
 The Cauchy state has an [exact normalized-transfer Lyapunov exponent](../work/ablowitz-ladik-spectral-law.md), $r\coth(2r)-1/2$ with $r=\log|\lambda|$. The [norming-data calculation](../work/lax-norming-dynamics.md) gives time equations for boundary amplitudes, projective ratios and zero residues, while the full spatial monodromy path reconstructs the physical noise. These formulas provide time-sensitive spectral observables, but do not evaluate the long-time spin profile.
 
 A genuine long-time estimate is available for the regularized flow: its [time-integrated current bound](../work/regularized-current-resolvent.md) is $\|I_T\|_2^2\leq CT\sqrt{\log(e+T)}$, with a corresponding momentum-integrated resolvent bound. The instantaneous current's infinite variance is handled by truncation and a bounded-spin corrector. This remains too weak to select the KPZ scale or function.
+
+## Positive spectral data and the retained spin source
+
+The finite periodic chain now has two complementary exact descriptions. The [action-angle representation](../work/periodic-spin-spectral-measure.md) writes its stationary spin covariance as a positive frequency measure. The frequencies are action derivatives of the Hamiltonian; the weights are Fourier coefficients of the reconstructed spins. Global rotation reduces the axial harmonics to $0,\pm1$, but leaves the internal angle dependence. Conditioning on the conserved monodromy trace and total spin removes the known conserved projection at nonzero momentum; it does not exclude every zero-frequency atom.
+
+The [Potapov representation](../work/potapov-spin-ensemble.md) gives an explicit iid-spin ensemble for a Hermitian matrix, its real poles and positive rank-one norming residues. The full data reconstruct the spins by polynomial peeling. The residues satisfy a closed rational commutator evolution, and a normalized matrix factorization represents finite time. This supplies a stationary finite-dimensional spin integral without an unknown change-of-variable Jacobian. Its conserved spectral poles are not the temporal frequencies of the covariance measure. Neither representation proves convergence from finite rings to the selected critical infinite flow, or the subsequent long-time profile.
+
+The corresponding [matrix append kernel](../work/potapov-kernel-comparison.md) has an exact fractional-linear Weyl update and a singular matrix-beta-I $(1,1)$ innovation. The spectrum alone is not a Markov state: the residue directions affect the next spectral law. Even with these directions retained, appending an independent spin fails to intertwine periodic Ishimori time by an explicit boundary torque. Standard full-rank matrix Whittaker kernels therefore cannot be identified with this process without an additional construction.
+
+A separate [axial kernel calculation](../work/axial-stochasticization.md) excludes replacing each deterministic vertex by fresh azimuthal averaging: the physical two-point function changes after two vertex applications, and that stochastic circuit freezes on the Hamiltonian time scale. The [full pair Koopman spectrum](../work/pair-koopman-spectrum.md) retains the omitted phase and gives exact source weights, but does not close the many-bond dynamics. These are restrictions on specific proposed reductions, not counterexamples to the XXX conjecture.
 
 ## What the first microscopic blocks show
 

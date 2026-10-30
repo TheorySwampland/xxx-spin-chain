@@ -101,6 +101,8 @@ for every \(f,g\in\mathcal S\) and \(z>0\).
 
 The uniform dressed-energy match and the centered initial-current form are established input to (7). They do not prove (7). The divergence of the cylinder generators also does not disprove this scalar resolvent comparison.
 
+Separate pointwise results at fixed auxiliary size and fixed positive label need not admit a common diagonal. In particular, proving freezing for each fixed \(a\) would not by itself establish (7) on the diagonal selected in (6). Its parameter dependence has to be controlled on one compatible path.
+
 ## Selected index chain and its profile hypothesis
 
 At \(\xi=1\), define the sequential cut variables
@@ -242,3 +244,61 @@ z\left|\mathcal R_{\delta,H}(f,g;z)
 \]
 
 Hence freezing of the difference flow in the sense \(\rho_{\delta,a(\delta)}\to0\) proves (7). The [joint-charge resolvent note](joint-charge-resolvent.md) expresses this defect through the actual difference-current response, and [the current Schur formulation](commuting-current-resolvent.md) isolates a positive finite-carrier remainder. Signed initial-current overlaps alone do not bound that positive remainder. This is a specific remaining dynamical estimate, rather than a generator-norm approximation being silently assumed.
+
+## A quantitative sufficient current condition
+
+The [moving-current reduction](difference-current-fejer.md) makes one sufficient estimate particularly explicit. Fix probe size \(b=2\), whose integer Euler drift is \(v_b=5\), and write
+
+\[
+\Psi=\tau_{-5}\theta_b,
+\qquad
+D_a=H-\frac{Q_a}{2a^3\gamma_a}.
+\]
+
+Let \(j_{D_a}(k)\) be its full spin-current fiber, and define
+
+\[
+J_{a,n}(k)=\frac1n\sum_{r=0}^{n-1}\Psi(k)^rj_{D_a}(k).
+\tag{18}
+\]
+
+The corrected height \(h_b\) is independent of \(a\) and has the exact difference-current gauge. The [fixed-carrier estimate](fixed-carrier-current-bound.md), using [parity of the emitted source](parity-source-contraction.md), proves for its triangular primitive
+
+\[
+\boxed{
+\|b_n^{\rm mov}(k)\|^2
+\leq C_b\left(n^{5/3}+n^2|k|^2\right).
+}
+\tag{19}
+\]
+
+This is uniform in the shrinking momentum windows needed here. The remaining current estimate is
+
+\[
+\|J_{a,n}(k)\|^2\leq \frac{C_a}{n}.
+\tag{20}
+\]
+
+It need only hold at the selected iteration and momentum scales for the following implication; an all-iteration estimate is a stronger sufficient hypothesis. Neither version is proved.
+
+Take \(n_\delta\asymp\delta^{-2}L_\delta\) and \(|k|\leq P\delta^2\). The exact gauge, the positive current resolvent inequality and (19)–(20) give the uniform difference-flow defect bound
+
+\[
+\rho_{\delta,a_\delta}
+\leq C_{P,z,b}\left[
+\frac{C_{a_\delta}}{L_\delta}
++\delta^{2/3}L_\delta^{5/3}
++\delta^4L_\delta^2
+\right]
+\tag{21}
+\]
+
+on bounded momentum sets, in the corresponding normalized density fiber. Packet integration and the resolvent bound then handle the Schwartz tail. Consequently a valid selected-scale estimate (20) with
+
+\[
+C_{a_\delta}\ll L_\delta\ll\delta^{-2/5}
+\]
+
+would prove (7). Optimizing the first two terms gives a defect of order at most \(C_{a_\delta}^{5/8}\delta^{1/4}\), apart from the smaller momentum correction, when that choice lies in the valid current-estimate range.
+
+There is a complementary necessary restriction on a global version of (20): [the discrete-current-map theorem](discrete-current-map.md) proves \(C_a\geq c_b\log a\) if one constant is required for every iteration number. Its proof probes intermediate \(a\)-dependent lags, so this lower bound is not automatically a restriction on an eventual or selected-scale estimate. It also supplies no upper bound. The exact [comoving dispersion](comoving-transfer-dispersion.md) helps diagnose which kinetic estimates might be relevant, but its conditional transport predictions are not used in (19)–(21).
