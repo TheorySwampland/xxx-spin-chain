@@ -1,6 +1,6 @@
 # Stationary KPZ research report
 
-Date: 2026-10-29. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. Its strongest microscopic result is a divergent Abel current response, excluding finite ordinary second-moment diffusion. A weak-field comparison supplies a controlled regulator window. Neither result identifies an exponent or the stationary profile. The derivations await independent review.
+Date: 2026-10-29. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. Its strongest microscopic transport result is a logarithmic lower bound on the Abel current response, implying at least $T\log T$ growth of the second moment averaged over $[T,2T]$. Finite-momentum inequalities now constrain the proposed scaling resolvent directly, but still permit a vanishing amount of broadening. A weak-field comparison supplies a controlled regulator window. The exponent and stationary profile remain unidentified. The derivations await independent review.
 
 ## Fixed question
 
@@ -17,7 +17,7 @@ for every complex Schwartz test, with the thermodynamic limit taken first and th
 
 No numerical simulation has been used. A targeted [exact Pauli calculation](../work/local-current-algebra.py) supports the local-current identities; the remaining calculations are analytic. The [unit guide](../README.md) indexes the complete derivation record.
 
-## Divergent microscopic current response
+## Quantitative microscopic current response
 
 For the physical current \(j_x=(\boldsymbol S_x\times\boldsymbol S_{x+1})^z\), define
 
@@ -34,14 +34,31 @@ The [conserved-charge construction](../work/conserved-charge-dressing.md) gives
 
 The proof uses smoothly cut products of magnetization with scalar conserved charges. A [canonical density gauge](../work/current-gauge-bound.md) bounds their full current Gram by twice their charge Gram. A sparse higher-auxiliary-spin transfer-charge family then has unbounded static contact capacity. Its Hilbert–Schmidt locality, contact overlaps and Gram estimates are derived from the selected-ray singlet Jacobi matrix; no conjectured closed all-spin kernel or full auxiliary gap is assumed.
 
-Each finite charge family is fixed before the low-frequency limit, and the family is enlarged afterward. This proves divergence without a rate. The exact identity \(M_2''=8G\) implies
+The static description has since been extended: an [explicit Racah diagonalization](../work/mixed-spin-kernel.md) proves the closed mixed-spin covariance kernel, and the strict upper edge of the density transfer establishes admissibility for every finite auxiliary spin and every real spectral parameter. These extensions enlarge the space available for optimization; the sparse logarithmic proof does not depend on them.
+
+That initial proof fixes each finite charge family before the low-frequency limit, then enlarges it. A [quantitative locality estimate](../work/charge-locality-rate.md) now removes that restriction: an exact resistance transform of the singlet Jacobi matrix gives a density-transfer gap at least $1/(4a^3)$ for shifted auxiliary spin $a$. Taking $a\leq z^{-1/12}$ and controlling density, overlap, and commutator tails gives
+
+\[
+\boxed{
+\widetilde G(z)\geq\frac{\log(1/z)}{98304\log2},
+\qquad 0<z\leq e^{-256}.
+}
+\]
+
+The threshold and coefficient are conservative bounds, not physical asymptotic parameters. The exact identity \(M_2''=8G\) implies
 
 \[
 \limsup_{t\to\infty}\frac{M_2(t)}t=\infty,
 \qquad M_2(t)=4\sum_xx^2C(x,t).
 \]
 
-Thus finite ordinary second-moment diffusion is excluded. A ballistic contribution has not been independently excluded by this argument, and no pointwise exponent or momentum-dependent profile follows. The target's Schwartz convergence and microscopic moment convergence remain distinct requirements.
+The positive current spectral measure also gives an [exact finite-window comparison](../work/time-average-transport.md): the mean of $M_2$ on $[T,2T]$ is bounded above and below by absolute multiples of $T\widetilde G(1/T)$. Consequently,
+
+\[
+\boxed{\frac1T\int_T^{2T}M_2(t)\,dt\geq cT\log T}
+\]
+
+for every sufficiently large $T$ and an explicit $c>0$. Thus finite ordinary second-moment diffusion is excluded with a quantitative time-average bound. A ballistic contribution has not been independently excluded, and no pointwise exponent follows. The target's Schwartz convergence and microscopic moment convergence remain distinct requirements.
 
 ## Exact microscopic target
 
@@ -66,6 +83,29 @@ R(\varepsilon p,\varepsilon^{3/2}z)\,dp
 where \(R(k,z)=\int_0^\infty e^{-zt}F(k,t)\,dt\), for all Schwartz \(\psi\) and \(z>0\). Positivity of the temporal spectral measure controls the inverse passage from resolvents to time correlations. Pointwise convergence in momentum is unnecessary.
 
 The [thermal-resolvent construction](../work/thermal-resolvent.md) provides a positive Hamiltonian spectral sum and an exact block continued fraction in Pauli weight. The Liouvillian changes that weight by one; even truncations increase from below and odd truncations decrease from above. Frequency and weight cutoffs have explicit errors. At frequency \(\varepsilon^{3/2}z\), a weight cutoff of order \(\varepsilon^{-3/2}[1+\log(1/\delta)]\) suffices for fixed scaled accuracy \(\delta\). This is a controlled representation, not an evaluation of its limiting profile.
+
+The [support-span construction](../work/anchor-resolvent.md) gives a separate exact half-line block-Jacobi representation, with off-diagonal norm at most $\sqrt2$ and a cutoff estimate uniform in momentum. Its internal blocks grow exponentially with span. The endpoint-creation isometry does not remove that complexity: in its shift-depth coordinate, the internal generator couples arbitrarily deep levels back to the boundary with nonvanishing norm. The unresolved quantity is the low-frequency tail Weyl function.
+
+## A finite-momentum constraint on the target
+
+The [momentum-dependent charge construction](../work/momentum-charge-dressing.md) gives exact comparisons for the projected memory $\mathcal K(k,z)$, using $\mathcal K(0,z)=4\widetilde G(z)$ and the bounded anchor-changing generator. In particular, with $v(k)=2\sqrt2|\sin(k/2)|$ and $w=\sqrt{z^2+v(k)^2}$,
+
+\[
+\mathcal K(k,z)\geq\frac{z}{w+v(k)}\mathcal K(0,w).
+\]
+
+On the actual proposed scale, write $\mathscr R_\varepsilon(p,z)=\varepsilon^{3/2}R(\varepsilon p,\varepsilon^{3/2}z)$. The logarithmic current bound then proves, for every nonnegative Schwartz $\psi$,
+
+\[
+\boxed{
+\liminf_{\varepsilon\downarrow0}
+\frac{\int\psi(p)[z^{-1}-\mathscr R_\varepsilon(p,z)]\,dp}
+{\varepsilon\log(1/\varepsilon)}
+\geq\frac{\sqrt2}{98304z\log2}\int|p|\psi(p)\,dp.
+}
+\]
+
+This is a direct constraint on the requested weak resolvent, stronger than the order-$\varepsilon$ departure produced by the solved weight-three truncation. Its lower bound nevertheless tends to zero before normalization. It does not establish order-one broadening or select a limiting shape. The momentum-to-frequency ratio diverges on the KPZ scale, and controlling that regime remains essential.
 
 ## What the first microscopic blocks show
 
@@ -130,6 +170,16 @@ The argument combines spin-flip symmetry, an exact even-state density norm, unif
 
 This transfers a finite-field result only if that result is proved uniformly in the specified window. The conventional \(h\asymp t^{-1/3}\) prescription is outside the comparison established here. Improving the window requires additional dynamical estimates.
 
+An [exact field-response hierarchy](../work/field-response-hierarchy.md) specifies those missing estimates. After dividing out the static susceptibility, the quadratic magnetic response is a particular four-point function coupling a one-spin source to a vector three-spin cloud. SU(2) removes every tensor rank except one, and conservation removes its collective component and total spatial mass. The resulting state-comparison bound still scales as $h^2N$ on $N$ sites. An improved field window therefore needs dynamical bounds on this transfer and its higher-order remainder; symmetry alone does not provide it.
+
+There is a complementary [microscopic finite-field bound](../work/field-drude-bound.md). The quantitative charge tails allow the biased-state Gram and current contact to be compared uniformly with their tracial values. A growing sparse family in the thermodynamic-first Mazur inequality gives
+
+\[
+\mathscr D(h)\geq ch^2\log(1/|h|),
+\]
+
+where $\mathscr D(h)$ is the current spectral atom without a temperature prefactor. Its positive contribution to the second moment gives $M_{2,h}(t)\geq4\mathscr D(h)t^2$ at every time. Hence $h(t)=b t^{-1/3}$ with fixed $b\ne0$ forces $M_{2,h(t)}(t)/t^{4/3}\geq c_b\log t$. This rules out uniform second-moment control in that critical field window, agreeing with the giant-velocity tail obstruction. It does not disprove Schwartz-test convergence or the original zero-field statement, and it does not determine $\mathscr D(0)$.
+
 ## Nonlinear information and the missing collective law
 
 The [nonthermal boost](../work/nonthermal-boost.md) is controlled within TBA for small bounded perturbations on compact giant shells: an energy-current bias shifts all rescaled velocities by the same amount while preserving leading occupations and scattering. This constrains the velocity functional, but the drift is a fast-background datum. The explicit family
@@ -166,11 +216,11 @@ The local energy-current density is not a ready replacement for that missing slo
 
 ## Current assessment and continuation
 
-The divergent microscopic Abel response is substantial transport information, but it does not determine the conjecture. The profile-sensitive exclusions also remain relevant: a scalar power-law memory and the full linear giant surrogate give different profiles, while a low-weight microscopic truncation has a nearly complete zero atom whose explicit mode leaks under the full generator.
+The logarithmic microscopic Abel bound and its finite-time and finite-momentum consequences strengthen the transport information, but they do not determine the conjecture. The profile-sensitive exclusions also remain relevant: a scalar power-law memory and the full linear giant surrogate give different profiles, while a low-weight microscopic truncation has a nearly complete zero atom whose explicit mode leaks under the full generator.
 
 Two directions remain concrete:
 
-1. Make the nonlocal charge dressing quantitative in frequency and momentum, tracking auxiliary-spin locality lengths and separation-cutoff errors. The current proof takes an iterated limit and gives no rate. A rank-one defect transfer relation offers an alternative organization of the same coherence problem.
+1. Improve the joint charge-product memory beyond the now-proved logarithmic rate and vanishing scaled deficit. A slow scalar-current density gauge and a controlled temporal gauge for spin current are concrete candidates. The exact mixed-spin Jacobi kernel may improve the available charge geometry. The span Weyl function and rank-one defect transfer relation offer alternative organizations of the coherence problem.
 2. Control the oriented boundary-pressure memory directly at zero field or uniformly in the proven weak-field transfer window. The collective fluctuation law must reproduce the exact static spin constraints and retain the calculated nonlinear vertex. A finite two-field coefficient or the excluded linear propagator cannot be inserted without deriving that reduction.
 
 Any candidate result must be compared with the exact averaged-resolvent target, including its momentum dependence and one time-independent scale. An alternative profile becomes a counterexample only after it is established for the actual zero-field Hamiltonian covariance.

@@ -1,6 +1,6 @@
 # Stationary KPZ exploration
 
-The exploration is active. The fixed XXX-chain conjecture has not been proved or disproved. The strongest microscopic result is a divergent Abel current response, excluding finite ordinary second-moment diffusion without identifying an exponent or profile. An exact weak-field comparison also supplies a controlled regulator window.
+The exploration is active. The fixed XXX-chain conjecture has not been proved or disproved. The strongest microscopic transport bound is a logarithmically divergent Abel current response, implying at least $T\log T$ second-moment growth after averaging over $[T,2T]$. Exact finite-momentum bounds constrain the proposed scaling resolvent, but do not identify a nontrivial limiting profile. A weak-field comparison supplies a controlled regulator window.
 
 Read [ENTRY.md](ENTRY.md) in full when resuming. The authoritative problem is [Physics Atlas 98](input/98-xxx-stationary-kpz-scaling.md), with provenance in [the input guide](input/README.md). The input has been preserved.
 
@@ -18,8 +18,15 @@ The [research report](output/report.md) gives the current assessment, evidence, 
 | [Weight-resolvent asymptotic](work/weight-resolvent-asymptotic.md) | Exact third-weight fiber, spectral atom, leakage and improved two-sided bounds | Derived; higher-weight resummation missing |
 | [Current acceleration return](work/current-acceleration-return.md) | Explicit weight-five improvement and a range-dependent obstruction to local cancellation | Derived microscopic bound |
 | [Conserved-charge dressing](work/conserved-charge-dressing.md) | Sparse admissible charge tower proves divergent Abel current response | Derived; no rate or profile |
+| [Charge locality rate](work/charge-locality-rate.md) | Explicit transfer gap, density tails, and logarithmic Abel lower bound | Derived microscopic rate; no exponent or profile |
+| [Mixed-spin kernel](work/mixed-spin-kernel.md) | Closed auxiliary covariance kernel proved by an explicit Racah diagonalization | Derived static identity |
+| [Time-average transport](work/time-average-transport.md) | Positive spectral comparison gives a $T\log T$ bound on every late dyadic time window | Derived microscopic moment bound |
 | [Current gauge bound](work/current-gauge-bound.md) | Canonical density gauge bounds the full current Gram by twice the charge Gram | Derived microscopic identity |
+| [Momentum charge dressing](work/momentum-charge-dressing.md) | Exact memory comparisons and a scaled-resolvent deficit of order at least $\varepsilon\log(1/\varepsilon)$ | Derived; deficit can still vanish |
+| [Anchor resolvent](work/anchor-resolvent.md) | Exact span Jacobi representation and momentum-uniform cutoff; shift-depth closure obstruction | Derived representation; tail Weyl function missing |
 | [Weak-field transfer](work/weak-field-transfer.md) | Finite-field and zero-field weak correlations agree if \(h(t)^2t\to0\) | Derived microscopic comparison |
+| [Field Drude bound](work/field-drude-bound.md) | $\mathscr D(h)\geq ch^2\log(1/|h|)$ and divergent rescaled second moments at $h\asymp t^{-1/3}$ | Derived finite-field constraint; not a zero-field counterexample |
+| [Field-response hierarchy](work/field-response-hierarchy.md) | Exact odd-spin transfer hierarchy, SU(2) projection, and conservation cancellation | Derived; improved field window requires dynamical four-point control |
 | [Fusion path dynamics](work/fusion-path-dynamics.md) | Exact corner amplitudes and coherent rank-one spin resolvent | Derived representation; temporal profile missing |
 | [Fusion defect resolvent](work/fusion-defect-resolvent.md) | Rational Yang–Baxter branching vertex and unsuppressed adjacent-spin source weight | Derived local integrable structure |
 | [Projected memory](work/memory-route.md) | Exact density resolvent and profile-sensitive memory target; a scalar power-law closure gives a different profile | Derived reduction; microscopic asymptotic missing |
@@ -54,8 +61,8 @@ The derivations are exploratory and have not undergone independent review. No nu
 
 ## Continuation
 
-The central target is the momentum-averaged low-frequency resolvent in [the equivalence theorem](work/resolvent-criterion.md). Nonlocal conserved-charge dressing now proves divergence at zero momentum, while a finite-range correction cannot remove the acceleration leakage. Quantitative locality and finite-momentum control of the growing charge family are the next direct targets.
+The central target is the momentum-averaged low-frequency resolvent in [the equivalence theorem](work/resolvent-criterion.md). Nonlocal conserved-charge dressing now has quantitative locality and a logarithmic response bound. Its finite-momentum consequence is stronger than the first finite-weight correction, but can still vanish on the target scale. The next direct target is a density/current gauge that controls the slow-charge velocity and the joint memory when momentum dominates frequency.
 
 The complete linear giant surrogate is excluded as a source of the KPZ profile. A viable nonlinear boundary theory must retain orientation and residual pressure memory. It can target the proven weak-field transfer window or work directly at zero field. The rational fusion-defect vertex supplies a separate exact organization of the same coherence problem. None of these constructions yet identifies the stationary profile.
 
-Progress and source scope are recorded in the report and linked derivations; there is no running computation to resume.
+Progress and source scope are recorded in the report and linked derivations. Analytic work continues on slow scalar-current gauges, temporal spin-current gauges, and the mixed-spin static kernel; there is no numerical computation to resume.
