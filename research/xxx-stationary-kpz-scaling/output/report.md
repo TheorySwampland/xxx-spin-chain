@@ -543,4 +543,4 @@ Two directions remain concrete:
 
 Any candidate result must be compared with the exact averaged-resolvent target, including its momentum dependence and one time-independent scale. An alternative profile becomes a counterexample only after it is established for the actual zero-field Hamiltonian covariance.
 
-The focused primary-source assessment has found no proof or counterexample beyond the input's baseline; this is not an exhaustive absence theorem. The research remains active, with the microscopic long-time asymptotic still unproved.
+The focused primary-source assessment has found no proof or counterexample beyond the input's baseline; this is not an exhaustive absence theorem. The research stopped at the usage limit, with the microscopic long-time asymptotic still unproved.

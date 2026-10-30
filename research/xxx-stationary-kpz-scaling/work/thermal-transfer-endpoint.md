@@ -6,6 +6,8 @@ The static quantum transfer matrix at the infinite-temperature endpoint is rank 
 
 This transfer is distinct from [the forward-train temporal channel](temporal-spin-sector.md). Its degeneracy is a different obstruction: it is diagonalizable, and the nonzero projector itself is badly conditioned.
 
+The rank-one collapse, projector norm and need to retain the dynamical regulator were already recorded in [the thermal-resolvent note](thermal-resolvent.md). They are included here to fix the source convention. The additional statements are the oriented insertion identity (7) and the explicit local paired-charge test (10).
+
 ## Alternating permutation transfer
 
 Let $P$ be the permutation on $\mathbb C^d\otimes\mathbb C^d$ and put

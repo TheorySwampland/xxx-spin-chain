@@ -1,8 +1,8 @@
 # Stationary KPZ exploration
 
-The exploration is active. The fixed XXX-chain conjecture has not been proved or disproved. Microscopic bounds exclude both a zero-field ballistic current and finite ordinary second-moment diffusion: the dyadic time-average of the second moment is at least $cT^{8/7}(\log T)^{-1/7}$, while its pointwise value is at most $Ct^{12/7}$. Exact boundary-spin variables give a classical spatial law and a proved dynamical limit for each fixed-positive-label giant-charge flow. The singular comparison with the fundamental Hamiltonian and the long-time KPZ profile remain unproved. The new derivations await independent review.
+The exploration stopped at the usage limit. The fixed XXX-chain conjecture has not been proved or disproved. Microscopic bounds exclude both a zero-field ballistic current and finite ordinary second-moment diffusion: the dyadic time-average of the second moment is at least $cT^{8/7}(\log T)^{-1/7}$, while its pointwise value is at most $Ct^{12/7}$. Exact boundary-spin variables give a classical spatial law and a proved dynamical limit for each fixed-positive-label giant-charge flow. The singular comparison with the fundamental Hamiltonian and the long-time KPZ profile remain unproved. The new derivations await independent review.
 
-Read [ENTRY.md](ENTRY.md) in full when resuming. The authoritative problem is [Physics Atlas 98](input/98-xxx-stationary-kpz-scaling.md), with provenance in [the input guide](input/README.md). The input has been preserved.
+Read [ENTRY.md](ENTRY.md) in full when resuming. The authoritative problem is [Physics Atlas 98](input/98-xxx-stationary-kpz-scaling.md), with provenance in [the input guide](input/README.md). The input has been preserved. See [HANDOFF.md](HANDOFF.md) for the shutdown record.
 
 ## Current result
 
