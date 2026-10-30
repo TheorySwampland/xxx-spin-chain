@@ -6,6 +6,8 @@ Uniform tracial $L^2$ differentiation fails even when the scaled auxiliary spin 
 
 Two weaker statements remain valid. Differentiation commutes with the finite-tail diffusion limit, before sending the auxiliary endpoint to the remote past. For the stationary transformation, differentiation commutes with the limit after testing against a smooth function of rapidity. Neither statement supplies the missing physical-time limit at the fundamental auxiliary spin.
 
+The later [stationary quantum tangent construction](stationary-quantum-tangent.md) strengthens the fixed-positive-label conclusion: an exact two-carrier matrix representation proves stationary tracial $L^p$ derivative matching for $1<p<2$, and then convergence of the corresponding charge flow. It bypasses remote-tail differentiation and preserves the $L^2$ divergence calculated here. The singular fundamental-spin comparison remains open.
+
 ## Parameter and field convention
 
 Choose allowed auxiliary sizes $a=a_\delta$ independent of $y$, with
@@ -264,7 +266,7 @@ For the output increment, the exact mixed spatial covariance gives
 Its variance divided by $h^2$ has leading term
 $(16/3)(1-e^{-u/D})\log(2\xi/|h|)$, agreeing with (13). The limiting noise-preserving map is therefore itself not strongly $L^2$ differentiable on these linear output observables. The microscopic divergence is not merely a failure of one estimate.
 
-An infinite second moment does not exclude a pathwise or $L^p$, $p<2$, tangent. The [stationary noise-transform tangent](noise-transform-tangent.md) proves the $L^p$ derivative for every $p<2$ and identifies its heavy-tailed law. The present calculation specifies the exact microscopic norm obstruction and the weaker matching topology; it does not claim stationary microscopic $L^p$ derivative convergence from that classical result alone.
+An infinite second moment does not exclude a pathwise or $L^p$, $p<2$, tangent. The [stationary noise-transform tangent](noise-transform-tangent.md) proves the classical $L^p$ derivative for every $p<2$ and identifies its heavy-tailed law. The later [stationary quantum tangent](stationary-quantum-tangent.md) proves microscopic matching for $1<p<2$ using an exact matrix law and uniform Schatten bounds; it is not inferred from the covariance cusp or the classical result alone.
 
 ## Finite-tail differentiated limit
 

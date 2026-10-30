@@ -6,6 +6,8 @@ For a fixed positive giant-spin label and a finite scaled spatial interval, diff
 
 The initial auxiliary spin must be independent of rapidity. The estimates below grow exponentially with the scaled interval length divided by the squared giant-spin label. They do not justify removing a remote initial boundary uniformly. In particular they do not contradict the logarithmic stationary tangent variance established in [the rapidity-flow analysis](rapidity-flow-limit.md).
 
+The subsequent [stationary quantum tangent construction](stationary-quantum-tangent.md) obtains stationary $L^p$ matching for $1<p<2$ by a different route: an exact coincident two-carrier matrix law and a uniform bounded regularization. It does not extend the finite-tail $L^2$ estimate below to an infinite stationary tail.
+
 ## Scaling and exact differentiated recursion
 
 Let $a=s+1/2$, $\xi_\delta=\delta a\to\xi>0$, and choose $\lambda=y/\delta$. The spin $a$ and therefore $\xi_\delta$ are held fixed when differentiating $y$. Start the finite train from the single auxiliary spin
