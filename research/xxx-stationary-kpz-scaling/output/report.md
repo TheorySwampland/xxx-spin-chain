@@ -300,7 +300,18 @@ Thus $h=\delta$ and $m\asymp\delta^{-4}$ approximate physical time $t=\tau\delta
 
 The [giant-generator projection estimate](../work/giant-generator-obstruction.md) makes one limitation precise. The projection of $H$ onto the entire real-rapidity charge span with auxiliary size at least $A$ has norm $O(A^{-1})$, even allowing arbitrary coefficients. Positive giant labels therefore cannot approximate $H$ in susceptibility norm. This rules out that strong-generator replacement, while leaving singular unitary limits on coarse observables open.
 
-The [linear stochastic Lax construction](../work/stochastic-spin-lax.md) provides another static description. Its spinor direction gives the orientations, and its centered lognorm gives the scalar charge phase. Finite-cell analytic matrix elements have a positive zero process with mean intensity exactly matching the zero-field giant-string particle intensity. Its fluctuations are non-Poisson and are controlled by the charge covariance. The stationary projective line itself is not holomorphic in the spectral parameter. The intensity match does not identify the full zero process with Bethe particles or determine its Hamiltonian time evolution.
+The [linear stochastic Lax construction](../work/stochastic-spin-lax.md) provides another static description. Its spinor direction gives the orientations, and its centered lognorm gives the scalar charge phase. Finite-cell analytic matrix elements have a positive zero process with mean intensity exactly matching the zero-field giant-string particle intensity. The stationary projective line itself is not holomorphic in the spectral parameter.
+
+The [fluctuation comparison](../work/lax-bethe-fluctuation.md) now proves agreement of the full dressed thermodynamic covariance, including its nonlocal part. In inverted upper-half-plane coordinates $\zeta=x+ia$, put $L=-\Delta+2/a^2$. Both the long-cell zero covariance and the giant Yang–Yang Hessian give
+
+\[
+\Sigma(\phi,\psi)=\frac1{2\pi}
+\left\langle L^{-1}\Delta\phi,L^{-1}\Delta\psi\right\rangle_{L^2}
+\]
+
+for compactly supported smooth label tests. An explicit mixed third-cumulant calculation also agrees for centered transfer-charge potentials, including the nonlinear change of available-state density. This cubic statement concerns the charge phases; their bounded endpoint difference from zero potentials is not enough to transfer an extensive third cumulant of zero counts.
+
+There is also a [direct finite-chain spectral bridge](../work/finite-transfer-lax.md). For a chain of length $N\sim T\varepsilon^{-2}$ and centered spectral parameter $\mu=z/\varepsilon$, the normalized fundamental transfer eigenvalue, sampled with tracial multiplicity, converges to $\operatorname{Tr}M_z(T)$. The proof establishes characteristic-function convergence and tightness in the compact-open holomorphic topology, so the periodic-transfer zero divisor converges locally as well. This is a microscopic commuting-spectrum limit. Periodic-transfer zeros, randomized-boundary zeros, and Baxter roots remain distinct objects; a centered Baxter relation gives a conditional WKB spectral curve but does not yet prove its limiting quasimomentum.
 
 ## What the first microscopic blocks show
 

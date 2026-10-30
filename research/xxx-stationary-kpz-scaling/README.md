@@ -93,10 +93,14 @@ The [research report](output/report.md) gives the current assessment, evidence, 
 | [Rapidity-flow limit](work/rapidity-flow-limit.md) | Strong $L^2$ derivative matching fails; rapidity-tested matching survives | Derived obstruction and weak matching |
 | [Critical transform product](work/critical-transform-product.md) | A symmetric fundamental-carrier product approximates critical-time coarse spin covariance with vanishing error | Derived microscopic time representation; growing-product limit missing |
 | [Giant-generator obstruction](work/giant-generator-obstruction.md) | The whole positive-giant charge span cannot approximate the Hamiltonian in susceptibility norm | Derived strong-generator obstruction |
+| [Trotter fusion source](work/trotter-fusion-source.md) | Real-rapidity fusion retains coherent mixing and full trace weight outside fixed giant windows | Derived restriction on the critical product |
+| [Temporal spin sector](work/temporal-spin-sector.md) | Exact source-weight transfer and Jordan memory obstruct simple temporal-sector closure | Derived forward-channel structure; mixed product unresolved |
 | [Finite-tail rapidity tangent](work/finite-tail-rapidity-tangent.md) | Differentiated finite-tail processes converge with explicit parameter losses | Derived finite-window result |
 | [Boundary charge phase](work/boundary-charge-phase.md) | Exact common-noise scalar charge phases and non-Gaussian collective cell law | Derived static charge-field limit |
 | [Weak current form](work/weak-current-form.md) | Corrected singular tangent matches microscopic common-cut current tests | Derived weak initial-current form; no process closure |
 | [Stochastic spin Lax](work/stochastic-spin-lax.md) | Linear cocycle, charge/lognorm identity, and a positive non-Poisson zero process | Derived spatial spectral construction; Bethe identification open |
+| [Lax–Bethe fluctuation](work/lax-bethe-fluctuation.md) | Dressed covariance and selected extensive third charge cumulants match exactly | Derived thermodynamic fluctuation correspondence |
+| [Finite transfer Lax](work/finite-transfer-lax.md) | Tracial finite-chain transfer eigenvalues converge to the Brownian Lax trace in holomorphic law | Derived microscopic spectral bridge; Baxter WKB limit open |
 
 ## Giant-string route
 

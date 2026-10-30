@@ -57,7 +57,7 @@ Fix a Fourier frequency. Because the innovation recurrence has order two,
 \boxed{
 \overline{\operatorname{span}}\{Y_n:n\geq N\}
 =\operatorname{span}\{Y_N,Y_{N+1}\}
-\ \mathbin{\oplus}\ 
+\ \mathbin{\oplus}
 \overline{\operatorname{span}}\{Z_n:n\geq N+2\}.
 }
 \tag{4}
