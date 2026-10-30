@@ -333,10 +333,44 @@ To see that no unknown size of the actual \(\alpha(k,z)\) is needed, insert its 
 
 for every nonnegative Schwartz \(\psi\). The very small stated threshold is sufficient asymptotically and is not presented as an optimal physical crossover scale.
 
+## Power-law quantitative corollary
+
+The [simultaneous scalar and vector gauge construction](power-current-lower-bound.md) now strengthens the zero-momentum input to
+
+\[
+\widetilde G(u)\geq c_*u^{-1/19}[\log(1/u)]^{-3/19}
+\]
+
+for all sufficiently small \(u>0\). Inserting this bound directly into (3) gives, at every fixed \(p\ne0\),
+
+\[
+\liminf_{\varepsilon\downarrow0}
+\frac{1-z\mathscr R_\varepsilon(p,z)}
+{\varepsilon^{18/19}[\log(1/\varepsilon)]^{-3/19}}
+\geq 2^{9/19}c_*|p|^{18/19}.
+\tag{9}
+\]
+
+Indeed, \(w\sim v\sim\sqrt2\varepsilon|p|\), \(\lambda\sim\varepsilon^2p^2\), and the inserted lower bound on \(\alpha\) tends to zero. Thus its denominator in \(\alpha/(1+\alpha)\) tends to one, irrespective of the actual size of \(\alpha\). At \(p=0\), (9) holds with both sides zero. Positivity and Fatou's lemma then give
+
+\[
+\boxed{
+\liminf_{\varepsilon\downarrow0}
+\frac{\displaystyle\int\psi(p)
+\left[z^{-1}-\mathscr R_\varepsilon(p,z)\right]dp}
+{\varepsilon^{18/19}[\log(1/\varepsilon)]^{-3/19}}
+\geq\frac{2^{9/19}c_*}{z}
+\int|p|^{18/19}\psi(p)\,dp
+}
+\tag{10}
+\]
+
+for every nonnegative Schwartz \(\psi\). No spatial-moment convergence or nonnegative spatial correlation is used. This improves the quantitative deficit in (8), but its scale still vanishes.
+
 ## Remaining scale gap
 
-Equations (7)–(8) constrain the requested averaged resolvent directly, rather than only its zero-momentum curvature or an unbounded spatial moment. They show a definite departure from the frozen pole, larger than the first finite-weight correction.
+Equations (7)–(10) constrain the requested averaged resolvent directly, rather than only its zero-momentum curvature or an unbounded spatial moment. They show a definite departure from the frozen pole, larger than the first finite-weight correction.
 
-They still permit that departure to vanish as \(\varepsilon\to0\). For example, a deficit of order \(\varepsilon\log(1/\varepsilon)\) obeys both conclusions while leaving the pole as its weak limit. Thus no order-one broadening or non-Gaussian limiting shape follows from these estimates.
+They still permit that departure to vanish as \(\varepsilon\to0\). For example, a deficit of order \(\varepsilon^{18/19}[\log(1/\varepsilon)]^{-3/19}\) obeys all these conclusions while leaving the pole as its weak limit. Thus no order-one broadening or non-Gaussian limiting shape follows from these estimates.
 
 Further progress requires controlling the joint memory on \(|k|/z\to\infty\) more sharply than the bounded-anchor comparison, or finding charge products whose momentum penalty shrinks while their static capacity remains large with uniform quantitative locality control. The exact finite-momentum inequality and the optimized phase-sharing profile specify both targets without assuming a KPZ exponent or replacing the projected dynamics.

@@ -1,6 +1,6 @@
 # Stationary KPZ research report
 
-Date: 2026-10-29. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. Microscopic bounds now exclude a ballistic current and finite ordinary second-moment diffusion: the second moment averaged over $[T,2T]$ is at least $cT\log T$, while its pointwise value is at most $Ct^2/\log t$. Exact boundary-spin variables have a joint classical spatial law that reconstructs the physical Gaussian spin field. Their Hamiltonian time law and an equivalent boundary-resolvent target are available, but the long-time covariance remains uncontrolled. The exponent and stationary profile are unidentified. The derivations await independent review.
+Date: 2026-10-29. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. Microscopic bounds now exclude a ballistic current and finite ordinary second-moment diffusion: the second moment averaged over $[T,2T]$ is at least $cT^{20/19}(\log T)^{-3/19}$, while its pointwise value is at most $Ct^{20/11}(\log t)^{2/11}$. Exact boundary-spin variables have a joint classical spatial law that reconstructs the physical Gaussian spin field. Their Hamiltonian time law and an equivalent boundary-resolvent target are available, but the long-time covariance remains uncontrolled. The exponent and stationary profile are unidentified. The derivations await independent review.
 
 ## Fixed question
 
@@ -60,6 +60,19 @@ The positive current spectral measure also gives an [exact finite-window compari
 
 for every sufficiently large $T$ and an explicit $c>0$. Thus finite ordinary second-moment diffusion is excluded with a quantitative time-average bound. No pointwise growth exponent follows. The target's Schwartz convergence and microscopic moment convergence remain distinct requirements.
 
+The [simultaneous scalar and vector gauge construction](../work/power-current-lower-bound.md) strengthens both lower bounds to positive powers:
+
+\[
+\boxed{
+\widetilde G(z)\geq c z^{-1/19}[\log(1/z)]^{-3/19},
+\qquad
+\frac1T\int_T^{2T}M_2(t)\,dt
+\geq cT^{20/19}(\log T)^{-3/19}.
+}
+\]
+
+The construction uses explicit conserved-density gauges with uniformly small full-current fibers and polynomial locality. Two spatial integrations by parts put the gauge corrections outside the contact region. The anchored density's operator bound then controls the original product without a cubic localization cost. This preserves a nonzero physical-current contact while making the variational commutator small. The exponent is a sufficient bound from these estimates, not an identified transport exponent; the time average remains essential.
+
 ## Zero ballistic weight and an upper transport bound
 
 The [boundary-force construction](../work/current-range-closure.md) independently excludes a ballistic current. At zero rapidity, the boundary spins constructed below satisfy $F_a=\delta B_a=j-\theta_a(j)$. Their mixed force correlations vanish exactly beyond nearest neighbors, and the remaining Gram is an explicit finite-spin expression in the Racah kernel. Averaging $3F_a/4$ over dyadically separated auxiliary sizes approximates $j$ in the translation-summed Hilbert–Schmidt norm. Thus
@@ -87,6 +100,24 @@ The pointwise time bound follows by integrating $j=\delta b+r$ and using unitari
 \]
 
 This includes a frozen Euler-scale profile. It follows in the original Schwartz topology without assuming nonnegative spatial correlations. The logarithms are lower and upper bounds, not proposed asymptotic laws; a wide range of superdiffusive exponents and profiles remains compatible with them.
+
+A stronger [iteration construction](../work/iterated-current-gauge.md) now gives a strictly subballistic power bound. Repeated exact carrier transformations supply a current gauge. The [composite absorption proof](../work/composite-carrier-gap.md) controls its entire spatial correlation tail, including the source-specific inverse of a growing auxiliary channel; no unproved mixing assumption is inserted. It yields
+
+\[
+\boxed{
+z\widetilde G(z)=O\!\left((z\log(1/z))^{2/11}\right),
+\qquad
+M_2(t)=O\!\left(t^{20/11}(\log t)^{2/11}\right).
+}
+\]
+
+The same estimate is uniform in physical momentum. The Schwartz-tested profile is therefore frozen on every scale
+
+\[
+\ell(t)\gg t^{10/11}(\log t)^{1/11}.
+\]
+
+These are upper bounds, not an identified transport exponent. The required $t^{2/3}$ profile remains well below the controlled upper length scale.
 
 ## Exact microscopic target
 
@@ -133,6 +164,18 @@ On the actual proposed scale, write $\mathscr R_\varepsilon(p,z)=\varepsilon^{3/
 }
 \]
 
+The new power-current bound improves this consequence to
+
+\[
+\boxed{
+\liminf_{\varepsilon\downarrow0}
+\frac{\int\psi(p)[z^{-1}-\mathscr R_\varepsilon(p,z)]\,dp}
+{\varepsilon^{18/19}[\log(1/\varepsilon)]^{-3/19}}
+\geq\frac cz\int|p|^{18/19}\psi(p)\,dp,
+\qquad \psi\geq0.
+}
+\]
+
 This is a direct constraint on the requested weak resolvent, stronger than the order-$\varepsilon$ departure produced by the solved weight-three truncation. Its lower bound nevertheless tends to zero before normalization. It does not establish order-one broadening or select a limiting shape. The momentum-to-frequency ratio diverges on the KPZ scale, and controlling that regime remains essential.
 
 ## Static optimization and a dynamical contact obstacle
@@ -148,7 +191,16 @@ Thus adding every spectral parameter and auxiliary spin improves constants but r
 
 A faster variational rate needs additional dynamical information. The [midpoint-current calculation](../work/slow-charge-current.md) and [cross-shell analysis](../work/cross-shell-current-bound.md) prove a [uniform positive current cost](../work/midpoint-peripheral-spectrum.md) across the entire transfer span, including arbitrary spectral smearing, auxiliary-spin mixtures, and constant affine endpoint gauges. [Occupied-site centering](../work/centroid-current-gauge.md) also retains a positive cost. Ordinary internal spectral derivatives reduce to endpoint gauges. [Uniform transverse cut insertions](../work/internal-gauge-parity.md) are orthogonal to the current correction needed, while [linear antisymmetric cut insertions](../work/antisymmetric-cut-current.md) retain an explicit positive four-spin residual. More general internal gauges remain unexcluded.
 
-The [temporal spin gauge](../work/temporal-gauge-bootstrap.md) gives an exact simplification: at equal Abel frequencies, its separated density-norm and current-gradient contributions sum to $Cz^2\|f\|_2^2/4$, where $C$ is the scalar-charge susceptibility. The unresolved part is preserving the contact overlap under a finite separation profile. A sufficient locality buffer has a non-negligible mass cost. A two-frequency inequality gives a conditional power improvement if a slow scalar-current gauge with uniform locality can be constructed; that hypothesis is unproved, so no unconditional power beyond the logarithmic bound is claimed.
+A distinct [two-carrier gauge](../work/two-carrier-current-gauge.md) improves the full scalar-current norm. Its primitive is the rapidity derivative of the fused $R$ phase at a cut, and its one-step current cross is an exact expression in the mixed-spin kernel. Repeating the transformation now gives a [uniform power decay](../work/scalar-current-tail.md):
+
+\[
+\sup_k\|\kappa_{a,N}^{g}(k)\|_k^2
+\leq C\left[N^{-1}+\frac{N^3\log(2aN)}a\right].
+\]
+
+Choosing $N\asymp(a/\log a)^{1/4}$ gives a squared current norm $O((\log a/a)^{1/4})$. The [local collision contraction](../work/scalar-collision-contraction.md) and composite-channel source/detector estimate control the entire spatial sum. The [gauge locality estimate](../work/scalar-gauge-locality.md) supplies bounded density operators, a primitive fiber norm and exponential HS tails with polynomial parameter costs. This is the full continuity current, including its spatial tail.
+
+The [temporal spin gauge](../work/temporal-gauge-bootstrap.md) gives an exact simplification: at equal Abel frequencies, its separated density-norm and current-gradient contributions sum to $Cz^2\|f\|_2^2/4$, where $C$ is the scalar-charge susceptibility. Preserving the contact under this temporal smoothing remains delicate because a sufficient locality buffer has a non-negligible mass cost. The explicit spatial gauges resolve the power-bound objective without that temporal step: they give the $1/19$ lower response power stated above. A further improvement still requires sharper locality or dynamical information.
 
 The [two-cluster construction](../work/cluster-memory-bound.md) retains an arbitrarily long internal spin cluster exactly and produces a contact Schur complement. Its boundary response requires a full operator Weyl inverse. Replacing that inverse by the scalar spin return is unjustified. There is a sharp domain obstruction: an overlapping scalar cluster can annihilate, erasing a separation label, so the naive contact product is not closable even in the spin Liouvillian graph norm. This occurs already for the local chirality charge in the relevant spin/parity sector.
 
@@ -222,6 +274,10 @@ Each normalized phase is Brownian and independent of its own orientation path. D
 Differentiating the continuum maps is singular. The [stationary tangent](../work/noise-transform-tangent.md) exists in $L^p$ for $p<2$ and has an explicit heavy-tailed law, but no finite variance. The [microscopic matching calculation](../work/rapidity-flow-limit.md) proves that the corresponding derivative norm diverges logarithmically with auxiliary size, even after nonzero Schwartz spatial smearing. Finite-tail derivatives and derivatives tested smoothly in rapidity do converge. Strong stationary $L^2$ generator matching does not.
 
 The fundamental Hamiltonian tangent lies in the additional quantum boundary regime $a=1$, corresponding to $\xi=\delta$ in giant scaling. Neither fixed-positive-$\xi$ parameter-flow convergence nor the spatial Burke identity controls this regime on physical time $\delta^{-3}$. The [mixed boundary streaming matrix](../work/boundary-streaming-matrix.md) makes another part of the gap explicit: finite-family first-time forms require genuine label mixing, and every fixed projection leaves a larger residual-force second moment. A closed finite-mode transport equation cannot be inserted on the basis of the static law alone.
+
+There is a [weak initial-current matching result](../work/weak-current-form.md). On every fixed common-cut carrier polynomial, the singular continuum tangent requires the fundamental Casimir factor $3/4$ to match the microscopic current. Its operator is an explicit commutator of the common-noise vector fields. Fixed smooth physical-noise cylinders instead have vanishing current pairings, while the microscopic flux norm diverges. This identifies a distributional current form, rather than an $L^2$-continuous Gaussian current or a closed time generator.
+
+The [linear stochastic Lax construction](../work/stochastic-spin-lax.md) provides another static description. Its spinor direction gives the orientations, and its centered lognorm gives the scalar charge phase. Finite-cell analytic matrix elements have a positive zero process with mean intensity exactly matching the zero-field giant-string particle intensity. Its fluctuations are non-Poisson and are controlled by the charge covariance. The stationary projective line itself is not holomorphic in the spectral parameter. The intensity match does not identify the full zero process with Bethe particles or determine its Hamiltonian time evolution.
 
 ## What the first microscopic blocks show
 
@@ -336,7 +392,7 @@ The microscopic current bounds now exclude ballistic weight and finite ordinary 
 
 Two directions remain concrete:
 
-1. Derive the physical-time limit of the exact boundary-spin variables, using the now-constructed joint static carrier law and physical spin reconstruction. Rapidity-flow matching and the residual-force memory are concrete targets. In parallel, control the mixed current–scalar-charge contact response or construct a current gauge beyond the excluded classes. The complete static kernel supplies only logarithmic capacity; the temporal-gauge identity and cluster Schur form isolate the extra dynamical estimate needed.
+1. Derive the physical-time limit of the exact boundary-spin variables, using the joint static carrier law and physical spin reconstruction. Rapidity-flow matching, the weak current form, and the spectral zero process offer concrete descriptions. In parallel, lift the slow-current product construction to finite momentum with sharper control than the bounded-anchor comparison. The new positive-power current bounds still permit a vanishing deficit on the target scale; overcoming that loss is necessary to identify a profile.
 2. Control the oriented boundary-pressure memory directly at zero field or uniformly in the proven weak-field transfer window. The collective fluctuation law must reproduce the exact static spin constraints and retain the calculated nonlinear vertex. A finite two-field coefficient or the excluded linear propagator cannot be inserted without deriving that reduction.
 
 Any candidate result must be compared with the exact averaged-resolvent target, including its momentum dependence and one time-independent scale. An alternative profile becomes a counterexample only after it is established for the actual zero-field Hamiltonian covariance.
