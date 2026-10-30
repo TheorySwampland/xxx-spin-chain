@@ -107,6 +107,52 @@ On the actual proposed scale, write $\mathscr R_\varepsilon(p,z)=\varepsilon^{3/
 
 This is a direct constraint on the requested weak resolvent, stronger than the order-$\varepsilon$ departure produced by the solved weight-three truncation. Its lower bound nevertheless tends to zero before normalization. It does not establish order-one broadening or select a limiting shape. The momentum-to-frequency ratio diverges on the KPZ scale, and controlling that regime remains essential.
 
+## Static optimization and a dynamical contact obstacle
+
+The [complete static optimization](../work/static-charge-capacity.md) is now explicit. For all real spectral parameters and all auxiliary spins $s=n/2$, $n\leq N$, the supremum of squared current–magnetization contact divided by susceptibility is
+
+\[
+\mathcal C_N=\frac{H_N}{18}+\frac{1+T_{N+1}}{36},
+\qquad 0\leq T_{N+1}\leq\frac14.
+\]
+
+Thus adding every spectral parameter and auxiliary spin improves constants but retains logarithmic growth. This is an optimization within the specified transfer span, not an upper bound on physical transport or on all conserved operators.
+
+A faster variational rate needs additional dynamical information. The [midpoint-current calculation](../work/slow-charge-current.md) and [cross-shell analysis](../work/cross-shell-current-bound.md) prove a [uniform positive current cost](../work/midpoint-peripheral-spectrum.md) across the entire transfer span, including arbitrary spectral smearing, auxiliary-spin mixtures, and constant affine endpoint gauges. [Occupied-site centering](../work/centroid-current-gauge.md) also retains a positive cost. Ordinary internal spectral derivatives reduce to endpoint gauges. [Uniform transverse cut insertions](../work/internal-gauge-parity.md) are orthogonal to the current correction needed, while [linear antisymmetric cut insertions](../work/antisymmetric-cut-current.md) retain an explicit positive four-spin residual. More general internal gauges remain unexcluded.
+
+The [temporal spin gauge](../work/temporal-gauge-bootstrap.md) gives an exact simplification: at equal Abel frequencies, its separated density-norm and current-gradient contributions sum to $Cz^2\|f\|_2^2/4$, where $C$ is the scalar-charge susceptibility. The unresolved part is preserving the contact overlap under a finite separation profile. A sufficient locality buffer has a non-negligible mass cost. A two-frequency inequality gives a conditional power improvement if a slow scalar-current gauge with uniform locality can be constructed; that hypothesis is unproved, so no unconditional power beyond the logarithmic bound is claimed.
+
+The [two-cluster construction](../work/cluster-memory-bound.md) retains an arbitrarily long internal spin cluster exactly and produces a contact Schur complement. Its boundary response requires a full operator Weyl inverse. Replacing that inverse by the scalar spin return is unjustified. There is a sharp domain obstruction: an overlapping scalar cluster can annihilate, erasing a separation label, so the naive contact product is not closable even in the spin Liouvillian graph norm. This occurs already for the local chirality charge in the relevant spin/parity sector.
+
+An [exact unitary-Lax identity](../work/operator-density-bound.md) gives a stronger operator statement: every anchored partial density has operator norm at most $3/4$, uniformly in auxiliary spin and truncation range. It controls physical contact multiplication directly. The label-erasure example shows why this alone does not control the contact trace after taking the translation quotient. The remaining mixed current–scalar-charge response is a concrete common obstacle for the cluster, temporal-gauge, and fusion descriptions.
+
+## An exact oriented boundary variable
+
+The unitary density identity also supplies a constructive advance beyond scalar variational bounds. The [boundary-spin algebra](../work/boundary-spin-algebra.md) defines bounded operators $\boldsymbol B_{s,\lambda;x}$ in the right half-chain, obeying the exact spin-$s$ algebra and Casimir. The proof takes finite unitary trains, uses the exact charge norm to show that all auxiliary-spin second moments are transferred into the physical tail, and passes multiplication to the bounded Hilbert–Schmidt limit. The anchored charge density is exactly
+
+\[
+q_{a,\lambda;x}=\frac a{\lambda^2+a^2}
+\boldsymbol\sigma_x\cdot\boldsymbol B_{s,\lambda;x+1},
+\qquad a=s+\frac12.
+\]
+
+At $\lambda=a$, its shifted normalization $2q_a+1/(2a)$ is a Hermitian unitary. This is a statement about the unprojected anchored density; reflection-odd combinations need not retain that spectrum. The boundary algebra lives in the tracial von Neumann closure, with exponentially small Hilbert–Schmidt tails, rather than an asserted operator-norm-local tail.
+
+The [spatial scaling theorem](../work/boundary-spin-spatial-law.md) now proves that the full finite-dimensional quantum moment law of $\boldsymbol B_{\lfloor a^2y\rfloor}/a$ converges to stationary spherical Brownian motion with generator $\Delta_{S^2}/4$. An auxiliary-rank Casimir supermartingale bounds squared commutators by $O(a^{-2})$ uniformly in separation, so crossed operator products have the same classical limit as spatially ordered ones.
+
+The [weak-field extension](../work/boundary-spin-biased-law.md), for $h=b/a$ and $|b|<1/8$, gives the spatial generator
+
+\[
+\frac14\Delta_{S^2}+\frac b2\nabla n_z\cdot\nabla
+-\frac b2(\boldsymbol e_z\times\boldsymbol n)\cdot\nabla,
+\]
+
+with invariant density proportional to $e^{2bn_z}$. A [weighted Hardy estimate](../work/biased-charge-kernel.md) sharpens the density-transfer gap to $1/(16a^2)$ and justifies this natural field window. The same note derives exact all-spin biased contact and diagonal Gram formulas, while the mixed-field Gram bound remains open.
+
+There is also an [exact integrable transformation](../work/boundary-spin-transform.md). The local exchange with the carrier defines a trace-preserving full-chain automorphism; its half-chain restriction leaves the finite boundary-spin algebra as its relative commutant. Explicit RLL and [boundary-divergence identities](../work/boundary-transform-dynamics.md) prove that these transformations commute with each other and with the XXX time evolution. At the fundamental swap point the transformation is lattice translation, and its rapidity derivative recovers the Hamiltonian generator. Its static spin cross-kernel is explicit, but projecting that kernel onto one-spin observables cannot be iterated as a Markov dynamics: higher-weight amplitudes retain coherence.
+
+These results construct a microscopic collective orientation, its classical spatial law, and exact transformations compatible with physical time. They do not identify the carrier with physical block magnetization or a complete Bethe-string fluctuation measure. Its long-time evolution and the joint law across distinct carrier labels still require separate control before this construction can determine the target spin correlation.
+
 ## What the first microscopic blocks show
 
 The [third-weight calculation](../work/weight-resolvent-asymptotic.md) solves the momentum fiber through weight three as a half-line Jacobi problem. It gives explicit two-sided bounds for the full density resolvent. The truncated model has a zero-frequency atom of weight
@@ -220,7 +266,7 @@ The logarithmic microscopic Abel bound and its finite-time and finite-momentum c
 
 Two directions remain concrete:
 
-1. Improve the joint charge-product memory beyond the now-proved logarithmic rate and vanishing scaled deficit. A slow scalar-current density gauge and a controlled temporal gauge for spin current are concrete candidates. The exact mixed-spin Jacobi kernel may improve the available charge geometry. The span Weyl function and rank-one defect transfer relation offer alternative organizations of the coherence problem.
+1. Derive the physical-time limit of the exact boundary-spin variables and their joint carrier law, retaining their coupling to the physical spin field. In parallel, control the mixed current–scalar-charge contact response or construct a current gauge beyond the excluded classes. The complete static kernel supplies only logarithmic capacity; the temporal-gauge identity and cluster Schur form isolate the extra dynamical estimate needed. The span Weyl function and rank-one defect transfer relation organize the same coherence problem.
 2. Control the oriented boundary-pressure memory directly at zero field or uniformly in the proven weak-field transfer window. The collective fluctuation law must reproduce the exact static spin constraints and retain the calculated nonlinear vertex. A finite two-field coefficient or the excluded linear propagator cannot be inserted without deriving that reduction.
 
 Any candidate result must be compared with the exact averaged-resolvent target, including its momentum dependence and one time-independent scale. An alternative profile becomes a counterexample only after it is established for the actual zero-field Hamiltonian covariance.

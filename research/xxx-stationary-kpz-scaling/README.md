@@ -34,6 +34,35 @@ The [research report](output/report.md) gives the current assessment, evidence, 
 | [Boost identity](work/boost-identity.md) | Exact all-time drift response and the distinction between a state bias and a boost flow | Derived microscopic identity; profile response unproved |
 | [Local current Hessian](work/local-current-hessian.md) | Exact \(Q_3\) current and coupling to energy and the next conserved charge | Derived local algebra |
 
+## Charge optimization
+
+| Record | Main contribution | Status |
+| --- | --- | --- |
+| [Static charge capacity](work/static-charge-capacity.md) | Exact full spectral-parameter capacity grows as $\log A/18$ at auxiliary cutoff $A$ | Derived optimization within the specified transfer span |
+| [Slow charge current](work/slow-charge-current.md) | Exact midpoint-current Gram and endpoint-gauge obstruction | Derived; a different gauge is needed for slowdown |
+| [Centroid current gauge](work/centroid-current-gauge.md) | Occupied-site centering retains a positive current cost in the odd sector | Derived obstruction |
+| [Shell current bound](work/shell-current-bound.md) | Exact auxiliary-spin shell retains an order-one midpoint-current cost | Derived obstruction |
+| [Cross-shell current bound](work/cross-shell-current-bound.md) | Current compression has norm $O(1/N)$ on the full high-spin tail | Derived operator estimate |
+| [Midpoint coercivity](work/midpoint-peripheral-spectrum.md) | A positive full-current cost holds across the entire transfer span and constant affine endpoint gauges | Derived global obstruction |
+| [Internal current gauge](work/internal-current-gauge.md) | Ordinary spectral defects collapse to endpoints; transverse insertions remain available | Derived construction |
+| [Internal cut Gram](work/internal-cut-gram.md) | Exact auxiliary matrix form for internal insertion norms | Derived finite-matrix reduction |
+| [Internal gauge parity](work/internal-gauge-parity.md) | Uniform real Casimir cut insertions cannot reduce the midpoint current | Derived symmetry obstruction |
+| [Antisymmetric cut current](work/antisymmetric-cut-current.md) | Linear cut asymmetry retains an explicit four-spin current residual | Derived obstruction; broader gauges remain open |
+| [Operator density bound](work/operator-density-bound.md) | Anchored partial densities have operator norm at most $3/4$, uniform in range and auxiliary spin | Derived unitary-suffix identity |
+| [Temporal gauge bootstrap](work/temporal-gauge-bootstrap.md) | Exact Abel-gauge energy identity and finite-profile contact error | Derived reduction; power bound conditional on unproved slowdown |
+| [Cluster memory bound](work/cluster-memory-bound.md) | Exact unbounded-spin cluster channel and contact Schur form; annihilation trace obstruction | Derived reduction; boundary Weyl estimate missing |
+| [Biased charge kernel](work/biased-charge-kernel.md) | Sharper $a^2$ locality scale, natural weak-field admissibility, exact all-spin contact and diagonal Gram | Derived; mixed-field Gram control missing |
+
+## Boundary spin
+
+| Record | Main contribution | Status |
+| --- | --- | --- |
+| [Boundary-spin algebra](work/boundary-spin-algebra.md) | Exact bounded spin-$s$ matrix algebra in the half-chain and two-eigenvalue charge density | Derived operator construction |
+| [Boundary-spin spatial law](work/boundary-spin-spatial-law.md) | Full quantum moment law converges to spherical Brownian motion on length $a^2$ | Derived spatial equilibrium limit |
+| [Boundary-spin biased law](work/boundary-spin-biased-law.md) | Weak-field spatial diffusion with exact tilted sphere measure | Derived one-carrier spatial limit |
+| [Boundary-spin transform](work/boundary-spin-transform.md) | Exact commuting full-chain automorphism and half-chain boundary factorization | Derived integrable transformation; mixed-time response missing |
+| [Boundary-transform dynamics](work/boundary-transform-dynamics.md) | Local Hamiltonian divergence and exact commutation with physical time | Derived microscopic intertwining |
+
 ## Giant-string route
 
 | Record | Main contribution | Status |
@@ -61,8 +90,8 @@ The derivations are exploratory and have not undergone independent review. No nu
 
 ## Continuation
 
-The central target is the momentum-averaged low-frequency resolvent in [the equivalence theorem](work/resolvent-criterion.md). Nonlocal conserved-charge dressing now has quantitative locality and a logarithmic response bound. Its finite-momentum consequence is stronger than the first finite-weight correction, but can still vanish on the target scale. The next direct target is a density/current gauge that controls the slow-charge velocity and the joint memory when momentum dominates frequency.
+The central target is the momentum-averaged low-frequency resolvent in [the equivalence theorem](work/resolvent-criterion.md). Nonlocal conserved-charge dressing now has quantitative locality and a logarithmic response bound. Its finite-momentum consequence is stronger than the first finite-weight correction, but can still vanish on the target scale. The complete static transfer family has only logarithmic capacity, and broad endpoint-gauge optimization retains a finite current cost. The exact boundary-spin construction supplies a new oriented variable with a proved classical spatial law; its physical-time limit and mixed current–charge contact response are the next concrete targets.
 
 The complete linear giant surrogate is excluded as a source of the KPZ profile. A viable nonlinear boundary theory must retain orientation and residual pressure memory. It can target the proven weak-field transfer window or work directly at zero field. The rational fusion-defect vertex supplies a separate exact organization of the same coherence problem. None of these constructions yet identifies the stationary profile.
 
-Progress and source scope are recorded in the report and linked derivations. Analytic work continues on slow scalar-current gauges, temporal spin-current gauges, and the mixed-spin static kernel; there is no numerical computation to resume.
+Progress and source scope are recorded in the report and linked derivations. Analytic work continues on boundary-spin physical-time dynamics, joint carrier laws, and the induced transformation of the Gaussian spin field. The exact cluster and temporal-gauge reductions identify a shared dynamical contact obstacle. There is no numerical computation to resume.
