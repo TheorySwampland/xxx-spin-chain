@@ -1,6 +1,6 @@
 # Stationary KPZ research report
 
-Date: 2026-10-29. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. It has obtained exact microscopic representations and bounds, excluded several incomplete effective descriptions, and isolated the nonlinear and boundary information that remains missing. The derivations await independent review.
+Date: 2026-10-29. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. Its strongest microscopic result is a divergent Abel current response, excluding finite ordinary second-moment diffusion. A weak-field comparison supplies a controlled regulator window. Neither result identifies an exponent or the stationary profile. The derivations await independent review.
 
 ## Fixed question
 
@@ -16,6 +16,32 @@ The task asks whether one constant \(a>0\) gives
 for every complex Schwartz test, with the thermodynamic limit taken first and the magnetic field fixed to zero. The exact variance-one stationary density profile is specified in [the authoritative input](../input/98-xxx-stationary-kpz-scaling.md). The exponent, a current-variance asymptotic, or higher transferred-current statistics alone do not settle this question.
 
 No numerical simulation has been used. A targeted [exact Pauli calculation](../work/local-current-algebra.py) supports the local-current identities; the remaining calculations are analytic. The [unit guide](../README.md) indexes the complete derivation record.
+
+## Divergent microscopic current response
+
+For the physical current \(j_x=(\boldsymbol S_x\times\boldsymbol S_{x+1})^z\), define
+
+\[
+G(t)=\sum_x\tau(\alpha_t(j_x)j_0),\qquad
+\widetilde G(z)=\int_0^\infty e^{-zt}G(t)\,dt.
+\]
+
+The [conserved-charge construction](../work/conserved-charge-dressing.md) gives
+
+\[
+\boxed{\liminf_{z\downarrow0}\widetilde G(z)=+\infty.}
+\]
+
+The proof uses smoothly cut products of magnetization with scalar conserved charges. A [canonical density gauge](../work/current-gauge-bound.md) bounds their full current Gram by twice their charge Gram. A sparse higher-auxiliary-spin transfer-charge family then has unbounded static contact capacity. Its Hilbert–Schmidt locality, contact overlaps and Gram estimates are derived from the selected-ray singlet Jacobi matrix; no conjectured closed all-spin kernel or full auxiliary gap is assumed.
+
+Each finite charge family is fixed before the low-frequency limit, and the family is enlarged afterward. This proves divergence without a rate. The exact identity \(M_2''=8G\) implies
+
+\[
+\limsup_{t\to\infty}\frac{M_2(t)}t=\infty,
+\qquad M_2(t)=4\sum_xx^2C(x,t).
+\]
+
+Thus finite ordinary second-moment diffusion is excluded. A ballistic contribution has not been independently excluded by this argument, and no pointwise exponent or momentum-dependent profile follows. The target's Schwartz convergence and microscopic moment convergence remain distinct requirements.
 
 ## Exact microscopic target
 
@@ -55,11 +81,11 @@ with a gap of at least \(|\sin(k/2)|\) to its nonzero spectrum. Its explicit dre
 \|P_4\mathcal L v_k\|^2=\frac{|k|}{2}+O(k^2).
 \]
 
-The leakage is larger than the \(|k|^3\) scale that would suggest a \(|k|^{3/2}\) frequency. Its leading operator is spin-current acceleration crossed with a distant spin. Optimizing the corresponding trial vector improves the lower bound but still does not squeeze the resolvent to the KPZ target. This identifies a specific next return channel, rather than just an unspecified higher-order correction.
+The leakage is larger than the \(|k|^3\) scale that would suggest a \(|k|^{3/2}\) frequency. Its leading operator is spin-current acceleration crossed with a distant spin. The [next local return](../work/current-acceleration-return.md) constructs an explicit weight-five correction reducing that leading leakage by \(13/19\). A Yangian-derived annihilator also proves that a correction suppressing it to the smaller scale must have range at least of order \(|k|^{-1}\). Fixed-range completion cannot do this; nonlocal dressing is necessary.
 
-A separate [fusion-path representation](../work/fusion-path-dynamics.md) connects the exact SU(2) static law to the microscopic Hamiltonian. It supplies local corner-recoupling amplitudes and explicit spin insertions. The static radius path is a spatial Bessel process, but the spin covariance evolves in a coherent rank-one tensor channel between pairs of paths. Eliminating those coherences produces memory. Neither the spatial Bessel law nor a classical corner-flip generator determines the physical-time profile.
+A separate [fusion-path representation](../work/fusion-path-dynamics.md) connects the SU(2) static law to a coherent rank-one tensor channel. The [local defect vertex](../work/fusion-defect-resolvent.md) obeys an exact rational Yang–Baxter identity, but a single spin defect branches into a pair. Two thirds of the local spin source norm remains in adjacent total-spin sectors at large volume. Vacuum cancellation, a spatial Bessel law, and large spin therefore do not close the finite-momentum temporal contraction.
 
-Other exact constraints remain useful but weaker: the [bilocal-charge bound](../work/transport-bound.md) excludes sublinear growth of the normalized second moment, and the [energy-current bias identity](../work/boost-identity.md) fixes its correlation first-moment response to \(t/4\) after susceptibility normalization. They do not identify the stationary shape.
+The [energy-current bias identity](../work/boost-identity.md) also fixes the correlation first-moment response to \(t/4\) after susceptibility normalization. It is a separate exact constraint, not a profile identification.
 
 ## The complete linear giant surrogate has a different profile
 
@@ -92,6 +118,18 @@ W_\gamma(\xi,y)=\gamma^2W(\gamma\xi,\gamma y),
 
 on every fixed compact giant-label set as \(\gamma\downarrow0\). The physical Gaussian spin variance remains finite. Setting the field to zero inside the finite-label formula loses the spin mode; susceptibility resides in a singular boundary or collective orientation sector. No theorem identifies the original zero-field quantum correlation with the excluded finite-field linear surrogate.
 
+## A controlled field-to-zero comparison
+
+There is now a microscopic way to specify a sufficient regulator window. The [weak-field transfer bound](../work/weak-field-transfer.md) proves that connected spin correlations in \(e^{2h(t)M}\) and in the product trace agree against every Schwartz test on the \(t^{2/3}\) spatial scale if
+
+\[
+h(t)^2t\longrightarrow0.
+\]
+
+The argument combines spin-flip symmetry, an exact even-state density norm, uniform fourth moments of normalized spin packets, and locality. Equivalently, at \(k=\varepsilon p,\ z_{\rm micro}=\varepsilon^{3/2}z\), a field \(h_\varepsilon=o(\varepsilon^{3/4})\) can be removed from the averaged resolvent.
+
+This transfers a finite-field result only if that result is proved uniformly in the specified window. The conventional \(h\asymp t^{-1/3}\) prescription is outside the comparison established here. Improving the window requires additional dynamical estimates.
+
 ## Nonlinear information and the missing collective law
 
 The [nonthermal boost](../work/nonthermal-boost.md) is controlled within TBA for small bounded perturbations on compact giant shells: an energy-current bias shifts all rescaled velocities by the same amount while preserving leading occupations and scattering. This constrains the velocity functional, but the drift is a fast-background datum. The explicit family
@@ -114,6 +152,8 @@ The [current-Hessian calculation](../work/giant-vertex.md) supplies nonlinear da
 
 It vanishes on equal-velocity pairs. Its square divided by relative speed gives the full finite Onsager pair integral. The instantaneous vertex and its natural spin/current projection, however, have logarithmically divergent norms at the small-string edge. The projected mixed coefficient depends on the cutoff. This is a concrete nonlinear resummation problem; it does not prove a logarithmic time correction in the quantum chain.
 
+The [boundary dynamics calculation](../work/spin-boundary-dynamics.md) retains a finite-string conserved moment and derives its complete material-pressure force and residual memory. The force has a nonzero functional curl, so it is not generically a closed scalar pressure. At zero field the scalar boundary regulator has susceptibility \(1/12\), rather than the physical component's \(1/4\), and its velocity tangent is singular. These are quantitative indications of the missing orientation and residual-sector dynamics. Time smoothing controls the tangent at a fixed positive field ratio, but not uniformly in the zero-field boundary limit.
+
 The invariant fluctuation law must also be constructed. On cells \(L=\ell h^{-2}\), the [exact spin calculation](../work/critical-cell-fluctuation.md) gives
 
 \[
@@ -126,12 +166,12 @@ The local energy-current density is not a ready replacement for that missing slo
 
 ## Current assessment and continuation
 
-The strongest result is a set of profile-sensitive exclusions and exact representations, not a truth-value determination. A scalar power-law memory gives the wrong profile; the full linear giant surrogate also gives the wrong profile; and a low-weight microscopic truncation has a nearly complete zero atom whose explicit mode is not conserved by the full generator. These findings remove incomplete affirmative routes without refuting the specified conjecture.
+The divergent microscopic Abel response is substantial transport information, but it does not determine the conjecture. The profile-sensitive exclusions also remain relevant: a scalar power-law memory and the full linear giant surrogate give different profiles, while a low-weight microscopic truncation has a nearly complete zero atom whose explicit mode leaks under the full generator.
 
 Two directions remain concrete:
 
-1. Analyze the weight-four return operator in the spin-current-acceleration–spin channel and construct the next controlled dressing. The doubled fusion-path rank-one resolvent supplies an alternative exact organization of the same microscopic coherence problem.
-2. Retain the singular zero-field spin/orientation sector and resum the calculated nonlinear current vertex with a collective fluctuation law satisfying the exact static constraints. A finite two-field coefficient, independent giant counts, or the finite-field linear propagator cannot be inserted without deriving that reduction.
+1. Make the nonlocal charge dressing quantitative in frequency and momentum, tracking auxiliary-spin locality lengths and separation-cutoff errors. The current proof takes an iterated limit and gives no rate. A rank-one defect transfer relation offers an alternative organization of the same coherence problem.
+2. Control the oriented boundary-pressure memory directly at zero field or uniformly in the proven weak-field transfer window. The collective fluctuation law must reproduce the exact static spin constraints and retain the calculated nonlinear vertex. A finite two-field coefficient or the excluded linear propagator cannot be inserted without deriving that reduction.
 
 Any candidate result must be compared with the exact averaged-resolvent target, including its momentum dependence and one time-independent scale. An alternative profile becomes a counterexample only after it is established for the actual zero-field Hamiltonian covariance.
 
