@@ -88,6 +88,8 @@ b_n^\perp=b_n-2\chi_a(n-1)S^z,
 
 This improves a constant only. An $O(na^4)$ bound after subtraction would require new summability control of $(B-4\chi_aS^z,\theta^r(B-4\chi_aS^z))_0$; common-cut product independence does not supply it.
 
+The [residual spectrum calculation](residual-carrier-spectrum.md) now proves that this residual has no invariant component, but is not a bounded susceptibility coboundary: its spectral inverse grows at least as $c_a/\varepsilon$ for every fixed $a>1$. The [moving gauge](moving-current-gauge.md) removes the conserved-spin contribution exactly while preserving the small-current bound. Its proposed narrow operator localization is ruled out by an exact original-site survival law; the remaining quantitative residual-covariance estimate is separate.
+
 ## An exact finite-interval channel semigroup
 
 Let $I=[l,r]$ and let $\mathbb E_I$ be physical conditional expectation onto its full matrix algebra. The unitary train with the boundary spin at $r+1$ gives

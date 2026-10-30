@@ -1,6 +1,6 @@
 # Stationary KPZ exploration
 
-The exploration is active. The fixed XXX-chain conjecture has not been proved or disproved. Microscopic bounds exclude both a zero-field ballistic current and finite ordinary second-moment diffusion: the dyadic time-average of the second moment is at least $cT^{20/19}(\log T)^{-3/19}$, while its pointwise value is at most $Ct^{20/11}(\log t)^{2/11}$. The boundary-spin construction gives an exact joint spatial orientation law and reconstructs the physical Gaussian spin field. Its long-time covariance, exponent, and KPZ profile remain unproved. The new derivations await independent review.
+The exploration is active. The fixed XXX-chain conjecture has not been proved or disproved. Microscopic bounds exclude both a zero-field ballistic current and finite ordinary second-moment diffusion: the dyadic time-average of the second moment is at least $cT^{12/11}(\log T)^{-2/11}$, while its pointwise value is at most $Ct^{20/11}(\log t)^{2/11}$. The boundary-spin construction gives an exact joint spatial orientation law and reconstructs the physical Gaussian spin field. Its long-time covariance, exponent, and KPZ profile remain unproved. The new derivations await independent review.
 
 Read [ENTRY.md](ENTRY.md) in full when resuming. The authoritative problem is [Physics Atlas 98](input/98-xxx-stationary-kpz-scaling.md), with provenance in [the input guide](input/README.md). The input has been preserved.
 
@@ -21,14 +21,15 @@ The [research report](output/report.md) gives the current assessment, evidence, 
 | [Charge locality rate](work/charge-locality-rate.md) | Explicit transfer gap, density tails, and logarithmic Abel lower bound | Derived microscopic rate; no exponent or profile |
 | [Mixed-spin kernel](work/mixed-spin-kernel.md) | Closed auxiliary covariance kernel proved by an explicit Racah diagonalization | Derived static identity |
 | [Time-average transport](work/time-average-transport.md) | Positive spectral comparison gives a $T\log T$ bound on every late dyadic time window | Derived microscopic moment bound |
-| [Power current lower bound](work/power-current-lower-bound.md) | Simultaneous slow scalar and vector gauges give $\widetilde G(z)\geq cz^{-1/19}(\log(1/z))^{-3/19}$ | Derived strongest lower transport bound |
+| [Power current lower bound](work/power-current-lower-bound.md) | Simultaneous slow scalar and vector gauges give $\widetilde G(z)\geq cz^{-1/11}(\log(1/z))^{-2/11}$ | Derived strongest lower transport bound |
 | [Current range closure](work/current-range-closure.md) | Boundary forces approximate the spin current in susceptibility norm; zero Drude weight and frozen Euler profile | Derived microscopic absence of ballistic transport |
 | [Quantitative current bound](work/quantitative-current-bound.md) | $M_2(t)=O(t^2/\log t)$ and a uniform Fourier bound; frozen profiles on scales $\ell\gg t/\sqrt{\log t}$ | Derived upper transport bound |
 | [Finite-kernel quadrature](work/finite-kernel-quadrature.md) | Uniform finite-spin comparison for the exact mixed kernel | Derived estimate used in the upper bound |
 | [Iterated current gauge](work/iterated-current-gauge.md) | $M_2(t)=O(t^{20/11}(\log t)^{2/11})$ and a momentum-uniform power bound | Derived strongest upper transport bound |
 | [Composite carrier gap](work/composite-carrier-gap.md) | Complete absorption and polynomial inverse bounds for growing carrier channels | Derived microscopic mixing estimate |
 | [Current gauge bound](work/current-gauge-bound.md) | Canonical density gauge bounds the full current Gram by twice the charge Gram | Derived microscopic identity |
-| [Momentum charge dressing](work/momentum-charge-dressing.md) | Exact memory comparisons and a scaled-resolvent deficit of order at least $\varepsilon^{18/19}(\log(1/\varepsilon))^{-3/19}$ | Derived; deficit can still vanish |
+| [Momentum charge dressing](work/momentum-charge-dressing.md) | Exact memory comparisons transfer current-response bounds to the weak resolvent | Derived comparison |
+| [Finite-momentum slow gauge](work/finite-momentum-slow-gauge.md) | A local phase correction gives a scaled-resolvent deficit at least $c\varepsilon^{5/6}(\log(1/\varepsilon))^{-1/3}$ | Derived strongest finite-momentum constraint; deficit can still vanish |
 | [Anchor resolvent](work/anchor-resolvent.md) | Exact span Jacobi representation and momentum-uniform cutoff; shift-depth closure obstruction | Derived representation; tail Weyl function missing |
 | [Weak-field transfer](work/weak-field-transfer.md) | Finite-field and zero-field weak correlations agree if \(h(t)^2t\to0\) | Derived microscopic comparison |
 | [Field Drude bound](work/field-drude-bound.md) | $\mathscr D(h)\geq ch^2\log(1/|h|)$ and divergent rescaled second moments at $h\asymp t^{-1/3}$ | Derived finite-field constraint; not a zero-field counterexample |
@@ -64,6 +65,13 @@ The [research report](output/report.md) gives the current assessment, evidence, 
 | [Scalar collision contraction](work/scalar-collision-contraction.md) | Uniform contraction of local scalar-current contacts under the fused channel | Derived finite-channel estimate |
 | [Scalar current tail](work/scalar-current-tail.md) | Entire translated current tail is controlled; the full squared current norm is $O((\log a/a)^{1/4})$ | Derived microscopic slowdown |
 | [Scalar gauge locality](work/scalar-gauge-locality.md) | Bounded density operators, polynomial primitive norm and explicit HS locality | Derived input for the power lower bound |
+| [Scalar tail cancellation](work/scalar-tail-cancellation.md) | Exact detector algebra and source absorption improve the full squared current norm to $O(a^{-1/2}(\log a)^{1/4})$ | Derived strongest scalar slowdown |
+| [Abel scalar-current bound](work/abel-scalar-current-bound.md) | A two-frequency Abel spin filter gives the power lower bound without the explicit vector gauge | Derived alternate construction |
+| [Response bootstrap](work/response-bootstrap.md) | Primitive cost lower bound and limitations of recursive averaging from the available return estimates | Derived scope of current bounds |
+| [Residual carrier channel](work/residual-carrier-channel.md) | Exact composite endpoint resolvent and two-carrier Jacobi reduction | Derived discrete-time representation |
+| [Residual carrier spectrum](work/residual-carrier-spectrum.md) | Conserved-spin subtraction lies in the closure of the coboundary range, but outside the range itself | Derived fixed-carrier spectral constraint |
+| [Moving current gauge](work/moving-current-gauge.md) | Exact translation correction cancels drift but does not prove a smaller primitive or locality cost | Derived gauge and limitation |
+| [Centered carrier locality](work/centered-carrier-locality-obstruction.md) | Anchor survival and a finite-dimensional bound exclude narrow drift-centered operator windows | Derived obstruction |
 
 ## Boundary spin
 
@@ -83,6 +91,8 @@ The [research report](output/report.md) gives the current assessment, evidence, 
 | [Orientation refactorization](work/orientation-refactorization.md) | Explicit two-carrier Yang–Baxter map and commuting continuum noise transformations | Derived spatial integrable structure |
 | [Noise-transform tangent](work/noise-transform-tangent.md) | Rapidity current has a heavy-tailed $L^p$, $p<2$, derivative and no finite variance | Derived singular parameter-flow law |
 | [Rapidity-flow limit](work/rapidity-flow-limit.md) | Strong $L^2$ derivative matching fails; rapidity-tested matching survives | Derived obstruction and weak matching |
+| [Critical transform product](work/critical-transform-product.md) | A symmetric fundamental-carrier product approximates critical-time coarse spin covariance with vanishing error | Derived microscopic time representation; growing-product limit missing |
+| [Giant-generator obstruction](work/giant-generator-obstruction.md) | The whole positive-giant charge span cannot approximate the Hamiltonian in susceptibility norm | Derived strong-generator obstruction |
 | [Finite-tail rapidity tangent](work/finite-tail-rapidity-tangent.md) | Differentiated finite-tail processes converge with explicit parameter losses | Derived finite-window result |
 | [Boundary charge phase](work/boundary-charge-phase.md) | Exact common-noise scalar charge phases and non-Gaussian collective cell law | Derived static charge-field limit |
 | [Weak current form](work/weak-current-form.md) | Corrected singular tangent matches microscopic common-cut current tests | Derived weak initial-current form; no process closure |

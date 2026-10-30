@@ -2,6 +2,8 @@
 
 Date: 2026-10-29. Status: analytic finite-channel bound, not independently reviewed. No numerical computation was performed.
 
+The bounds below remain valid. The subsequent [exact detector cancellation and source-specific absorption](scalar-tail-cancellation.md) strengthen the optimized full-current estimate to \(O(a^{-1/2}[\log a]^{1/4})\), with the same gauge construction and polynomial locality.
+
 Coherent averages of the commuting boundary transformation give a full microscopic scalar current with vanishing norm. For the target charge $Q_a=aX_{a-1/2}(a)$, let $\Theta=\theta_{a,0}$ and average its canonical current over $N$ iterates. There is an absolute constant $C$ such that
 
 \[
