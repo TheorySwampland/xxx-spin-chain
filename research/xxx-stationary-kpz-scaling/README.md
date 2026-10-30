@@ -10,6 +10,8 @@ The [research report](output/report.md) gives the current assessment, evidence, 
 
 The most direct current reduction is [the conditional profile theorem](work/kpz-profile-reduction.md): the original assertion follows from a fundamental-to-giant scalar resolvent comparison and the KPZ profile of a specified stationary Ishimori spin flow. The regularized physical-spin observable is now identified with that index-chain spin field at long wavelength, uniformly in evolution time. The two remaining hypotheses are not proved.
 
+The classical target also has a controlled [finite-periodic-chain limit](work/critical-ring-limit.md). Commuting Bäcklund transformations identify the full thermodynamic path limit with the selected flow, so its local spin spectral measures and fixed-scale Schwartz tests are limits of the explicit periodic spectral formulas. This does not evaluate their long-time asymptotic.
+
 ## Microscopic route
 
 | Record | Main contribution | Status |
@@ -29,6 +31,8 @@ The most direct current reduction is [the conditional profile theorem](work/kpz-
 | [Finite-kernel quadrature](work/finite-kernel-quadrature.md) | Uniform finite-spin comparison for the exact mixed kernel | Derived estimate used in the upper bound |
 | [Iterated current gauge](work/iterated-current-gauge.md) | $M_2(t)=O(t^{12/7})$ and a momentum-uniform power bound | Derived strongest upper transport bound |
 | [Current source Dirichlet bound](work/current-source-dirichlet.md) | An exact quantum divergence controls the whole signed Fourier tail by $O(n/a^2)$ | Derived source estimate for the upper bound |
+| [Current-area tail](work/current-area-tail.md) | Exact two-carrier tail and reversal identity retain cancellations invisible to source norms | Derived coefficient and recursion; growing-iteration bound missing |
+| [Source-norm sharpness](work/source-norm-sharpness.md) | The area source's symmetric inverse-energy norm squared is of order $n$ | Derived obstruction to a source-only improvement |
 | [Sequential carrier source](work/sequential-carrier-source.md) | Full cascade generator and polygon-area source explain the Dirichlet estimate | Derived continuum mechanism; quantum estimate is separate |
 | [Composite carrier gap](work/composite-carrier-gap.md) | Complete absorption and polynomial inverse bounds for growing carrier channels | Derived microscopic mixing estimate |
 | [Current gauge bound](work/current-gauge-bound.md) | Canonical density gauge bounds the full current Gram by twice the charge Gram | Derived microscopic identity |
@@ -43,10 +47,16 @@ The most direct current reduction is [the conditional profile theorem](work/kpz-
 | [Physical-channel rank bound](work/physical-channel-rank-bound.md) | Auxiliary tensor-rank growth controls the actual probe channel and its spin source | Derived quantitative channel bound |
 | [Current-weight source lift](work/current-weight-source-lift.md) | Quadratic source cancellation survives the physical-channel lift, with higher Pauli weights retained | Derived signed-pairing bound; contact term unresolved |
 | [Difference-current Fejér criterion](work/difference-current-fejer.md) | Momentum-uniform current averaging would freeze the difference flow | Conditional criterion; compatible diagonal required |
+| [Selected current Poisson criterion](work/selected-current-poisson.md) | A positive current response only on the selected scale, after momentum integration, suffices for the corner | Conditional weaker target; upper estimate missing |
+| [Difference-current contact capacity](work/difference-current-contact-capacity.md) | The complete scalar-charge contact capacity is of order $\log a$ | Derived sharp static order; no current-response upper bound |
 | [Fixed-carrier current bound](work/fixed-carrier-current-bound.md) | The moving triangular primitive has squared norm $O_b(n^{5/3}+n^2k^2)$ | Derived quantitative primitive bound |
 | [Parity-source contraction](work/parity-source-contraction.md) | The emitted even source contracts with squared norm $O(L^5r^2c^{-4})$ | Derived input to the $5/3$ primitive exponent |
 | [Discrete current map](work/discrete-current-map.md) | Any all-iteration difference-current Fejér constant is at least $c_b\log a$ | Derived obstruction to constants uniform in auxiliary size |
 | [Comoving transfer dispersion](work/comoving-transfer-dispersion.md) | Exact phase shows energy-current dispersion after drift subtraction and an extra residual-charge suppression | Derived equilibrium expansion; kinetic predictions conditional |
+| [Nonzero-rapidity probe](work/nonzero-rapidity-probe.md) | Real rapidity adds the physical-energy phase and permits explicit higher-order dispersion tuning | Derived spectral identity; operator cancellation is separate |
+| [Real-rapidity average](work/real-rapidity-average.md) | Residual heights for real-rapidity and opposite-rapidity probes have no invariant component | Derived qualitative primitive estimate |
+| [Opposite-rapidity height](work/opposite-rapidity-height.md) | Tuned zero-drift ratios retain nonzero low Pauli-weight height components | Derived obstruction to inferring source cancellation from dispersion |
+| [Rapidity-probe averaging](work/rapidity-probe-averaging.md) | Positive averaging has a linear primitive cost but resolves a wider phase window | Derived filter tradeoff; no corner bound |
 | [KPZ profile reduction](work/kpz-profile-reduction.md) | Two explicit hypotheses imply the original profile, with physical scale $a=b/\sqrt[3]{3}$ | Conditional implication; both hypotheses open |
 | [Anchor resolvent](work/anchor-resolvent.md) | Exact span Jacobi representation and momentum-uniform cutoff; shift-depth closure obstruction | Derived representation; tail Weyl function missing |
 | [Weak-field transfer](work/weak-field-transfer.md) | Finite-field and zero-field weak correlations agree if \(h(t)^2t\to0\) | Derived microscopic comparison |
@@ -54,6 +64,8 @@ The most direct current reduction is [the conditional profile theorem](work/kpz-
 | [Field-response hierarchy](work/field-response-hierarchy.md) | Exact odd-spin transfer hierarchy, SU(2) projection, and conservation cancellation | Derived; improved field window requires dynamical four-point control |
 | [Fusion path dynamics](work/fusion-path-dynamics.md) | Exact corner amplitudes and coherent rank-one spin resolvent | Derived representation; temporal profile missing |
 | [Fusion defect resolvent](work/fusion-defect-resolvent.md) | Rational Yang–Baxter branching vertex and unsuppressed adjacent-spin source weight | Derived local integrable structure |
+| [Permutation-loop source](work/permutation-loop-source.md) | Exact marked two-history cycle formula and a rational counterexample to dropping interference | Derived finite-chain identity and obstruction |
+| [Thermal-transfer endpoint](work/thermal-transfer-endpoint.md) | Rank-one infinite-temperature transfer has an exponentially ill-conditioned spectral projector | Derived endpoint obstruction; mixed-time resummation missing |
 | [Projected memory](work/memory-route.md) | Exact density resolvent and profile-sensitive memory target; a scalar power-law closure gives a different profile | Derived reduction; microscopic asymptotic missing |
 | [Transport bound](work/transport-bound.md) | Optimized bilocal-charge bound excludes sublinear second-moment growth | Derived microscopic inequality; not a superdiffusion bound |
 | [Boost identity](work/boost-identity.md) | Exact all-time drift response and the distinction between a state bias and a boost flow | Derived microscopic identity; profile response unproved |
@@ -153,7 +165,14 @@ The most direct current reduction is [the conditional profile theorem](work/kpz-
 | [Pair Koopman spectrum](work/pair-koopman-spectrum.md) | Exact rotational decomposition retains all phases of the two-spin vertex | Derived pair spectrum; many-bond dynamics unresolved |
 | [Periodic spin spectral measure](work/periodic-spin-spectral-measure.md) | Action-angle frequencies and reconstructed spin weights give a positive covariance measure | Derived finite-ring representation; thermodynamic limit missing |
 | [Potapov spin ensemble](work/potapov-spin-ensemble.md) | Positive matrix spectral data have an explicit iid-spin law, reconstruction and closed time evolution | Derived finite-ring stationary integral |
+| [Thermodynamic norming source](work/thermodynamic-norming-source.md) | Evaluated Cauchy source-projection density and a slow temporal estimate for large spectral labels | Derived projection-family law; cross-pole Gram control missing |
 | [Potapov kernel comparison](work/potapov-kernel-comparison.md) | Exact matrix growth kernel has a singular Wishart interpretation and an explicit time-intertwining defect | Derived kernel and boundary obstruction |
+| [Boundary-intertwining obstruction](work/boundary-intertwining-obstruction.md) | Full source-preserving conditional intertwining forces autonomous old spins | Derived exact no-go; two-point-only and asymptotic kernels remain possible |
+| [Critical ring limit](work/critical-ring-limit.md) | Periodic chains converge to the selected stationary flow, with local spin spectral measures and fixed-scale Schwartz tests | Derived full thermodynamic identification; long-time limit missing |
+| [Periodic Bäcklund branch](work/periodic-backlund-branch.md) | The stable periodic branch preserves product measure and commutes with the complete finite-ring flow | Derived symplectic transformation |
+| [Periodic Bäcklund limit](work/periodic-backlund-limit.md) | The periodic projective direction converges exponentially in mean square at fixed nonzero rapidity | Derived common local approximation |
+| [Commuting chain selection](work/commuting-chain-selection.md) | Simultaneous transformation invariance identifies stationary path limits without a cylinder-core or general ODE uniqueness theorem | Derived selection lemma and application |
+| [Critical-chain uniqueness](work/critical-chain-uniqueness.md) | Integrated singular stiffness has nearly linear bounds, while the positive-temperature uniqueness class is empty at the iid endpoint | Derived endpoint estimate; uniqueness remains open |
 | [Ablowitz–Ladik spectral law](work/ablowitz-ladik-spectral-law.md) | Exact transfer increment law and Lyapunov exponent under the iid Cauchy state | Derived stationary spectral formula |
 | [Regularized current resolvent](work/regularized-current-resolvent.md) | Time-integrated current variance is at most $CT\sqrt{\log(e+T)}$ | Derived long-time bound; KPZ scale unresolved |
 
@@ -180,12 +199,12 @@ The most direct current reduction is [the conditional profile theorem](work/kpz-
 | [Hydrodynamic route](work/hydrodynamic-route.md) | Coupling selection, symmetry, boost and matrix Burgers analysis | Effective-model derivation; microscopic matching missing |
 | [Matrix route](work/matrix-route.md) | Auxiliary coupled-KPZ construction and tangent response; limits of matrix Cole–Hopf methods | Effective-model result; microscopic identification missing |
 
-The derivations are exploratory and have not undergone independent review. No numerical simulation was performed. A targeted [exact Pauli calculation](work/local-current-algebra.py) resolves the local-current coefficient and records its thermodynamic contractions.
+The derivations are exploratory and have not undergone independent review. No numerical simulation was performed. Targeted exact-arithmetic calculations resolve the [local Pauli coefficient](work/local-current-algebra.py) and a [permutation-history interference coefficient](work/permutation-source-coefficient.py).
 
 ## Continuation
 
-The central target is the momentum-averaged low-frequency resolvent in [the equivalence theorem](work/resolvent-criterion.md). Nonlocal conserved-charge dressing now gives a positive-power response bound through explicit slow scalar and vector currents with quantitative locality. Its finite-momentum consequence is stronger than the first finite-weight correction, but can still vanish on the target scale. The complete static transfer family has only logarithmic capacity; coherent transformation gauges supply the additional dynamical information. The boundary-spin construction gives a joint classical spatial law and an exact reconstruction of the Gaussian spin field. Its physical-time limit and residual memory remain the central dynamical targets.
+The central target is the momentum-averaged low-frequency resolvent in [the equivalence theorem](work/resolvent-criterion.md). The [conditional profile theorem](work/kpz-profile-reduction.md) isolates two remaining statements: a fundamental-to-giant comparison on one compatible diagonal, and the stationary KPZ profile of the selected Ishimori chain. Fixed-positive-label dynamics and the all-time long-wave spin reconstruction are already available. Their singular boundary and the long-time profile remain open.
 
 The complete linear giant surrogate is excluded as a source of the KPZ profile. A viable nonlinear boundary theory must retain orientation and residual pressure memory. It can target the proven weak-field transfer window or work directly at zero field. The rational fusion-defect vertex supplies a separate exact organization of the same coherence problem. None of these constructions yet identifies the stationary profile.
 
-Progress and source scope are recorded in the report and linked derivations. Analytic work continues on physical-time generator matching, the spectral zero-process interpretation, and the finite-momentum slow-current construction. The exact cluster and temporal-gauge reductions isolate unresolved dynamical contact estimates. There is no numerical computation to resume.
+The most concrete current target is [the selected, momentum-averaged Poisson response](work/selected-current-poisson.md). Improving the physical current bound requires signed source–detector cancellation beyond the now-sharp source norm. On the classical side, the positive periodic spectral ensemble retains the spin's norming data, and [the critical ring theorem](work/critical-ring-limit.md) identifies its local-spin thermodynamic limit with the selected flow. The evaluated norming-source law now needs cross-pole Gram control and a nonzero-momentum version. Progress and the precise scope of each result are recorded in the report and linked derivations. There is no numerical transport computation to resume.

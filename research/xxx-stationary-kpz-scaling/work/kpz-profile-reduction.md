@@ -151,6 +151,8 @@ Spatial stationarity makes this independent of \(u\). The factor three normalize
 
 The function \(f_{\rm KPZ}\) is exactly the variance-one profile in the authoritative input. Equation (10) is an unproved hypothesis about this selected chain, not an inference from its integrability or its Ablowitz–Ladik coordinates. The primary classical-spin literature reports strong numerical evidence for the related stationary profile, rather than a microscopic limit theorem; see [Das–Kulkarni–Spohn–Dhar](https://arxiv.org/abs/1906.02760) and [Krajnik–Prosen](https://arxiv.org/abs/1909.03799).
 
+The [critical ring theorem](critical-ring-limit.md) now gives an exact finite-periodic realization of this hypothesis. At each fixed time and spatial scale, its Schwartz-tested spin correlation is the thermodynamic limit of the periodic iid-spin correlation. Thus (10) is equivalently the ordered large-volume-then-large-time asymptotic of the explicit [periodic spin spectral measure](periodic-spin-spectral-measure.md) or [Potapov stationary integral](potapov-spin-ensemble.md). Identifying the periodic thermodynamic limit with the selected flow no longer requires an additional hypothesis. No convergence rate uniform in growing time is asserted.
+
 ## Why the physical observable reduces to this spin profile
 
 The transformation index \(j\) is not the original spatial coordinate. Their relation at long wavelength is a theorem, not a relabeling. The [continuum Euler result](continuum-carrier-drift.md) gives the mean discrete-transform velocity
@@ -302,3 +304,14 @@ C_{a_\delta}\ll L_\delta\ll\delta^{-2/5}
 would prove (7). Optimizing the first two terms gives a defect of order at most \(C_{a_\delta}^{5/8}\delta^{1/4}\), apart from the smaller momentum correction, when that choice lies in the valid current-estimate range.
 
 There is a complementary necessary restriction on a global version of (20): [the discrete-current-map theorem](discrete-current-map.md) proves \(C_a\geq c_b\log a\) if one constant is required for every iteration number. Its proof probes intermediate \(a\)-dependent lags, so this lower bound is not automatically a restriction on an eventual or selected-scale estimate. It also supplies no upper bound. The exact [comoving dispersion](comoving-transfer-dispersion.md) helps diagnose which kinetic estimates might be relevant, but its conditional transport predictions are not used in (19)–(21).
+
+An exponential average gives a useful weaker target in the required momentum-averaged topology. The [selected Poisson criterion](selected-current-poisson.md) uses the positive response \(\mathscr P_a(k,\rho)\) of the actual difference current under \(\Psi(k)\). With the same \(L_\delta\) window, it suffices that, for every packet whose Fourier transform has compact support,
+
+\[
+\frac1{L_\delta}\int p^2|\widehat g(p)|^2
+\mathscr P_{a_\delta}(\delta^2p,1-\delta^2/L_\delta)\,dp
+\longrightarrow0.
+\tag{22}
+\]
+
+The exponential primitive has the same \(5/3\) cost because it is an exact convex mixture of the triangular primitives. Equation (22) requires neither a global Fejér constant nor a bound uniform at every momentum. It remains an unproved positive dynamical estimate. The [complete scalar-charge contact calculation](difference-current-contact-capacity.md) shows that the difference current has finite static contact capacity at every fixed \(a\), with order \(\log a\) growth as \(a\to\infty\). This removes the physical current's infinite-capacity obstruction at fixed \(a\), without supplying (22) or any dynamical upper bound.
