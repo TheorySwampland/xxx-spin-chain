@@ -59,7 +59,7 @@ The same argument shows
 \tag{5}
 \]
 
-The input auxiliary spin and input physical observable commute before the common conjugation; their limits retain this commutator. The structural analysis of the image and its relative commutant is separate from the dynamical calculation below.
+The input auxiliary spin and input physical observable commute before the common conjugation; their limits retain this commutator. The structural analysis of the image, relative commutant, and full-chain inverse is given in [the boundary-spin transform](boundary-spin-transform.md). The dynamical argument below uses only the embedding properties stated here.
 
 ## Exact finite-volume Sutherland identity
 
@@ -210,6 +210,68 @@ is independent of $x$. It is also translation covariant. The Bernoulli shift of 
 
 The boundary spin is an exact spatial potential for the difference between physical and output spin densities, and its time derivative is the corresponding current difference. This identity uses fixed auxiliary parameters and the full microscopic evolution. It is compatible with [the local boundary-Hamiltonian equation](boundary-spin-time-law.md), but supplies no autonomous equation for $\boldsymbol B$ alone.
 
+## Spectral-parameter charge flow
+
+The same finite train identifies a spectral-parameter generator. Differentiate $U_x$ with respect to real $\lambda$, including the normalization $D^{-1/2}$. Directly,
+
+\[
+U_x^\dagger\partial_\lambda U_x
+=\frac{i}{D}\left(\frac12+\boldsymbol\sigma_x\cdot\boldsymbol S_{\rm aux}\right).
+\]
+
+Thus the Hermitian finite-train generator is
+
+\[
+\boxed{
+G_{\ell,R}:=-iW_{\ell,R}^\dagger\partial_\lambda W_{\ell,R}
+=\frac{R-\ell+1}{2D}I
++\sum_{x=\ell}^{R}g_{x,R},
+}
+\tag{16}
+\]
+
+\[
+g_{x,R}
+=W_{x+1,R}^\dagger
+\frac{\boldsymbol\sigma_x\cdot\boldsymbol S_{\rm aux}}{D}
+W_{x+1,R}.
+\]
+
+For $\theta_R(A)=W_{\ell,R}^\dagger A W_{\ell,R}$, finite-dimensional differentiation gives
+
+\[
+\boxed{\partial_\lambda\theta_R(A)
+=-i[G_{\ell,R},\theta_R(A)].}
+\tag{17}
+\]
+
+The scalar in (16) drops out. Each $g_{x,R}$ has operator norm at most $(s+1)/D$, and the auxiliary-decoupling estimate gives
+
+\[
+g_{x,R}\longrightarrow\frac{q_x}{a}\otimes I_{\rm aux}
+\]
+
+exponentially in $R-x$ in $L^2$.
+
+These convergences are uniform on each compact real $\lambda$ interval at fixed $s$. Indeed the density transfer has the form $T(\lambda)=I-M_{aa}(0)/(a^2+\lambda^2)^2$, where $M_{aa}(0)>0$ and its finite-dimensional row bounds give $M_{aa}(0)<2a^4I$. Its spectral radius is therefore uniformly below one on a compact interval. The endpoint coefficients and the finite polynomial expressions for $\theta_R(A)$ are uniformly bounded there.
+
+This controls the derivative limit without differentiating an error estimate. Take $\ell=u$ for an input supported on $[u,v]$. Replacing $\theta_R(A)$ by $\theta(A)$ in (17) costs at most $O(R)$ times an exponentially small $L^2$ error. For the terms with $x\leq R/2$, replace $g_{x,R}$ by $q_x/a$ using the exponential auxiliary-decoupling estimate; their total error is $O(Re^{-\gamma R/2})$. For $x>R/2$, both $g_{x,R}$ and $q_x$ commute with a physical approximation of $\theta(A)$ supported before $x$; the latter's exponentially decaying tail makes the remaining commutator sum exponentially small. The same tail estimate makes $\sum_{x\geq u}[q_x,\theta(A)]$ absolutely convergent in $L^2$.
+
+Consequently the finite derivatives converge locally uniformly in $\lambda$. The limit is $L^2$ continuously differentiable and obeys
+
+\[
+\boxed{
+\partial_\lambda\theta_{s,\lambda}(A)
+=-i[X_s(\lambda),\theta_{s,\lambda}(A)]
+=-\frac{i}{a}[Q_{a,\lambda},\theta_{s,\lambda}(A)].
+}
+\tag{18}
+\]
+
+The total charges in (18) denote the convergent commutator sums, not bounded extensive operators. Terms with $x<u$ commute with $\theta(A)$ exactly: $q_x$ couples the physical spin at $x$ to $B_{x+1}$, which commutes with every output observable to its right. Hence the half-line sum obtained in the proof equals the formal full-chain charge derivation.
+
+The limiting normalization is also fixed: for each local $A$, $\theta_{s,\lambda}(A)\to A$ in operator norm as $|\lambda|\to\infty$. In (4), $\|\frac12+\boldsymbol\sigma_x\cdot\boldsymbol B_{x+1}\|=a$, so $\mathscr U_x=i\operatorname{sgn}(\lambda)I+O_s(|\lambda|^{-1})$ uniformly in the tail embedding; a fixed finite product gives the claim. Equation (18) is therefore a precise infinitesimal transfer-charge-flow relation with an identity normalization at infinite rapidity. It does not assert operator-norm differentiability, a bounded global charge operator, or equality to conjugation by a specified finite periodic transfer matrix.
+
 ## Correlation consequence and limitation
 
 Trace preservation and (2) imply, for arbitrary bounded local $A,B$,
@@ -219,9 +281,9 @@ Trace preservation and (2) imply, for arbitrary bounded local $A,B$,
 \tau\bigl(\alpha_t(\theta(A))\,\theta(B)\bigr)
 =\tau\bigl(\alpha_t(A)B\bigr).
 }
-\tag{16}
+\tag{19}
 \]
 
 In particular the output-spin two-point function is exactly the original physical-spin two-point function at every time and separation. This gives a concrete spatial transformation commuting with the XXX dynamics in the full tracial chain.
 
-It does not by itself determine the physical-input/output mixed correlation $\tau(\alpha_t(\theta(A))B)$: only the simultaneously transformed pair in (16) has been identified. A static compression of $\theta$ to the one-spin sector does not justify replacing the entire transformed time-dependent observable by that compression. Nor does the finite-train construction identify $\theta$ with conjugation by a periodic transfer matrix; its half-chain image has a nontrivial boundary-spin commutant, and no inverse has been assumed. These are the remaining distinctions needed when using the transform to study the stationary scaling profile.
+It does not by itself determine the physical-input/output mixed correlation $\tau(\alpha_t(\theta(A))B)$: only the simultaneously transformed pair in (19) has been identified. A static compression of $\theta$ to the one-spin sector does not justify replacing the entire transformed time-dependent observable by that compression. The infinitesimal relation (18) supplies a controlled charge-flow connection, while the half-chain image still has a nontrivial boundary-spin commutant and no inverse has been assumed here. These distinctions remain necessary when using the transform to study the stationary scaling profile.

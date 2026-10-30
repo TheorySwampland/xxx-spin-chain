@@ -261,7 +261,7 @@ Thus a finite-field regularization at this scale cannot have uniformly integrabl
 
 ## Limit order and source scope
 
-The result does not prove that ballistic transport is absent at exactly zero field. Equation (1) is compatible both with $\mathscr D(0)=0$ and with a positive zero-field atom. The zero-field Abel-response lower bound is established separately by the spatially cut product charges; no continuity of $P_h$ at $h=0$ is used here.
+The finite-field result itself does not prove that ballistic transport is absent at exactly zero field. A separate [boundary-force range construction](current-range-closure.md) now establishes $\mathscr D(0)=0$ directly. No continuity of $P_h$ at $h=0$ is used in either argument. The zero-field divergent Abel-response lower bound is established separately by the spatially cut product charges.
 
 An older proposed stiffness bound needs particular care: [Carmelo–Prosen, arXiv:1611.08582v1, equations (62)–(66)](https://arxiv.org/pdf/1611.08582v1) gives a finite-coefficient quadratic small-magnetization expression, and its abstract and conclusion describe evidence for the absence of ballistic transport. Such a quadratic upper bound cannot be applied to the quantity (3) in the present regime while retaining (1). This note does not adjudicate every approximation in that source. It retains the explicit conserved-projection lower bound and does not use that source to close the zero-field dynamical limit.
 
@@ -273,6 +273,6 @@ There is also a general order-of-limits issue independent of that source. Let $\
 \tag{20}
 \]
 
-Equivalently, one needs a thermodynamic-first upper bound $z\widetilde G_0(z)\to0$, or a proof that $j$ lies in the closure of the zero-field Liouvillian range. Lower variational bounds do not supply this upper control.
+Equivalently, one needs a thermodynamic-first upper bound $z\widetilde G_0(z)\to0$, or a proof that $j$ lies in the closure of the zero-field Liouvillian range. The linked boundary-force construction now provides both; the [quantitative extension](quantitative-current-bound.md) gives $z\widetilde G_0(z)=O(1/\log(1/z))$. These conclusions do not follow from the finite-volume atom calculation or the finite-field lower bound alone.
 
 Neither (1) nor (14) identifies the profile-sensitive joint momentum-frequency limit in [the resolvent criterion](resolvent-criterion.md). The field-to-zero comparison also needs the finite-field dynamics uniformly at the observation time, which cannot be inferred from its infinite-time conserved projection alone.

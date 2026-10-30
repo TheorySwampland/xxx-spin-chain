@@ -1,6 +1,6 @@
 # Stationary KPZ research report
 
-Date: 2026-10-29. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. Its strongest microscopic transport result is a logarithmic lower bound on the Abel current response, implying at least $T\log T$ growth of the second moment averaged over $[T,2T]$. Finite-momentum inequalities now constrain the proposed scaling resolvent directly, but still permit a vanishing amount of broadening. A weak-field comparison supplies a controlled regulator window. The exponent and stationary profile remain unidentified. The derivations await independent review.
+Date: 2026-10-29. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. Microscopic bounds now exclude a ballistic current and finite ordinary second-moment diffusion: the second moment averaged over $[T,2T]$ is at least $cT\log T$, while its pointwise value is at most $Ct^2/\log t$. Exact boundary-spin variables have a joint classical spatial law that reconstructs the physical Gaussian spin field. Their Hamiltonian time law and an equivalent boundary-resolvent target are available, but the long-time covariance remains uncontrolled. The exponent and stationary profile are unidentified. The derivations await independent review.
 
 ## Fixed question
 
@@ -58,7 +58,35 @@ The positive current spectral measure also gives an [exact finite-window compari
 \boxed{\frac1T\int_T^{2T}M_2(t)\,dt\geq cT\log T}
 \]
 
-for every sufficiently large $T$ and an explicit $c>0$. Thus finite ordinary second-moment diffusion is excluded with a quantitative time-average bound. A ballistic contribution has not been independently excluded, and no pointwise exponent follows. The target's Schwartz convergence and microscopic moment convergence remain distinct requirements.
+for every sufficiently large $T$ and an explicit $c>0$. Thus finite ordinary second-moment diffusion is excluded with a quantitative time-average bound. No pointwise growth exponent follows. The target's Schwartz convergence and microscopic moment convergence remain distinct requirements.
+
+## Zero ballistic weight and an upper transport bound
+
+The [boundary-force construction](../work/current-range-closure.md) independently excludes a ballistic current. At zero rapidity, the boundary spins constructed below satisfy $F_a=\delta B_a=j-\theta_a(j)$. Their mixed force correlations vanish exactly beyond nearest neighbors, and the remaining Gram is an explicit finite-spin expression in the Racah kernel. Averaging $3F_a/4$ over dyadically separated auxiliary sizes approximates $j$ in the translation-summed Hilbert–Schmidt norm. Thus
+
+\[
+\boxed{j\in\overline{\operatorname{Ran}\delta},\qquad
+\|P_{\ker\delta}j\|_0^2=0,\qquad
+z\widetilde G(z)\longrightarrow0.}
+\]
+
+The argument uses actual generator-domain vectors and exact finite auxiliary matrices. It assumes neither quasiparticle completeness nor a classical dynamical limit.
+
+A [uniform finite-spin estimate](../work/quantitative-current-bound.md) makes the approximation quantitative:
+
+\[
+\boxed{z\widetilde G(z)=O\!\left(\frac1{\log(1/z)}\right),
+\qquad M_2(t)=O\!\left(\frac{t^2}{\log t}\right).}
+\]
+
+The pointwise time bound follows by integrating $j=\delta b+r$ and using unitarity, rather than a Tauberian inference. Its Fourier version is uniform in momentum and gives
+
+\[
+4\sum_xC(x,t)\varphi(x/\ell(t))\longrightarrow\varphi(0)
+\quad\text{whenever }\ell(t)\gg\frac{t}{\sqrt{\log t}}.
+\]
+
+This includes a frozen Euler-scale profile. It follows in the original Schwartz topology without assuming nonnegative spatial correlations. The logarithms are lower and upper bounds, not proposed asymptotic laws; a wide range of superdiffusive exponents and profiles remains compatible with them.
 
 ## Exact microscopic target
 
@@ -151,7 +179,49 @@ with invariant density proportional to $e^{2bn_z}$. A [weighted Hardy estimate](
 
 There is also an [exact integrable transformation](../work/boundary-spin-transform.md). The local exchange with the carrier defines a trace-preserving full-chain automorphism; its half-chain restriction leaves the finite boundary-spin algebra as its relative commutant. Explicit RLL and [boundary-divergence identities](../work/boundary-transform-dynamics.md) prove that these transformations commute with each other and with the XXX time evolution. At the fundamental swap point the transformation is lattice translation, and its rapidity derivative recovers the Hamiltonian generator. Its static spin cross-kernel is explicit, but projecting that kernel onto one-spin observables cannot be iterated as a Markov dynamics: higher-weight amplitudes retain coherence.
 
-These results construct a microscopic collective orientation, its classical spatial law, and exact transformations compatible with physical time. They do not identify the carrier with physical block magnetization or a complete Bethe-string fluctuation measure. Its long-time evolution and the joint law across distinct carrier labels still require separate control before this construction can determine the target spin correlation.
+The [joint-carrier theorem](../work/joint-boundary-spin-law.md) extends this to every finite set $a_i\sim\xi_i/\delta$, $\lambda_i\sim y_i/\delta$. In the spatial direction toward decreasing lattice position, the limiting orientations satisfy
+
+\[
+dN_i=\frac{\xi_i(I-N_iN_i^{\mathsf T})+y_iR_{N_i}}{\xi_i^2+y_i^2}\,dW
+-\frac{N_i}{\xi_i^2+y_i^2}\,du,
+\qquad R_n v=v\times n.
+\]
+
+Cross-label quantum commutators vanish in the limit. Synchronous contraction gives a unique joint stationary law. For two distinct labels, $z=N_i\cdot N_j$ has density proportional to $(B-2Az)^{-2}$, where $A=\xi_i\xi_j$ and $B=\xi_i^2+\xi_j^2+(y_i-y_j)^2$; its first moment reproduces the mixed-spin kernel exactly in the continuum limit.
+
+The same theorem identifies $W$ with the scaled microscopic Pauli field, so the physical spin field is $W/2$. An [explicit inverse stochastic differential](../work/orientation-noise-reconstruction.md) recovers $W$ from two distinct carrier paths. The [orientation-noise transformation](../work/orientation-noise-transform.md) also preserves Gaussian noise and has an exact Burke-type cut independence: its output is Brownian in its own filtration, independent of the terminal carrier. These are spatial equilibrium statements and give a concrete nonlinear static spin functional. They are not an identification with independent Bethe-string counts.
+
+The [physical-time law](../work/boundary-spin-time-law.md) is separately exact:
+
+\[
+\delta B_x=i\left[h_{x-1,x}+\frac{S_x\cdot B_{x+1}}{\lambda^2+a^2},B_x\right]
+=j_{x-1}-\theta_{s,\lambda}(j_{x-1}).
+\]
+
+Its initial drift velocity is of order $a^{-1}$ across a spatial correlation length of order $a^2$, yielding a finite initial advective response on $t\sim a^3$. The orthogonal-force spectral moment is larger than the squared drift frequency, so these data do not close an advective equation. A positive spectral-filter inequality connects the boundary return to the physical spin resolvent, but the residual memory and long-time limiting covariance remain unproved.
+
+The [linear reconstruction theorem](../work/linear-carrier-reconstruction.md) gives a stronger bridge. Normalize zero-rapidity carriers by $3B_a/[2(a^2-1/4)]$ and average over $n$ dyadically separated giant sizes $a_i\sim\eta2^{-i}/\delta$. For a smooth spatial packet $f$, the limiting squared error from the physical Pauli packet is at most
+
+\[
+\frac{31}{30n}\|f\|_2^2
++\frac{32\eta^4}{9n^2}\|f'\|_2^2.
+\]
+
+Unitarity makes the resulting correlation error uniform over every physical time, including the proposed $\delta^{-3}$ scale. Taking the microscopic limit first and then $n\to\infty$ gives an exact equivalent target in terms of the carrier resolvent matrix. A future carrier time limit would therefore address the original weak spin profile directly; no convergence of stochastic reconstruction integrals in physical time has to be assumed.
+
+## What the continuum parameter flow does and does not determine
+
+The continuum Gaussian-noise transformations have an [explicit two-sphere refactorization](../work/orientation-refactorization.md), commute pathwise, and satisfy a parametric Yang–Baxter identity. Their [scalar charge phases](../work/boundary-charge-phase.md) also arise directly from microscopic cell charges:
+
+\[
+\mathcal Q_i=\frac{\xi_i^2}{\xi_i^2+y_i^2}\int N_i\cdot dW.
+\]
+
+Each normalized phase is Brownian and independent of its own orientation path. Distinct-label phases have a non-Gaussian collective cell law. This supplies a joint static charge field consistent with the exact Gaussian physical spin, beyond an independent frozen-count ansatz.
+
+Differentiating the continuum maps is singular. The [stationary tangent](../work/noise-transform-tangent.md) exists in $L^p$ for $p<2$ and has an explicit heavy-tailed law, but no finite variance. The [microscopic matching calculation](../work/rapidity-flow-limit.md) proves that the corresponding derivative norm diverges logarithmically with auxiliary size, even after nonzero Schwartz spatial smearing. Finite-tail derivatives and derivatives tested smoothly in rapidity do converge. Strong stationary $L^2$ generator matching does not.
+
+The fundamental Hamiltonian tangent lies in the additional quantum boundary regime $a=1$, corresponding to $\xi=\delta$ in giant scaling. Neither fixed-positive-$\xi$ parameter-flow convergence nor the spatial Burke identity controls this regime on physical time $\delta^{-3}$. The [mixed boundary streaming matrix](../work/boundary-streaming-matrix.md) makes another part of the gap explicit: finite-family first-time forms require genuine label mixing, and every fixed projection leaves a larger residual-force second moment. A closed finite-mode transport equation cannot be inserted on the basis of the static law alone.
 
 ## What the first microscopic blocks show
 
@@ -262,11 +332,11 @@ The local energy-current density is not a ready replacement for that missing slo
 
 ## Current assessment and continuation
 
-The logarithmic microscopic Abel bound and its finite-time and finite-momentum consequences strengthen the transport information, but they do not determine the conjecture. The profile-sensitive exclusions also remain relevant: a scalar power-law memory and the full linear giant surrogate give different profiles, while a low-weight microscopic truncation has a nearly complete zero atom whose explicit mode leaks under the full generator.
+The microscopic current bounds now exclude ballistic weight and finite ordinary second-moment diffusion, while the linear carrier reconstruction connects a concrete boundary-matrix resolvent to the exact target. They still do not determine the conjecture. The profile-sensitive exclusions remain relevant: a scalar power-law memory and the full linear giant surrogate give different profiles, while a low-weight microscopic truncation has a nearly complete zero atom whose explicit mode leaks under the full generator.
 
 Two directions remain concrete:
 
-1. Derive the physical-time limit of the exact boundary-spin variables and their joint carrier law, retaining their coupling to the physical spin field. In parallel, control the mixed current–scalar-charge contact response or construct a current gauge beyond the excluded classes. The complete static kernel supplies only logarithmic capacity; the temporal-gauge identity and cluster Schur form isolate the extra dynamical estimate needed. The span Weyl function and rank-one defect transfer relation organize the same coherence problem.
+1. Derive the physical-time limit of the exact boundary-spin variables, using the now-constructed joint static carrier law and physical spin reconstruction. Rapidity-flow matching and the residual-force memory are concrete targets. In parallel, control the mixed current–scalar-charge contact response or construct a current gauge beyond the excluded classes. The complete static kernel supplies only logarithmic capacity; the temporal-gauge identity and cluster Schur form isolate the extra dynamical estimate needed.
 2. Control the oriented boundary-pressure memory directly at zero field or uniformly in the proven weak-field transfer window. The collective fluctuation law must reproduce the exact static spin constraints and retain the calculated nonlinear vertex. A finite two-field coefficient or the excluded linear propagator cannot be inserted without deriving that reduction.
 
 Any candidate result must be compared with the exact averaged-resolvent target, including its momentum dependence and one time-independent scale. An alternative profile becomes a counterexample only after it is established for the actual zero-field Hamiltonian covariance.
