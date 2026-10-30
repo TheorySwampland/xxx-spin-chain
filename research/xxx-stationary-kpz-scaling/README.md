@@ -8,6 +8,8 @@ Read [ENTRY.md](ENTRY.md) in full when resuming. The authoritative problem is [P
 
 The [research report](output/report.md) gives the current assessment, evidence, and continuation priority.
 
+The most direct current reduction is [the conditional profile theorem](work/kpz-profile-reduction.md): the original assertion follows from a fundamental-to-giant scalar resolvent comparison and the KPZ profile of a specified stationary Ishimori spin flow. The regularized physical-spin observable is now identified with that index-chain spin field at long wavelength, uniformly in evolution time. The two remaining hypotheses are not proved.
+
 ## Microscopic route
 
 | Record | Main contribution | Status |
@@ -32,6 +34,12 @@ The [research report](output/report.md) gives the current assessment, evidence, 
 | [Current gauge bound](work/current-gauge-bound.md) | Canonical density gauge bounds the full current Gram by twice the charge Gram | Derived microscopic identity |
 | [Momentum charge dressing](work/momentum-charge-dressing.md) | Exact memory comparisons transfer current-response bounds to the weak resolvent | Derived comparison |
 | [Finite-momentum slow gauge](work/finite-momentum-slow-gauge.md) | A local phase correction gives a scaled-resolvent deficit at least $c\varepsilon^{3/4}(\log(1/\varepsilon))^{-1/4}$ | Derived strongest finite-momentum constraint; deficit can still vanish |
+| [Joint charge resolvent](work/joint-charge-resolvent.md) | Freezing the commuting difference flow suffices for the fundamental-to-giant comparison | Derived exact spectral criterion |
+| [Commuting current resolvent](work/commuting-current-resolvent.md) | Ward identity and a positive carrier Schur remainder specify the needed current estimate | Derived variational target |
+| [Mixed current cancellation](work/mixed-current-cancellation.md) | Exact RLL overlaps of the difference current gain $O((a/b)^2)$ on giant probes | Derived initial matrix-element cancellation |
+| [Mixed current source Gram](work/mixed-current-source-gram.md) | Complete equal-time source Gram distinguishes signed overlap cancellation from a positive resolvent bound | Derived remaining estimate |
+| [Fused current source](work/fused-current-source.md) | Clock calibration cancels the leading full operator term of the fused-probe source | Derived projected-source improvement; physical remainder unresolved |
+| [KPZ profile reduction](work/kpz-profile-reduction.md) | Two explicit hypotheses imply the original profile, with physical scale $a=b/\sqrt[3]{3}$ | Conditional implication; both hypotheses open |
 | [Anchor resolvent](work/anchor-resolvent.md) | Exact span Jacobi representation and momentum-uniform cutoff; shift-depth closure obstruction | Derived representation; tail Weyl function missing |
 | [Weak-field transfer](work/weak-field-transfer.md) | Finite-field and zero-field weak correlations agree if \(h(t)^2t\to0\) | Derived microscopic comparison |
 | [Field Drude bound](work/field-drude-bound.md) | $\mathscr D(h)\geq ch^2\log(1/|h|)$ and divergent rescaled second moments at $h\asymp t^{-1/3}$ | Derived finite-field constraint; not a zero-field counterexample |
@@ -117,6 +125,24 @@ The [research report](output/report.md) gives the current assessment, evidence, 
 | [Finite transfer Lax](work/finite-transfer-lax.md) | Tracial finite-chain transfer eigenvalues converge to the Brownian Lax trace in holomorphic law | Derived microscopic spectral bridge |
 | [Periodic Lax spectrum](work/periodic-lax-spectrum.md) | Periodic zero statistics, discriminant intensity and exterior-sector Baxter WKB convergence | Derived spectral limit; interior root measure unresolved |
 | [Brownian Pitman reduction](work/brownian-pitman-reduction.md) | Exact radial Pitman law and a two-carrier Jacobi gap; hidden torsion prevents scalar queue closure | Derived spatial reduction |
+| [Lax norming dynamics](work/lax-norming-dynamics.md) | Time evolution of boundary amplitudes, projective data and norming residues; full-path noise reconstruction | Derived time-sensitive spectral representation |
+
+## Index chain
+
+| Record | Main contribution | Status |
+| --- | --- | --- |
+| [Finite-window primitivity](work/finite-window-primitivity.md) | Reverse-role absorption reconstructs physical half-chain observables from independent cut factors | Derived fixed-auxiliary completeness |
+| [Cut rapidity chain](work/cut-rapidity-chain.md) | The full charge flow is conjugate to a nearest-neighbor quantum spin-$s$ harmonic-Casimir chain | Derived fixed-auxiliary dynamics |
+| [Euler carrier drift](work/euler-carrier-drift.md) | Discrete boundary transformations translate coarse spin at velocity $4\chi_a$ | Derived fixed-auxiliary Euler limit |
+| [Cut carrier reconstruction](work/cut-carrier-reconstruction.md) | Physical and cut-chain coarse spin fields agree uniformly in all physical times | Derived observable equivalence; no growing-auxiliary rate |
+| [Sequential Ishimori flow](work/sequential-ishimori-flow.md) | The actual continuum group induces a collision-free logarithmic spin chain | Derived selected critical-endpoint dynamics |
+| [Sequential carrier reconstruction](work/sequential-carrier-reconstruction.md) | Inverse Darboux products make the bilateral cut algebra reducing for the time group | Derived deterministic index-chain factor |
+| [Sequential spin resolvent](work/sequential-spin-resolvent.md) | Finite carrier-path sources approximate physical-spin covariance and resolvents uniformly in time | Derived source representation |
+| [Continuum carrier drift](work/continuum-carrier-drift.md) | Direct classical residual closure gives the transformation-index Euler velocity $4\xi^2/3$ | Derived continuum Euler limit |
+| [Continuum spin-chain packet](work/continuum-spin-chain-packet.md) | Ward identity and variance saturation identify physical long-wave spin with selected Ishimori spin | Derived all-time observable equivalence |
+| [Ishimori–Ablowitz–Ladik map](work/ishimori-ablowitz-ladik.md) | Discrete Hasimoto coordinates retain phase and reconstruct the physical noise | Derived coordinate identification at the Cauchy endpoint |
+| [Ablowitz–Ladik spectral law](work/ablowitz-ladik-spectral-law.md) | Exact transfer increment law and Lyapunov exponent under the iid Cauchy state | Derived stationary spectral formula |
+| [Regularized current resolvent](work/regularized-current-resolvent.md) | Time-integrated current variance is at most $CT\sqrt{\log(e+T)}$ | Derived long-time bound; KPZ scale unresolved |
 
 ## Giant-string route
 

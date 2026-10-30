@@ -149,6 +149,30 @@ The [thermal-resolvent construction](../work/thermal-resolvent.md) provides a po
 
 The [support-span construction](../work/anchor-resolvent.md) gives a separate exact half-line block-Jacobi representation, with off-diagonal norm at most $\sqrt2$ and a cutoff estimate uniform in momentum. Its internal blocks grow exponentially with span. The endpoint-creation isometry does not remove that complexity: in its shift-depth coordinate, the internal generator couples arbitrarily deep levels back to the boundary with nonvanishing norm. The unresolved quantity is the low-frequency tail Weyl function.
 
+## A conditional profile reduction
+
+There is now a [complete conditional route](../work/kpz-profile-reduction.md) from an explicit classical spin profile to the original quantum statement. The actual regularized time group induces a stationary index chain with iid uniform sphere spins and equation
+
+\[
+\dot n_j=n_j\times\left[
+\frac{n_{j+1}}{1+n_j\cdot n_{j+1}}
++\frac{n_{j-1}}{1+n_{j-1}\cdot n_j}
+\right].
+\]
+
+This selected Ishimori flow is a deterministic factor of the constructed Gaussian flow. Its long-wave spin field is identified with the regularized physical spin by an $L^2$ reconstruction uniform over **all** evolution times. The transformation index and physical space are related through a proved Euler drift and variance saturation, rather than a change of names.
+
+Two statements would finish the problem: freezing of the commuting difference between the fundamental Hamiltonian and a selected calibrated giant charge, and the stationary KPZ profile of this selected index chain. Fixed-positive-label convergence already supplies the other diagonal comparison. If the index-chain profile has length constant $b$, the original physical constant is $a=b/\sqrt[3]{3}$.
+
+```mermaid
+flowchart LR
+    Q["XXX two-point resolvent"] -. "open corner comparison" .-> G["Regularized Gaussian flow"]
+    G -->|"proved all-time coarse-spin reconstruction"| I["Selected Ishimori spin field"]
+    I -. "open long-time profile" .-> K["Specified stationary KPZ function"]
+```
+
+The remaining corner estimate has a positive spectral formulation in [the joint-charge comparison](../work/joint-charge-resolvent.md). Exact mixed RLL contractions cancel the leading difference-current overlap on giant probes. A [fused-source expansion](../work/fused-current-source.md) also cancels its leading full probe-operator term after the clock calibration. These statements do not yet control the positive physical-current Schur remainder. The classical profile is also unproved here; the related primary studies give numerical evidence, including [Das–Kulkarni–Spohn–Dhar](https://arxiv.org/abs/1906.02760) and [Krajnik–Prosen](https://arxiv.org/abs/1909.03799).
+
 ## A finite-momentum constraint on the target
 
 The [momentum-dependent charge construction](../work/momentum-charge-dressing.md) gives exact comparisons for the projected memory $\mathcal K(k,z)$, using $\mathcal K(0,z)=4\widetilde G(z)$ and the bounded anchor-changing generator. In particular, with $v(k)=2\sqrt2|\sin(k/2)|$ and $w=\sqrt{z^2+v(k)^2}$,
@@ -337,6 +361,20 @@ There is also a [direct finite-chain spectral bridge](../work/finite-transfer-la
 The [periodic spectral analysis](../work/periodic-lax-spectrum.md) goes further. Fixed trace levels share the randomized-boundary process's bulk intensity and long-cell covariance; the discriminant combines two correlated level sets and has doubled intensity. The actual centered Baxter logarithmic derivative converges to the selected algebraic branch on nonreal exterior sectors, using a backward Riccati estimate. The spectral curve has infinitely many nonreal branch points. Full-plane Baxter-root control and an identification of interior spectral cuts remain open.
 
 The [Brownian path-transform comparison](../work/brownian-pitman-reduction.md) supplies two exact spatial reductions. The Lax singular radius has a drifted Pitman law, and two sequential carriers give a hyperbolic Jacobi diffusion with an explicit spectral gap. Adjacent carrier workloads are independent exponentials at one cut, but their joint spatial quadratic variation retains a torsion angle. Thus these reductions do not identify a closed scalar Brownian queue or provide a KPZ formula.
+
+## Exact cut-chain dynamics and observable reconstruction
+
+At each fixed quantum auxiliary size, [reverse-role absorption](../work/finite-window-primitivity.md) constructs the physical half-chain algebra from independent cut-spin factors. The charge flow becomes a [nearest-neighbor spin-$s$ chain](../work/cut-rapidity-chain.md) with bond Hamiltonian $2aH_J$, up to a scalar, where $H_J$ is the harmonic number of the pair's total spin. This identifies the full fixed-auxiliary charge dynamics. It does not make the original Hamiltonian local in those coordinates.
+
+The [discrete Euler theorem](../work/euler-carrier-drift.md) and [cut reconstruction](../work/cut-carrier-reconstruction.md) further prove an observable equivalence. At fixed $a$, coarse cut spins and coarse physical spins agree in tracial $L^2$ after the spatial conversion $x=4\chi_a r$. The error remains unchanged by any physical time evolution. The resulting normalized two-point Schwartz profiles agree for arbitrary diverging time sequences, without assuming a local Hamiltonian in the cut coordinate or a rate uniform in $a$.
+
+There is a separate direct [continuum Euler proof](../work/continuum-carrier-drift.md), so the analogous classical statement does not exchange that fixed-$a$ limit with a semiclassical limit. The [continuum packet theorem](../work/continuum-spin-chain-packet.md) gives the all-time long-wave identification used in the conditional reduction above, including the reflection caused by the backward spatial coordinate.
+
+The [selected logarithmic flow](../work/sequential-ishimori-flow.md) has collision-free coordinate trajectories. [Inverse Darboux reconstruction](../work/sequential-carrier-reconstruction.md) makes its cut algebra reducing for the Gaussian time group. The [discrete Hasimoto map](../work/ishimori-ablowitz-ladik.md) then yields focusing Ablowitz–Ladik coordinates with iid complex Cauchy law. This retains the missing torsion and phase. It is a selected critical-endpoint flow; uniqueness among every possible infinite-chain solution is not claimed.
+
+The Cauchy state has an [exact normalized-transfer Lyapunov exponent](../work/ablowitz-ladik-spectral-law.md), $r\coth(2r)-1/2$ with $r=\log|\lambda|$. The [norming-data calculation](../work/lax-norming-dynamics.md) gives time equations for boundary amplitudes, projective ratios and zero residues, while the full spatial monodromy path reconstructs the physical noise. These formulas provide time-sensitive spectral observables, but do not evaluate the long-time spin profile.
+
+A genuine long-time estimate is available for the regularized flow: its [time-integrated current bound](../work/regularized-current-resolvent.md) is $\|I_T\|_2^2\leq CT\sqrt{\log(e+T)}$, with a corresponding momentum-integrated resolvent bound. The instantaneous current's infinite variance is handled by truncation and a bounded-spin corrector. This remains too weak to select the KPZ scale or function.
 
 ## What the first microscopic blocks show
 
