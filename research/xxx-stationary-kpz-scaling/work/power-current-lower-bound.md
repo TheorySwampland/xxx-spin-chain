@@ -2,18 +2,18 @@
 
 Date: 2026-10-29. Status: analytic microscopic variational bound using the scalar and vector transformation gauges, not independently reviewed. No numerical computation was performed. The Hamiltonian, infinite-temperature state, and thermodynamic-first convention are those of the input.
 
-The full-current bounds proved in [the refined scalar-current construction](scalar-tail-cancellation.md) and [the iterated vector-current construction](iterated-current-gauge.md) imply
+The full-current bounds proved in [the scalar Dirichlet construction](scalar-dirichlet-current.md) and [the iterated vector-current construction](iterated-current-gauge.md) imply
 
 \[
 \boxed{
 \widetilde G(z)\geq c_p z^{-p}
-\quad\text{for every }0<p<\frac1{11}
+\quad\text{for every }0<p<\frac1{7}
 \text{ and all sufficiently small }z>0.
 }
 \tag{1}
 \]
 
-Here \(\widetilde G\) is the Laplace transform of the physical spin-current correlation. The positive constant \(c_p\) and the small-frequency threshold may depend on \(p\). This strengthens the earlier logarithmic and weaker positive-power lower bounds. The exponent \(1/11\) is a sufficient threshold from the present trial estimates; no optimality or physical scaling exponent is asserted.
+Here \(\widetilde G\) is the Laplace transform of the physical spin-current correlation. The positive constant \(c_p\) and the small-frequency threshold may depend on \(p\). This strengthens the earlier logarithmic and weaker positive-power lower bounds. The exponent \(1/7\) is a sufficient threshold from the present trial estimates; no optimality or physical scaling exponent is asserted.
 
 Both conserved densities are gauged by explicit finite averages of boundary transformations. Their density corrections enter the product trial only through derivatives of its separation profile. A flat profile therefore preserves the original current contact while placing the gauge costs in the separated-cluster region. No temporal gauge, mixing assumption, or regular-variation hypothesis is used.
 
@@ -21,8 +21,8 @@ Keeping the logarithms in the same cutoff calculation gives the stronger endpoin
 
 \[
 \boxed{
-\widetilde G(z)\geq c\,z^{-1/11}
-[\log(1/z)]^{-2/11}
+\widetilde G(z)\geq c\,z^{-1/7}
+[\log(1/z)]^{-1/7}
 }
 \tag{1a}
 \]
@@ -43,10 +43,10 @@ A_a=\frac{1-1/(4a^2)}{12}\geq\frac1{16}
 
 The original density has uniformly bounded fiber norm. Its exponential HS locality length is \(O(a^2\log(2a))\), with polynomial range-tail prefactors; see [the quantitative charge-locality estimate](charge-locality-rate.md).
 
-The [scalar gauge](scalar-current-tail.md), with the improved return estimate from [the cancellation calculation](scalar-tail-cancellation.md), uses
+The [scalar gauge](scalar-current-tail.md), with the signed Fourier bound from [the Dirichlet calculation](scalar-dirichlet-current.md), uses
 
 \[
-N_s\asymp\left[\frac {a^2}{\log(2a)}\right]^{1/4}
+N_s\asymp a
 \]
 
 iterates of \(\theta_{a,0}\), followed by odd reflection projection. It supplies an exact density/current pair
@@ -57,11 +57,11 @@ q_a^g=q_a+\chi_x-\chi_{x-1},
 \delta q_{a,x}^g=\kappa_{a,x-1}^g-\kappa_{a,x}^g,
 \]
 
-such that, for every fixed \(0<\gamma<1/2\),
+such that
 
 \[
 \boxed{
-\sup_k\|\kappa_a^g(k)\|_k^2\leq C_\gamma a^{-\gamma},
+\sup_k\|\kappa_a^g(k)\|_k^2\leq C/a,
 \qquad
 \sup_k\|q_a^g(k)\|_k^2\leq C,
 \qquad \|q_a^g\|_{\rm op}\leq C.
@@ -78,18 +78,18 @@ The [fused-phase gauge primitive and its quantitative locality](scalar-gauge-loc
 \qquad
 H_\chi:=\sup_k\|\chi(k)\|_k^2
 \leq C N_s^2a^4\log(2a)
-\leq C a^5[\log(2a)]^{1/2}.
+\leq C a^6\log(2a).
 \tag{4}
 \]
 
-The scalar identity component of \(\chi\) may be subtracted, since it has no effect on the density gauge. Its centered version is used throughout. The scalar density, current, and primitive have exponentially decaying HS range tails with polynomial prefactors and length \(O(N_sa^2)=O(a^{5/2}[\log(2a)]^{-1/4})\). At a polynomially small tolerance their effective ranges are \(O(a^{5/2})\) times fixed logarithmic factors. Reflection and the fixed bond-origin shifts preserve these bounds.
+The scalar identity component of \(\chi\) may be subtracted, since it has no effect on the density gauge. Its centered version is used throughout. The scalar density, current, and primitive have exponentially decaying HS range tails with polynomial prefactors and length \(O(N_sa^2)=O(a^3)\). At a polynomially small tolerance their effective ranges are \(O(a^3)\) times one cutoff logarithm. Reflection and the fixed bond-origin shifts preserve these bounds.
 
 ## Established vector input
 
-Fix the same \(\gamma\), put \(n_v=\lceil a^\gamma\rceil\), and choose an allowed auxiliary size
+Choose integer auxiliary sizes \(a\), and take the vector iteration count and vector auxiliary size
 
 \[
-A_v\asymp n_v^2\sqrt{\log(2n_v)}.
+n_v=A_v=a.
 \]
 
 Let \(\Theta_v=\theta_{A_v,0}\). The vector construction gives
@@ -104,7 +104,7 @@ b_x=\frac1{n_v}\sum_{r=0}^{n_v-2}(n_v-1-r)
 \[
 \delta b_x=j_x-j_x^g,
 \qquad
-\sup_k\|j^g(k)\|_k^2\leq C_\gamma a^{-\gamma}.
+\sup_k\|j^g(k)\|_k^2\leq C/a.
 \tag{5}
 \]
 
@@ -133,23 +133,23 @@ The primitive and its locality satisfy
 \[
 H_b:=\sup_k\|b(k)\|_k^2
 \leq\frac{n_v^2A_v^4}{6}
-=O\!\left(a^{10\gamma}[\log(2a)]^2\right),
+=O(a^6),
 \]
 
 \[
 \|b\|_{\rm op}\leq\frac{n_vA_v}{2},
 \qquad
 \text{HS tail length}=O(A_v^2n_v)
-=O\!\left(a^{5\gamma}\log(2a)\right).
+=O(a^3).
 \tag{8}
 \]
 
-All range-tail prefactors are polynomial in \((A_v,n_v)\). Since \(\gamma<1/2\), the vector degrees in (8) are smaller than the scalar degrees in (4). Thus, allowing fixed logarithmic factors,
+All range-tail prefactors are polynomial in \((A_v,n_v)\). The vector and scalar ranges have the same degree; the scalar primitive carries one extra logarithm. Thus
 
 \[
-H_b+H_\chi\leq C_\gamma a^5[\log(2a)]^c,
+H_b+H_\chi\leq C a^6\log(2a),
 \qquad
-\text{all new locality lengths}\leq C_\gamma a^{5/2}[\log(2a)]^c
+\text{all new locality lengths}\leq C a^3
 \]
 
 for sufficiently large \(a\), allowing harmless additional logarithms in selected cutoffs.
@@ -277,11 +277,11 @@ Let \(L=\log(1/z)\), and suppose \(a\) and \(h^{-1}\) grow at most polynomially 
 \[
 R_0=O(a^2L^2),
 \qquad
-R=O(a^{5/2}L^c),
+R=O(a^3L),
 \tag{12}
 \]
 
-where \(c\) is fixed. All range-tail errors may simultaneously be made smaller than any prescribed power of \(z\).
+All range-tail errors may simultaneously be made smaller than any prescribed power of \(z\).
 
 The original product is controlled by (11a), including the entire extended plateau. Its \(a^2\) contact term is smaller than the new scalar buffer cost \(R\). Equations (3), (4), (7)–(11a) therefore yield
 
@@ -290,7 +290,7 @@ The original product is controlled by (11a), including the entire extended plate
 |(j,\mathcal B)_0|\geq c_0,
 \qquad
 \|\mathcal B\|_0^2
-\leq C_\gamma\left[h^{-1}+a^{5/2}L^c+a^5L^ch\right].
+\leq C\left[h^{-1}+a^3L+a^6Lh\right].
 }
 \tag{13}
 \]
@@ -312,7 +312,7 @@ The exact full continuity equations give a profile-gradient commutator,
 Both terms are separated-cluster products. Their squared norms are bounded using (11), the momentum-uniform full-current estimates (3), (5), and the bounded density fibers (3), (7). A triangle inequality handles their cross term. Thus
 
 \[
-\boxed{\|\delta\mathcal B\|_0^2\leq C_\gamma a^{-\gamma}h.}
+\boxed{\|\delta\mathcal B\|_0^2\leq C a^{-1}h.}
 \tag{15}
 \]
 
@@ -320,7 +320,7 @@ Truncation is used only to estimate the full trial and the exact full commutator
 
 ## General positive-current-exponent criterion
 
-The mechanism is not specific to \(\gamma<1/2\). Suppose two exact density gauges preserve a nonzero contact, have uniformly bounded density fibers, and have full-current squared fiber norms \(O(a^{-\gamma})\). Suppose their localized product estimates take the form
+The mechanism applies to any positive current-decay exponent. Suppose two exact density gauges preserve a nonzero contact, have uniformly bounded density fibers, and have full-current squared fiber norms \(O(a^{-\gamma})\). Suppose their localized product estimates take the form
 
 \[
 \|\mathcal B\|_0^2
@@ -365,22 +365,22 @@ is obtained by taking \(\alpha=2p/\gamma\). Strict inequalities absorb all logar
 
 ## Applying the criterion to XXX
 
-Equations (12)–(15) give \(P=5/2\), \(U=5\), with logarithmic factors. For any fixed \(\gamma<1/2\), the two restrictions in (18) coincide and give
+Equations (12)–(15) give \(P=3\), \(U=6\), and \(\gamma=1\), with logarithmic factors. The two restrictions in (18) coincide and give
 
 \[
-0<p<\frac{\gamma}{5+\gamma}.
+0<p<\frac17.
 \]
 
-Given any \(p<1/11\), choose \(\gamma<1/2\) close enough to \(1/2\) that this strict inequality holds. Then set
+Given any \(p<1/7\), set
 
 \[
-a\asymp z^{-2p/\gamma},
-\qquad h=za^{\gamma/2}\asymp z^{1-p},
+a\asymp z^{-2p},
+\qquad h=z\sqrt a\asymp z^{1-p},
 \]
 
 rounding \(a\), \(n_v\), \(A_v\), and \(N_s\) to their allowed finite values. The buffer-cost ratio obeys
-\(z a^{5/2+\gamma/2}L^c\to0\), and the primitive-cost ratio
-\(z^2a^{5+\gamma}L^c\) vanishes under the same strict exponent condition. Substitution in (17) proves (1).
+\(z a^{7/2}L\to0\), and the primitive-cost ratio
+\(z^2a^7L\) vanishes under the same strict exponent condition. Substitution in (17) proves (1).
 
 ## Endpoint with the explicit logarithmic loss
 
@@ -389,9 +389,9 @@ The locality estimates used above have one exponential tail with polynomial ampl
 Use the optimized scalar iteration count and choose the vector count to match it:
 
 \[
-N_s\asymp n_v\asymp\left[\frac {a^2}{\log(2a)}\right]^{1/4},
+N_s\asymp n_v\asymp a,
 \qquad
-A_v^2\asymp n_v^4\log(2n_v)\asymp a^2.
+A_v\asymp a.
 \]
 
 Equations (3)–(8), before replacing logarithms by arbitrarily small powers, give
@@ -400,19 +400,19 @@ Equations (3)–(8), before replacing logarithms by arbitrarily small powers, gi
 d_a:=\max\left\{
 \sup_k\|j^g(k)\|_k^2,
 \sup_k\|\kappa_a^g(k)\|_k^2\right\}
-\leq C a^{-1/2}[\log(2a)]^{1/4},
+\leq C a^{-1},
 \]
 
 \[
-H_b+H_\chi\leq C a^5[\log(2a)]^{1/2}.
+H_b+H_\chi\leq C a^6\log(2a).
 \tag{18a}
 \]
 
 The vector primitive's squared fiber norm is only
-\(O(a^5[\log(2a)]^{-1/2})\), so the scalar primitive controls the second line. The scalar and vector buffers have the same order and asymptotically dominate the original charge buffer. For \(\log a\asymp L\), they may be chosen with
+\(O(a^6)\), so the scalar primitive controls the second line. The scalar and vector buffers have the same order and asymptotically dominate the original charge buffer. For \(\log a\asymp L\), they may be chosen with
 
 \[
-R\leq C a^{5/2}L^{3/4}.
+R\leq C a^3L.
 \tag{18b}
 \]
 
@@ -421,24 +421,24 @@ Indeed the scalar tail length is \(N_sa^2\), and its cutoff logarithm is \(O(L)\
 Set, up to allowed rounding,
 
 \[
-a\asymp z^{-4/11}L^{-5/22},
+a\asymp z^{-2/7}L^{-2/7},
 \qquad
-h\asymp z\,a^{1/4}L^{-1/8}
-\asymp z^{10/11}L^{-2/11}.
+h\asymp z\sqrt a
+\asymp z^{6/7}L^{-1/7}.
 \tag{18c}
 \]
 
 Then the bulk mass \(z^2h^{-1}\), the gradient \(d_ah\), and the plateau mass \(z^2R\) are all bounded by a constant times
 
 \[
-z^{12/11}L^{2/11}.
+z^{8/7}L^{1/7}.
 \]
 
 The primitive mass obeys the smaller bound
 
 \[
 z^2(H_b+H_\chi)h
-\leq C z^{12/11}L^{-9/11}.
+\leq C z^{8/7}L^{-6/7}.
 \]
 
 The sharp original contact mass \(z^2a^2\) is smaller as well. Equations (13)–(17), with \(a^{-\gamma}\) replaced by the explicit \(d_a\), therefore prove (1a). The support plateau can be a fixed multiple of \(h^{-1}\); its finite constant contributes only to the variational constant.
@@ -458,7 +458,7 @@ Therefore the new result implies the Abel-weighted lower bound
 \boxed{
 \int_0^\infty e^{-zt}M_2(t)\,dt
 \geq8c_p z^{-2-p}
-\qquad(0<p<1/11).
+\qquad(0<p<1/7).
 }
 \tag{19}
 \]
@@ -477,7 +477,7 @@ Combining it with (1a) yields
 \[
 \boxed{
 \frac1T\int_T^{2T}M_2(t)\,dt
-\geq c\,T^{12/11}(\log T)^{-2/11}
+\geq c\,T^{8/7}(\log T)^{-1/7}
 }
 \tag{20}
 \]

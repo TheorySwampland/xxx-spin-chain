@@ -4,17 +4,17 @@ Date: 2026-10-29. Status: exact microscopic channel reduction and quantitative t
 
 Repeated zero-rapidity boundary transformations supply another exact current gauge. Their on-site and nearest-site current returns decay geometrically in the iteration number, but a nonzero spatial tail appears after two iterations. That tail is controlled explicitly for two iterations. For a general number of iterations, its entire spatial sum is a matrix element of one finite composite auxiliary-channel resolvent.
 
-The [composite-carrier absorption estimate](composite-carrier-gap.md) now controls that resolvent uniformly in the iteration number. Using its source-specific bound proves
+The [unitary source-divergence estimate](current-source-dirichlet.md) controls the signed resolvent pairing uniformly in momentum and iteration number. It proves
 
 \[
 \boxed{
-z\widetilde G(z)=O\!\left([z\log(1/z)]^{2/11}\right),
+z\widetilde G(z)=O(z^{2/7}),
 \qquad
-M_2(t)=O\!\left(t^{20/11}[\log t]^{2/11}\right).
+M_2(t)=O(t^{12/7}).
 }
 \]
 
-A uniform momentum estimate also freezes the Schwartz-tested spin profile on every length scale $\ell(t)\gg t^{10/11}(\log t)^{1/11}$. These are upper bounds; they do not identify the actual exponent or stationary KPZ profile.
+A uniform momentum estimate also freezes the Schwartz-tested spin profile on every length scale $\ell(t)\gg t^{6/7}$. These are upper bounds; they do not identify the actual exponent or stationary KPZ profile.
 
 ## Convention and exact gauge
 
@@ -390,13 +390,43 @@ Combining this with (9) and (13) gives
 
 The constant is absolute. This bound controls the actual source orbit; it does not assume a Hermitian one-step channel gap or a physical-time Markov dynamics. Its absolute spatial sum also controls every Fourier phase.
 
+For the current norm, the signed Fourier sum admits a substantially stronger exact bound. The [unitary source-divergence proof](current-source-dirichlet.md) constructs a physical-trace-zero matrix $F_n$ such that
+
+\[
+Q_n=\operatorname{tr}_{1/2}(V_n^\dagger F_nV_n),
+\qquad \|F_n\|_2^2=\frac{1-t_a^n}{8}.
+\]
+
+For any unit phase $\zeta$, subtracting $\zeta X$ inside the unitary dilation gives both the source and reversed detector the same Dirichlet bound
+
+\[
+|\langle Q_n,X\rangle|^2,
+\ |\langle\Pi Q_n\Pi,X\rangle|^2
+\leq\frac{1-t_a^n}{4}
+\operatorname{Re}\langle X,(I-\zeta\mathcal E_n)X\rangle.
+\]
+
+Applying this to the resolvent solution proves, for every finite $a,n$,
+
+\[
+\boxed{
+\sup_k\left|\sum_{x\geq2}e^{-ikx}C_n(x)\right|
+\leq\frac{1-t_a^n}{4}
+\leq\frac{n\chi_a}{a^4}
+\leq\frac n{3a^2}.
+}
+\tag{17a}
+\]
+
+The fixed-parameter absorption proof still ensures convergence of the series and supplies locality estimates. Its growing-iteration mixing constant no longer enters the current norm. Equation (17a) does not assert the same improvement for the absolute spatial sum in (17).
+
 ## Current average in every momentum fiber
 
 For the tracial translation fiber, write $\theta(k)$ for the unitary induced by $\theta$. Commutation with translations and exponential tails at every fixed auxiliary size justify this fiber action and the finite sums below. Define
 
 \[
 J_n(k)=\frac1n\sum_{r=0}^{n-1}\theta(k)^rj(k),
-\qquad 2\leq n\leq a.
+\qquad n\geq2.
 \]
 
 Let $\mathcal K_r(k)=\sum_xe^{-ikx}C_r(x)$. Up to a harmless complex conjugation from the fiber convention, the exact Cesàro norm is
@@ -408,16 +438,15 @@ Let $\mathcal K_r(k)=\sum_xe^{-ikx}C_r(x)$. Up to a harmless complex conjugation
 \right].
 \]
 
-Equations (5)–(6) give its two local terms. Their absolute sums are bounded uniformly because $|\alpha_a|\leq1/3$ and $\beta_a\leq4/(3a^2)$. For the remaining terms use (17), including their phases. Since
-$\sum_{r<n}(n-r)r^3\leq Cn^5$, one obtains
+Equations (5)–(6) give its two local terms. Their absolute sums are bounded uniformly because $|\alpha_a|\leq1/3$ and $\beta_a\leq4/(3a^2)$. For the remaining terms use the full signed Fourier bound (17a). Since $\sum_{r<n}(n-r)r=n(n^2-1)/6$, one obtains
 
 \[
 \boxed{
 \sup_k\|J_n(k)\|_k^2
 \leq E_{a,n}:=C\left[
-\frac1n+\frac{n^3\log(2an)}{a^2}
+\frac1n+\frac n{a^2}
 \right],
-\qquad 2\leq n\leq a.
+\qquad n\geq2.
 }
 \tag{18}
 \]
@@ -537,18 +566,14 @@ This is a direct pointwise-in-time bound. It uses neither a Tauberian inference 
 For each integer $n\geq2$, choose the allowed auxiliary size
 
 \[
-\boxed{
-a_n=\left\lceil n^2\sqrt{\log(2n)}\right\rceil.
-}
+\boxed{a_n=n.}
 \tag{22}
 \]
 
-Then $n\leq a_n$, $E_{a_n,n}\leq C/n$, and $n^2a_n^4\leq Cn^{10}[\log(2n)]^2$. For all sufficiently large $t$, take
+Then $E_{a_n,n}\leq C/n$ and $n^2a_n^4=n^6$. For all sufficiently large $t$, take
 
 \[
-n(t)=\left\lfloor
-\left[\frac{t}{\log(2+t)}\right]^{2/11}
-\right\rfloor.
+n(t)=\lfloor t^{2/7}\rfloor.
 \]
 
 The two contributions in (21) are then of the same order. For (20) use the same choice with $t=z^{-1}$. This proves
@@ -556,16 +581,16 @@ The two contributions in (21) are then of the same order. For (20) use the same 
 \[
 \boxed{
 \begin{aligned}
-z\widetilde G(z)&\leq C[z\log(1/z)]^{2/11},
+z\widetilde G(z)&\leq Cz^{2/7},
 &&z\downarrow0,\\
-M_2(t)&\leq Ct^{20/11}[\log t]^{2/11},
+M_2(t)&\leq Ct^{12/7},
 &&t\to\infty.
 \end{aligned}
 }
 \tag{23}
 \]
 
-Equivalently, $\widetilde G(z)=O(z^{-9/11}[\log(1/z)]^{2/11})$. The positive current spectral measure also obeys $\mu([-z,z])=O([z\log(1/z)]^{2/11})$. These exponents and logarithms describe proved upper bounds, not claimed asymptotic behavior.
+Equivalently, $\widetilde G(z)=O(z^{-5/7})$. The positive current spectral measure also obeys $\mu([-z,z])=O(z^{2/7})$. These exponents describe proved upper bounds, not claimed asymptotic behavior.
 
 ## Uniform momentum bound and frozen profile
 
@@ -583,12 +608,12 @@ Using (18)–(19) and the cutoffs (22) proves the uniform estimate
 \boxed{
 0\leq1-F(k,t)
 \leq\min\left\{2,
-C\Lambda(k)t^{20/11}[\log t]^{2/11}\right\}.
+C\Lambda(k)t^{12/7}\right\}.
 }
 \tag{24}
 \]
 
-In particular, if $\ell(t)/(t^{10/11}[\log t]^{1/11})\to\infty$, then $F(p/\ell(t),t)\to1$ for every fixed $p$, uniformly on compact momentum intervals. Fourier dominated convergence, using $|F|\leq1$, gives
+In particular, if $\ell(t)/t^{6/7}\to\infty$, then $F(p/\ell(t),t)\to1$ for every fixed $p$, uniformly on compact momentum intervals. Fourier dominated convergence, using $|F|\leq1$, gives
 
 \[
 \boxed{
@@ -606,6 +631,6 @@ Thus the power improvement reaches the same weak spatial-test topology as the or
 
 The finite-interval channel (4) and the composite channel (7) are exact spatial contractions of a unitary equilibrium transformation. They do not replace Hamiltonian evolution by a Markov process. The only use of physical time is the exact commutation with $\theta$, the generator-range identity (2), and the integrated-current estimate.
 
-The infinite two-probe tail demonstrates why local geometric returns alone were insufficient. Its general counterpart is now controlled by auxiliary absorption with a source-specific prefactor. This gives a genuine power improvement over the [earlier logarithmic upper bound](quantitative-current-bound.md).
+The infinite two-probe tail demonstrates why local geometric returns alone were insufficient. Its complete signed Fourier sum is now controlled directly by a unitary source-divergence identity. Auxiliary absorption supplies convergence and locality, while the Dirichlet estimate avoids its relaxation-length cost. This improves the earlier absorption-based $2/11$ current exponent to $2/7$ and removes its logarithmic loss; both improve on the [earlier logarithmic upper bound](quantitative-current-bound.md).
 
 The new upper bound remains compatible with the proposed $t^{2/3}$ profile and with many other subballistic scales. The [logarithmic current lower bound](charge-locality-rate.md) still leaves a substantial gap. No stationary KPZ exponent, profile, or physical-time convergence of the boundary orientations follows from (23)–(25).

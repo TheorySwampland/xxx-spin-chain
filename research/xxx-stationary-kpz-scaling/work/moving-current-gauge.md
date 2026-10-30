@@ -33,7 +33,7 @@ In particular,
 \tag{2}
 \]
 
-For $n=o(a^2)$ these approach the full respective squared norms. A window centered at $v_an$ with width $Ca^2\sqrt n$ excludes site zero for all sufficiently large $n$. It therefore cannot approximate either observable with a vanishing Hilbert–Schmidt error in this regime. This directly covers $n\leq a$ and the stronger cutoff choice $a\asymp n^2\sqrt{\log n}$ used in the [iterated current bound](iterated-current-gauge.md).
+For $n=o(a^2)$ these approach the full respective squared norms. A window centered at $v_an$ with width $Ca^2\sqrt n$ excludes site zero for all sufficiently large $n$. It therefore cannot approximate either observable with a vanishing Hilbert–Schmidt error in this regime. This directly covers $n\leq a$, including the cutoff choice $a=n$ used in the [iterated current bound](iterated-current-gauge.md).
 
 ## Exact moving density and current
 
@@ -168,13 +168,13 @@ The matching elementary upper bound is $O(na^2)$. Thus the moving primitive has 
 
 ## The current estimate survives
 
-In a momentum fiber, $\psi_rj=e^{-ikm_r}\theta(k)^rj(k)$. Each pair in the averaged-current norm acquires only a phase of modulus one. The exact contact terms and absolute spatial-tail bound from the iterated-current calculation therefore give unchanged
+In a momentum fiber, $\psi_rj=e^{-ikm_r}\theta(k)^rj(k)$. Each pair in the averaged-current norm acquires only a phase of modulus one. The exact contact terms and [signed Fourier-tail bound](current-source-dirichlet.md) therefore give unchanged
 
 \[
 \boxed{
 \sup_k\|J_n^{\mathrm{mov}}(k)\|_k^2
-\leq C\left[\frac1n+\frac{n^3\log(2an)}{a^2}\right],
-\qquad 2\leq n\leq a.
+\leq C\left[\frac1n+\frac n{a^2}\right],
+\qquad n\geq2.
 }
 \tag{12}
 \]

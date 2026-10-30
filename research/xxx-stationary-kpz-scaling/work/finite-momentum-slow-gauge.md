@@ -5,7 +5,7 @@ Date: 2026-10-29. Status: analytic microscopic variational bound using the estab
 A local correction of the total-momentum phase extends the [slow-current product construction](power-current-lower-bound.md) to the projected density memory. It gives a stronger finite-momentum result than transferring the zero-momentum power bound through a bounded perturbation of the generator. For sufficiently small $0<|k|<k_0$, put
 
 \[
-L_k=\log(1/|k|),\qquad d_k=|k|^{1/6}L_k^{1/3}.
+L_k=\log(1/|k|),\qquad d_k=|k|^{1/4}L_k^{1/4}.
 \]
 
 There are absolute positive constants, independent of $k,z$, such that
@@ -30,7 +30,7 @@ In particular, for $0<z\leq |k|\sqrt{d_k}$,
 
 \[
 \boxed{
-1-zR(k,z)\geq c|k|^{5/6}L_k^{-1/3}.
+1-zR(k,z)\geq c|k|^{3/4}L_k^{-1/4}.
 }
 \tag{3}
 \]
@@ -304,21 +304,21 @@ Only the canonical core current costs $k^2R$. The gauge correction has not been 
 
 ## Quantitative cutoff and parameter choice
 
-Use $N\asymp a^{1/2}[\log(2a)]^{-1/4}$ scalar iterations, the same order of vector iterations, and vector auxiliary size comparable to $a$. The improved full scalar-current estimate in [the exact tail-cancellation construction](scalar-tail-cancellation.md), together with the [scalar locality estimate](scalar-gauge-locality.md) and [vector construction](iterated-current-gauge.md), gives
+Use $N\asymp a$ scalar iterations, the same order $n\asymp a$ of vector iterations, and vector auxiliary size $A_v\asymp a$. The full scalar-current estimate and locality bounds in [the scalar source Dirichlet construction](scalar-dirichlet-current.md), together with the [vector source Dirichlet estimate](current-source-dirichlet.md), give
 
 \[
 \begin{aligned}
-d&\leq Ca^{-1/2}[\log(2a)]^{1/4},\\
-H_\chi&\leq Ca^5[\log(2a)]^{1/2},\\
-H_b&\leq Ca^5[\log(2a)]^{-1/2}.
+d&\leq Ca^{-1},\\
+H_\chi&\leq Ca^6\log(2a),\\
+H_b&\leq Ca^6.
 \end{aligned}
 \tag{22}
 \]
 
-Their Hilbert–Schmidt tails have polynomial amplitudes and length $O(a^{5/2}[\log(2a)]^{-1/4})$ for both the scalar and vector construction. To make all errors smaller than a prescribed power of $|k|$, it suffices to take
+The vector estimate uses $d_v\leq C(n^{-1}+n/A_v^2)$ and $H_b\leq Cn^2A_v^4\leq Ca^6$. Both the scalar and vector Hilbert–Schmidt tails have length $O(a^3)$ with polynomial amplitudes. To make all errors smaller than a prescribed power of $|k|$, it suffices to take
 
 \[
-R\asymp a^{5/2}L_k^{3/4}
+R\asymp a^3L_k
 \quad\text{when }\log a\asymp L_k.
 \tag{23}
 \]
@@ -329,7 +329,7 @@ Choose allowed rounded parameters with
 
 \[
 \boxed{
-a\asymp |k|^{-1/3}L_k^{-1/6},
+a\asymp |k|^{-1/4}L_k^{-1/4},
 \qquad h=|k|.
 }
 \tag{24}
@@ -339,10 +339,10 @@ Then
 
 \[
 \begin{aligned}
-d&\leq C|k|^{1/6}L_k^{1/3}=Cd_k,\\
-R&\asymp |k|^{-5/6}L_k^{1/3},\\
-H_\chi&\leq C|k|^{-5/3}L_k^{-1/3},\\
-H_b&\leq C|k|^{-5/3}L_k^{-4/3}.
+d&\leq C|k|^{1/4}L_k^{1/4}=Cd_k,\\
+R&\asymp |k|^{-3/4}L_k^{1/4},\\
+H_\chi&\leq C|k|^{-3/2}L_k^{-1/2},\\
+H_b&\leq C|k|^{-3/2}L_k^{-3/2}.
 \end{aligned}
 \tag{25}
 \]
@@ -354,7 +354,7 @@ Thus $|k|R\asymp d_k\to0$, while $H_\chi/R^2=O(L_k^{-1})$. Substitution into (20
 \|\mathcal B(k)\|^2\leq C|k|^{-1},
 \qquad
 \|\delta\mathcal B(k)\|^2
-\leq C|k|^{7/6}L_k^{1/3}.
+\leq C|k|^{5/4}L_k^{1/4}.
 }
 \tag{26}
 \]
@@ -394,13 +394,43 @@ For every fixed $z>0$, every $p\ne0$ eventually satisfies the low-frequency cond
 \liminf_{\varepsilon\downarrow0}
 \frac{\displaystyle\int\phi(p)
 [z^{-1}-\mathscr R_\varepsilon(p,z)]\,dp}
-{\varepsilon^{5/6}[\log(1/\varepsilon)]^{-1/3}}
-\geq\frac c z\int|p|^{5/6}\phi(p)\,dp.
+{\varepsilon^{3/4}[\log(1/\varepsilon)]^{-1/4}}
+\geq\frac c z\int|p|^{3/4}\phi(p)\,dp.
 }
 \tag{28}
 \]
 
 The integrand is nonnegative by the exact density Schur complement, so no uniform momentum remainder is required in this passage. Equation (28) improves the consequence of transferring the zero-momentum current lower bound through the bounded-anchor comparison: the direct trial retains the small full-current scale in its finite-momentum cost. It still permits a frozen limiting pole and leaves the microscopic long-time profile unresolved.
+
+## Time-window form
+
+The [positive temporal spectral representation](exact-structure.md) also converts (3) into a late-window statement for the exact Fourier correlation $F(k,t)=4\sum_xC(x,t)e^{-ikx}$. If $\nu_k$ is its probability spectral measure, then
+
+\[
+\frac1T\int_T^{2T}[1-F(k,t)]\,dt
+=\int h(\omega T)\,d\nu_k(\omega),
+\qquad
+h(u)=1-\frac{\sin(2u)-\sin u}{u}.
+\]
+
+The value at zero is understood by continuity. The kernel is positive away from zero, behaves as $7u^2/6$ at zero, and is bounded above and below by positive constants for large $|u|$. Compactness on the remaining annulus therefore gives
+
+\[
+c\,\frac{u^2}{1+u^2}\leq h(u)
+\leq C\,\frac{u^2}{1+u^2}.
+\]
+
+Thus the window average is comparable, with absolute constants, to $1-T^{-1}R(k,T^{-1})$. In particular,
+
+\[
+\boxed{
+\frac1T\int_T^{2T}[1-F(k,t)]\,dt
+\geq c|k|^{3/4}L_k^{-1/4}
+\quad\text{if }T\geq |k|^{-9/8}L_k^{-1/8}.
+}
+\]
+
+This retains the time average and does not imply a pointwise-in-time deficit. Like (28), it remains a vanishing lower bound as momentum tends to zero.
 
 ## Scale balance of this construction
 
@@ -417,6 +447,6 @@ They then give a low-frequency deficit of order at least
 |k|^{P/(P+\gamma)}
 \]
 
-up to logarithmic losses. The current inputs have $\gamma=1/2$ and $P=5/2$.
+up to logarithmic losses. The current inputs have $\gamma=1$ and $P=3$.
 
-If a future scalar estimate improved $\gamma$ using an iteration count of order $a^\gamma$, but retained the present vector averaging estimates, the scalar range degree would be $2+\gamma$ while the matching vector range degree would be $5\gamma$. For $\gamma\geq1/2$ the vector range would dominate and the ratio $P/(P+\gamma)$ would remain $5/6$. This is a limitation of these cost estimates, not a bound on the actual transport exponent or on other trial constructions. Improving only the scalar-current decay would therefore no longer improve the power supplied by this particular argument.
+If a future scalar estimate improved $\gamma$ using an iteration count of order $a^\gamma$, the present vector source Dirichlet bound would permit $n\asymp A_v\asymp a^\gamma$. The scalar range degree would be $2+\gamma$, the vector range degree would be $3\gamma$, and the vector primitive degree would be $6\gamma$. Thus the relevant range degree would be $P=\max(2+\gamma,3\gamma)$. The resulting deficit power improves from $5/6$ at $\gamma=1/2$ to $3/4$ at $\gamma=1$; for $\gamma\geq1$ the vector range dominates and the ratio remains $3/4$. This is a limitation of these cost estimates, not a bound on the actual transport exponent or on other trial constructions. The earlier vector-tail estimate would have imposed a $5/6$ ceiling, but the exact source Dirichlet identity removes that restriction.

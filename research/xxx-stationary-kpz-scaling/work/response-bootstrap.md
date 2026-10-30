@@ -4,7 +4,7 @@ Date: 2026-10-29. Status: a controlled two-frequency inequality, consequences of
 
 The positive-power current lower bound does not automatically iterate to a larger exponent. There is, however, a new useful reduction: the same lower bound follows from the slow scalar gauge and an Abel-filtered physical spin, without using the separate iterated vector-current theorem. The resulting inequality keeps both the physical-time buffer and the scalar primitive cost explicit; its full construction is also recorded in [the Abel-scalar bound](abel-scalar-current-bound.md).
 
-Two obstructions can be stated sharply. A lower current-response bound constrains the cost of a gauge primitive in the direction opposite to a constructive slowdown estimate. Independently, the refined scalar Cesàro bounds are compatible with a transform-fixed or exponentially narrow spectral component of size \(a^{-1/2}(\log a)^{1/4}\). Repeated or commuting averages cannot be assumed to remove it. These are obstructions to the proposed bootstrap from those estimates, not impossibility theorems for better microscopic calculations. The [exact scalar-tail cancellation](scalar-tail-cancellation.md) has already improved the former \(1/19\) certified-cost threshold to \(1/11\); all current thresholds below use that refinement.
+Two obstructions can be stated sharply. A lower current-response bound constrains the cost of a gauge primitive in the direction opposite to a constructive slowdown estimate. Independently, the scalar Cesàro bounds are compatible with a transform-fixed or exponentially narrow spectral component of size \(a^{-1}\). Repeated or commuting averages cannot be assumed to remove it. These are obstructions to the proposed bootstrap from those estimates, not impossibility theorems for better microscopic calculations. The [exact scalar-tail cancellation](scalar-tail-cancellation.md) improved the former \(1/19\) certified-cost threshold to \(1/11\), and the subsequent [signed Dirichlet bound](scalar-dirichlet-current.md) improves it to \(1/7\). All current thresholds below use the latter input.
 
 ## A two-frequency inequality using only the scalar slow gauge
 
@@ -21,14 +21,14 @@ H_a=\sup_p\|\chi(p)\|_p^2.
 Its density fibers and physical operator norm are uniformly bounded. At the optimized iteration count,
 
 \[
-d_a\leq C a^{-1/2}[\log(2a)]^{1/4},
+d_a\leq C/a,
 \qquad
-H_a\leq C a^5[\log(2a)]^{1/2}.
+H_a\leq C a^6\log(2a).
 \tag{1}
 \]
 
 Let \(R_a\) be a scalar support buffer suppressing all required tail errors. When \(a\) is polynomial in \(z^{-1}\), it can be chosen with
-\(R_a=O(a^{5/2}[\log(1/z)]^{3/4})\).
+\(R_a=O(a^3\log(1/z))\).
 
 For the physical spin use the exact Abel gauge at a second frequency \(\eta>0\):
 
@@ -117,26 +117,26 @@ All cutoff estimates concern the full trial and its exact commutator. Truncated 
 Equation (6) gives a second proof of the established endpoint response bound using only the scalar slowdown. Put \(L=\log(1/z)\), choose
 
 \[
-a\asymp z^{-4/11}L^{-5/22},
-\qquad h\asymp z^{10/11}L^{-2/11},
+a\asymp z^{-2/7}L^{-2/7},
+\qquad h\asymp z^{6/7}L^{-1/7},
 \qquad \eta=z^{3/4},
 \]
 
-and let \(\varepsilon_a=C a^{-1/2}[\log(2a)]^{1/4}\) be the proved upper bound for \(d_a\). There are two exhaustive cases.
+and let \(\varepsilon_a=C/a\) be the proved upper bound for \(d_a\). There are two exhaustive cases.
 
-* If \(D_\eta\leq\varepsilon_a\), (6) has denominator \(O(z^{12/11}L^{2/11})\). The scalar terms are exactly those in the spatial-gauge proof. In addition, \(h/\eta\to0\), \(z/\eta\to0\), and \(z^2R_\eta=o(z^{12/11}L^{2/11})\).
+* If \(D_\eta\leq\varepsilon_a\), (6) has denominator \(O(z^{8/7}L^{1/7})\). The scalar terms are exactly those in the spatial-gauge proof. In addition, \(h/\eta\to0\), \(z/\eta\to0\), and \(z^2R_\eta=o(z^{8/7}L^{1/7})\).
 * If \(D_\eta>\varepsilon_a\), positivity of the current spectral measure gives
   \[
   \widetilde G(z)\geq\frac z\eta\widetilde G(\eta)
   =\frac z{\eta^2}D_\eta
   >\frac z{\eta^2}\varepsilon_a.
   \]
-  The right side is of order \(z^{-7/22}L^{4/11}\), which is stronger than the desired endpoint lower bound.
+  The right side is of order \(z^{-3/14}L^{2/7}\), which is stronger than the desired endpoint lower bound.
 
 Thus (6) proves
 
 \[
-\widetilde G(z)\geq c z^{-1/11}L^{-2/11}
+\widetilde G(z)\geq c z^{-1/7}L^{-1/7}
 \tag{7}
 \]
 
@@ -155,7 +155,7 @@ p<\min\left\{
 \tag{8}
 \]
 
-For clarity, take \(a=z^{-2p/\gamma}\), \(h=z^{1-p}\), and \(\eta=z^\rho\). In the low case \(D_\eta\lesssim a^{-\gamma}\), the temporal buffer is harmless when \(\rho<1-p\). The high case gives the desired power when \(\rho>(1+3p)/2\). Such a \(\rho\) exists precisely for \(p<1/5\). The scalar mass and primitive costs give the other two restrictions. For the refined scalar family, \(P=5/2\), \(U=5\), and \(\gamma<1/2\); its \(1/11\) threshold is stricter than the temporal restriction.
+For clarity, take \(a=z^{-2p/\gamma}\), \(h=z^{1-p}\), and \(\eta=z^\rho\). In the low case \(D_\eta\lesssim a^{-\gamma}\), the temporal buffer is harmless when \(\rho<1-p\). The high case gives the desired power when \(\rho>(1+3p)/2\). Such a \(\rho\) exists precisely for \(p<1/5\). The scalar mass and primitive costs give the other two restrictions. For the Dirichlet-controlled scalar family, \(P=3\), \(U=6\), and \(\gamma=1\); its \(1/7\) threshold is stricter than the temporal restriction.
 
 ## Why the existing response lower bound does not improve its own exponent
 
@@ -208,33 +208,33 @@ B\geq c'\,
 \tag{11}
 \]
 
-Applying the established endpoint \(p_0=1/11\), \(q_0=2/11\) yields
+Applying the established endpoint \(p_0=q_0=1/7\) yields
 
 \[
 \boxed{
 \|b\|_0^2\geq c\,
-\|j-\delta b\|_0^{-12/5}
-\left[\log\frac1{\|j-\delta b\|_0^2}\right]^{-2/5}.
+\|j-\delta b\|_0^{-8/3}
+\left[\log\frac1{\|j-\delta b\|_0^2}\right]^{-1/3}.
 }
 \tag{12}
 \]
 
-Equivalently, in terms of the squared residual \(\varepsilon\), the cost is \(B\gtrsim\varepsilon^{-6/5}(\log(1/\varepsilon))^{-2/5}\). This is a constraint on every physical spin-current primitive. It does not construct a primitive, and it does not directly apply to a different scalar current without a corresponding scalar response lower bound.
+Equivalently, in terms of the squared residual \(\varepsilon\), the cost is \(B\gtrsim\varepsilon^{-4/3}(\log(1/\varepsilon))^{-1/3}\). This is a constraint on every physical spin-current primitive. It does not construct a primitive, and it does not directly apply to a different scalar current without a corresponding scalar response lower bound.
 
 ## Repeated transformation averages do not automatically improve the scalar power
 
 Let \(U=\Theta_a\) be one boundary transformation in a translation fiber, and let
-\(A_N(U)=N^{-1}\sum_{m=0}^{N-1}U^m\). The refined scalar estimate is
+\(A_N(U)=N^{-1}\sum_{m=0}^{N-1}U^m\). The Dirichlet-controlled scalar estimate is
 
 \[
 \|A_N(U)\kappa_a\|^2
-\leq C\left[N^{-1}+a^{-1}+\frac{N^3\log(2aN)}{a^2}\right],
+\leq C\left[N^{-1}+a^{-1}+\frac{N}{a^2}\right],
 \qquad N\leq a.
 \tag{13}
 \]
 
 This family of inequalities alone is compatible with a fixed component of size
-\(\varepsilon_a=(\log a/a^2)^{1/4}\). Indeed the abstract unitary spectral measure
+\(\varepsilon_a=a^{-1}\). Indeed the abstract unitary spectral measure
 
 \[
 d\nu_a(\theta)=\varepsilon_a\delta_0(d\theta)
@@ -246,11 +246,11 @@ obeys
 \[
 \int|A_N(e^{i\theta})|^2d\nu_a
 =\varepsilon_a+\frac{1-\varepsilon_a}{N}
-\leq C\left[N^{-1}+a^{-1}+\frac{N^3\log(2aN)}{a^2}\right].
+\leq C\left[N^{-1}+a^{-1}+\frac{N}{a^2}\right].
 \tag{14}
 \]
 
-To see the last inequality, either \(N\leq\varepsilon_a^{-1}\), when \(N^{-1}\geq\varepsilon_a\), or the cubic term is at least a constant times \(\varepsilon_a\). Every polynomial filter \(P\) with \(P(1)=1\) retains the fixed mass in this example.
+The displayed \(a^{-1}\) term already bounds \(\varepsilon_a\), so the last inequality is immediate. Every polynomial filter \(P\) with \(P(1)=1\) retains the fixed mass in this example.
 
 Even an additional small fixed-space projection bound would not supply a uniform polynomial iteration rate. Replace the mass \(\varepsilon_a\delta_0\) by \(\varepsilon_a\delta_{e^{-a}}\), and optionally add a fixed mass of order \(a^{-2}\). The same upper estimates hold. A product of Cesàro filters has nonnegative coefficients, total coefficient mass one, and total degree \(D\); consequently
 
@@ -271,14 +271,14 @@ There is a more specific obstruction to improving (13) merely by changing positi
 \[
 s=\sum_mp_m^2,
 \qquad
-M_3=\sum_{m,n}p_mp_n|m-n|^3.
+M_1=\sum_{m,n}p_mp_n|m-n|.
 \]
 
-The geometric local return and cubic absolute tail estimate used in the scalar proof give the weighted majorant
+The geometric local return and linear signed Fourier-tail estimate used in the scalar proof give the weighted majorant
 
 \[
 \left\|\sum_mp_mU^m\kappa_a\right\|^2
-\leq C\left[s+a^{-1}+\frac{\log(2aD)}{a^2}(1+M_3)\right],
+\leq C\left[s+a^{-1}+\frac{1+M_1}{a^2}\right],
 \tag{15}
 \]
 
@@ -295,11 +295,11 @@ For small \(s\), choose \(L\) proportional to \(s^{-1}\). Then
 \(\mathbb P(|X-Y|>L)\geq1/2\), and therefore
 
 \[
-M_3\geq c s^{-3}.
+M_1\geq c s^{-1}.
 \tag{16}
 \]
 
-Optimizing the retained majorant \(s+\varepsilon M_3\) cannot produce an order below \(\varepsilon^{1/4}\). With the refined coefficient \(\varepsilon=\log(2aD)/a^2\), this certifies the current \(a^{-1/2}\) slowdown, up to logarithms. The former coefficient \(\log(2aD)/a\) certified only \(a^{-1/4}\); the exact detector/source improvement changed that coefficient. A better filter can change constants or suppress particular frequencies, but the current majorant cannot certify a better power without another sharper return estimate or additional cancellation information.
+Optimizing the retained majorant \(s+a^{-2}M_1\) cannot produce an order below \(a^{-1}\); the local-contact remainder has that order as well. The former cubic absolute-tail bounds instead involved \(M_3\gtrsim s^{-3}\), yielding \(a^{-1/4}\) or \(a^{-1/2}\) under their two successive coefficients. The new Dirichlet estimate changes the available majorant and improves its certified power. Further improvement needs sharper local/return information or cancellations beyond the current positive-coefficient estimate.
 
 Products of averages do not save locality. Their total degree is \(D=\sum_j(N_j-1)\), and their gauge primitive contains an average of the first \(D\) transform iterates. Its range cost is of order \(Da^2\). In particular
 
@@ -312,22 +312,22 @@ so the natural dyadic product is exactly a single longer average.
 Optimizing the original iteration count separately from the auxiliary size does not bypass the same certified-cost barrier. Ignoring logarithms, the retained estimates have
 
 \[
-\widehat d=N^{-1}+a^{-1}+N^3/a^2,
+\widehat d=N^{-1}+a^{-1}+N/a^2,
 \qquad \widehat R=Na^2,
 \qquad \widehat H=N^2a^4.
 \]
 
 If these estimates are to certify a small value of \(\widehat d\), they require
 \(N\geq\widehat d^{-1}\) and
-\(a\geq(N^3/\widehat d)^{1/2}\geq\widehat d^{-2}\). Consequently their associated costs satisfy
+\(a\geq\widehat d^{-1}\). Consequently their associated costs satisfy
 
 \[
-\widehat R\geq\widehat d^{-5},
-\qquad \widehat H\geq\widehat d^{-10}.
+\widehat R\geq\widehat d^{-3},
+\qquad \widehat H\geq\widehat d^{-6}.
 \]
 
 Even the favorable denominator containing only
-\(2\sqrt{\widehat d}+z\widehat R\) therefore cannot certify a response power above \(1/11\). The former estimates gave \(\widehat R\geq\widehat d^{-9}\), \(\widehat H\geq\widehat d^{-18}\), and the weaker \(1/19\) threshold. These are limitations of the specified error and cost estimates; they do not assert lower bounds on the true current error or on an optimal microscopic locality radius.
+\(2\sqrt{\widehat d}+z\widehat R\) therefore cannot certify a response power above \(1/7\). The former cubic-tail estimates gave the weaker \(1/19\) and \(1/11\) thresholds. These are limitations of the specified error and cost estimates; they do not assert lower bounds on the true current error or on an optimal microscopic locality radius.
 
 ## What a stronger scheme must improve
 
@@ -338,9 +338,9 @@ p<\frac1{1+\max\{2r,u\}},
 \tag{17}
 \]
 
-allowing logarithmic margins. The refined scalar family has \(r=5\), \(u=10\), hence \(1/11\). Reaching \(1/3\) through this mechanism would require the much stronger costs \(R\lesssim\varepsilon^{-1}\), \(H\lesssim\varepsilon^{-2}\). A full scalar-current estimate \(D_a\lesssim a^{-2}\) with natural range \(a^2\) and primitive cost \(a^4\) would have exactly these degrees. Such a construction is not supplied by a response lower bound.
+allowing logarithmic margins. The Dirichlet-controlled scalar family has \(r=3\), \(u=6\), hence \(1/7\). Reaching \(1/3\) through this mechanism would require the much stronger costs \(R\lesssim\varepsilon^{-1}\), \(H\lesssim\varepsilon^{-2}\). A full scalar-current estimate \(D_a\lesssim a^{-2}\) with natural range \(a^2\) and primitive cost \(a^4\) would have exactly these degrees. Such a construction is not supplied by a response lower bound.
 
-The precise missing information can therefore be targeted: a return estimate improving the cubic iteration loss; a weighted return bound that exploits signs rather than absolute values; quantitative joint spectral nonconcentration for several transforms; or a direct natural-range scalar-current gauge with the stronger \(a^{-2}\) error. None follows from (7), (13), or transformation commutativity alone.
+The precise missing information can therefore be targeted: a return estimate improving the remaining linear iteration loss or the \(a^{-1}\) local-contact error; a weighted return bound exploiting further cancellations; quantitative joint spectral nonconcentration for several transforms; or a direct natural-range scalar-current gauge with the stronger \(a^{-2}\) error. None follows from (7), (13), or transformation commutativity alone.
 
 ## Finite momentum remains a separate contact problem
 

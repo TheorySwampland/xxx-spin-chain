@@ -6,18 +6,18 @@ The established scalar-current gauge alone implies the lower bound
 
 \[
 \boxed{
-\widetilde G(z)\geq c z^{-1/11}[\log(1/z)]^{-2/11}
+\widetilde G(z)\geq c z^{-1/7}[\log(1/z)]^{-1/7}
 }
 \tag{1}
 \]
 
 for sufficiently small positive $z$. An Abel filter supplies the spin-density gauge, and a spectral case split controls its current. Consequently this proof does not require the separate vector boundary-transformation gauge or its current upper bound.
 
-The resulting two-frequency inequality does not improve the exponent $1/11$ when the existing response lower bound is fed back into it. The available scalar locality and primitive estimates already impose this power restriction. This is a limitation of the estimates used below, not a claim that the physical response has exponent $1/11$. The earlier $1/19$ restriction belonged to the weaker scalar-tail estimate; the improved tail cancellation changes that input and the resulting bound.
+The resulting two-frequency inequality does not improve the exponent $1/7$ when the existing response lower bound is fed back into it. The available scalar locality and primitive estimates already impose this power restriction. This is a limitation of the present estimated costs, not a claim that the physical response has exponent $1/7$.
 
 ## Scalar input and Abel spin gauge
 
-Use the reflection-odd scalar density from [the full scalar-current construction](scalar-current-tail.md), with the improved estimate from [the scalar-tail cancellation](scalar-tail-cancellation.md) and the notation and quantitative locality of [the power lower bound](power-current-lower-bound.md). Its exact density gauge is
+Use the reflection-odd scalar density from [the full scalar-current construction](scalar-current-tail.md), with the improved current and locality input from [the scalar Dirichlet estimate](scalar-dirichlet-current.md) and the notation of [the power lower bound](power-current-lower-bound.md). Its exact density gauge is
 
 \[
 q_a^g=q_a+\chi_x-\chi_{x-1},
@@ -29,19 +29,19 @@ The density has uniformly bounded operator and translation-fiber norms. Its curr
 
 \[
 d_a:=\sup_k\|\kappa_a^g(k)\|_k^2
-\leq C a^{-1/2}[\log(2a)]^{1/4},
+\leq C a^{-1},
 \]
 
 \[
 H_a:=\sup_k\|\chi(k)\|_k^2
-\leq C a^5[\log(2a)]^{1/2}.
+\leq C a^6\log(2a).
 \tag{2}
 \]
 
 When $a$ is a fixed power of $z^{-1}$ up to logarithms, all scalar range-tail errors can be made polynomially small using a buffer
 
 \[
-R_a\leq C a^{5/2}[\log(2a)]^{-1/4}\log(1/z),
+R_a\leq C a^3\log(1/z),
 \tag{3}
 \]
 
@@ -221,15 +221,15 @@ If $D_\eta\leq z^{2p_1}$, the denominator of (12) is $O(z^{1+p_1})$ up to fixed 
 
 which is stronger than $z^{-p_1}$ by the lower restriction on $r$. No assumed power law for the actual response, mixing property, or vector current upper bound enters this argument.
 
-For the improved scalar construction, $\gamma$ can approach $1/2$, $P=5/2$, and $U=5$. The scalar restrictions in (14) approach $1/11$, whereas the Abel restriction is $1/5$ and is inactive.
+For the scalar Dirichlet construction, $\gamma=1$, $P=3$, and $U=6$. The scalar restrictions in (14) give $1/7$, whereas the Abel restriction is $1/5$ and is inactive.
 
 ## Endpoint and its logarithm
 
 For the endpoint, retain the explicit scalar logarithms. Put $L=\log(1/z)$ and choose
 
 \[
-a\asymp z^{-4/11}L^{-5/22},
-\qquad h\asymp z^{10/11}L^{-2/11},
+a\asymp z^{-2/7}L^{-2/7},
+\qquad h\asymp z^{6/7}L^{-1/7},
 \qquad \eta=z^{3/4}.
 \tag{16}
 \]
@@ -237,23 +237,23 @@ a\asymp z^{-4/11}L^{-5/22},
 Define the scalar current envelope
 
 \[
-\bar d_a=a^{-1/2}[\log(2a)]^{1/4}
-\asymp z^{2/11}L^{4/11}.
+\bar d_a=a^{-1}
+\asymp z^{2/7}L^{2/7}.
 \]
 
 The scalar bulk, plateau, and current costs obey
 
 \[
 z^2h^{-1}+z^2R_a+\bar d_a h
-\leq C z^{12/11}L^{2/11}.
+\leq C z^{8/7}L^{1/7}.
 \tag{17}
 \]
 
-The primitive cost $z^2H_a h$ is smaller by one factor $L$, and the original contact cost is smaller by a positive power of $z$. The Abel buffer also costs less:
+The primitive cost is $z^2H_a h=O(z^{8/7}L^{-6/7})$, smaller by one factor $L$, and the original contact cost is smaller by a positive power of $z$. The Abel buffer also costs less:
 
 \[
 z^2R_\eta=O(z^{5/4}L)
-=o(z^{12/11}L^{2/11}).
+=o(z^{8/7}L^{1/7}).
 \]
 
 Moreover $h/\eta,z/\eta\to0$. There are two cases at each sufficiently small $z$.
@@ -262,11 +262,11 @@ Moreover $h/\eta,z/\eta\to0$. There are two cases at each sufficiently small $z$
 * If $D_\eta>\bar d_a$, the spectral comparison gives
     \[
     \widetilde G(z)\geq z\eta^{-2}\bar d_a
-    \asymp z^{-7/22}L^{4/11},
+    \asymp z^{-3/14}L^{2/7},
     \]
     which is stronger than (1).
 
-This proves the endpoint with the same logarithm as the spatial-gauge argument. The existing upper bound $D_\eta\leq C[\eta\log(1/\eta)]^{2/11}$ no longer places these cutoffs directly in the first case: at $\eta=z^{3/4}$ its bound has power $z^{3/22}$, whereas $\bar d_a$ has the smaller size $z^{2/11}$. The spectral case split supplies the missing control without assuming a stronger upper bound.
+This proves the endpoint with the same logarithm as the spatial-gauge argument. The [vector Dirichlet upper bound](current-source-dirichlet.md) $D_\eta\leq C\eta^{2/7}$ does not place these cutoffs directly in the first case: at $\eta=z^{3/4}$ its bound has power $z^{3/14}$, whereas $\bar d_a$ has the smaller size $z^{2/7}$. More generally, substituting that upper bound directly with $h=z^{1-p}$ and $\eta=z^r$ requires $r\geq7p$ to control the current term and $r\leq1-p$ to control the Abel buffer, ignoring logarithms. This shortcut therefore has the power ceiling $p\leq1/8$, below the endpoint $1/7$. The spectral case split supplies the missing control without assuming a stronger upper bound.
 
 ## Why this inequality does not recursively improve the power
 
@@ -284,40 +284,40 @@ $\widetilde G(z)\geq(\eta/z)\widetilde G(\eta)\geq c\eta^{1-p}/z$, with the same
 There is a separate scalar obstruction within the displayed cost estimate, even if the Abel-current term and buffer are removed entirely. Ignoring favorable constants and logarithms, the remaining positive estimated denominator includes
 
 \[
-E_{\rm sc}=z^2h^{-1}+a^{-1/2}h+z^2a^{5/2}
-+z^2a^5h.
+E_{\rm sc}=z^2h^{-1}+a^{-1}h+z^2a^3
++z^2a^6h.
 \tag{18}
 \]
 
-The first two terms give $2za^{-1/4}$, which balanced against the plateau term $z^2a^{5/2}$ has minimum order $z^{12/11}$. Independently, minimizing in $h$ without the plateau term gives
+The first two terms give $2za^{-1/2}$, which balanced against the plateau term $z^2a^3$ has minimum order $z^{8/7}$. Independently, minimizing in $h$ without the plateau term gives
 
 \[
-z^2h^{-1}+(a^{-1/2}+z^2a^5)h
-\geq2z\sqrt{a^{-1/2}+z^2a^5}
-\geq c z^{12/11}.
+z^2h^{-1}+(a^{-1}+z^2a^6)h
+\geq2z\sqrt{a^{-1}+z^2a^6}
+\geq c z^{8/7}.
 \tag{19}
 \]
 
-Thus the best lower bound furnished by these scalar envelopes is at most order $z^{-1/11}$ in power. The plateau and primitive each impose the same restriction. Removing only one of them leaves the other restriction in place. These are lower bounds on the **estimated cost function**, not on the actual trial norm or actual scalar-current norm.
+Thus the best lower bound furnished by these scalar envelopes is at most order $z^{-1/7}$ in power. The plateau and primitive each impose the same restriction. Removing only one of them leaves the other restriction in place. These are lower bounds on the **estimated cost function**, not on the actual trial norm or actual scalar-current norm.
 
 Keeping the scalar iteration number $N$ free does not change this power conclusion. Before optimizing $N$, write its estimated envelopes, with constants and logarithms suppressed, as
 
 \[
-\widehat d=N^{-1}+N^3/a^2,
+\widehat d=N^{-1}+a^{-1}+N/a^2,
 \qquad \widehat R=Na^2,
 \qquad \widehat H=N^2a^4=\widehat R^2.
 \]
 
-The omitted positive $a^{-1}$ current term can only increase the estimated cost. The two retained terms in $\widehat d$ imply $N\geq\widehat d^{-1}$ and $a^2\geq N^3/\widehat d$, and hence $a\geq\widehat d^{-2}$, $\widehat R\geq\widehat d^{-5}$, and $\widehat H\geq\widehat d^{-10}$. Without any power-law ansatz for the cutoffs, the estimated cost therefore obeys
+The first two terms in $\widehat d$ imply $N\geq\widehat d^{-1}$ and $a\geq\widehat d^{-1}$, and hence $\widehat R\geq\widehat d^{-3}$ and $\widehat H\geq\widehat d^{-6}$. Without any power-law ansatz for the cutoffs, the estimated cost therefore obeys
 
 \[
 \frac{\widehat E}{z}\geq2\sqrt{\widehat d}+z\widehat R
-\geq2\sqrt{\widehat d}+z\widehat d^{-5}.
+\geq2\sqrt{\widehat d}+z\widehat d^{-3}.
 \]
 
-The optimized reciprocal is $O(z^{-1/11})$. Thus choosing the current-optimal $N\asymp a^{1/2}$, up to logarithms, did not create the power bottleneck artificially.
+The optimized reciprocal is $O(z^{-1/7})$. Thus choosing the current-optimal $N\asymp a$ did not create the power bottleneck artificially.
 
-At the level of the response inequality and spectral positivity, this failure to force a larger exponent is concrete. A symmetric positive spectral measure with density proportional to $|\omega|^{-1/11}$ on a sufficiently small interval around zero has $\widetilde G(z)\asymp z^{-1/11}$ by the substitution $\omega=zu$. Its coefficient can be chosen large enough to dominate the optimized right side allowed by (18)–(19), while its total mass remains $1/8$ by taking that interval small and placing the remaining mass away from zero. It also satisfies the existing current upper bound for sufficiently small $z$. This is only an abstract spectral example, not a proposed XXX spectral measure; it shows that these scalar cost estimates, spectral comparisons, and response upper bound cannot by themselves force a power greater than $1/11$.
+At the level of the response inequality and spectral positivity, this failure to force a larger exponent is concrete. A symmetric positive spectral measure with density proportional to $|\omega|^{-1/7}$ on a sufficiently small interval around zero has $\widetilde G(z)\asymp z^{-1/7}$ by the substitution $\omega=zu$. Its coefficient can be chosen large enough to dominate the optimized right side allowed by (18)–(19), while its total mass remains $1/8$ by taking that interval small and placing the remaining mass away from zero. It also satisfies the existing current upper bound for sufficiently small $z$. This is only an abstract spectral example, not a proposed XXX spectral measure; it shows that these scalar cost estimates, spectral comparisons, and response upper bound cannot by themselves force a power greater than $1/7$.
 
 ## Scope
 

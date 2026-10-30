@@ -6,7 +6,7 @@ Date: 2026-10-29. Status: analytic operator inequalities and fixed-charge asympt
 
 The bounded anchor-changing part of the Liouvillian gives an exact comparison between the projected density memory at momentum \(k\) and its zero-momentum value. This transfers the divergent Abel response to a finite-momentum region, without making the number of conserved charges depend on frequency.
 
-There is also a direct momentum-adapted product profile. It shares the Fourier phase between the spin and scalar-charge clusters and gives a stronger fixed-charge constant. These constructions imply a statement at the actual averaged KPZ scaling variables: the microscopic resolvent's deficit from the frozen pole is larger than every fixed multiple of \(\varepsilon\). The power-law zero-momentum input improves the quantitative deficit below. A subsequent [slow-gauge construction](finite-momentum-slow-gauge.md) gives the stronger order \(\varepsilon^{5/6}[\log(1/\varepsilon)]^{-1/3}\) by treating the contact phase directly.
+There is also a direct momentum-adapted product profile. It shares the Fourier phase between the spin and scalar-charge clusters and gives a stronger fixed-charge constant. These constructions imply a statement at the actual averaged KPZ scaling variables: the microscopic resolvent's deficit from the frozen pole is larger than every fixed multiple of \(\varepsilon\). The power-law zero-momentum input improves the quantitative deficit below. A subsequent [slow-gauge construction](finite-momentum-slow-gauge.md) gives the stronger order \(\varepsilon^{3/4}[\log(1/\varepsilon)]^{-1/4}\) by treating the contact phase directly.
 
 The lower bound on that deficit still tends to zero. It therefore does not prove a nontrivial limiting profile or identify Prähofer–Spohn scaling.
 
@@ -338,7 +338,7 @@ for every nonnegative Schwartz \(\psi\). The very small stated threshold is suff
 The [simultaneous scalar and vector gauge construction](power-current-lower-bound.md) now strengthens the zero-momentum input to
 
 \[
-\widetilde G(u)\geq c_*u^{-1/11}[\log(1/u)]^{-2/11}
+\widetilde G(u)\geq c_*u^{-1/7}[\log(1/u)]^{-1/7}
 \]
 
 for all sufficiently small \(u>0\). Inserting this bound directly into (3) gives, at every fixed \(p\ne0\),
@@ -346,8 +346,8 @@ for all sufficiently small \(u>0\). Inserting this bound directly into (3) gives
 \[
 \liminf_{\varepsilon\downarrow0}
 \frac{1-z\mathscr R_\varepsilon(p,z)}
-{\varepsilon^{10/11}[\log(1/\varepsilon)]^{-2/11}}
-\geq 2^{5/11}c_*|p|^{10/11}.
+{\varepsilon^{6/7}[\log(1/\varepsilon)]^{-1/7}}
+\geq 2^{3/7}c_*|p|^{6/7}.
 \tag{9}
 \]
 
@@ -358,9 +358,9 @@ Indeed, \(w\sim v\sim\sqrt2\varepsilon|p|\), \(\lambda\sim\varepsilon^2p^2\), an
 \liminf_{\varepsilon\downarrow0}
 \frac{\displaystyle\int\psi(p)
 \left[z^{-1}-\mathscr R_\varepsilon(p,z)\right]dp}
-{\varepsilon^{10/11}[\log(1/\varepsilon)]^{-2/11}}
-\geq\frac{2^{5/11}c_*}{z}
-\int|p|^{10/11}\psi(p)\,dp
+{\varepsilon^{6/7}[\log(1/\varepsilon)]^{-1/7}}
+\geq\frac{2^{3/7}c_*}{z}
+\int|p|^{6/7}\psi(p)\,dp
 }
 \tag{10}
 \]
@@ -369,7 +369,7 @@ for every nonnegative Schwartz \(\psi\). No spatial-moment convergence or nonneg
 
 ## Direct slow-gauge improvement
 
-The [finite-momentum slow-gauge note](finite-momentum-slow-gauge.md) now controls the phase correction that was absent from the fixed-charge optimization. It proves, with \(d_k=|k|^{1/6}[\log(1/|k|)]^{1/3}\),
+The [finite-momentum slow-gauge note](finite-momentum-slow-gauge.md) now controls the phase correction that was absent from the fixed-charge optimization. It proves, with \(d_k=|k|^{1/4}[\log(1/|k|)]^{1/4}\),
 
 \[
 \mathcal K(k,z)\geq c\frac{z|k|}{z^2+|k|^2d_k}.
@@ -381,8 +381,8 @@ On the actual KPZ scale, \(\varepsilon^{3/2}z\ll |\varepsilon p|\sqrt{d_{\vareps
 \boxed{
 \liminf_{\varepsilon\downarrow0}
 \frac{\displaystyle\int\psi(p)[z^{-1}-\mathscr R_\varepsilon(p,z)]\,dp}
-{\varepsilon^{5/6}[\log(1/\varepsilon)]^{-1/3}}
-\geq\frac cz\int|p|^{5/6}\psi(p)\,dp,
+{\varepsilon^{3/4}[\log(1/\varepsilon)]^{-1/4}}
+\geq\frac cz\int|p|^{3/4}\psi(p)\,dp,
 \qquad\psi\geq0.
 }
 \tag{11}
@@ -394,6 +394,6 @@ This improves (10) and uses the full projected memory. The local phase correctio
 
 Equations (7)–(11) constrain the requested averaged resolvent directly, rather than only its zero-momentum curvature or an unbounded spatial moment. They show a definite departure from the frozen pole, larger than the first finite-weight correction.
 
-They still permit that departure to vanish as \(\varepsilon\to0\). For example, a deficit of order \(\varepsilon^{5/6}[\log(1/\varepsilon)]^{-1/3}\) obeys all these conclusions while leaving the pole as its weak limit. Thus no order-one broadening or non-Gaussian limiting shape follows from these estimates.
+They still permit that departure to vanish as \(\varepsilon\to0\). For example, a deficit of order \(\varepsilon^{3/4}[\log(1/\varepsilon)]^{-1/4}\) obeys all these conclusions while leaving the pole as its weak limit. Thus no order-one broadening or non-Gaussian limiting shape follows from these estimates.
 
 Further progress requires controlling the joint memory on \(|k|/z\to\infty\) more sharply than the bounded-anchor comparison, or finding charge products whose momentum penalty shrinks while their static capacity remains large with uniform quantitative locality control. The exact finite-momentum inequality and the optimized phase-sharing profile specify both targets without assuming a KPZ exponent or replacing the projected dynamics.
