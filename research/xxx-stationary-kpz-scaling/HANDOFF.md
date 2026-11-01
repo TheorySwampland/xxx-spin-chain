@@ -1,45 +1,63 @@
 # Handoff
 
-2026-11-01. The exploration resumed after reading [ENTRY.md](ENTRY.md) in full. The specified XXX stationary KPZ conjecture remains unresolved, and the research goal remains active. All new derivations await independent review. No numerical simulation was performed.
+2026-11-01. The exploration resumed after reading [ENTRY.md](ENTRY.md) in full. The specified XXX stationary KPZ conjecture remains unresolved, and the research goal remains active. This continuation makes analytic progress beyond commit `359861a`. All new derivations await independent review. No numerical simulation was performed.
 
-The preceding batch is `322920d`. During this continuation Owner supplied a later attempt in `research-cache`, now designated in [the input guide](input/README.md). Its pinned commit is `e2eebb6`, and its local directory is `$HOME/Project/Research/research-cache/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum/`. This source is read-only. Its results are adopted directly with minimal rechecking. The [baseline integration](work/current-spectrum-baseline.md) maps all ten records and their scope; do not restart their proofs or retry the constructions they already exclude.
+Owner's supplied later attempt in `research-cache`, pinned at `e2eebb6` and listed in [the input guide](input/README.md), remains adopted prior work. Its directory is read-only. The [baseline integration](work/current-spectrum-baseline.md) maps all ten records; their proofs were not reopened. The microscopic pointwise and dyadic transport bounds, explicit growing-target response, positive-schedule frontier, sharp classical cusp and gauge/domain restrictions remain in force.
 
-## Strongest new result
+## New current control
 
-The [ordered-frame corrector](work/frame-corrector-mixing.md) proves, for the actual selected classical flow on its entire physical $L^2$ space,
+The [quantitative cross-current estimate](work/quantitative-cross-current.md) proves, in unit clocks,
 
 \[
-P_{\ker A}=P_{\ker B}=P_{\ker A\cap\ker B},\qquad
-G_A(t),G_B(t)\rightharpoonup P_{\ker A\cap\ker B}
-\quad(|t|\to\infty).
+\|\eta(\eta-B)^{-1}g_j\|_p
++\|\eta(\eta-A)^{-1}a_j\|_p
+\leq C_p\eta^{\xi_p}\log(e/\eta)^{1/4},\qquad
+\xi_p=\frac{2-p}{28-10p}>0,\quad1<p<2.
 \]
 
-An exact spatial Lax corrector controls the complete ordered frame by $C_p[\sqrt T\log(e+T)^{1/4}/\sqrt{1+\lambda^2}+T/(1+\lambda^2)]$ in $L^p$, $1<p<2$. Together with positive angular smoothing, the window $\epsilon=z^\alpha$, $1/2<\alpha<1$, removes the bounded-source label obstruction. A shrinking angular average then proves the temporal limit. The physical joint spectrum is not asserted to be radial.
+It is uniform in the location of one cut. Ordinary cross-flow Cesàro means have the same power. The proof uses a truncated anchor current, fixed exactly by the spatial twist, with first radial frequency moment at most $CR\log(e+R)^{1/3}$. The actual ordered-frame estimate transfers the known direct-time current bound. For $p=3/2$, one explicit choice is $R=\eta^{-3/26}$, $w=\eta^{1/13}$, angular width $\epsilon=\eta^{17/26}$, giving exponent $1/26$. No $L^2$ claim is made for the instantaneous current's perpendicular Abel average.
 
-The theorem identifies neither the common invariant mass nor a decay rate, and does not prove a hydrodynamic profile. Equality of invariant sigma-algebras additionally gives $z(z-B)^{-1}g_0\to0$ and chiral current Cesàro means tending to zero in $L^p$, $1<p<2$, using the existing zero $A$-invariant current projection. The ordinary filtered current's $L^2$ regularity and quantitative response are still open.
+The [positive-response conversion](work/cross-current-positive-response.md) obtains integrated-current moments of every order below four from the existing tail argument. With $J_z=(z-A)^{-1}g_0$, $Q_\eta=\eta(\eta-B)^{-1}$ and $L_s=\log(e/s)$,
 
-## Adopted improvement
+\[
+\|Q_\eta J_z\|_2^2
+\leq C\min\{z^{-1}\sqrt{L_z},\,
+\eta^{1/26}z^{-3/2}(L_\eta L_z)^{1/4}\}.
+\]
 
-The cache adds the pointwise microscopic lower bound $M_2(t)\geq ct^{5/7}(\log t)^{-1/4}$ at every large time, retaining the stronger dyadic-average bound and the $Ct^{12/7}$ pointwise upper bound. It gives the complete growing-target estimate $zG_{D_a}(0,z)\leq C\min\{1,a^{48/17}[1+\log(2a)]^4z^{6/17}\}$, the exact contact coefficient $25/288$, and the positive-averaging frontier. On the classical side it gives the exact finite-packet $t^2\log(1/|t|)$ cusp, sharp linear-gauge cost, finite-cylinder domain obstruction, and a precise open spatial Fejér criterion for a time-regularized current. The random-pole Gram divergence overlaps the later work here and extends its filter class.
+This gives positive joint-frequency small-ball control, a response bound for the retained temporal-area force, and an actual fractional inverse $|H_B|^{-\sigma}J_z\in L^2$ for $\sigma<(11-4\sqrt7)/18$. The other-time and spatial losses remain too large for a source-preserving cubic-scale estimate. The unfiltered $T\sqrt{\log T}$ point-current bound is not improved.
 
-These statements do not reach the critical corner. In particular positive size/weight scheduling inside the separate-height certificate is already optimized; deterministic finite linear classical gauges are already optimal in order; the unmodified norming-band Gram cannot be uniformly bounded.
+The preceding full-space theorem remains valid: $P_{\ker A}=P_{\ker B}=P_{\ker A\cap\ker B}$ and both physical groups converge weakly to that projection. The local spin invariant mass is still unknown; no rate for the growing-space spin profile follows from the new current rate.
 
-## Supporting record
+## Spatial and singular-encounter progress
 
-* [Flat-frame response](work/flat-frame-response.md) constructs the actual commuting frame extension and an $O(z)$ positive dressed-current bound. The explicit ordinary-current remainder remains and is not removed by the bounded-source temporal-limit theorem.
-* [Vector-frame resolvent](work/vector-frame-resolvent.md) gives a three-component physical vector operator, explicit curvature, and a positive exterior-spin Schur response. [Current area](work/chiral-current-area.md) gives a separate exact nonlinear remainder with a bounded first factor. [Energy–spin source](work/energy-spin-source.md) supplies a bounded source outside the transported span with long-wave physical fraction $2/3$. [Scalar capacity](work/scalar-cross-flow-capacity.md) tracks the contact lost by arbitrary perpendicular scalar filters.
-* [Two-time energy Toda equation](work/two-time-energy-toda.md) gives a local dynamical identity and exterior Cauchy transversality. [Antiparallel scattering](work/antipodal-chiral-scattering.md) proves a finite-ring fast-pair limit with a flat-cylinder solution. In that frozen-exterior limiting model, the vector current's Abel-filtered norm is finite and obeys an $O(\eta\log(1/\eta))$ bound at a fixed energy cutoff. Its comparison with the full chain is only on fixed good rescaled intervals; puncture transfer, exterior evolution, and near-periodic trajectories remain important.
-* [Nonabelian seam source](work/nonabelian-seam-source.md) gives positive SU(2) character weights, multiplet counting laws, and uniform tail control. [Fusion seam contact](work/fusion-seam-contact.md) solves the complete single-carrier row through a Casimir channel and positive birth–death recurrence, retaining the full adjacent-sector cancellation. Multiple-row multiplicity and coherence remain unresolved.
-* [Fixed-flux source](work/fixed-flux-source.md) gives complete homogeneous twisted transfer projectors and a controlled coherent quartet sum. [Point-current recurrence](work/point-current-recurrence.md) shows that the available scalar local-current bounds alone permit sparse recurrent returns; this is an abstract spectral limitation, not an XXX counterexample.
+* [Packet-frame comparison](work/packet-frame-comparison.md) transfers actual physical and covariant packet covariances, including positive filtered resolvents, at times $t\asymp N^{3/2}$ and $s\asymp N$ when $|\lambda_N|/(\sqrt N\sqrt{\log N})\to\infty$. Fixed $\lambda_N=\Lambda\sqrt N$ remains open.
+* [Spatial corrector Gram](work/frame-corrector-spatial-gram.md) evaluates the anchor cross covariance. In the small-angle regime its point variance is of order $m/(1+\lambda^2)$, while its susceptibility is asymptotic to $m^2/[2(1+\lambda^2)]$. Translated point correctors remain coherent; their norms cannot be summed as independent contributions.
+* [Stopped chiral current](work/stopped-chiral-current.md) extends the flat-cylinder mechanism to actual-chain stopped encounters. Moving-coordinate errors are $O(\epsilon T^2)$ and residence probability is bounded by $C(T^{-1}+\epsilon T)$. Shell-dependent first-encounter averages are summable in $L^2$. The proof does not assume the exterior stays regular: any earlier exit kills the encounter.
+* [Current-crossing intensity](work/current-crossing-intensity.md) gives the exact actual up/down flux $\kappa\pi R/[4(1+R^2)]$ at almost every current level, in either time and every mixed direction. The entry state has an explicit exterior bias. Finite high-current excursions have mean duration at most $4/(\kappa\pi R)$, and dyadic-band vector pulses have a bounded first moment. Pulse second moments and successive encounters are not controlled.
 
-The [report](output/report.md) and [unit guide](README.md) incorporate these records and the adopted source.
+The full Abel current still contains its value evaluated at a state-dependent exit time. Deterministic-time stationarity cannot remove that term. Passing through a neighboring puncture, reentry, and the near-periodic sector remain the singular-encounter bottleneck.
 
-## Next step
+## Quantum source progress
 
-The two central gaps remain the fundamental scalar comparison and the selected classical stationary profile. The physical-source matching diagonal in [the conditional theorem](work/kpz-profile-reduction.md) remains the one to use; the adopted current bound has insufficient frequency power even before its target-size cost.
+The [matrix seam source](work/matrix-seam-source.md) gives an exact positive evolution for multiple carriers: each total-spin rank retains a positive multiplicity matrix, and completely positive nearest-rank maps update the full source. A basis-free drift identity retains the actual emitted physical spin. Unitary RLL proves commutation under common physical-rapidity column reordering.
 
-The most concrete new classical task is quantitative positive control of the ordinary filtered vector current or the compensated source at cubic frequency. Qualitative $L^p$ decay is now known, so an invariant current remainder is no longer the obstacle. The explicit frame remainder, exterior Schur response, nonlinear temporal-area force, or uniform spatial Fejér bound can address the missing $L^2$ and momentum control. The local cylinder calculation provides a positive benchmark with a clear near-periodic sector but no global estimate. Separately, the common invariant mass of local spin sources is unidentified.
+The positive rank-path decomposition allows a cutoff on every rank visited during the evolution, including later returns. After $L$ columns, $J=\lceil\sqrt{8(2+q)L\log(e+L)}\rceil$ gives normalized curvature error $O(L^{-q})$, independent of carrier count and size. This applies to the specified composite-column contraction with its correct boundary source, not every mixed circuit by substitution.
 
-For the quantum route, retain the actual signed source through multiple carrier rows, or improve the joint centered-height covariance/fixed-probe current response. The solved one-row birth–death chain does not extend automatically to a multiple-carrier stochastic process.
+The [two-carrier source calculation](work/two-carrier-source-coherence.md) evaluates a retained coherent return as a nonzero mean-preserving spread of the counting law. The same/opposite/dephased Casimir means at the fundamental auxiliary size are $3$, $3/2$, and $9/4$. Thus scalar rank probabilities do not close the source. The relevant multiplicity drift or reversed-return norm remains unestimated at the corner scale.
 
-No numerical process or background computation needs to be resumed. The cache source and the original input were not modified.
+## Invariant spin and continuation
+
+The [invariant-spin record](work/invariant-spin-projection.md) gives a sharp spatial criterion. In vector normalization, $r=\|Pn_0\|_2^2$ and $q=\|(S-I)Pn_0\|_2^2$ obey
+
+\[
+q\geq2r-\frac2\pi\sin(\pi r).
+\]
+
+Thus vanishing of one positive gradient-source zero-frequency resolvent is equivalent to eliminating the local invariant spin mass. Finite-ring conditioning on trace data and total spin controls only a smaller invariant sigma-algebra. Every fixed positive-label carrier map is Bernoulli on the common cut factor, but commutation of $P$ with those maps does not make its range shift-fixed. No invariant-mass elimination is established.
+
+Two restricted alternatives are now excluded in the same note. If finite-range $C^2$ primitives satisfy $A\phi+B\psi\in L^2$, their sum derivative is zero: cancellation at the first exterior bond imposes a sphere Cauchy–Riemann relation and removes one support site at a time. Weighted bilocal Yangian primitives also retain a fixed residual whenever their spin-gradient coefficient is fixed; a bounded three-spin witness detects it. These statements leave nonlocal time filtering and higher nonlinear quasilocal correctors open.
+
+The two central gaps remain the fundamental scalar comparison and the selected stationary KPZ profile. Use the same explicit physical-source matching diagonal from [the conditional theorem](work/kpz-profile-reduction.md). The next classical gain must improve spatial covariance and joint time-scale losses, or control the exit-state/reentry term. The cache's uniform spatial Fejér criterion remains open. The next quantum gain must estimate the actual multiplicity matrices or centered height covariance; positive carrier scheduling and scalar source dephasing do not suffice.
+
+The [report](output/report.md) and [unit guide](README.md) incorporate this batch. No numerical process or background computation needs to be resumed. The cache source and original input were not modified.
