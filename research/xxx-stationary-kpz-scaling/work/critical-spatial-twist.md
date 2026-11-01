@@ -4,7 +4,7 @@ Date: 2026-11-01. Status: analytic static scaling theorem and an actual temporal
 
 At spectral parameter $\lambda_N=\Lambda\sqrt N$, the spatial twist has a nontrivial limit on normalized spin packets. It becomes an invertible Brownian gauge transformation: the noise is rotated by its own adapted $\mathrm{SU}(2)$ parallel transport. The output noise is Brownian, but its joint law with the input is not Gaussian and the twist does not approach the identity.
 
-The exact temporal intertwining then relates this source to the original critical Ishimori time together with a chiral Euler time. The small correction to the Ishimori clock can be removed quantitatively on the packet. The actual temporal Wilson line remains in the comparison; no limit or independence of that line is asserted.
+The exact temporal intertwining relates this source to the original critical Ishimori time and an explicit profile translation. The small correction to the Ishimori clock is controlled by packet increments, while the [continuous chiral Euler theorem](chiral-euler-iteration.md) supplies the translation uniformly through the common Ishimori evolution. The actual temporal Wilson line remains in the comparison; no limit or independence of that line is asserted.
 
 ## Critical spin sum and spatial product
 
@@ -261,7 +261,7 @@ Consequently, for either physical group,
 \tag{15}
 \]
 
-Apply this only to the clock differences in (14), using exact commutation and isometry for their potentially large common times. For every fixed $\Lambda\ne0$, finite $T$, and Schwartz packet,
+Apply (15) to the clock differences in (14), using exact commutation and isometry for their potentially large common times. This costs $C_{f,\Lambda,T}N^{-1/3}\log(e+N)^{1/3}$. The [continuous chiral Euler theorem](chiral-euler-iteration.md) then replaces $G_B(2\tau N/\Lambda)$ by the profile translation $f(\cdot+4\tau/\Lambda)$, uniformly under the common $G_A(\tau N^{3/2})$. Consequently, for every fixed $\Lambda\ne0$, finite $T$, and Schwartz packet,
 
 \[
 \boxed{
@@ -270,14 +270,14 @@ Apply this only to the clock differences in (14), using exact commutation and is
 \bigl\|&\mathscr U_{A,\lambda_N}(\tau N^{3/2})
 T_{\theta_N}Z_N(f)\\
 &-T_{\theta_N}G_A(\tau N^{3/2})
-G_B(2\tau N/\Lambda)Z_N(f)\bigr\|_2
-\leq C_{f,\Lambda,T}N^{-1/3}\log(e+N)^{1/3}.
+Z_N(f(\cdot+4\tau/\Lambda))\bigr\|_2
+\leq C_{f,\Lambda,T}[\log(e+N)]^{-1/8}.
 \end{aligned}
 }
 \tag{16}
 \]
 
-The same estimate holds for the full vector packet, with a fixed component factor absorbed in the constant. This is an actual growing-time comparison, not an assumed limit of generators. The chiral time on its right is precisely an Euler time, while the common Ishimori time remains on the cubic scale.
+The same estimate holds for the full vector packet, with a fixed component factor absorbed in the constant. This is an actual growing-time comparison with the proved chiral drift. The common Ishimori time remains on the cubic scale, and the left side retains the temporal Wilson line displayed after (13).
 
 ## What remains in a temporal limit
 
@@ -285,4 +285,4 @@ The static theorem (3) also holds for the spin configuration at each determinist
 
 For a fixed finite set of such times, the input, spatial-gauge, and packet marginals are tight, and the temporal frames are compact-group valued. One may therefore extract joint subsequential limits. Each one-time spatial marginal has the Brownian gauge law above, and the finite-time identities and the vanishing error (16) persist whenever the corresponding finite family is retained. No time-path tightness on the cubic scale, no independence of the temporal frame from the limiting spatial noise, and no unique joint dynamic limit are claimed.
 
-In particular the existing point-frame estimate is not small at $\lambda_N=\Lambda\sqrt N$ and $t_N\asymp N^{3/2}$. The Wilson line in (13) cannot be discarded. Likewise the chiral Euler limit has not been proved, so $G_B(2\tau N/\Lambda)$ cannot yet be replaced by a translation. The result identifies the nontrivial critical source and the exact time scales to be compared; the positive dynamical response and stationary KPZ profile remain unresolved.
+In particular the existing point-frame estimate is not small at $\lambda_N=\Lambda\sqrt N$ and $t_N\asymp N^{3/2}$. The Wilson line in (13) cannot be discarded. Equation (16) now supplies the chiral profile translation, but it does not identify the limiting coupling of that Wilson line to the spatial Brownian gauge and the physical spin field. The positive dynamical response and stationary KPZ profile remain unresolved.

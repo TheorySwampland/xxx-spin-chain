@@ -6,6 +6,8 @@ The stationary pulse construction can use a polynomial horizon in the shell inde
 
 The finite-variance conclusion below is conditional. The controlled adjacent crossover preserves direction and transports the background, but the required growing sequence of seam-to-seam estimates has not been proved. A separate suspension example shows why stationarity, finite diagonal pulse energy, and the existing \(L^p\) decay do not replace that geometric estimate.
 
+The resumed [actual pulse-return theorem](actual-pulse-return-bound.md) subsequently proves the required geometric and flux estimate for the selected chain, closing this conditional implication. The abstract suspension example remains a valid restriction on using only the weaker inputs of this note.
+
 ## A positive return inequality
 
 Let \(P\) be an invertible return map preserving its finite incoming flux measure \(\nu\), with roof \(\tau>0\). Write

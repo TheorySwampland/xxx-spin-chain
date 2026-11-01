@@ -4,15 +4,14 @@ Date: 2026-11-01. Status: exact two-flow current identity, Hilbert-space primiti
 
 The selected chiral flow provides an actual temporal current gauge for the Ishimori flow. Its primitive is square integrable even though both instantaneous currents have infinite variance. The same construction gives a positive spectral filter that removes high chiral frequencies while preserving every physical-spin packet correlation under arbitrarily long Ishimori evolution.
 
-For packet length $\delta^{-2}$, a chiral Abel filter with width $\eta_\delta\to0$ is controlled whenever
+For packet length $\delta^{-2}$, the later [chiral Euler filter theorem](chiral-euler-filter.md) gives the sharp source-preserving condition
 
 \[
-\frac{\delta^2}{\eta_\delta}
-\sqrt{\log(e+\kappa/\eta_\delta)}\longrightarrow0.
+\frac{\kappa\delta^2}{\eta_\delta}\longrightarrow0.
 \tag{1}
 \]
 
-This comparison is uniform in the Ishimori time and Laplace parameter, including the desired $\delta^{-3}$ time. It does not prove that the filtered complementary source has width $\delta^3$. It supplies a quantitative filter window and preserves the physical source needed for that remaining positive-response problem, without assuming a chiral Euler theorem.
+This comparison is uniform in the Ishimori time and Laplace parameter, including the desired $\delta^{-3}$ time. The direct point-current proof below retains its independent bound with a square-root logarithm; the proved chiral Euler theorem removes that logarithm from the admissible window and evaluates the contact loss at a fixed Euler-scale width. Neither comparison proves that the filtered complementary source has width $\delta^3$.
 
 ## Two currents and their closed time form
 
@@ -258,7 +257,20 @@ d_{\delta,\eta}:=\|(I-Q_\eta)S_{f_\delta}\|_2^2
 \tag{18}
 \]
 
-For example $\eta_\delta=\delta^{2-\epsilon}$ with any fixed $0<\epsilon<2$ obeys (1), after fixing the clock. This estimate uses the actual selected chiral group and does not require its unproved Euler translation limit.
+For example $\eta_\delta=\delta^{2-\epsilon}$ with any fixed $0<\epsilon<2$ obeys (1), after fixing the clock. Bound (18) uses only the actual point-current estimate and is independent of the later Euler theorem.
+
+There is now a stronger source estimate. Put $N=\delta^{-2}$ and $b=N\eta/\kappa$. The [Euler filter theorem](chiral-euler-filter.md) proves, for $b\geq1$,
+
+\[
+\boxed{
+\|(I-Q_\eta)S_{f_\delta}\|_2
+\leq C_f\left[
+[\log(e+N)]^{-1/8}+b^{-1}+e^{-b}\right].
+}
+\tag{18a}
+\]
+
+Thus (1) suffices without the logarithm in (18). For a nonzero fixed packet it is also necessary for this source error to vanish. At $\eta=\alpha\kappa/N$ with fixed $\alpha>0$, the filtered profile is instead $\alpha(\alpha-2\partial_x)^{-1}f$; with the summed vector norm used here, the lost positive contact is $\int 4p^2(\alpha^2+4p^2)^{-1}|\widehat f(p)|^2\,dp$. It is strictly positive. These statements retain the selected physical spin source and follow from the proved continuous chiral Euler limit.
 
 Because the two groups commute, the spin packet has a joint positive spectral measure in their self-adjoint generators. Equivalently one can use that $Q_\eta$ and $I-Q_\eta^*Q_\eta$ commute with $U_t$. The positive multiplier $I-Q_\eta^*Q_\eta=(I-Q_\eta)^*(I-Q_\eta)$ then gives the uniform autocovariance bound
 

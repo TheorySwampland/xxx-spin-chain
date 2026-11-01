@@ -6,6 +6,8 @@ The full singular current can be split into a square-integrable stationary remai
 
 The remaining finite-variance question is exactly an escape-weighted response of the actual Poincaré return map. This reduction controls the late part of long encounters, permanently trapped local pieces, bad exterior geometry, and the initial pulse overhang. It leaves coherent accumulation of different pulses in one specified positive quantity; it does not prove that quantity finite.
 
+The later [actual rapid-return theorem](actual-pulse-return-bound.md) bounds this response through directional defect tracking and stationary first-failure flux. It proves ordinary perpendicular-current $L^2$ regularity and inverse-logarithmic decay, without changing the decomposition or assuming independent renewals.
+
 ## Source scale and slowly varying localization
 
 Write $V_t$ for the selected chiral group, $g=g_0$, and $\beta=|g|$. Fix $0<a<1/2$, and set
