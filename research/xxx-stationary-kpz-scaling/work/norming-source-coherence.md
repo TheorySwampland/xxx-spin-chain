@@ -259,3 +259,5 @@ D_j(i\lambda)=P_j+\frac{i\lambda-1}{i\lambda+1}Q_j.
 \]
 
 It follows by moving the rightmost factor of the cut monodromy to the left. The matrix \(D_j(i\lambda)\) is unitary. This retains the spatial phase needed by a future nonzero-momentum trial, but gives no current or spin-resolvent estimate by itself.
+
+A subsequent construction replaces the conserved spatially averaged amplitude $\alpha_a$ by the local density $a_{a,j}=n_j\cdot m_{a,j}$. The [norming-frame theorem](norming-frame-reconstruction.md) proves that its bounded spectral average reconstructs the physical spin strongly. The [local-density current law](norming-density-current.md) retains the extra continuity current and torque introduced by this replacement. Thus the obstruction above remains valid for the original source, while a different source now repairs its static contact loss; the new source's long-time covariance is still unknown.
