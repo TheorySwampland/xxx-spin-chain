@@ -6,6 +6,8 @@ The actual first-return process of the stationary current pulses satisfies the r
 
 The result concerns a point current under the selected classical chiral flow. It does not bound the translation-summed current susceptibility, prove a microscopic XXX comparison, or select the stationary KPZ profile.
 
+The later [power-cutoff continuation](power-current-decay.md) strengthens this note's inverse-logarithmic rate to a fixed positive power. It also proves an absolute high-amplitude source bound used in subsequent spatial and carrier estimates. The present polynomial-horizon theorem and its proof remain valid.
+
 ## Actual first-return estimate
 
 Use the pulse domains $D_n$, incoming flux $\nu_n$, and actual first-return roof $\tau_n$ of [the stationary pulse construction](stationary-current-pulse.md). Take the global domain realization and slow-boundary collar specified in [the original-entry calculation](pulse-entry-tracking-flux.md). The domains themselves do not impose the later fine tracking cutoff or a longitudinal cutoff.

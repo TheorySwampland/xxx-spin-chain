@@ -1,6 +1,6 @@
 # Stationary KPZ research report
 
-Date: 2026-11-01. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The resumed classical analysis now proves continuous chiral Euler transport and the actual pulse rapid-return estimate, giving square-integrable ordinary perpendicular current averages with every inverse-logarithmic decay rate. Spectral source reconstruction is uniform over all ring Fourier modes and evolution times. Quantum/classical Abel-current source matching now reaches the polynomial prefix regime, but critical-time propagation remains unproved. The fundamental Hamiltonian comparison and stationary KPZ profile are still open; the derivations await independent review.
+Date: 2026-11-01. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The selected classical spin has a proved joint Euler law: chiral translation at speed two and frozen Ishimori evolution. Actual pulse-return control now gives a positive-power $L^2$ bound for the perpendicular current, together with spatial-density and locality estimates. The critical chiral Wilson frame and a class of its temporal spectra are evaluated using the same spin noise. Quantum/classical regularized-source matching and a complete finite-spin current contraction are available, but neither supplies critical-time propagation. The fundamental Hamiltonian comparison and stationary KPZ profile are still open; the derivations await independent review.
 
 ## Fixed question
 
@@ -597,7 +597,7 @@ At a fixed critical label, the [spatial twist itself has an explicit limit](../w
 
 The local scattering mechanism also has an [actual stopped-chain estimate](../work/stopped-chiral-current.md). Moving-cylinder errors are $O(\epsilon T^2)$ and the residence bound is $C(T^{-1}+\epsilon T)$ on the controlled strip. This gives summable positive first-encounter current averages over initial dyadic shells. An [exact stationary crossing measure](../work/current-crossing-intensity.md) gives upcrossing intensity $\kappa\pi R/[4(1+R^2)]$ at almost every current level $R$, for either time and every mixed direction, with the exterior entry bias retained. Finite high-current excursions have mean duration at most $4/(\kappa\pi R)$. Neither deterministic-time stationarity nor this first-moment law controls the state-dependent exit and reentry term of the full Abel integral.
 
-The [incoming-flux estimate](../work/scattering-pulse-bound.md) uses the actual entry-angle bias to improve the stopped impulse's second moment from linear to logarithmic growth in the rescaled horizon. Slowly expanding exterior cutoffs give a [stationary decomposition of the full current](../work/stationary-current-pulse.md), $g=r+p$, with $r\in L^2$ and short entry pulses of finite diagonal impulse intensity. The [actual rapid-return theorem](../work/actual-pulse-return-bound.md) now controls the remaining escape-weighted response. Its local spectral marker follows the actual open chain, its directional tracking gives an injective first-failure map, and exact joint crossing flux controls remote buffer failure. For every fixed $A,q>0$, $\nu_n(\tau_n<2^{-n}n^A)\leq C2^{-n}n^{-q}$. The positive roof inequality then proves $Q_\eta^Bg\in L^2$ and $\|Q_\eta^Bg\|_2\leq C_s[\log(e/\eta)]^{-s}$ for every fixed $s>0$. The same inverse-logarithmic bound holds for Cesàro averages. This controls point-current memory without renewal; spatially summed covariance and the cubic-scale profile remain open.
+The [incoming-flux estimate](../work/scattering-pulse-bound.md) uses the actual entry-angle bias to improve the stopped impulse's second moment from linear to logarithmic growth in the rescaled horizon. Slowly expanding exterior cutoffs give a [stationary decomposition of the full current](../work/stationary-current-pulse.md), $g=r+p$, with $r\in L^2$ and short entry pulses of finite diagonal impulse intensity. The [actual rapid-return theorem](../work/actual-pulse-return-bound.md) controls the remaining escape-weighted response through the open-chain spectral marker, directional tracking, and exact first-failure flux. Its polynomial-shell estimate first proved all inverse-logarithmic decay rates. The later [power-cutoff theorem](../work/power-current-decay.md) supplies a fixed positive exponent $\gamma_0$ with $\|Q_\eta^Bg\|_2\leq C\eta^{\gamma_0}$, as well as an absolute high-amplitude source tail. The same positive-power decay holds for Cesàro averages. The filtered current's spatial spectral density now has exponential integrability, but a bounded zero-momentum susceptibility and the cubic-scale profile remain open.
 
 There is also an exact [continuous-field representation](../work/two-time-spin-field.md): at each lattice site, $2\kappa An_j=n_j\times(A^2+B^2)n_j$, the traveling-wave Landau–Lifshitz equation on the two-time plane. The spin and its two first derivatives reconstruct both spatial neighbors. Countable observations in an arbitrarily small joint-time window therefore generate the entire chain probability space, using only first $L^p$ derivatives. Two tangent combinations have an explicit independent complex-Cauchy conditional law. The second-order equation is a local differential identity; its singular quadratic terms cannot be averaged without further justification. This representation retains the original random solution and orientation data, but does not evaluate its statistical long-time limit.
 
@@ -771,3 +771,39 @@ for every fixed $A,q,s>0$ in their stated ranges. The proof combines [uniform ro
 The [packet-generator cutoff theorem](../work/packet-generator-cutoff.md) shows why instantaneous stationary generator matching fails on the large-prefix diagonal: its normalized quantum Gaussian variance is at most $1/13$ of the classical value. The [Abel regularization](../work/abel-packet-regularization.md) removes that ultraviolet part with a vanishing positive critical-response error and a growing temporal derivative domain. A separate [strong Abel-current comparison](../work/abel-current-source-comparison.md) places both models in the product-harmonic Hilbert space and proves regularized-source matching uniformly in packet width. A slow filter diagonal is compatible with $N=a^{27}$. Neither result propagates that common source through the target time $N^{3/2}$.
 
 The original conjecture is still unresolved. The resumed goal remains active; these analytic derivations await independent review.
+
+## Power and spatial continuation
+
+The [cutoff-uniform pulse calculation](../work/power-cutoff-pulse.md) and [power-window tracking](../work/power-window-defect-tracking.md) upgrade the preceding return estimate without substituting new scales into a nonuniform theorem. For a sufficiently small fixed $a>0$ they prove
+
+\[
+\nu_n(\tau_n<\epsilon_n^{1-a})\leq C\epsilon_n^{1+3a/2},
+\qquad \epsilon_n=2^{-n}.
+\]
+
+The [power-current theorem](../work/power-current-decay.md) consequently gives fixed $\theta,\gamma_0>0$ such that
+
+\[
+\sup_{0<\eta\leq1}
+\|Q_\eta^B(|g_j|\mathbf1_{\{|g_j|>R\}})\|_2\leq CR^{-\theta},
+\qquad
+\|Q_\eta^Bg_j\|_2\leq C\eta^{\gamma_0}.
+\]
+
+One permitted choice is $\theta=a/8192$ and $\gamma_0=3\theta/[52(1+4\theta)]$. These are sufficient positive exponents, not proposed transport exponents. The absolute estimate also yields uniform $L^{2+\delta}$ bounds for $Q_\eta^B|g_j|$ when $\delta<2\theta$, and controls bounded matrix coefficients inside the time integral.
+
+The [spatial-spectrum theorem](../work/filtered-current-spatial-spectrum.md) combines that absolute source tail with the flat spatial spectrum of a radially truncated bond current. The actual density $\rho_\eta(k)$ obeys $\sup_{\eta\leq1}\int e^{c\rho_\eta(k)}dk<\infty$ and $\|\rho_\eta\|_q\leq Cq\eta^{2\gamma_0/(2q-1)}$. Its normalized current-packet variance is at most $C\min\{N\eta^{2\gamma_0},\log(e+N)\}$. A [complete repeated-carrier localization](../work/repeated-carrier-locality.md) independently gives an algebraic conditional-block approximation of this current. Its exponent remains below $1/2$, so direct spatial-tail summation does not establish finite susceptibility. The [temporal carrier estimate](../work/filtered-current-carrier-freezing.md) controls freezing the actual large-radius rotation inside the same Abel integral; it does not replace the remaining spatial response by an independent carrier.
+
+The [horizontal corrector theorem](../work/ishimori-euler-freeze.md) now proves
+
+\[
+\sup_{|t|\leq T,\ s\in\mathbb R}
+\|G_A(Nt)G_B(s)Z_N(f)-G_B(s)Z_N(f)\|_2
+\leq C_{f,T}[\log(e+N)]^{-1/8}.
+\]
+
+Together with the chiral theorem, this identifies the selected joint Euler spin law. It does not identify the longer $N^{3/2}$ Ishimori time scale. On chiral Euler time, the [actual critical Wilson rotation](../work/chiral-brownian-frame.md) converges to Brownian spatial holonomy driven by the same initial spin field. The [frame–spin covariance](../work/chiral-frame-spin-spectrum.md) includes an evaluated cross-anchor term. For profiles supported on one side of the anchor, its positive temporal spectrum is the velocity-two translation spectrum convolved with a Lorentzian of width $8\gamma^2$. Flatness also transports the $A$-frame cut under chiral time uniformly in every common $A$ horizon. The critical $A$-frame law remains unevaluated.
+
+There is a new [finite-spin relative-source estimate](../work/quantum-relative-source.md) and [complete quantum contraction](../work/quantum-current-contraction.md). For the specified transported fixed-carrier residual, the overlap-grouped error is $C_bL/c$ with controlled word localization and the entire remote multiplicity channel retained. This is a useful quantum counterpart of the classical contraction. Its source and varying-probe iteration differ from the actual difference current under repeated fixed-probe evolution, so the selected Poisson response is still not bounded by this result.
+
+The next unresolved estimates are spatial concentration at zero momentum, retained critical-time source propagation, and the (A)-frame/area response. None of the new classical or finite-spin results proves or disproves the specified XXX scaling function.

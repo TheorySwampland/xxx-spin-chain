@@ -6,6 +6,8 @@ Brownian dilation restricts to a measure-preserving flow of the complete unit-ra
 
 This is distinct from the quantum energy-current boost in [the boost note](boost-identity.md).
 
+The later [iterated-current Euler theorem](chiral-euler-iteration.md) establishes the same shrinking-step limit and hence the moving-profile criterion below. The generator fluctuation and exact master identities recorded here remain valid; the stationary Ishimori profile is still open.
+
 ## Exact restriction and conjugacy
 
 Let $\mathcal S_\eta W(x)=\eta W(x/\eta^2)$ and denote its Koopman operator by $C_\eta F=F\circ\mathcal S_\eta$. Write $T$ for the Koopman operator of $\mathcal T_{1,0}$ and $T_\eta$ for that of $\mathcal T_{\eta,0}$. The [Brownian rescaling identity](regularized-rapidity-flow.md#exact-brownian-rescaling) fixes the order:
