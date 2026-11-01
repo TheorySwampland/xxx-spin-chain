@@ -250,3 +250,97 @@ The dynamical master equation in [Kitanine–Maillet–Slavnov–Terras, equatio
 The controlled step is narrower: curvature leaves a positive pair source, its regular-chart weight is the explicit no-root-velocity determinant (8)–(11), and its complete momentum marginal is exactly (13)–(15). A thermodynamic estimate must still control the conditional energy distribution of that positive source on the required shrinking momentum and frequency scales.
 
 The [canonical regulator](fixed-flux-canonical-regulator.md) permits this determinant target to be restricted to a single half-filled trace on growing even rings with $m(t)/t\to\infty$. It also specifies one such box sequence for the scaled Laplace target. This is a controlled ensemble reduction for that regulator, not a claim that a fixed finite-ring magnetization sector can replace the thermodynamic trace in arbitrary orders of limits.
+
+## A uniform exclusion for small spectral families
+
+There is a useful bound on literal truncations of this positive determinant sum. Work in the half-filled sector on an even ring, with normalized trace $\tau_0$, dimension $D_0=\binom m{m/2}$, and $Q_n=\sum_{j=1}^n\sigma_j^z$. Let $P$ be the sum of any chosen joint spectral projectors and put $p=\tau_0(P)$. For every pair multiplier $0\leq F_{\alpha\gamma}\leq1$, define the part of the normalized interval source whose pair touches that family by
+
+\[
+\mathcal E_P(F)=\frac1{LD_0}
+\sum_{\alpha\in P\ \mathrm{or}\ \gamma\in P}
+F_{\alpha\gamma}|\langle\alpha|Q_n|\gamma\rangle|^2.
+\]
+
+Then
+
+\[
+\boxed{
+0\leq\mathcal E_P(F)
+\leq4\frac nL\,p\left[1+\log\frac2p\right].
+}
+\tag{16}
+\]
+
+The right side is zero at $p=0$ by continuity. In particular any family occupying an $o(1)$ fraction of the half-filled Hilbert space contributes $o(1)$ uniformly on $n/L\leq R$, even after imposing the shrinking momentum-frequency window. No distributional assumption on its form factors is used.
+
+Here is a proof retaining the dependence on the interval size. Under $\tau_0$, the commuting interval spins are a sample without replacement from $m/2$ signs of each type. For real $t$,
+
+\[
+\tau_0(e^{tQ_n})\leq(\cosh t)^n\leq e^{nt^2/2}.
+\tag{17}
+\]
+
+For the first inequality, apply the elementary symmetric-mean bound to the positive population consisting of $m/2$ copies each of $e^t$ and $e^{-t}$. One can prove this bound by replacing any two positive entries $x,y$ with their mean: with all others fixed, the relevant elementary symmetric polynomial has the form $A+B(x+y)+Cxy$ with $C\geq0$, and therefore increases under that replacement. Iterated averaging gives the constant population. The second inequality in (17) follows by integrating $(\log\cosh t)''\leq1$ twice. Chernoff's bound consequently gives
+
+\[
+\tau_0\bigl(\mathbf1_{\{Q_n^2>s\}}\bigr)
+\leq2e^{-s/(2n)}.
+\]
+
+For $a\geq0$, the operator inequality $Q_n^2\leq aI+(Q_n^2-a)_+$ implies, without requiring $P$ to commute with $Q_n$,
+
+\[
+\tau_0(PQ_n^2)
+\leq pa+\tau_0((Q_n^2-a)_+)
+\leq pa+4n e^{-a/(2n)}.
+\]
+
+Choose $a=2n\log(2/p)$ to obtain
+
+\[
+\boxed{\tau_0(PQ_n^2)
+\leq2np[1+\log(2/p)].}
+\tag{18}
+\]
+
+The sums over pairs with their first, respectively second, index in $P$ both equal $\tau_0(PQ_n^2)$ before multiplication by $L^{-1}$. Their sum bounds the union, proving (16).
+
+This estimate concerns an unweighted selection of actual finite-volume spectral states. It does not exclude a representative thermal eigenstate whose contribution is multiplied by the entropy of its macrostate, nor a form-factor expansion over excitations above a typical finite-entropy background. Such a representation requires its own justification; it is not a literal small-rank truncation.
+
+## Ground-state excitation formulas have exponentially small thermal weight
+
+The available thermodynamic XXX determinant formula of [Kitanine–Kulkarni, Section 2.2 and the introduction](https://arxiv.org/html/2105.10244v2) treats a ground-state reference with a finite number of spinon holes, including complex roots. Those explicit determinants cannot by themselves supply the half-filled infinite-temperature source. The following bound makes this distinction quantitative for every fixed axial flux.
+
+For the Hamiltonian normalization of the input, split $H_\phi$ into its even and odd bond sums. Each class consists of disjoint bonds, including the twisted wrap bond in one class. A bond is centered under normalized trace and has spectrum in an interval of length one, so $\tau(e^{u h})\leq e^{u^2/8}$. Golden–Thompson and tracial Cauchy–Schwarz yield
+
+\[
+\tau_m(e^{uH_\phi})
+\leq\bigl[\tau_m(e^{2uH_{\rm even}})
+\tau_m(e^{2uH_{\rm odd}})\bigr]^{1/2}
+\leq e^{mu^2/4}.
+\]
+
+The twist conjugates one bond and changes neither its spectrum nor this bound. For the spectral family $P_\delta=\mathbf1_{(-\infty,-\delta m]}(H_\phi)$, exponential Markov and $u=-2\delta$ give
+
+\[
+\boxed{
+p_\delta:=\tau_0(P_\delta)
+\leq\frac{2^m}{\binom m{m/2}}e^{-\delta^2m}
+\leq C\sqrt m\,e^{-\delta^2m}.
+}
+\tag{19}
+\]
+
+The first inequality remains valid if $P_\delta$ is first restricted to the half-filled sector. Combining (16) and (19), for fixed $\delta>0$ and all sufficiently large $m$,
+
+\[
+\boxed{
+\mathcal E_{P_\delta}(F)
+\leq C_\delta\frac nL\,m^{3/2}e^{-\delta^2m}.
+}
+\tag{20}
+\]
+
+This excludes an entire energy-density region, regardless of how many spectral states it contains or how their energy differences are arranged. A product of singlets on $(1,2),(3,4),\ldots,(m-1,m)$ has energy expectation $-3m/8$: each dimer contributes $-3/4$ and every remaining bond, including the twisted wrap bond, has zero expectation. Thus the ground energy is at most $-3m/8$ uniformly in flux. Any family whose excitation energies above that ground energy are uniformly $o(m)$ is eventually contained in $P_{1/4}$. Its contribution to every bounded positive hydrodynamic window therefore vanishes exponentially by (20).
+
+The exclusion does not extend to finitely many particle-hole excitations above a typical infinite-temperature background. It removes the ground-state finite-excitation formulas as a literal contributing family for this source, while leaving the finite-entropy, growing-string form-factor problem open.
