@@ -1,0 +1,467 @@
+\documentclass[aps,prl,superscriptaddress,twocolumn,longbibliography,reprint]{revtex4-2}
+%\input{epsf,graphics}
+\usepackage{graphicx,amssymb,amsmath,epsf,bm,cprotect,comment,physics,amsthm,bbm}
+\epsfclipon
+%\bibliographystyle{apsrev4-1}
+
+%define new commands
+\newcommand{\p}{\partial}
+\newcommand{\ri}{\mathrm{i}}
+\newcommand{\re}{\mathrm{e}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\unit}[1]{~\mathrm{#1}}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\renewcommand{\[}{\left[}
+\renewcommand{\]}{\right]}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\expct}[1]{\langle{#1}\rangle}
+\newcommand{\Expct}[1]{\left\langle{#1}\right\rangle}
+\newcommand{\diff}[2]{\frac{\mathrm{d} #1}{\mathrm{d} #2}}   
+\newcommand{\diffs}[3]{\frac{\mathrm{d}^{#3} #1}{\mathrm{d}{#2}^{#3}}} 
+\newcommand{\prt}[2]{\frac{\partial{#1}}{\partial{#2}}}
+\newcommand{\prts}[3]{\frac{\partial^{#3}#1}{\partial{#2}^{#3}}}
+
+\renewcommand{\eqref}[1]{Eq.~(\ref{#1})}
+\newcommand{\eqsref}[1]{Eqs.~(\ref{#1})}
+\newcommand{\pref}[1]{(\ref{#1})}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\tblref}[1]{Table~\ref{#1}}
+\newcommand{\secref}[1]{Sec.~\ref{#1}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newcommand{\supfigref}[1]{Fig.~\ref{#1}}
+\newcommand{\suptblref}[1]{Table~\ref{#1}}
+\newcommand{\supsecref}[1]{Supplementary Note~\ref{#1}}
+\newcommand{\vidref}[1]{Video~#1}
+%\newcommand{\supfigref}[1]{Supplementary Fig.~\ref{#1}}
+%\newcommand{\suptblref}[1]{Supplementary Table~\ref{#1}}
+%\newcommand{\supsecref}[1]{Supplementary Note~\ref{#1}}
+%\newcommand{\vidref}[1]{Supplementary Video~#1}
+%\renewcommand{\thetable}{\arabic{table}}
+\newcommand{\etal}{\textit{et al}.\ }
+
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Id}{\mathbbm{1}}
+\newcommand{\Or}{{\cal O}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+%\begin{comment}
+
+\usepackage{xr} %external reference
+%https://www.overleaf.com/learn/how-to/Cross_referencing_with_the_xr_package_in_Overleaf
+%%% HELPER CODE FOR DEALING WITH EXTERNAL REFERENCES
+\makeatletter
+\newcommand*{\addFileDependency}[1]{
+  \typeout{(#1)}
+  \@addtofilelist{#1}
+  \IfFileExists{#1}{}{\typeout{No file #1.}}
+}
+\makeatother
+
+\newcommand*{\myexternaldocument}[1]{
+    %\externaldocument[M-]{#1}
+    \externaldocument[M-]{build/#1}  % for arXiv
+    \addFileDependency{#1.tex}
+    %\addFileDependency{#1.aux}
+    \addFileDependency{build/#1.aux}  % for arXiv
+}
+%%% END HELPER CODE
+\myexternaldocument{main}
+%\myexternaldocument{main-arxiv}   % for arXiv
+
+%\end{comment}
+
+
+\begin{document}
+
+\title{Supplemental Material for ``Partial yet definite emergence of the Kardar-Parisi-Zhang class in isotropic spin chains''}
+
+\author{Kazumasa A. Takeuchi}
+\email{kat@kaztake.org}
+\affiliation{Department of Physics,\! The University of Tokyo,\! 7-3-1 Hongo,\! Bunkyo-ku,\! Tokyo 113-0033,\! Japan}%
+\affiliation{Institute for Physics of Intelligence,\! The University of Tokyo,\! 7-3-1 Hongo,\! Bunkyo-ku,\! Tokyo 113-0033,\! Japan}%
+%\affiliation{Department of Physics, The University of Tokyo, Tokyo, Japan}%
+
+\author{Kazuaki Takasan}
+\affiliation{Department of Physics,\! The University of Tokyo,\! 7-3-1 Hongo,\! Bunkyo-ku,\! Tokyo 113-0033,\! Japan}%
+
+\author{Ofer Busani}
+%\email{obusani@ed.ac.uk}
+\affiliation{School of Mathematics, University of Edinburgh, James Clerk Maxwell Building, Peter Guthrie Tait Road, Edinburgh, EH9 3FD, UK}%
+
+\author{Patrik L. Ferrari}
+%\email{ferrari@uni-bonn.de}
+\affiliation{Institute for Applied Mathematics, Bonn University, Endenicher Allee 60, 53115 Bonn, Germany}%
+
+%\author{Sarang Gopalakrishnan}
+%\affiliation{}%
+
+\author{Romain Vasseur}
+\affiliation{Department of Theoretical Physics, University of Geneva, 24 quai Ernest-Ansermet, 1211 Gen\`eve, Switzerland}
+
+\affiliation{Department of Physics, University of Massachusetts, Amherst, MA 01003, USA}%
+
+\author{Jacopo De Nardis}
+\affiliation{Laboratoire de Physique Th\'eorique et Mod\'elisation, CNRS UMR 8089,
+CY Cergy Paris Universit\'e, 95302 Cergy-Pontoise Cedex, France}%
+
+
+\date{\today}
+
+\maketitle
+
+\onecolumngrid
+\section{Supplemental Text 1: Integrable discrete Landau-Lifshitz magnet}
+
+\begin{figure}[b!]
+\includegraphics[width=0.9\hsize,clip]{figS-LL.pdf}
+\centering
+\caption{
+Schematic of the brick-layer space-time lattice of the KPLL model \cite{Krajnik.Prosen-JSP2020,Krajnik.etal-SPP2021,Krajnik.etal-PRL2022}.
+}
+\label{figS:LL}
+\end{figure}
+
+%\twocolumngrid
+Here we describe the definition of the integrable discrete Landau-Lifshitz magnet introduced by Krajnik and Prosen \cite{Krajnik.Prosen-JSP2020,Krajnik.etal-SPP2021,Krajnik.etal-PRL2022} (the KPLL model), which we mainly use in this Letter.
+The KPLL model is defined on a space-time lattice, as sketched in \figref{figS:LL}.
+Time is discretized as $t = n\Delta t$ with $n \in \mathbb{Z}$.
+Each site has a classic spin, $\bm{S}_j^n$ ($=\bm{S}_j(t)$ of the main text), which is a unit vector, and the periodic boundary is assumed.
+As sketched in \figref{figS:LL} as a brick layer, the time evolution takes place pairwise, alternately, as follows:
+\begin{equation} 
+%\begin{split}
+(\bm{S}_{2i}^{2m+1}, \bm{S}_{2i+1}^{2m+1}) = \Phi(\bm{S}_{2i}^{2m}, \bm{S}_{2i+1}^{2m}), \qquad
+(\bm{S}_{2i-1}^{2m+2}, \bm{S}_{2i}^{2m+2}) = \Phi(\bm{S}_{2i-1}^{2m+1}, \bm{S}_{2i}^{2m+1}),
+%\end{split}
+\end{equation}
+with $i, m \in \mathbb{Z}$ and
+%\begin{widetext}
+\begin{equation}
+    \Phi(\bm{S}_1, \bm{S}_2) \equiv \frac{1}{s^2 + \Delta t^2}(s^2 \bm{S}_1 + \Delta t^2 \bm{S}_2 + \Delta t \bm{S}_1 \times \bm{S}_2, \quad s^2 \bm{S}_2 + \Delta t^2 \bm{S}_1 + \Delta t \bm{S}_2 \times \bm{S}_1), \qquad s^2 \equiv \frac{1}{2}(1+ \bm{S}_1 \cdot \bm{S}_2).
+    %\Phi(\bm{S}_1, \bm{S}_2) = \frac{1}{s^2 + \Delta t^2} \begin{pmatrix} s^2 \bm{S}_1 + \Delta t^2 \bm{S}_2 + \Delta t \bm{S}_1 \times \bm{S}_2 \\ s^2 \bm{S}_2 + \Delta t^2 \bm{S}_1 + \Delta t \bm{S}_2 \times \bm{S}_1 \end{pmatrix}.
+\end{equation}
+In the continuous time limit $\Delta t \to 0$, this model converges to the Ishimori chain \cite{Ishimori-JPSJ1982} [\eqref{M-eq:LL}]
+\begin{equation}
+\prt{\bm{S}_j}{t} = \{\bm{S}_j, H\} = \frac{\bm{S}_j \times \bm{S}_{j-1}}{1+\bm{S}_j \cdot \bm{S}_{j-1}} + \frac{\bm{S}_j \times \bm{S}_{j+1}}{1+\bm{S}_j \cdot \bm{S}_{j+1}},
+\end{equation}
+with Hamiltonian $H = \sum_j \log(1+\bm{S}_j \cdot \bm{S}_{j+1})$, a well-known integrable variant of the lattice Landau-Lifshitz model.
+
+%\end{widetext}
+%\newpage
+
+The KPLL model satisfies the following continuity equation for the $z$-component of the spin, $S_j^n \equiv (\bm{S}_j^n)^z$:
+\begin{equation}
+S_{2i}^{2m+2} - S_{2i}^{2m} = -J_{2i+\frac12}^{2m+\frac12} + J_{2i-\frac12}^{2m+\frac32}, \qquad
+S_{2i+1}^{2m+2} - S_{2i+1}^{2m} = -J_{2i+\frac32}^{2m+\frac32} + J_{2i+\frac12}^{2m+\frac12},
+\end{equation}
+with the spin current (integrated over the time step $\Delta t$)
+\begin{equation}
+J_{2i+\frac12}^{2m+\frac12} = S_{2i+1}^{2m+1} - S_{2i+1}^{2m} = -(S_{2i}^{2m+1} - S_{2i}^{2m}), \qquad
+J_{2i-\frac12}^{2m+\frac32} = S_{2i}^{2m+2} - S_{2i}^{2m+1} = -(S_{2i-1}^{2m+2} - S_{2i-1}^{2m+1}).
+\end{equation}
+Of course, by setting $J_{2i+\frac12}^{2m+\frac32} = J_{2i-\frac12}^{2m+\frac12} = 0$, we also have the following simplest expression of the continuity equation: 
+\begin{equation}
+    S_j^{n+1} - S_j^n = -J_{j+\frac12}^{n+\frac12} + J_{j-\frac12}^{n+\frac12}.
+\end{equation}
+With this spin current, the magnetization transfer (the integrated spin current) discussed in the main text is defined by
+\begin{equation}
+    h_{j+\frac12}^n \equiv \sum_{n'=0}^{n-1} J_{j+\frac12}^{n'+\frac12},
+\end{equation}
+which is denoted by $h(x,t) = \int_0^t J(x,t') dt'$ in the main text, with $x=j+\frac12$ and $t=n\Delta t$.
+The expression for the case with a finite energy current, \eqref{M-eq:height}, can also be obtained straightforwardly, as follows:
+\begin{equation}
+    h_{j+\frac12}^n \equiv \sum_{n'=0}^{n-1} J_{j+\frac12}^{n'+\frac12} - \sum_{j' \in \mathcal{J}} S_{j'}^0
+\end{equation}
+where $\mathcal{J}$ is the set of integers between $j+\frac12$ and $j-vt+\frac12$. 
+
+%The initial condition was set as follows.
+%For the infinite-temperature equilibrium state, $\bm{S}_j^0$ is simply drawn uniformly from the unit sphere, independently for different $j$.
+
+
+\section{Supplemental Text 2: Short time covariance of $\mathcal{A}_0$}
+\twocolumngrid
+
+The Airy$_{\rm stat}$ process was introduced in~\cite{Baik.etal-CPAM2010} and it is given by
+\begin{equation}\label{eqS1}
+\begin{aligned}
+\mathcal{A}_{\rm stat}(u)&=\max_{v}\{\sqrt{2}B(v)+\LL(v,0;u,1)\},\\
+\mathcal{A}_{\rm stat}(0)&=\max_{w}\{\sqrt{2}B(w)+\LL(w,0;0,1)\},
+\end{aligned}
+\end{equation}
+where $\LL$ is the directed landscape~\cite{DOV22} and $B(u)$ is a standard two-sided Brownian motion (i.e., starting at ``time'' $u=0$ and with diffusivity constant $1$).
+%the limit of the random height at time $0$. 
+This process is not stationary, but its increments are stationary, with
+\begin{equation}
+\mathcal{A}_{\rm stat}(u)-\mathcal{A}_{\rm stat}(0)\stackrel{(d)}{=}\sqrt{2}B(u).
+\end{equation}
+
+The stationary version of it, that we denote by $\mathcal{A}_0(u)$ and name  \emph{Airy$_0$ process}, is given by
+\begin{equation}
+\mathcal{A}_0(u):=\max_{v}\{\LL(v,0;u,1)+\sqrt{2}B(v)-\sqrt{2}B(u)\}.
+\end{equation}
+Our goal is to prove the following result.
+\begin{theorem}\label{thmCovA0} For small $u$ we have
+\begin{equation}
+    \Cov(\mathcal{A}_0(0);\mathcal{A}_0(u)) =\Var(\mathcal{A}_0(0))-2u+o(u).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First of all, note that
+\begin{equation}\label{eqS4}
+\mathcal{A}_0(0)=\mathcal{A}_{\rm stat}(0),\quad \mathcal{A}_0(u)=\mathcal{A}_{\rm stat}(u)-\sqrt{2}B(u).
+\end{equation}
+
+The covariance of $\mathcal{A}_0$ between times $0$ and $u$ can be decomposed as
+\begin{multline}\label{eqS6}
+\Cov(\mathcal{A}_0(0);\mathcal{A}_0(u)) = \tfrac12 \Var(\mathcal{A}_0(0)) \\+ \tfrac12 \Var(\mathcal{A}_0(u))
+-\tfrac12 \Var(\mathcal{A}_0(u)-\mathcal{A}_0(0)).
+\end{multline}
+The last term can be rewritten using \eqref{eqS4} as
+\begin{multline}
+\Var(\mathcal{A}_0(u)-\mathcal{A}_0(0)) = \Var(\mathcal{A}_{\rm stat}(u)-\mathcal{A}_{\rm stat}(0))\\
++\Var(\sqrt{2} B(u))
+-2\Cov(\mathcal{A}_{\rm stat}(u)-\mathcal{A}_{\rm stat}(0);\sqrt{2}B(u))
+\end{multline}
+Since the distribution of $\mathcal{A}_0(u)$ is independent of $u$ and $\Var(\sqrt{2} B(u))=2u$, we obtain
+\begin{multline}
+\Cov(\mathcal{A}_0(0);\mathcal{A}_0(u)) =\Var(\mathcal{A}_0(0))-2u\\
++\Cov(\mathcal{A}_{\rm stat}(u)-\mathcal{A}_{\rm stat}(0);\sqrt{2}B(u)).
+\end{multline}
+In Lemma~\ref{thmSmallU} we show that the last term is $o(u)$, completing the proof.
+\end{proof}
+
+\begin{lemma}\label{thmSmallU} There exists a constant $C$ such that for all $0\leq u\leq 1$ we have
+\begin{multline}
+|\Cov(\mathcal{A}_{\rm stat}(u)-\mathcal{A}_{\rm stat}(0);\sqrt{2} B(u))|\\
+\leq C u^{3/2} \left(1+(\ln(1/u))^{1/3}\right).
+\end{multline}
+\end{lemma}
+Here, of course, the threshold $1$ can be replaced by any arbitrary $u_0>0$ by adapting the constant $C$ appropriately.
+\begin{proof}[Proof of Lemma~\ref{thmSmallU}]
+Let us denote by $v_0$ (resp.\ $w_0$) the argmax of the variational formulas in \eqref{eqS1}. Consider the event
+\begin{equation}
+G_M=\{-M\leq v_0,w_0\leq M+u\}.
+\end{equation}
+Using Theorem~2.5 and Proposition~2.7 of~\cite{EJS20} we get
+\begin{equation}\label{eqGmC}
+\Pb(G_M^c)\leq C e^{-c M^3}
+\end{equation}
+for some constants $C,c>0$.
+Assume that $G_M$ occurs. Then the geodesic from $(-M,0)$ to $(u,1)$ crosses that of the stationary process $\mathcal{A}_{\rm stat}(0)$, and the geodesic from $(M,0)$ to $(0,1)$ crosses that of $\mathcal{A}_{\rm stat}(u)$. Using the comparison inequality approach first introduced in~\cite{CP15b} we get
+\begin{multline}\label{eqComparison}
+\LL(-M,0;u,1)-\LL(-M,0;0,1)\leq \mathcal{A}_{\rm stat}(u)-\mathcal{A}_{\rm stat}(0)\\
+\leq \LL(M+u,0;u,1)-\LL(M+u,0;0,1).
+\end{multline}
+Denote
+\begin{equation}
+\begin{aligned}
+&X_-=\LL(-M,0;u,1)-\LL(-M,0;0,1),\\
+&X=\mathcal{A}_{\rm stat}(u)-\mathcal{A}_{\rm stat}(0),\\
+&X_+=\LL(M+u,0;u,1)-\LL(M+u,0;0,1),\\
+&Y=\sqrt{2}B(u).
+\end{aligned}
+\end{equation}
+Notice that in distribution
+\begin{equation}\label{eqDistr}
+\begin{aligned}
+X_-&\stackrel{(d)}{=}\mathcal{A}_2(u)-(M+u)^2-\mathcal{A}_2(0)+M^2\\&=\mathcal{A}_2(u)-\mathcal{A}_2(0)-2 u M -u^2,\\
+X&\stackrel{(d)}{=}\sqrt{2} B(u),\\
+X_+&\stackrel{(d)}{=}\mathcal{A}_2(u)-M^2-\mathcal{A}_2(0)+(M+u)^2\\&=\mathcal{A}_2(u)-\mathcal{A}_2(0)+2 u M +u^2,
+\end{aligned}
+\end{equation}
+where $\mathcal{A}_2$ is the Airy$_2$ process~\cite{Prahofer.Spohn-JSP2002}. More importantly, $X_-$ and $X_+$ are independent of $Y$.
+
+Below we use the inequalities obtained by applying Cauchy-Schwarz and/or bounding the variance by the second moment, namely
+\begin{equation}\label{eqIneq}
+|\Cov(A\Id_C;B)|\leq \E(A^4)^{1/4} \Var(B)^{1/2} \Pb(C)^{1/4}
+\end{equation}
+for general random variables $A,B$ and events $C$.
+First we decompose by linearity
+\begin{equation}
+\Cov(X;Y)=\Cov(X\Id_{G_M}; Y)+\Cov(X\Id_{G_M^c}; Y).
+\end{equation}
+Using \eqref{eqIneq} we get
+\begin{equation}
+|\Cov(X\Id_{G_M^c}; Y)|\leq \E(X^4)^{1/4} \Var(Y)^{1/2} \Pb(G_M^c)^{1/4}.
+\end{equation}
+By \eqref{eqDistr} we have $\E(X^4)=12 u^2$ and $\Var(Y)=2u$, so that, together with \eqref{eqGmC},
+\begin{equation}
+|\Cov(X\Id_{G_M^c}; Y)|\leq C u e^{-c M^3/4}.
+\end{equation}
+
+Next we need to bound $\Cov(X\Id_{G_M}; Y)$, which is equal to $\E(X \Id_{G_M} Y)$ since $\E(Y)=0$. We further decompose on $Y\geq 0$ and $Y<0$, and use \eqref{eqComparison}, to get
+\begin{equation}
+\begin{aligned}
+\label{eq4}
+&\Cov(X\Id_{G_M}; Y) \\
+&= \E(X \Id_{G_M} Y \Id_{Y\geq 0})+\E(X \Id_{G_M} Y \Id_{Y<0})\\
+&\leq\E(X_+ \Id_{G_M} Y \Id_{Y\geq 0})+\E(X_- \Id_{G_M} Y \Id_{Y<0})\\
+&=\E(X_+  Y \Id_{Y\geq 0})+\E(X_- Y \Id_{Y<0}) \\
+&\quad- \E(X_+ \Id_{G_M^c} Y \Id_{Y\geq 0})+\E(X_- \Id_{G_M^c} Y \Id_{Y<0}).
+\end{aligned}
+\end{equation}
+
+The last two terms are bounded similarly. We have
+\begin{equation}\label{eqS21}
+\begin{aligned}
+|\E(X_+ \Id_{G_M^c} Y \Id_{Y\geq 0})|&\leq \sqrt[4]{\E(X_+^4)} \sqrt[4]{\Pb(G_M^c)} \sqrt{\E(Y^2\Id_{Y\geq 0})}\\
+&\leq \sqrt[4]{\E(X_+^4)} \sqrt[4]{\Pb(G_M^c)} \sqrt{\E(Y^2)}.
+\end{aligned}
+\end{equation}
+Using $(a+b)^4\leq 8 (a^4+b^4)$ we get
+\begin{equation}\label{eqS22}
+\E(X_+^4) \leq 8 \E((\mathcal{A}_2(u)-\mathcal{A}_2(0))^4)+ 8 u^4 (u+2M)^4.
+\end{equation}
+By Lemma~\ref{lem2} below, in \eqref{eqS22} we get $\sqrt[4]{\E(X_+^4)}\leq C \sqrt{u} (1+u^2 M^4)^{1/4}$ for some constant $C$. So,
+\begin{equation}
+|\E(X_+ \Id_{G_M^c} Y \Id_{Y\geq 0})| \leq C u  (1+u^2 M^4)^{1/4} e^{-c M^3/4}.
+\end{equation}
+The same bound holds true for $\E(X_- \Id_{G_M^c} Y \Id_{Y<0})$.
+
+The sum of the first two terms in  \eqref{eq4} are given by
+\begin{equation}
+\begin{aligned}
+&\E(X_+  Y \Id_{Y\geq 0})+\E(X_- Y \Id_{Y<0}) \\
+&= \E(X_- Y)+\E((X_+-X_-) Y \Id_{Y\geq 0})\\ 
+&= (\E(X_+)-\E(X_-))\E(Y \Id_{Y\geq 0}),
+\end{aligned}
+\end{equation}
+where we used the fact that $X_\pm$ and $Y$ are independent and that $\E(Y)=0$. We can compute explicitly $\E(Y \Id_{Y\geq 0})=\sqrt{u}/\sqrt{\pi}$ and $\E(X_+)-\E(X_-)=4 u M + 2 u^2$.
+Thus,
+\begin{equation}
+\E(X_+  Y \Id_{Y\geq 0})+\E(X_- Y \Id_{Y<0}) = c_2 u^{3/2}(2M+u).
+\end{equation}
+
+Putting all together we get
+\begin{multline}
+|\Cov(\mathcal{A}_{\rm stat}(u)-\mathcal{A}_{\rm stat}(0);\sqrt{2} B(u))|\\
+\leq C u \left(e^{-c M^3/4}(1+(1+u^2 M^4)^{1/4})+ u^{1/2}M\right).
+\end{multline}
+Finally we choose the value of $M$ depending on $u$. With $M=(\frac{2}{c} \ln(1/u))^{1/3}$ we get $(1+(1+u^2 M^4)^{1/4})=\Or(1)$, $u^{1/2}M=(2/c)^{1/3} \sqrt{u} (\ln(1/u))^{1/3}$ and $e^{-c M^3/4}=u^{1/2}$, which imply the claimed estimate.
+\end{proof}
+
+\begin{lemma}\label{lem2} There exists a constant $c_1$ such that for all $0\leq u\leq 1$,
+\begin{equation}
+\E((\mathcal{A}_2(u)-\mathcal{A}_2(0))^4)\leq c_1 u^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Using the comparison inequality techniques of~\cite{CP15b}, as a consequence of the bounds of Lemma~3.4 of~\cite{FO17} (taking the $N\to\infty$ in there), we get
+\begin{equation}\label{eq6}
+|\mathcal{A}_2(u)-\mathcal{A}_2(0)|\leq \sqrt{2} B(u) + u^2+2\kappa u
+\end{equation}
+on a set $\Omega_\kappa$ with $\Pb(\Omega_\kappa)\geq 1-C e^{-c \kappa^2}$. Furthermore, let $\Omega_{\rm Cut}=\{ |\mathcal{A}_2(u)|\leq K\textrm{ and }|\mathcal{A}_2(0)|\leq K\}$. Then $\Pb(\Omega_{\rm Cut})\geq 1-C e^{-\frac43 K^{3/2}}$ since the one-point distribution of $\mathcal{A}_2(u)$ is the GUE Tracy-Widom distribution function~\cite{TW94}.
+
+On $\Omega_G=\Omega_{\rm Cut}\cap \Omega_\kappa$, using $(a+b)^4\leq 8 (a^4+b^4)$, we get
+\begin{multline}
+\E((\mathcal{A}_2(u)-\mathcal{A}_2(0))^4) \leq 8 \E((\mathcal{A}_2(u)-\mathcal{A}_2(0))^4 \Id_G)\\
++8 \E((\mathcal{A}_2(u)-\mathcal{A}_2(0))^4\Id_{G}^c).
+\end{multline}
+The second term is bounded by $8 (2K)^4 \Pb(\Omega_G^c)$ since $|\mathcal{A}_2(u)-\mathcal{A}_2(0)|\leq 2K$. For the first term, using \eqref{eq6} we get
+\begin{equation}
+   \E((\mathcal{A}_2(u)-\mathcal{A}_2(0))^4 \Id_G)
+   \leq 32 \E(|B(u)|^4)+ 8 (u^2+2\kappa u)^4.
+\end{equation}
+Since $\E(|B(u)|^4)=3 u^2$, if we choose for instance $K=u^{-2/3}$ and $\kappa=u^{-1/2}$, we obtain $\E((\mathcal{A}_2(u)-\mathcal{A}_2(0))^4)\leq C u^2$ for some constant $C>0$.
+\end{proof}
+
+Finally, let us compare the short-time behavior of the covariance of $\mathcal{A}_0$ with that of the other Airy processes. For the Airy$_2$ and the Airy$_1$ processes, the small $u$ behavior are the same: using the decomposition \eqref{eqS6} and the fact that locally the increments are as that of the stationary case, namely $\sqrt{2}B(u)$, one obtains~\cite{Prahofer.Spohn-JSP2002,QR12} $\Cov(\mathcal{A}_\ell(u),\mathcal{A}_\ell(0))=\Var(\mathcal{A}_\ell(0))-u+o(u)$, $\ell=1,2$.
+
+For the stationary case, the decomposition \eqref{eqS6} and the fact that $\Var(\mathcal{A}_{\rm stat}(u)-\mathcal{A}_{\rm stat}(0))=2u$ leads to
+\begin{multline}\label{eq5}
+ \Cov(\mathcal{A}_{\rm stat}(0);\mathcal{A}_{\rm stat}(u)) 
+=\Var(\mathcal{A}_{\rm stat}(0))-u\\
++\frac12 \left(\Var(\mathcal{A}_{\rm stat}(u))-\Var(\mathcal{A}_{\rm stat}(0))\right).
+\end{multline}
+Let $F_{{\rm BR},u}$ be the Baik-Rains distribution with parameter $u$~\cite{Baik.Rains-JSP2000,FS05a}. Then since $\mathcal{A}_{\rm stat}(u)$ is distributed according to $F_{{\rm BR},u}$ and it has expectation equal to zero (as a consequence of stationarity) we have
+\begin{equation}
+\Var(\mathcal{A}_{\rm stat}(u)) = \int_\mathbbm{R} s^2 dF_u(s) =:g_{\rm sc}(u).
+\end{equation}
+The latter is a scaling function which was already partially studied, see Section 7.2 of~\cite{PS01} for instance. $g_{\rm sc}(u)$ is symmetric, it increases linearly in $u$ as $|u|\to\infty$ (this cancels linear term in \eqref{eq5}) and $g''(0)>0$. This implies that for small $u$,
+\begin{equation}
+\Var(\mathcal{A}_{\rm stat}(u))-\Var(\mathcal{A}_{\rm stat}(0)) = g''(0) u^2 + \Or(u^4).
+\end{equation}
+Thus the covariance of the Airy$_{\rm stat}$, similarly to that of the Airy$_1$ and Airy$_2$ process, has a linear term $-u$ for small $u$, which differs from the linear term $-2u$ for the Airy$_0$ process.
+
+\onecolumngrid
+\section{Supplemental Text 3: Correlation functions $C_s(\ell, t)$ and $C_t(t_1, t_2)$ and physical observables in the quantum model}
+\label{sec:TimeOrdering}
+
+Since the current operators $\hat{J}_j(t)$ at different times do not commute, it may not be obvious whether the correlation functions related to the magnetization transfer $\Delta \hat{S}_j = \int_0^t \hat{J}_j(t') dt'$ are measurable or not. However, since these correlation functions are obtained from the expectation value of the current operators, they are measurable, at least in principle, as we explicitly describe below.
+%and thus are, in principle, definitely measurable.
+
+Since $\langle \Delta \hat{S}_j(t) \rangle = 0$, the correlation functions are given as
+\begin{equation}
+        C_s(\ell, t) = \langle \Delta\hat{S}_{0} (t)\Delta\hat{S}_{\ell}(t)\rangle,  \quad C_t(t_1, t_2) = \langle \Delta\hat{S}_{0}(t_1) \Delta\hat{S}_{0}(t_2)\rangle,  \label{eq:QuantCorr}
+\end{equation}
+ where the brackets represent the expectation values for the infinite-temperature equilibrium state.
+Using the current-current correlation function $F_\ell(s) \equiv 2^{-L} \mathrm{Tr}[\hat{J}_\ell e^{-i\hat{H}s}\hat{J}_0 e^{i\hat{H}s}]$, they are recast into
+\begin{equation}
+        C_s(\ell, t) = \int_{0}^t \!\!\! dt' \!\! \int_{0}^t \!\!\! dt'' F_\ell(t'- t''),  \quad C_t(t_1, t_2) = \int_{0}^{t_1} \!\!\! dt' \!\! \int_{0}^{t_2} \!\!\! dt'' F_\ell(t'- t''),
+\end{equation}
+and thus the problem is reduced to evaluating $F_\ell(s)$. 
+
+While there are several ways to obtain $F_\ell(s)$, here we consider an approach based on the real-time evolution of a density matrix. 
+%which is different from the one used for simulations (corresponding to the infinite-temperature equilibrium state)
+Let us consider $G_\ell(s)$, defined as follows:
+\begin{equation}
+    G_\ell(s) \equiv \mathrm{Tr}[\hat{J}_\ell \hat{\rho}(s)] 
+\end{equation}
+where $\hat{\rho}(s) \equiv e^{-i\hat{H}s}\hat{\rho}_0 e^{i\hat{H}s}$, $\hat{\rho}_0 \equiv (\hat{I} - 2\hat{J}_0)/2^{L}$, $\hat{I}\equiv\bigotimes_{j=-L/2+1}^{L/2} \hat{I}_j$, and $\hat{I}_j$ is the identity operator acting on the $j$-th site. 
+%Note that the initial density matrix $\hat{\rho}_0$ considered here is different (at the 0th and 1st sites) from the infinite-temperature equilibrium state that we used for the simulations as the initial state. Indeed, 
+The initial density matrix 
+$\hat{\rho}_0$ is also represented as 
+\begin{equation}
+    \hat{\rho}_0 =  \left(\bigotimes_{j=-\frac{L}{2}+1}^{-1} \frac{\hat{I}_j}{2} \right) \otimes \hat{\rho}_{01} \otimes  \left(\bigotimes_{j=2}^{\frac{L}{2}} \frac{\hat{I}_j}{2} \right), \quad 
+    \hat{\rho}_{01} = \frac{1}{4} \ket{\uparrow \uparrow}\!\!\bra{\uparrow \uparrow} + \frac{1}{2} \ket{\psi}\!\! \bra{\psi} + \frac{1}{4} \ket{\downarrow \downarrow}\!\! \bra{\downarrow \downarrow},
+\end{equation}
+with $\ket{\psi} = (\ket{\uparrow \downarrow} + i \ket{\downarrow \uparrow})/\sqrt{2}$. Here, $\ket{\sigma \sigma'} \equiv \ket{\sigma}_0 \otimes \ket{\sigma'}_1$ and $\ket{\sigma}_j$ is the eigenstate of $\hat{S}_j^z$, i.e., $\hat{S}_j^z \ket{\uparrow}_j = (1/2) \ket{\uparrow}_j$ and $\hat{S}_j^z \ket{\downarrow}_j = (-1/2) \ket{\downarrow}_j$.
+Note that $\hat{\rho}_0$ is different (at the 0th and 1st sites) from the infinite-temperature equilibrium state that we used for simulations as the initial state, but with this initial state, we can obtain the correlation functions \pref{eq:QuantCorr} studied in this work.
+Specifically, since $\mathrm{Tr}[\hat{J}_\ell]=0$, the function $G_\ell(s)$ is related to $F_\ell(s)$ as 
+\begin{equation}
+    G_\ell(s) = -2F_\ell(s).
+\end{equation}
+This shows that $F_\ell(s)$ is obtained from the current expectation value $G_\ell(t)$. This means that we can compute $C_s(\ell,t)$ and $C_t(t_1, t_2)$ from the current measurement in the time evolution starting from the initial density matrix $\hat{\rho}_0$.
+
+\onecolumngrid
+\newpage
+\section{Supplemental Figure}
+
+\begin{figure}[h!]
+\includegraphics[width=\hsize,clip]{figS-TASEP.pdf}
+\centering
+\caption{
+Stationary-to-flat crossover in TASEP with Ornstein-Uhlenbeck initial conditions.
+The initial conditions $h_0(x,0)$ were generated by Monte Carlo sampling with statistical weight $e^{-\beta \int h_0(x,0)^2 dx}$.
+The parameter $\alpha$ for this case is known to be $2^{-2/3}$ exactly.
+(a) Height variance Var$[h]$ against time $t$.
+The dotted and dashed lines display the power laws for the stationary case (Baik-Rains distribution) and the flat case (GOE Tracy-Widom distribution), respectively, proportional to $t^{2/3}$ for both cases.
+(b)(c) Rescaled variance Var$[h] / \alpha t^{2/3}$ against $t$ (b) and $\beta^{2/3}t$ (c), for $\beta = 10^0, 10^{-1}, 10^{-2}, 10^{-3}, 10^{-4}, 10^{-6}$ from left to right in (b).
+The thick solid line in (c) is the flat-to-stationary crossover function obtained in Ref.\,\cite{Takeuchi-PRL2013}, displayed with an arbitrary horizontal shift.
+}
+\label{figS:TASEP}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+%\begin{thebibliography}{99}
+%\end{thebibliography}
+\bibliography{ref}
+
+
+\end{document}
+

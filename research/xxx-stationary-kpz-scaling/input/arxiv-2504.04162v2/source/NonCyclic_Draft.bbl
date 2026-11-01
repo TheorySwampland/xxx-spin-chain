@@ -1,0 +1,184 @@
+\begin{thebibliography}{10}
+
+\bibitem{1986-kardar--zhang}
+Mehran Kardar, Giorgio Parisi, and Yi-Cheng Zhang.
+\newblock Dynamic scaling of growing interfaces.
+\newblock {\em Physical Review Letters}, 56:889, 1986.
+
+\bibitem{forster}
+Dieter Forster, David~R. Nelson, and Michael~J. Stephen.
+\newblock Large-distance and long-time properties of a randomly stirred fluid.
+\newblock {\em Phys. Rev. A}, 16:732, 1977.
+
+\bibitem{Krug1977}
+Joachim Krug.
+\newblock Scaling relation for a growing interface.
+\newblock {\em Phys. Rev. A}, 36:5465, 1987.
+
+\bibitem{medina}
+Ernesto Medina, Terence Hwa, Mehran Kardar, and Yi-Cheng Zhang.
+\newblock Burgers equation with correlated noise: Renormalization-group
+  analysis and applications to directed polymers and interface growth.
+\newblock {\em Phys. Rev. A}, 39:3053, 1989.
+
+\bibitem{2015-quastel-spohn}
+Jeremy Quastel and Herbert Spohn.
+\newblock The one-dimensional {KPZ} equation and its universality class.
+\newblock {\em Journal of Statistical Physics}, 160:965, 2015.
+
+\bibitem{ps2002}
+Michael Pr{\"a}hofer and Herbert Spohn.
+\newblock Scale invariance of the {PNG} droplet and the {A}iry process.
+\newblock {\em Journal of Statistical Physics}, 108:1071, 2002.
+
+\bibitem{2018-takeuchi}
+Kazumasa~A. Takeuchi.
+\newblock {An appetizer to modern developments on the {K}ardar-{P}arisi-{Z}hang
+  universality class}.
+\newblock {\em Physica A: Statistical Mechanics and its Applications}, 504:77,
+  2018.
+\newblock {Lecture Notes of the 14th International Summer School on Fundamental
+  Problems in Statistical Physics}.
+
+\bibitem{weinberger2024}
+Harvey Weinberger, Paolo Comaron, and Marzena~H. Szymańska.
+\newblock Multicomponent {K}ardar-{P}arisi-{Z}hang universality in degenerate
+  coupled condensates.
+\newblock {\em arXiv:2411.07095}, 2024.
+
+\bibitem{1993-ertas-kardar}
+Deniz Erta\ifmmode~\mbox{\c{s}}\else \c{s}\fi{} and Mehran Kardar.
+\newblock Dynamic relaxation of drifting polymers: A phenomenological approach.
+\newblock {\em Physical Review E}, 48:1228, 1993.
+
+\bibitem{2017-chakraborty--barma}
+Shauri Chakraborty, Sakuntala Chatterjee, and Mustansir Barma.
+\newblock Ordered phases in coupled nonequilibrium systems: Static properties.
+\newblock {\em Physical Review E}, 96:022127, 2017.
+
+\bibitem{2019-chakraborty--barma}
+Shauri Chakraborty, Sakuntala Chatterjee, and Mustansir Barma.
+\newblock Dynamics of coupled modes for sliding particles on a fluctuating
+  landscape.
+\newblock {\em Physical Review E}, 100:042117, 2019.
+
+\bibitem{2023-nardis--vasseur}
+Jacopo De~Nardis, Sarang Gopalakrishnan, and Romain Vasseur.
+\newblock Nonlinear fluctuating hydrodynamics for {Kardar-Parisi-Zhang} scaling
+  in isotropic spin chains.
+\newblock {\em Physical Review Letters}, 131:197102, 2023.
+
+\bibitem{2021-scheie--tennant}
+A.~Scheie, N.~E. Sherman, M.~Dupont, S.~E. Nagler, M.~B. Stone, G.~E. Granroth,
+  J.~E. Moore, and D.~A. Tennant.
+\newblock Detection of {Kardar–Parisi–Zhang} hydrodynamics in a quantum
+  {Heisenberg} spin-1/2 chain.
+\newblock {\em Nature Physics}, 17:726, 2021.
+
+\bibitem{SR1}
+Rangan Lahiri and Sriram Ramaswamy.
+\newblock Are steadily moving crystals unstable?
+\newblock {\em Phys. Rev. Lett.}, 79:1150, 1997.
+
+\bibitem{SR2}
+Rangan Lahiri, Mustansir Barma, and Sriram Ramaswamy.
+\newblock Strong phase separation in a model of sedimenting lattices.
+\newblock {\em Phys. Rev. E}, 61:1648, 2000.
+
+\bibitem{2011-grisi-schutz}
+Rafael~M Grisi and Gunter~M Sch{\"u}tz.
+\newblock Current symmetries for particle systems with several conservation
+  laws.
+\newblock {\em Journal of Statistical Physics}, 145:1499, 2011.
+
+\bibitem{2013-ferrari--spohn}
+Patrik~L Ferrari, Tomohiro Sasamoto, and Herbert Spohn.
+\newblock Coupled {Kardar-Parisi-Zhang} equations in one dimension.
+\newblock {\em Journal of Statistical Physics}, 153:377, 2013.
+
+\bibitem{2013-mendl-spohn}
+Christian~B. Mendl and Herbert Spohn.
+\newblock Dynamic correlators of {Fermi-Pasta-Ulam} chains and nonlinear
+  fluctuating hydrodynamics.
+\newblock {\em Physical Review Letters}, 111:230601, 2013.
+
+\bibitem{2014-das--spohn}
+Suman~G. Das, Abhishek Dhar, Keiji Saito, Christian~B. Mendl, and Herbert
+  Spohn.
+\newblock Numerical test of hydrodynamic fluctuation theory in the
+  {Fermi-Pasta-Ulam} chain.
+\newblock {\em Physical Review E}, 90:012124, 2014.
+
+\bibitem{Dolai2024}
+Pritha Dolai, Aditi Simha, and Abhik Basu.
+\newblock {Kardar-Parisi-Zhang universality in two-component driven diffusive
+  models: symmetry and renormalization group perspectives}.
+\newblock {\em Phys. Rev. E}, 109:064122, 2024.
+
+\bibitem{2014-spohn}
+Herbert Spohn.
+\newblock Nonlinear fluctuating hydrodynamics for anharmonic chains.
+\newblock {\em Journal of Statistical Physics}, 154:1191, 2014.
+
+\bibitem{RDK24}
+Dipankar Roy, Abhishek Dhar, Konstantin Khanin, Manas Kulkarni, and Herbert
+  Spohn.
+\newblock Universality in coupled stochastic {B}urgers systems with degenerate
+  flux {J}acobian.
+\newblock {\em Journal of Statistical Mechanics: Theory and Experiment},
+  2024:033209, 2024.
+
+\bibitem{Krug01041997}
+Joachim Krug.
+\newblock Origins of scale invariance in growth processes.
+\newblock {\em Advances in Physics}, 46:139, 1997.
+
+\bibitem{JanssenPRL}
+H.~K. Janssen.
+\newblock On critical exponents and the renormalization of the coupling
+  constant in growth models with surface diffusion.
+\newblock {\em Phys. Rev. Lett.}, 78:1082, 1997.
+
+\bibitem{FH17}
+Tadahisa Funaki and Masato Hoshino.
+\newblock A coupled {KPZ} equation, its two types of approximations and
+  existence of global solutions.
+\newblock {\em Journal of Functional Analysis}, 273:1165, 2017.
+
+\bibitem{FH15}
+Tadahisa Funaki.
+\newblock Infinitesimal invariance for the coupled {KPZ} equations.
+\newblock In Catherine Donati-Martin, Antoine Lejay, and Alain Rouault,
+  editors, {\em In Memoriam Marc Yor - S{\'e}minaire de Probabilit{\'e}s
+  XLVII}, page~37. Springer International Publishing, Cham, 2015.
+
+\bibitem{H23}
+Kohei Hayashi.
+\newblock Derivation of coupled {KPZ} equations from interacting diffusions
+  driven by a single-site potential.
+\newblock {\em arXiv:2208.05374}, 2023.
+
+\bibitem{schmidt}
+Jan de~Gier, Andreas Schadschneider, Johannes Schmidt, and Gunter~M. Sch\"utz.
+\newblock Kardar-{P}arisi-{Z}hang universality of the {N}agel-{S}chreckenberg
+  model.
+\newblock {\em Phys. Rev. E}, 100:052111, 2019.
+
+\bibitem{Schutz}
+Vladislav Popkov and Gunter~M. Sch\"utz.
+\newblock Unusual shock wave in two-species driven systems with an umbilic
+  point.
+\newblock {\em Phys. Rev. E}, 86:031139, 2012.
+
+\bibitem{arxiv}
+Johannes Schmidt, Žiga Krajnik, and Vladislav Popkov.
+\newblock Universality in many-body driven systems with an umbilic point.
+\newblock {\em arXiv:2504.04304}, 2025.
+
+\bibitem{PhysRevE.84.061128}
+L\'eonie Canet, Hugues Chat\'e, Bertrand Delamotte, and Nicol\'as Wschebor.
+\newblock Nonperturbative renormalization group for the
+  {K}ardar-{P}arisi-{Z}hang equation: General framework and first applications.
+\newblock {\em Phys. Rev. E}, 84:061128, 2011.
+
+\end{thebibliography}
