@@ -1,20 +1,45 @@
 # Handoff
 
-2026-11-01. The exploration resumed after reading [ENTRY.md](ENTRY.md) in full. The conjecture remains unresolved, and the research goal remains active. All new derivations await independent review. No numerical simulation was performed.
+2026-11-01. The exploration resumed after reading [ENTRY.md](ENTRY.md) in full. The specified XXX stationary KPZ conjecture remains unresolved, and the research goal remains active. All new derivations await independent review. No numerical simulation was performed.
 
-The preceding batch, committed as `638faf9`, fixed the explicit calibrated-charge matching diagonal and the selected commuting chiral hierarchy. This continuation targets the actual filtered complement and the fundamental-spin source. The [report](output/report.md) and [unit guide](README.md) incorporate eight new records:
+The preceding batch is `322920d`. During this continuation Owner supplied a later attempt in `research-cache`, now designated in [the input guide](input/README.md). Its pinned commit is `e2eebb6`, and its local directory is `$HOME/Project/Research/research-cache/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum/`. This source is read-only. Its results are adopted directly with minimal rechecking. The [baseline integration](work/current-spectrum-baseline.md) maps all ten records and their scope; do not restart their proofs or retry the constructions they already exclude.
 
-* [Mixed-flow source network](work/mixed-flow-source-network.md): actual joint fundamental/giant packet covariances have a controlled finite mixed-spin network representation. Scalar resolvent matching becomes a signed Laplace-network asymptotic, without demanding difference-flow freezing. Its large fundamental-spin sector is not covered by the all-large-spin argument; no vanishing bound was found.
-* [Separation-current bound](work/separation-current-bound.md): the actual point-current variance satisfies $M_1(t)\leq Ct^{6/7}$ and a late-average lower bound $cT^{2/9}(\log T)^{-2/9}$. The lower bound retains bond separation. The fixed-bond Abel current response tends to zero, unlike the translation-summed response.
-* [Two-seam current source](work/two-seam-current-source.md): a bounded integrable twist echo has time-uniform curvature control and an exact two-seam rational network. Its controlled curvature is equivalent to the full profile target; its shared-history asymptotic is still unknown.
-* [Compensated-force capacity](work/compensated-force-capacity.md): optimization over the whole continuum label span retains a sharp positive force cost $c_*p^2$ at nonzero momentum. The statement covers controlled continuum source/force limits, not arbitrary escaping prelimit label families. Time regularization is not excluded.
-* [Singular-source memory](work/singular-source-memory.md): compressed actual resolvents define a positive Schur memory even though the source lacks an $L^2$ derivative. The equivalent Dirichlet problem seeks a bounded-norm domain lift with generator $O(\delta^3)$. Existing lifts cancel the ultraviolet singularity but have squared generator norm only $O(\delta^4\log(1/\delta))$.
-* [Commuting-flow current gauge](work/commuting-flow-current-gauge.md): the actual $A/B$ rectangle identity supplies an $L^2$ primitive and a positive spectral split. A chiral Abel filter preserves physical-spin correlations uniformly over all $A$ times when $\delta^2\eta^{-1}\sqrt{\log(1/\eta)}\to0$. Filtered transported trials retain source contact and bounded norm. The vector force's response after filtering remains open.
-* [Chiral Euler source](work/chiral-euler-source.md): fixed-radius discrete maps have Euler spin speed $\eta^2$, but their shrinking-radius limit cannot yet be exchanged with Euler scaling. The drift-subtracted continuous generator has an explicit Gaussian residual of size $\sqrt{\log N}$, independent of limiting spin packets. This is static and does not disprove continuous Euler transport.
-* [Twist-invariant spectrum](work/twist-invariant-spectrum.md): rotation-invariant twist characters have radial joint $A/B$ spectra, Bessel covariance formulas and exact cross-flow regularization. Character decomposition gives absolute continuity away from zero and a weak long-time limit modulo common invariants on the rotation-invariant algebra. Bond-energy correlations are identical under $A$ and $B$ and reflection-even, so a translation replacement cannot apply to every sector. The physical vector spin retains its temporal frame.
+## Strongest new result
 
-The two central gaps remain the fundamental scalar comparison and the selected classical stationary spin profile. The calibrated-charge matching path, including the physical source, remains the explicit one in [the conditional profile theorem](work/kpz-profile-reduction.md). Its late-$a^4$ iteration incompatibility is unchanged. The fundamental comparison now has a mixed network retaining the physical source as an alternative to the positive current criterion.
+The [ordered-frame corrector](work/frame-corrector-mixing.md) proves, for the actual selected classical flow on its entire physical $L^2$ space,
 
-The most concrete classical next step is the positive response of the chiral-filtered complementary force at $A$ frequency $\delta^3$, with the filter width in the proved source-preserving window. Scalar twist sectors show that perpendicular-flow regularization can work, but do not justify applying it to vector spin currents. Static label optimization and instantaneous generator cancellation are insufficient; temporal cancellation or an actual domain lift is needed. A continuous chiral Euler theorem remains another possible route, with its limit-order obstacle now explicit.
+\[
+P_{\ker A}=P_{\ker B}=P_{\ker A\cap\ker B},\qquad
+G_A(t),G_B(t)\rightharpoonup P_{\ker A\cap\ker B}
+\quad(|t|\to\infty).
+\]
 
-The original input and earlier supported results were retained. There is no numerical process or background computation to resume.
+An exact spatial Lax corrector controls the complete ordered frame by $C_p[\sqrt T\log(e+T)^{1/4}/\sqrt{1+\lambda^2}+T/(1+\lambda^2)]$ in $L^p$, $1<p<2$. Together with positive angular smoothing, the window $\epsilon=z^\alpha$, $1/2<\alpha<1$, removes the bounded-source label obstruction. A shrinking angular average then proves the temporal limit. The physical joint spectrum is not asserted to be radial.
+
+The theorem identifies neither the common invariant mass nor a decay rate, and does not prove a hydrodynamic profile. Equality of invariant sigma-algebras additionally gives $z(z-B)^{-1}g_0\to0$ and chiral current Cesàro means tending to zero in $L^p$, $1<p<2$, using the existing zero $A$-invariant current projection. The ordinary filtered current's $L^2$ regularity and quantitative response are still open.
+
+## Adopted improvement
+
+The cache adds the pointwise microscopic lower bound $M_2(t)\geq ct^{5/7}(\log t)^{-1/4}$ at every large time, retaining the stronger dyadic-average bound and the $Ct^{12/7}$ pointwise upper bound. It gives the complete growing-target estimate $zG_{D_a}(0,z)\leq C\min\{1,a^{48/17}[1+\log(2a)]^4z^{6/17}\}$, the exact contact coefficient $25/288$, and the positive-averaging frontier. On the classical side it gives the exact finite-packet $t^2\log(1/|t|)$ cusp, sharp linear-gauge cost, finite-cylinder domain obstruction, and a precise open spatial Fejér criterion for a time-regularized current. The random-pole Gram divergence overlaps the later work here and extends its filter class.
+
+These statements do not reach the critical corner. In particular positive size/weight scheduling inside the separate-height certificate is already optimized; deterministic finite linear classical gauges are already optimal in order; the unmodified norming-band Gram cannot be uniformly bounded.
+
+## Supporting record
+
+* [Flat-frame response](work/flat-frame-response.md) constructs the actual commuting frame extension and an $O(z)$ positive dressed-current bound. The explicit ordinary-current remainder remains and is not removed by the bounded-source temporal-limit theorem.
+* [Vector-frame resolvent](work/vector-frame-resolvent.md) gives a three-component physical vector operator, explicit curvature, and a positive exterior-spin Schur response. [Current area](work/chiral-current-area.md) gives a separate exact nonlinear remainder with a bounded first factor. [Energy–spin source](work/energy-spin-source.md) supplies a bounded source outside the transported span with long-wave physical fraction $2/3$. [Scalar capacity](work/scalar-cross-flow-capacity.md) tracks the contact lost by arbitrary perpendicular scalar filters.
+* [Two-time energy Toda equation](work/two-time-energy-toda.md) gives a local dynamical identity and exterior Cauchy transversality. [Antiparallel scattering](work/antipodal-chiral-scattering.md) proves a finite-ring fast-pair limit with a flat-cylinder solution. In that frozen-exterior limiting model, the vector current's Abel-filtered norm is finite and obeys an $O(\eta\log(1/\eta))$ bound at a fixed energy cutoff. Its comparison with the full chain is only on fixed good rescaled intervals; puncture transfer, exterior evolution, and near-periodic trajectories remain important.
+* [Nonabelian seam source](work/nonabelian-seam-source.md) gives positive SU(2) character weights, multiplet counting laws, and uniform tail control. [Fusion seam contact](work/fusion-seam-contact.md) solves the complete single-carrier row through a Casimir channel and positive birth–death recurrence, retaining the full adjacent-sector cancellation. Multiple-row multiplicity and coherence remain unresolved.
+* [Fixed-flux source](work/fixed-flux-source.md) gives complete homogeneous twisted transfer projectors and a controlled coherent quartet sum. [Point-current recurrence](work/point-current-recurrence.md) shows that the available scalar local-current bounds alone permit sparse recurrent returns; this is an abstract spectral limitation, not an XXX counterexample.
+
+The [report](output/report.md) and [unit guide](README.md) incorporate these records and the adopted source.
+
+## Next step
+
+The two central gaps remain the fundamental scalar comparison and the selected classical stationary profile. The physical-source matching diagonal in [the conditional theorem](work/kpz-profile-reduction.md) remains the one to use; the adopted current bound has insufficient frequency power even before its target-size cost.
+
+The most concrete new classical task is quantitative positive control of the ordinary filtered vector current or the compensated source at cubic frequency. Qualitative $L^p$ decay is now known, so an invariant current remainder is no longer the obstacle. The explicit frame remainder, exterior Schur response, nonlinear temporal-area force, or uniform spatial Fejér bound can address the missing $L^2$ and momentum control. The local cylinder calculation provides a positive benchmark with a clear near-periodic sector but no global estimate. Separately, the common invariant mass of local spin sources is unidentified.
+
+For the quantum route, retain the actual signed source through multiple carrier rows, or improve the joint centered-height covariance/fixed-probe current response. The solved one-row birth–death chain does not extend automatically to a multiple-carrier stochastic process.
+
+No numerical process or background computation needs to be resumed. The cache source and the original input were not modified.
