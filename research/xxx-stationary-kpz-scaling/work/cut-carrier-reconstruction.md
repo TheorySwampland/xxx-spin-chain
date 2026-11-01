@@ -40,7 +40,7 @@ More generally, for every Schwartz function $f$,
 \tag{2}
 \]
 
-The auxiliary size is fixed throughout these limits. No rate uniform in $a$, and no simultaneous growing-$a$ conclusion, is asserted.
+The proof below fixes the auxiliary size throughout these limits. Its growing-size extension is now established separately: [the prefix-channel identity](prefix-channel-saturation.md) expresses the full reconstruction error as a finite-channel return, and [the quantitative spatial comparison](spatial-channel-comparison.md) gives a sufficient window $N^2\log(e+N)=o(\log\log a)$. No such growing-size statement is inferred merely from the qualitative fixed-$a$ Euler argument below.
 
 ## The cut chain and the Euler input
 
@@ -358,4 +358,4 @@ The proof uses three exact ingredients: the independent cut-carrier variance, th
 
 It does not use nonnegativity of the spatial spin correlation, convergence of its unbounded second moment, or a narrow operator-support estimate for an individual transformed spin. Such an individual-operator localization is in fact obstructed by [the original-site survival law](moving-current-gauge.md). The reconstruction concerns an extensive cut-chain sum at scale $N$, where the exact Ward identity and variance saturation supply a different mechanism.
 
-The auxiliary parameter remains fixed before $N\to\infty$. Extending (16) to a growing auxiliary size with a quantitative error would require a corresponding rate in the Euler corrector approximation. No such diagonal limit follows from the present range-closure argument alone.
+The auxiliary parameter remains fixed in the argument above. A growing-size diagonal does not follow from range closure alone. The subsequent [spatial-channel comparison](spatial-channel-comparison.md) supplies it by a different method: it controls the exact finite-channel return in the prefix reconstruction error, then uses the already established classical variance saturation. That window is compatible with the explicit growing-time semiclassical comparison.

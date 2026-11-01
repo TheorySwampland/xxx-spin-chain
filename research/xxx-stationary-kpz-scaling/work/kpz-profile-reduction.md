@@ -84,7 +84,17 @@ such that
 
 for all Schwartz packets and positive \(z\). This is the slow-diagonal selection in [the temporal-flow note](regularized-time-lax.md). To obtain it, choose a decreasing sequence of fixed labels, apply (4) to the first finitely many members of a countable dense packet/frequency family, and then lower the microscopic spacing threshold at each stage. Auxiliary rounding is included in the fixed-label limit. Strong continuity of Brownian dilation and of the group handles the small rounding change of the limiting label. The resolvent norm bound extends the conclusion from the dense family.
 
-The choice can be made for every small \(\delta\), rather than only a subsequence. No explicit rate or prescribed power law for \(a(\delta)\) is supplied. In particular (6) does not prove the following genuinely new comparison.
+The choice can be made for every small \(\delta\), rather than only a subsequence. The original selection argument supplies no rate. A subsequent [spatial-channel comparison](spatial-channel-comparison.md), combined with [growing-time cut-chain matching](growing-spin-classical-comparison.md), now gives an explicit sufficient choice. Put
+
+\[
+N_\delta^{\rm target}=[\log\log\log(1/\delta)]^{1/16},
+\qquad
+a_\delta=\operatorname{round}_{\{1,3/2,2,\ldots\}}
+\sqrt{\frac{3}{4\delta^2N_\delta^{\rm target}}+\frac14}.
+\tag{6a}
+\]
+
+Use the actual index length $N_\delta=\delta^{-2}/(4\chi_{a_\delta})$, where $\chi_a=(a^2-1/4)/3$. This length is asymptotic to $N_\delta^{\rm target}$, and (5)–(6) hold for every sufficiently small $\delta$. The estimates establish physical-source reconstruction as well as the calibrated charge clock on this path. The iterated logarithm is only a conservative sufficient choice; it is not a transport prediction. Neither the original selection nor this quantitative construction proves the following comparison with the fundamental Hamiltonian.
 
 **Corner hypothesis.** For one diagonal satisfying (5)–(6),
 
