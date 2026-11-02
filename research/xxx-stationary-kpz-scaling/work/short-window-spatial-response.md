@@ -169,4 +169,3 @@ in the tangent plane at $n_a$. The only occurrence of this fresh variable in $BH
 Finite-time differences of bounded $H$ remain square integrable, so this obstruction does not rule out an integrated boundary estimate. It does rule out dropping the displayed boundary force from an instantaneous finite-range $L^2$ source identity. Neither a small pointwise train-comparison error nor a one-train martingale bound supplies the spatial Gram of that remaining actual term.
 
 The saved result is therefore the exact transfer (4), the summable original bad-source estimate (8), and a precise short-window spatial target. The actual boundary-force contribution and the coverage of all starting defects remain necessary before an ideal many-root impulse estimate can be promoted to bounded susceptibility of the selected current.
-
