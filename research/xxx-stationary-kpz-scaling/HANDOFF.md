@@ -1,6 +1,6 @@
 # Handoff
 
-2026-11-01. Owner resumed the goal after the earlier quota pause. The goal is active; the specified XXX stationary KPZ conjecture remains unresolved. This continuation follows synced batch `b065ffc`, which followed `c26ef87`. The power/spatial/frame batch is recorded below and in the report. New derivations await independent review. No numerical simulation was performed.
+2026-11-01. Owner resumed the goal after the earlier quota pause. The goal is active; the specified XXX stationary KPZ conjecture remains unresolved. The power/spatial/frame batch was committed and pushed as `d99fc8a`, following `b065ffc` and `c26ef87`. Its results are recorded below and in the report. New derivations await independent review. No numerical simulation was performed.
 
 Read [ENTRY.md](ENTRY.md) in full after resumption. Work only in this unit and temporary directories; do not read AGENTS2.md. Owner's research-cache attempt at `e2eebb6` remains read-only adopted prior work; [the baseline](work/current-spectrum-baseline.md) records its contribution. The input is unchanged.
 
@@ -22,6 +22,10 @@ The two requirements in [the conditional profile theorem](work/kpz-profile-reduc
 * [Quantitative spectral-frame reconstruction](work/quantitative-spectral-frame.md) has error $O((\log L/L)^{1/8})$ uniformly over every normalized ring packet, Fourier mode, and same-ring evolution time. [Shrinking-window transport](work/shrinking-window-transport.md) retains the common Wilson line. These source comparisons do not evaluate a profile.
 * The quantum [generator cutoff mismatch](work/packet-generator-cutoff.md) prevents instantaneous matching on the polynomial prefix diagonal. [Abel regularization](work/abel-packet-regularization.md) removes that ultraviolet contribution with a positive critical-response bound. [Strong Abel-current source comparison](work/abel-current-source-comparison.md) is compatible with $N=a^{27}$, but does not propagate the source to time $N^{3/2}$.
 * The new [quantum relative-source estimate](work/quantum-relative-source.md) and [complete quantum contraction](work/quantum-current-contraction.md) retain operator ordering, rank-one multiplicities, and the entire remote tail. For the specified transported fixed-carrier residual, the leading error is $C_bL/c$. This is not yet a bound for the actual difference current under repeated fixed-probe evolution.
+* [Quadrupole prefix reconstruction](work/quadrupole-prefix-reconstruction.md) proves a power-$4$ static window. The completed [reversed-source theorem](work/reversed-quadrupole-source.md) improves it to $R=N/[a^2\log^2(e+aN)]\to\infty$, with actual Euler-source error $C(R^{-1/10}+N^{-1})$. The whole source, reversed quadrupole subspace, remote composite tail and finite padding are retained. The admissible choice $a=\sqrt N/(\log N)^q$, $q>1$, removes the earlier normalized generator CLT variance discrepancy. Growing-time matching is still not supplied.
+* [The retained-carrier channel](work/retained-carrier-channel.md) proves actual difference-current point covariance $O(2^{-r})$, Cesàro variance $C/n$, and bounded positive point-Poisson response for probe $c\geq Ca^2$. Its finite-factor compression handles all repeated rows and every rank-one multiplicity. The spatially summed comoving response is not this point response.
+* [Area–spin contact](work/area-spin-contact.md) evaluates the weak cubic coupling and removes an explicit anchor dipole. [Filtered bilocal area](work/filtered-bilocal-area.md) gives the actual graph-domain estimate $\sup_{\eta\leq1}\|AQ_\eta^B\mathcal Y_N\|_2\leq CN^{-1}\sqrt{\log N}$. This is not cubic force control and does not assert preservation of the weak derivative contact by filtering.
+* [Gaussian current algebra](work/gaussian-current-algebra.md) records the exact adjacent-chaos gauge representation and a cubic commutator obstruction to the specified scalar-multiplier half-wave candidate. The infinitesimal candidate comparison is conditional on its corresponding differentiability. Its ultraviolet Fock-domain problem is not used to exclude weak critical dynamics.
 
 ## Proof dependency
 
@@ -35,10 +39,11 @@ The continuous Euler proofs use the actual finite-momentum correctors, complete 
 
 The last status check had these further investigations underway beyond the completed notes:
 
-* `alternative_route`: repeated large quantum probe on a fixed source. Finite-iteration ordered rotation products have a controlled point approximation; the full spatial inverse after multiple probes retains composite rank-one multiplicities. Do not replace that inverse by a scalar geometric tail.
-* `random_field_route`: evaluate the weak $A$ coupling of the Ward area source and seek a genuine temporally regularized positive response. Anchor terms and the existing bilocal Yangian obstruction must be retained.
+* `alternative_route` is sharpening the actual-source probe threshold below the full-channel condition $c\geq Ca^2$. It reports a source-specific carrier eigenvalue bound for $c\geq2a$ and a finite-a Hilbert-holomorphic differentiation argument giving a possible $[1+\log^2(en)/a^2]/n$ point variance. That separate note is still being finalized. The spatial/comoving inverse remains open.
+* `quantum_corner` has saved both the power-$4$ theorem and the completed power-$2$/polylog reversed-source theorem. The parent is pursuing an exact regular-sector finite-a Liouvillian expansion, to determine whether a calibrated second-order error with explicit singular-gap powers is available. No global propagation bound is assumed from that local task.
+* The random-field and Gaussian-current-algebra agents have completed their current records summarized above.
 
-The power, spatial-locality, and Euler branches have completed their current notes. Consult live agent state before restarting or duplicating a task. No numerical process needs resumption.
+The power, spatial-locality, frame, and Euler branches have completed their current notes. Consult live agent state before restarting or duplicating a task. No numerical process needs resumption.
 
 ## Next target
 

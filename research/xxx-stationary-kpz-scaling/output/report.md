@@ -1,6 +1,6 @@
 # Stationary KPZ research report
 
-Date: 2026-11-01. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The selected classical spin has a proved joint Euler law: chiral translation at speed two and frozen Ishimori evolution. Actual pulse-return control now gives a positive-power $L^2$ bound for the perpendicular current, together with spatial-density and locality estimates. The critical chiral Wilson frame and a class of its temporal spectra are evaluated using the same spin noise. Quantum/classical regularized-source matching and a complete finite-spin current contraction are available, but neither supplies critical-time propagation. The fundamental Hamiltonian comparison and stationary KPZ profile are still open; the derivations await independent review.
+Date: 2026-11-01. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The selected classical spin has a proved joint Euler law, positive-power perpendicular-current decay, and quantitative spatial/frame estimates. Quantum prefix reconstruction now holds for $N/[a^2\log^2(e+aN)]\to\infty$, reaching within logarithms of the square-root auxiliary scale. An exact retained channel also bounds the actual difference current's point-Poisson response, but its spatially summed comoving response remains open. Regularized-source matching and area graph estimates still do not supply critical-time propagation. The fundamental Hamiltonian comparison and stationary KPZ profile are unproved; the derivations await independent review.
 
 ## Fixed question
 
@@ -806,4 +806,32 @@ Together with the chiral theorem, this identifies the selected joint Euler spin 
 
 There is a new [finite-spin relative-source estimate](../work/quantum-relative-source.md) and [complete quantum contraction](../work/quantum-current-contraction.md). For the specified transported fixed-carrier residual, the overlap-grouped error is $C_bL/c$ with controlled word localization and the entire remote multiplicity channel retained. This is a useful quantum counterpart of the classical contraction. Its source and varying-probe iteration differ from the actual difference current under repeated fixed-probe evolution, so the selected Poisson response is still not bounded by this result.
 
-The next unresolved estimates are spatial concentration at zero momentum, retained critical-time source propagation, and the (A)-frame/area response. None of the new classical or finite-spin results proves or disproves the specified XXX scaling function.
+The next unresolved estimates are spatial concentration at zero momentum, retained critical-time source propagation, and the $A$-frame/area response. None of the new classical or finite-spin results proves or disproves the specified XXX scaling function.
+
+## Quantum source continuation
+
+The [rooted quadrupole calculation](../work/quadrupole-prefix-reconstruction.md) first reduces the sufficient reconstruction power from $26$ to $4$. The [reversed-source theorem](../work/reversed-quadrupole-source.md) further improves the physical-to-cut window to
+
+\[
+\boxed{a\to\infty,\qquad N/[a^2\log^2(e+aN)]\to\infty.}
+\]
+
+The normalized source is a bounded physical spin contracted with a normalized carrier quadrupole. Its translates are orthogonal, and one finite physical channel propagates its approximate eigenvector uniformly through all equal-probe rows. The sharper reversed detector retains its five-dimensional quadrupole subspace under the complete train. Both estimates include the forward composite source, full remote tail and finite-padding correction. Writing $R=N/[a^2\log^2(e+aN)]$, the actual Euler-source error is at most $C(R^{-1/10}+N^{-1})$.
+
+In particular $a=\sqrt N/(\log N)^q$ is admissible for every fixed $q>1$. Then $\log a/\log N\to1/2$, so the earlier normalized generator central-limit laws have the same variance: that particular cutoff discrepancy no longer obstructs this diagonal. This is still a source theorem, uniform under a common physical evolution, rather than a comparison of two different Hamiltonian evolutions. It does not prove the proposed second-order semiclassical propagation estimate or the fundamental scalar comparison.
+
+The [retained-carrier channel](../work/retained-carrier-channel.md) supplies a different positive quantum result. For the actual difference current $j_{D_a}$ and a probe $c\geq Ca^2$,
+
+\[
+|\langle j_{D_a},\theta_c^rj_{D_a}\rangle_2|
+\leq2^{-r}\|j_{D_a}\|_2^2,
+\qquad
+\left\|\frac1n\sum_{r<n}\theta_c^rj_{D_a}\right\|_2^2
+\leq C/n.
+\]
+
+The positive point-Poisson response is uniformly bounded, including after a unit spectral phase. The exact repeated-interaction channel retains the source's dependence on the carriers and all rank-one multiplicities; the rapidity derivative is taken only after a uniform finite-difference estimate. These are ordinary point tracial norms. A spatial sum, or the momentum-dependent phase of a comoving probe, cannot be inserted into them without an additional estimate.
+
+The [area–spin contact](../work/area-spin-contact.md) evaluates the cubic weak coupling as $2\sqrt3\int f g'$, identifies the anchor dipole, and constructs a translation-covariant bilocal replacement. The [filtered area theorem](../work/filtered-bilocal-area.md) puts that source in the actual $A$ and $B$ graph domains and gives $\sup_{\eta\leq1}\|AQ_\eta^B\mathcal Y_N\|_2\leq CN^{-1}\sqrt{\log N}$. Its singular residual is included through three-site orthogonality and the absolute current tail. The force remains above the cubic scale, and filtering is not asserted to preserve the weak derivative contact. Qualitative Euler freezing of this area already follows from the spin Euler theorem; the additional result is its quantitative graph estimate.
+
+A distinct [Gaussian current-algebra exploration](../work/gaussian-current-algebra.md) identifies the adjacent-chaos action of the Brownian gauge and tests a homogeneous quadratic half-wave candidate. An explicit nonzero cubic Fourier coefficient violates the required commutator in the corresponding differentiable candidate class. Anchoring and linear Wick contractions do not remove it. This excludes that proposed regular quadratic closure, not the microscopic conjecture, a general current-algebra representation, or singular weak limiting dynamics.

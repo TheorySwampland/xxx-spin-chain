@@ -1,6 +1,6 @@
 # Stationary KPZ exploration
 
-The fixed XXX-chain conjecture has not been proved or disproved. The adopted research-cache continuation gives $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, alongside the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The selected classical spin now has a proved joint Euler law and positive-power perpendicular-current decay, with spatial-density, locality and actual chiral-frame estimates. Quantum/classical regularized-source matching and a complete finite-spin current contraction are available. Critical-time propagation and the exact stationary profile remain open. The derivations await independent review.
+The fixed XXX-chain conjecture has not been proved or disproved. The adopted research-cache continuation gives $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, alongside the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The selected classical spin has a proved joint Euler law and positive-power perpendicular-current decay, with spatial-density, locality and frame estimates. Quantum prefix reconstruction now reaches $N/[a^2\log^2(e+aN)]\to\infty$, and the actual difference current has a bounded large-probe point response. The comoving spatial response, critical-time propagation and exact stationary profile remain open. The derivations await independent review.
 
 Read [ENTRY.md](ENTRY.md) in full when resuming. The authoritative problem is [Physics Atlas 98](input/98-xxx-stationary-kpz-scaling.md), with provenance in [the input guide](input/README.md). The input has been preserved. See [HANDOFF.md](HANDOFF.md) for the latest continuation record.
 
@@ -33,6 +33,11 @@ The classical target also has a controlled [finite-periodic-chain limit](work/cr
 | [Ishimori Euler freezing](work/ishimori-euler-freeze.md) | Frozen $A$ spin packets at Euler time, uniformly under every common $B$ evolution | Derived at rate $O((\log N)^{-1/8})$; longer-time profile open |
 | [Chiral Brownian frame](work/chiral-brownian-frame.md), [frame–spin spectrum](work/chiral-frame-spin-spectrum.md) | Actual same-noise holonomy, evaluated cross-anchor covariance and one-sided-profile Lorentzian spectral broadening | Derived on $B$ Euler time; critical $A$ frame remains unevaluated |
 | [Quantum relative source](work/quantum-relative-source.md), [quantum current contraction](work/quantum-current-contraction.md) | Complete finite-spin contraction with leading $C_bL/c$ error and all remote multiplicities retained | Derived for the specified fixed-carrier residual; selected difference-current response open |
+| [Quadrupole prefix reconstruction](work/quadrupole-prefix-reconstruction.md) | Improves sufficient reconstruction from power $26$ to $N/[a^4\log(e+aN)]\to\infty$ | Derived complete source comparison; critical-time propagation open |
+| [Reversed quadrupole source](work/reversed-quadrupole-source.md) | Further improves reconstruction to $N/[a^2\log^2(e+aN)]\to\infty$ with error $C(R^{-1/10}+N^{-1})$ | Derived; admits $a=\sqrt N/(\log N)^q$, $q>1$, without establishing Hamiltonian-time matching |
+| [Retained-carrier channel](work/retained-carrier-channel.md) | Exponential point covariance and bounded positive point-Poisson response for the actual difference current | Derived for $c\geq Ca^2$; spatial/comoving response remains open |
+| [Area–spin contact](work/area-spin-contact.md), [filtered bilocal area](work/filtered-bilocal-area.md) | Exact cubic weak contact and a quantitative actual graph-domain bound with the singular residual included | Derived; cubic force control and filtered derivative contact remain open |
+| [Gaussian current algebra](work/gaussian-current-algebra.md) | Adjacent-chaos gauge representation and a cubic commutator obstruction to the specified half-wave candidate | Derived restricted candidate exclusion; not a microscopic counterexample |
 
 ## Microscopic route
 

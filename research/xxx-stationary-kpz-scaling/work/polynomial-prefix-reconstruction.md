@@ -11,6 +11,8 @@ The physical-to-cut prefix reconstruction holds on the explicit growing-spin reg
 
 This is a different ordering of scales from the earlier condition $N^2\log(e+N)=o(\log\log a)$. It permits a polynomially large cut prefix relative to auxiliary spin. The proof retains the actual nonzero-momentum corrector and its propagated unitary orbit; it does not reset the source between spatial blocks.
 
+The later [quadrupole-source theorem](quadrupole-prefix-reconstruction.md) improves this sufficient regime to $N/[a^4\log(e+aN)]\to\infty$, and the [reversed-source refinement](reversed-quadrupole-source.md) further reaches $N/[a^2\log^2(e+aN)]\to\infty$. Both retain the complete remote tail. The present power-$26$ theorem remains valid; none of these source comparisons supplies critical-time propagation.
+
 In the notation of [the exact prefix identity](prefix-channel-saturation.md), with $L=\operatorname{round}(4\chi_aN)$, the conclusion is
 
 \[
