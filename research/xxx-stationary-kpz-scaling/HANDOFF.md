@@ -1,8 +1,19 @@
 # Handoff
 
-2026-11-01. Owner resumed the goal after the earlier quota pause. The goal is active; the specified XXX stationary KPZ conjecture remains unresolved. The power/spatial/frame batch was committed and pushed as `d99fc8a`, following `b065ffc` and `c26ef87`. Its results are recorded below and in the report. New derivations await independent review. No numerical simulation was performed.
+2026-11-01. Research has stopped at Owner's renewed weekly-quota threshold. The specified XXX stationary KPZ conjecture remains unresolved. The preceding synced batch is `3c0aed4`, following `d99fc8a`, `b065ffc`, and `c26ef87`; the final natural batch is summarized below. Its goal pause is performed after saving and syncing. New derivations await independent review. No numerical simulation was performed.
 
 Read [ENTRY.md](ENTRY.md) in full after resumption. Work only in this unit and temporary directories; do not read AGENTS2.md. Owner's research-cache attempt at `e2eebb6` remains read-only adopted prior work; [the baseline](work/current-spectrum-baseline.md) records its contribution. The input is unchanged.
+
+## Current quota instruction
+
+Owner requested continuing until about 1% weekly quota remained, then saving the natural batch, pausing, and checking every subagent. Live `account/rateLimits/read` results moved from 6% at approximately 00:24 UTC to 2% at 00:27:40 and 0% at 00:28:45 on 2026-11-02, for the 10080-minute window. New derivation stopped at the last read. The final authoritative agent audit found every subagent completed or interrupted; none remains running. No numerical process needs resumption. Do not continue this paused task without Owner's resumption.
+
+## Final natural batch
+
+* [Linear-bath current averaging](work/linear-bath-current-average.md) proves the actual point estimate $C[1+\log^2(en)/a^2]/n$ for $c\geq2a$, with a corresponding geometric-average bound. Its finite-a Hilbert analyticity is distinguished from false stationary classical projective holomorphy. The full quadratic-bath retained-channel theorem is unchanged; its linear-bath appendix has been moved into this separate note.
+* [The exact local bond expansion](work/second-order-bond-liouvillian.md) and [spectral localization](work/two-spin-spectral-localization.md) prove a genuine $a^{-2}$ correction with explicit regular-source losses and no $a^{-1}$ term. [Rank-one normal form](work/rank-one-bond-normal-form.md) gives a local third-order gauge. [The periodic full-pair extension](work/periodic-bond-normal-form.md) retains every pair multiplicity and identifies a commuting resonant correction. All are local on a compact nondegenerate pair region. Summed adjacent-bond errors and propagated-source control remain open.
+* [Full passage impulse](work/full-passage-current-impulse.md), [retained phase cocycle](work/full-passage-phase-cocycle.md), and [actual passage bound](work/actual-passage-current-bound.md) evaluate the phase-sensitive mark and prove a weighted controlled-train estimate, including the original hard shell and geometry mask. The ideal frame contraction is at most $1/2$; no phase renewal is imposed.
+* [Short-window spatial response](work/short-window-spatial-response.md) is an exact positive transfer inequality. [The initial defect root field](work/initial-defect-root-field.md) supplies static root/overlap laws and an ideal cross-root bound, retaining the diagonal. [The seam gauge](work/passage-seam-gauge.md) records the exact weak local decomposition and its fresh singular exterior boundary force. There is no unconditional bounded susceptibility theorem: full diagonal/coverage/endcap estimates and actual boundary/error covariance remain unresolved. The stopped small interior residual cannot be promoted to a globally square-integrable finite-range remainder.
 
 ## Current result
 
@@ -35,15 +46,9 @@ The power extension first proves a fixed local polynomial degree, then chooses $
 
 The continuous Euler proofs use the actual finite-momentum correctors, complete remote source/detector tails, and special-word reconstruction. They do not differentiate a qualitative fixed-radius Euler limit. The divergent instantaneous generator laws remain compatible with them.
 
-## Active followup
+## Closed branch
 
-The last status check had these further investigations underway beyond the completed notes:
-
-* `alternative_route` is sharpening the actual-source probe threshold below the full-channel condition $c\geq Ca^2$. It reports a source-specific carrier eigenvalue bound for $c\geq2a$ and a finite-a Hilbert-holomorphic differentiation argument giving a possible $[1+\log^2(en)/a^2]/n$ point variance. That separate note is still being finalized. The spatial/comoving inverse remains open.
-* `quantum_corner` has saved both the power-$4$ theorem and the completed power-$2$/polylog reversed-source theorem. The parent is pursuing an exact regular-sector finite-a Liouvillian expansion, to determine whether a calibrated second-order error with explicit singular-gap powers is available. No global propagation bound is assumed from that local task.
-* The random-field and Gaussian-current-algebra agents have completed their current records summarized above.
-
-The power, spatial-locality, frame, and Euler branches have completed their current notes. Consult live agent state before restarting or duplicating a task. No numerical process needs resumption.
+All branches and their descendants are terminal. The latest quantum and passage branches saved their established results and stopped before further extensions. The next task should start from the explicit gaps above, not from an assumption that a child is still computing.
 
 ## Next target
 
@@ -51,4 +56,4 @@ The most direct remaining estimates are a bounded spatial susceptibility or shar
 
 Do not re-open resolved root isolation, arbitrary-exterior invasion, original slow-face reentry, complete-iterate locality, or same-step Euler matching without new evidence. Their limitations are already explicit: point regularity is not susceptibility, $B$ holonomy is not the critical $A$ law, and regularized-source matching is not long-time propagation.
 
-The earlier quota pause was a resource decision and was revoked by Owner's explicit resumption. Do not pause or mark the goal complete merely because a natural batch is saved.
+The latest pause is Owner's explicit resource decision. It is not a completion claim. Resume only when Owner resumes the goal, then read ENTRY.md in full and revalidate current state before continuing.

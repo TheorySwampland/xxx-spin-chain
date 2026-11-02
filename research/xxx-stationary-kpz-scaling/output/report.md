@@ -770,7 +770,7 @@ for every fixed $A,q,s>0$ in their stated ranges. The proof combines [uniform ro
 
 The [packet-generator cutoff theorem](../work/packet-generator-cutoff.md) shows why instantaneous stationary generator matching fails on the large-prefix diagonal: its normalized quantum Gaussian variance is at most $1/13$ of the classical value. The [Abel regularization](../work/abel-packet-regularization.md) removes that ultraviolet part with a vanishing positive critical-response error and a growing temporal derivative domain. A separate [strong Abel-current comparison](../work/abel-current-source-comparison.md) places both models in the product-harmonic Hilbert space and proves regularized-source matching uniformly in packet width. A slow filter diagonal is compatible with $N=a^{27}$. Neither result propagates that common source through the target time $N^{3/2}$.
 
-The original conjecture is still unresolved. The resumed goal remains active; these analytic derivations await independent review.
+The original conjecture is still unresolved. The continuation produced the later batches below; these analytic derivations await independent review.
 
 ## Power and spatial continuation
 
@@ -835,3 +835,24 @@ The positive point-Poisson response is uniformly bounded, including after a unit
 The [area–spin contact](../work/area-spin-contact.md) evaluates the cubic weak coupling as $2\sqrt3\int f g'$, identifies the anchor dipole, and constructs a translation-covariant bilocal replacement. The [filtered area theorem](../work/filtered-bilocal-area.md) puts that source in the actual $A$ and $B$ graph domains and gives $\sup_{\eta\leq1}\|AQ_\eta^B\mathcal Y_N\|_2\leq CN^{-1}\sqrt{\log N}$. Its singular residual is included through three-site orthogonality and the absolute current tail. The force remains above the cubic scale, and filtering is not asserted to preserve the weak derivative contact. Qualitative Euler freezing of this area already follows from the spin Euler theorem; the additional result is its quantitative graph estimate.
 
 A distinct [Gaussian current-algebra exploration](../work/gaussian-current-algebra.md) identifies the adjacent-chaos action of the Brownian gauge and tests a homogeneous quadratic half-wave candidate. An explicit nonzero cubic Fourier coefficient violates the required commutator in the corresponding differentiable candidate class. Anchoring and linear Wick contractions do not remove it. This excludes that proposed regular quadratic closure, not the microscopic conjecture, a general current-algebra representation, or singular weak limiting dynamics.
+
+## Latest quota-limited batch
+
+Owner renewed the request to work until about 1% weekly quota remained, then save the natural batch and pause. Live reads moved from 6% to 2% to 0%; new derivation stopped at the final read. The goal is being paused as requested, with the original conjecture unresolved and all new results awaiting independent review.
+
+The [linear-bath theorem](../work/linear-bath-current-average.md) strengthens the actual difference-current point estimate to $c\geq2a$:
+
+\[
+\left\|\frac1n\sum_{r<n}\theta_c^rj_{D_a}\right\|_2^2
+\leq\frac Cn\left[1+\frac{\log^2(en)}{a^2}\right].
+\]
+
+It uses the exact scalar carrier eigenvalue and a finite-spin Hilbert-holomorphic rapidity strip. The logarithmic loss stays explicit; a method countermodel shows why the supplied diagonal contraction and analyticity alone cannot remove it. The full retained-channel theorem at $c\geq Ca^2$ remains valid. Neither is a spatial/comoving response bound.
+
+The [exact bond expansion](../work/second-order-bond-liouvillian.md), supported by [two-spin spectral localization](../work/two-spin-spectral-localization.md), proves that the first calibrated semiclassical commutator error is second order. For a regular source supported on $u\geq2\delta$, its actual-generator error is at most $Ca^{-2}\delta^{-14}\|f\|_{H^4}$. The explicit second-order correction cancels on bare spin coordinates in the regular interior after clock calibration. This is not an uncut current approximation. The [rank-one bond normal form](../work/rank-one-bond-normal-form.md) constructs a local third-order conjugating operator. The [periodic full-pair extension](../work/periodic-bond-normal-form.md) retains every pair multiplicity and identifies a commuting resonant correction. The nonzero adjacent-bond remainder is still uncontrolled; no global propagating normal form is obtained.
+
+The classical passage branch evaluates the [complete vector impulse](../work/full-passage-current-impulse.md), including its phase, and proves a gap-uniform absolute bound. The [actual phase cocycle](../work/full-passage-phase-cocycle.md) has a rank-one transfer contraction at most $1/2$; its martingale decomposition controls finite-memory, weighted passage sums without a renewed-phase assumption. The [actual passage theorem](../work/actual-passage-current-bound.md) transfers that estimate to a controlled train with the original sharp shell and geometry cutoff.
+
+The [short-window response inequality](../work/short-window-spatial-response.md) and [initial root-field calculation](../work/initial-defect-root-field.md) provide exact positive transfer, static root probabilities, and an ideal cross-root bound. They do not finish the full stationary spatial estimate. The [local seam gauge](../work/passage-seam-gauge.md) identifies the precise obstruction to one proposed repair: differentiating its finite exterior dependence creates a fresh singular boundary current. Its stopped interior error cannot be promoted to an unconditional finite-range $L^2$ error. Actual boundary response, complete volume-weighted diagonal/source coverage, and endcap control remain open. The earlier positive-power point-current theorem is unaffected.
+
+The final agent audit found no running subagent. All saved derivations and gaps are indexed in [the handoff](../HANDOFF.md); the requested goal pause follows batch synchronization.
