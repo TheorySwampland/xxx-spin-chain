@@ -184,7 +184,7 @@ Z_{\infty,N}(f)=\sqrt{\frac3N}\sum_jf(j/N)n_j^z.
 \tag{15}
 \]
 
-The coefficient is $\kappa=1$, the same classical clock as the accelerated quantum group in (1). The adopted [critical-current theorem, equations (2)–(4)](https://github.com/ACACIA0047/research-cache/blob/e2eebb6e4c082f76f1e357648eac7e90867335c5/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum/work/critical-current-field.md) gives
+The coefficient is $\kappa=1$, the same classical clock as the accelerated quantum group in (1). The adopted [critical-current theorem, equations (2)–(4)](https://github.com/ACACIA0047/research-atlas-cache/blob/e2eebb6e4c082f76f1e357648eac7e90867335c5/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum/work/critical-current-field.md) gives
 
 \[
 \sqrt{\frac3{N\log N}}\sum_jf'(j/N)g_j^z

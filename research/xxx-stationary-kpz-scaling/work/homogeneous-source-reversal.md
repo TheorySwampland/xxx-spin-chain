@@ -284,7 +284,7 @@ d_{a,N}(q)=\|P_-\mathcal E_{a,N}^{q}K^z\|_2^2.
 \tag{24}
 \]
 
-Use as an adopted input [the later Pauli-weight estimate, equation (3)](https://github.com/ACACIA0047/research-cache/blob/e2eebb6e4c082f76f1e357648eac7e90867335c5/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum/work/pauli-weight-absorption.md): in the present notation,
+Use as an adopted input [the later Pauli-weight estimate, equation (3)](https://github.com/ACACIA0047/research-atlas-cache/blob/e2eebb6e4c082f76f1e357648eac7e90867335c5/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum/work/pauli-weight-absorption.md): in the present notation,
 
 \[
 \boxed{

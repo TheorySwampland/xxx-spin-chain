@@ -2,7 +2,7 @@
 
 2026-11-01. Research has stopped at Owner's renewed weekly-quota threshold. The specified XXX stationary KPZ conjecture remains unresolved. The preceding synced batch is `3c0aed4`, following `d99fc8a`, `b065ffc`, and `c26ef87`; the final natural batch is summarized below. Its goal pause is performed after saving and syncing. New derivations await independent review. No numerical simulation was performed.
 
-Read [ENTRY.md](ENTRY.md) in full after resumption. Work only in this unit and temporary directories; do not read AGENTS2.md. Owner's research-cache attempt at `e2eebb6` remains read-only adopted prior work; [the baseline](work/current-spectrum-baseline.md) records its contribution. The input is unchanged.
+Read [ENTRY.md](ENTRY.md) in full after resumption. Work only in this unit and temporary directories; do not read AGENTS2.md. Owner's research-atlas-cache attempt at `e2eebb6` remains read-only adopted prior work; [the baseline](work/current-spectrum-baseline.md) records its contribution. The input is unchanged.
 
 ## Current quota instruction
 

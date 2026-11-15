@@ -6,7 +6,7 @@ A centered bond energy multiplied by the sum of its two endpoint spins gives a b
 
 Scalar cross-flow smoothing regularizes one part of its Ishimori derivative with norm \(O(\sqrt\eta)\). The remaining part is an exact vector product commutator involving exterior bond currents. Its \(L^2\) norm is not supplied by scalar spectral isotropy. The construction therefore gives a concrete additional source and a precise domain-lift target, rather than a completed slow vector mode.
 
-The read-only [current-spectrum attempt](https://github.com/ACACIA0047/research-cache/blob/e2eebb6e4c082f76f1e357648eac7e90867335c5/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum/work/linear-current-gauge.md), adopted through [the input guide](../input/README.md), already proves the finite-cylinder domain obstruction and the optimum of deterministic linear current gauges. Those results are used as prior information. The calculation here concerns a nonlinear energy-spin source and the extra term created by averaging it along the other actual commuting flow.
+The read-only [current-spectrum attempt](https://github.com/ACACIA0047/research-atlas-cache/blob/e2eebb6e4c082f76f1e357648eac7e90867335c5/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum/work/linear-current-gauge.md), adopted through [the input guide](../input/README.md), already proves the finite-cylinder domain obstruction and the optimum of deterministic linear current gauges. Those results are used as prior information. The calculation here concerns a nonlinear energy-spin source and the extra term created by averaging it along the other actual commuting flow.
 
 ## Bounded bond source
 

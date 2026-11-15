@@ -6,7 +6,7 @@ The temporal rotation in the spatial twist can be retained in an actual commutin
 
 This gives a Wilson-line-dressed regularization of the physical point current whose squared $L^2$ norm is $O(z)$ as the Abel frequency $z$ tends to zero. The corresponding ordinary-current gauge retains an explicit singular frame remainder. The physical unframed source is the zero-mass label section at infinity; the averaged estimate alone does not supply its current-response bound. The subsequent [spatial frame corrector](frame-corrector-mixing.md) does control that label trace for bounded sources and gives an actual physical weak long-time limit, while leaving the singular current remainder open.
 
-The preceding attempt's [spin cusp and generator-domain results](https://github.com/ACACIA0047/research-cache/blob/e2eebb6e4c082f76f1e357648eac7e90867335c5/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum/output/report.md#exact-classical-short-time-cusp) are used with their stated scope. In particular, bounded physical spin packets have finite fractional temporal moments below order two, while their ordinary $L^2$ generator norm is infinite. No finite-cylinder $L^2$ core is assumed below.
+The preceding attempt's [spin cusp and generator-domain results](https://github.com/ACACIA0047/research-atlas-cache/blob/e2eebb6e4c082f76f1e357648eac7e90867335c5/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum/output/report.md#exact-classical-short-time-cusp) are used with their stated scope. In particular, bounded physical spin packets have finite fractional temporal moments below order two, while their ordinary $L^2$ generator norm is infinite. No finite-cylinder $L^2$ core is assumed below.
 
 ## The flat pair of temporal connections
 
