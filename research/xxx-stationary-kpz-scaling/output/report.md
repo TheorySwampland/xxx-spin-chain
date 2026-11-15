@@ -2,6 +2,39 @@
 
 Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The normally convergent rational series is now identified with the fixed-time physical XXX spin source, relative to the adopted finite-temperature master equation. The direct route therefore has a controlled microscopic representation and still lacks its collective KPZ asymptotic. The classical and comoving routes retain their unresolved propagation, moment, and feedback estimates. All new derivations await independent review.
 
+## Interacting train and controlled Fredholm source
+
+The local residue calculation now retains interactions between arbitrarily long trains. [The first determinant](../work/rational-multitrain-first-determinant.md) reduces to a $k\times k$ counting matrix for $k$ trains, while [the dressed second determinant](../work/rational-multitrain-dressed-determinant.md) reduces to size $2(k-1)$. The latter note gives the complete normalized spin residue in one formula. [Its counting Hessian](../work/rational-train-laplacian-mark.md) is a tree/two-component-forest source on the train graph, retaining both source families and the spatial difference. No train interaction or counting root is discarded.
+
+The [vertical-chamber theorem](../work/rational-vertical-chamber.md) turns this algebra into an exact finite contour recursion. It includes every lower-train attachment and every source-anchor loop. A second stage centers each free train of length at least three, where its row phase is purely oscillatory, while retaining the crossed shifted-source anchors. Length two stays on the common contour because its target line meets a source band. The theorem uses grouped, ordered cutoff limits of the full branch sum; separate convergence of each isolated family and joint absolute Fubini remain unproved. Applying it after the finite physical-window cutoff preserves the exponentially small error in the original weak observable.
+
+The [full row factorization](../work/rational-train-pair-factor.md) explains which collisions survive. The two determinant zeros supply $\Delta(w)^2$, and the only pure row poles lie in $E(w)=\prod_{i<j}[(w_i-w_j)^2-1]$. The residue on a train partition consequently has universal interaction
+
+\[
+\boxed{\det_{\alpha,\beta}\frac1{u_\alpha+s_\alpha-u_\beta}.}
+\]
+
+Overlap poles cancel in the complete source. [The forest-selection theorem](../work/rational-row-forest-selection.md) also removes components with repeated rapidity levels at non-normal intersections. Endpoint residues concatenate lengths $s,t$ with factors $\pm1/(s+t)$, including their interactions with every other train. On centered train lines the universal determinant is a positive Gram determinant bounded by $\prod_\alpha s_\alpha^{-1}$. The residual factor still depends jointly on all rows and sources and can be complex, so this is not an independent-train model or a positive physical measure.
+
+An [all-order static identity](../work/rational-static-grading.md) locates a genuine collective cancellation within each original master-equation coefficient:
+
+\[
+\boxed{Q_n(\kappa;M,0)=\binom Mn\kappa^{M-n}
+\left(\frac{1-\kappa}{2}\right)^n,\qquad 0\leq n\leq M,}
+\]
+
+with zero beyond $M$. In particular the integrated static spin Hessian vanishes for every $n\geq3$, despite the nonzero individual train residues at those orders. The proof preserves the original order grading. Its holomorphic-kernel cancellation fails dynamically at the explicit time-dependent essential singularity at the row origin; a nonzero-time order-$n$ counting zero is not inferred.
+
+On the full Fredholm route, [a source Taylor truncation](../work/fredholm-source-taylor-reduction.md) gives an explicit random $N\times N$ determinant with complete averaged-source error
+
+\[
+Ce^{-cN+C(1+m+|t|)^2}.
+\]
+
+It preserves the two source alternants and controls the counting Hessian as well. Hence $N=O(t^2)$ suffices uniformly on the controlled ballistic spatial window. [Exact integration of two logarithmic Gaussian modes](../work/fredholm-winding-sector.md) further leaves periodic analytic residual fields and explicit occupation-dependent monomials. Its contracted sector sum admits the same approximation in every fixed finite $L^p$ for sufficiently small fixed source contours. These are stronger representation and integrability results, without a time-uniform bound on the source or an evaluation of the remaining expectation.
+
+The [finite-shift displacement structure](../work/fredholm-shift-displacement.md) gives another operator description, but its shifted truncation lacks the determinant-level estimate supplied by the Taylor method. On the contour route, a new shifted-source anchor cancels its top row's phase and leaves a train one unit shorter; its complete rational insertion and contour order have not yet been reduced. Controlling these anchor families and the length-two boundary band is the next concrete task. Neither approach has produced a limiting kernel or controlled the collective cancellations on the $t^{2/3}$ scale. The conjecture remains unresolved.
+
 ## Collective source and train residue
 
 The physically identified rational series now has an [absolutely integrable Fredholm representation](../work/gaussian-fredholm-source.md):
