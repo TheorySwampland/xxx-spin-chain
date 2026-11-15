@@ -2,6 +2,32 @@
 
 Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The normally convergent rational series is now identified with the fixed-time physical XXX spin source, relative to the adopted finite-temperature master equation. The direct route therefore has a controlled microscopic representation and still lacks its collective KPZ asymptotic. The classical and comoving routes retain their unresolved propagation, moment, and feedback estimates. All new derivations await independent review.
 
+## Joint anchor transport and marked resummation
+
+The deleted-source reference can now be treated as part of an exact integrated operation. [The joint-anchor theorem](../work/rational-joint-source-anchor.md) identifies the decorated overlap with its parent positive/negative double-anchor block. [The complete inherited signed-product theorem](../work/rational-inherited-product-transport.md) replaces the entire spectator operation by a finite compact-contour/merger expression, then transports the promoted root after source integration. This includes the old reference to the deleted source and all lower attachments. The resulting complete value is independent of the deleted source's original radial rank.
+
+The reference loop itself is not zero. [A directed complete calculation](../work/rational-old-reference-nonzero.md) retains both source families, the physical repeated-row phase, the spin mark and static subtraction. Its specified remaining-order-four overlap has quadratic spin coefficient $-195/32$ after the remaining-source sector sum, before the original positive-anchor and history weights. Thus deleting that term would change the marked source; the joint regrouping is necessary.
+
+The regrouping leads to [an exact all-length telescope at each fixed order](../work/rational-marked-anchor-telescoping.md):
+
+\[
+F_{N,L}=\sum_{j=0}^{N-L}G_{N,L+j},
+\qquad
+\sum_{L=2}^{N}G_{N,L}=F_{N,2}.
+\]
+
+Consequently the unrestricted sum with one distinguished long-train positive-anchor occurrence at parent order $N+1$ reduces to a canonical compact decorated pair and $N-2$ ordinary singleton rows, with coefficient $+1/2$ times the explicit reduced source normalization. The actual first determinant, two modified second-kernel rows, physical phases and spin operation remain. This identity counts a leaf once for each positive anchor it contains; it does not yet give the whole nonempty-anchor family counted once.
+
+A separate [complete-train history resummation](../work/rational-complete-train-anchor-resummation.md) sums consecutive positive deletions into a generalized hypergeometric multiplier. Its negative-anchor stopping branches remain in the exact finite-order identity. [The multiplier's sharp length envelope](../work/rational-anchor-resummation-length-bound.md) satisfies
+
+\[
+|\mathcal A_L(v;q)|\leq S_L,
+\qquad
+S_L\sim2\sqrt{2/\pi}\,4^L L^{-3/2}.
+\]
+
+The bound is uniform on the terminal free contours and has an explicit positive-integral proof. It controls this resummed factor only. The remaining source norms, negative stops, repeated marked-anchor operation and collective long-time limit are still unestimated. No scale constant or stationary KPZ profile has been identified; the verdict remains unresolved and the new derivations await independent review.
+
 ## Integrated transport and partition formula
 
 The contour representation now has a [fixed-order absolute-integrability theorem](../work/rational-chamber-absolute-integrability.md). When $p$ physical rows escape in any arrangement of large clusters, the complete rational density has degree at most $-3p$. An ordered-gap argument handles simultaneous and hierarchical escape. Thus individual bare leaves and their compact source/anchor integrals are absolutely convergent at each original order. The constants are not controlled uniformly in order or time.
