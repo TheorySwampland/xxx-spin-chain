@@ -149,3 +149,50 @@ The first memory coefficient is $LM=P\Psi Q\Psi P$, whose current matrix element
 A staircase representation with extra carrier or physical factors remains possible. It would need to realize or bound the memory operator in (10), rather than reset the discarded algebra to a fresh product trace. The present calculation does not establish that every possible realization requires growing dimension. It excludes the specific conditional-compression reset and supplies an exact positive test that any proposed current-sector closure must reproduce.
 
 The calculation concerns ordinary tracial point response under the comoving map. The requested spatially summed comoving Poisson bound remains a stronger unresolved target.
+
+## Exact initial momentum delay
+
+The [analytic anchor symbol](discrete-current-map.md#an-analytic-momentum-symbol) gives a related exact source identity. Write
+\[
+U_b(k)=\sum_{\ell\geq0}e^{ik\ell}K_\ell,
+\qquad
+t_b=1-\frac4{3b^2}+\frac1{3b^4}.
+\]
+The vanishing one-row source in (2) holds for every $b>1$. It implies $K_\ell j_0=0$ for $\ell\geq2$. The [original-site survival identity](moving-current-gauge.md#exact-survival-of-the-original-site), together with unitarity for every real $k$, therefore proves
+\[
+\boxed{
+U_b(k)j_0=q_0+e^{ik}q_1,\qquad
+q_0\perp q_1,\qquad
+\|q_0\|^2=t_b\|j_0\|^2,\qquad
+\|q_1\|^2=(1-t_b)\|j_0\|^2.
+}
+\tag{11}
+\]
+Here the vectors belong to the common anchored-pattern fiber; the bare current's norm is $1/8$ there as well. Orthogonality follows by expanding the constant norm $\|U_b(k)j_0\|^2$ in its only nonconstant Fourier coefficient.
+
+Define the bounded self-adjoint momentum-delay operator
+\[
+V_b(k)=-iU_b(k)^*\partial_kU_b(k).
+\]
+It is nonnegative. Indeed the nonnegative-power analytic symbol is contractive inside the unit disk, by the maximum principle applied to its scalar matrix elements. Its radial derivative at the unit circle gives $2V_b(k)\geq0$. Differentiating (11) gives the stronger pair of exact source identities
+\[
+\boxed{
+\langle j_0,V_b(k)j_0\rangle
+=\|V_b(k)j_0\|^2
+=(1-t_b)\|j_0\|^2.
+}
+\tag{12}
+\]
+For $b=2$, $1-t_b=5/16$, whereas the centering drift is $5$. The small initial delay is an exact property of the bare current, not a bound on $V_b(k)$ throughout its resolvent orbit.
+
+This distinction matters for spectral averaging. On the comoving symbol $e^{-5ik}U_2(k)$, the delay operator is $V_2(k)-5I$. The available operator bound does not give it a fixed sign, and (12) cannot be applied after repeatedly propagating the current. The positive two-step return in (6) already exhibits the resulting memory.
+
+There is also a short abstract test showing that the bare identities alone cannot supply a response bound. For $z=e^{ik}$, take the direct sum of the two polynomial inner matrices
+\[
+W_1(z)=\begin{pmatrix}0&z^9\\z&0\end{pmatrix},
+\qquad
+W_0(z)=\begin{pmatrix}0&z^{10}\\1&0\end{pmatrix},
+\]
+and the unit source $e=\sqrt d\,e_1\oplus\sqrt{1-d}\,e_1$, with $d=5/16$. Its image has orthogonal degree-zero and degree-one pieces of squared norms $1-d$ and $d$, and its nonnegative momentum-delay operator obeys both identities (12) with $\|e\|=1$. Nevertheless $[z^{-5}(W_1\oplus W_0)]^2=I$, and the source's comoving spectral law has atoms at $1$ and $-1$. This is a test of the proposed low-delay inference, not a model for the XXX carrier symbol or a counterexample to its response conjecture.
+
+The focused continuation therefore obtains (11)–(12), but no new near-unit response exponent. A usable spectral-averaging or first-return argument must control the delay or the memory on the actual retained current orbit. The initial source identity and positive unitary Schur transform do not yet provide that control.

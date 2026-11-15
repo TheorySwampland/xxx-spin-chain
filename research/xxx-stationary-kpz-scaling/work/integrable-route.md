@@ -8,6 +8,8 @@ The permutation form of the XXX interaction gives an exact stochastic kernel for
 
 Neither observation disproves the KPZ conjecture. They isolate failures of two tempting short derivations and identify a concrete resummation problem.
 
+The 2026-11-15 [high-temperature determinant route](high-temperature-determinant-route.md) adds a distinct direct generating-function object from Sakai's quantum-transfer-matrix representation. Its auxiliary dressing kernel is explicitly rational at the isotropic infinite-temperature endpoint, and [the source calculation](rational-determinant-source.md) extracts the spin Hessian at every integration order as bordered determinants or rooted forests. The coefficient algebra is exact; the inherited contour/Trotter limits and collective long-time resummation remain separate obligations.
+
 ## Exact permutation representation
 
 On a finite periodic chain with $L\geq3$, let $P_{x,x+1}$ exchange the two local spin factors. Since the triplet and singlet eigenvalues of $\mathbf S_x\cdot\mathbf S_{x+1}$ are $1/4$ and $-3/4$, respectively,
