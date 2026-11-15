@@ -15,6 +15,8 @@ Every finite-order integrand of the dynamical master equation therefore becomes 
 
 The published starting point is [Sakai, arXiv:cond-mat/0703319v4, Theorem 1, equations (3.17), (4.23)–(4.25)](https://arxiv.org/html/cond-mat/0703319v4). That work derives a longitudinal dynamical generating function using a quantum transfer matrix. Its Section 6 explicitly identifies the infinite-temperature specialization as a remaining asymptotic problem. The algebra below solves the linear auxiliary equation in this specialization and isolates its rational source and phase.
 
+The subsequent [source-contour theorem](rational-source-contour.md) makes the coefficient contours compact and independent of integration order. The [series convergence theorem](rational-series-convergence.md) then proves normal convergence of that explicit compact-contour candidate, its counting derivatives, and a finite-order cutoff for every time Taylor coefficient. These results justify independently summing the rational coefficients. Identifying the resulting sum with the physical finite-Trotter source remains a separate step, as formulated in [the source-jet criterion](rational-source-jet-criterion.md).
+
 ## Residue reduction
 
 Use Sakai's anisotropy parameter $\Delta=\cosh\eta$ initially with $\eta>0$. At infinite temperature and zero dimensionless field, the auxiliary function is $\mathfrak a(\lambda)=1$. Put
@@ -196,4 +198,4 @@ For $m=Xt^{2/3}$, $X>0$ fixed, one lies near $1/2+iXt^{-1/3}/4$, while the other
 
 These are statements about the explicit bare factor only. They locate a large-rapidity sector on the same $t^{1/3}$ scale as giant quasiparticles, but do not identify the integration order $n$, prove either saddle dominates the full source, or justify a contour deformation through interacting poles. The two saddles coalesce at the ballistic front $m=t$, not in the proposed $m\asymp t^{2/3}$ window. Thus an isolated cubic saddle calculation does not already explain the stationary KPZ profile.
 
-The concrete next problem is the collective asymptotic of the twist-differentiated rational determinant series in this escaping-rapidity window, with its source contour retained. Solving the auxiliary dressing equation removes one unknown function; it leaves this resummation as the essential microscopic obstacle.
+The concrete next problem is the collective asymptotic of the twist-differentiated rational determinant series in this escaping-rapidity window, with its source contour retained. Its compact-contour sum is now controlled by the linked convergence theorem. The separate physical identification can be approached through the finite time-jet criterion; neither that identification nor the large-time profile has been established.

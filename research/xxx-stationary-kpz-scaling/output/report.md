@@ -1,6 +1,29 @@
 # Stationary KPZ research report
 
-Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The selected classical spin has a proved joint Euler law, positive-power perpendicular-current decay, and quantitative spatial/frame estimates. Quantum prefix reconstruction holds for $N/[a^2\log^2(e+aN)]\to\infty$. The latest work isolates a two-Legendre-coefficient current test, controls actual finite-chain resonance averages, and separates macroscopic nonlinear area feedback from a canonical spin-resolvent contribution. A distinct direct generating-function route has rational high-temperature coefficient formulas and an explicit tree/forest spin source at every order. The required collective resummation, spatially comoving response, critical-time propagation, and stationary profile remain unproved. The derivations await independent review.
+Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The selected classical spin has a proved joint Euler law, positive-power perpendicular-current decay, and quantitative spatial/frame estimates. Quantum prefix reconstruction holds for $N/[a^2\log^2(e+aN)]\to\infty$. The direct rational candidate now has fixed contours, normal convergence, finite-order time coefficients, and an evaluated first source coefficient, while its physical identification remains open. Actual finite-chain estimates suppress the shrinking small-gap portion of the current moments; the complementary moment region, macroscopic far-pair feedback, and full-chain propagation remain unresolved. Neither route identifies the stationary profile. The derivations await independent review.
+
+## Contour convergence and source comparison
+
+The [source-contour theorem](../work/rational-source-contour.md) shows that integrated collision residues between the two source families vanish and that each thermal contour can be compactified coefficientwise. The [all-order bound](../work/rational-series-convergence.md) then makes the compact rational candidate normally convergent, including counting derivatives. Its order tail has Gaussian suppression after a sufficient cutoff $n=O(|t|+m)$; for the $k$th time derivative at zero, orders $n>2\sqrt{k+m^2/3}$ vanish exactly. This defines an entire candidate for each fixed separation. It does not identify that candidate with the physical endpoint of the finite-Trotter source.
+
+The [microscopic jet criterion](../work/rational-source-jet-criterion.md) supplies a narrower identification route. The exact local commutator bound gives $|\partial_t^k[4C(x,t)]|\leq3^k k!$ uniformly on the real axis, and every derivative at zero is a finite local trace. Proving equality of every physical jet with the finite rational coefficient sum would identify the candidate for all real times. The [first evaluated source jet](../work/rational-source-first-jet.md) is
+
+\[
+[t^2]Q_\kappa^{\rm rat}(0,t)=\frac{\kappa+\kappa^{-1}-2}{16}.
+\]
+
+Its second counting derivative requires the inter-order cancellation $1/2-3/8=1/8$, agreeing with the microscopic current norm. This one zero-separation source coefficient does not establish a separated-spin jet or the all-order identity. [The pole-train calculation](../work/rational-pole-train.md) also evaluates the exact phase of consecutive rapidities and its dispersion $(\cos P-1)/s$; it identifies a possible collective sector but leaves its marked residues and weight uncomputed.
+
+For the actual open three-spin resolvent, [the small-gap mark estimate](../work/three-spin-equilibrium-mark.md) controls the full simultaneous small-gap region through all resonances. A shrinking portion of the two-Legendre integral is $o(M^{-2})$. The complementary region still has no adequate moment estimate. [An exact current-tail primitive](../work/current-tail-primitive.md) gives a second route: its norm is $O(M^{-1/2})$, its endpoint contribution is bounded by $CzM^{-1/2}$, and the remaining term is an explicit neighboring-bond current source. That source is retained and unbounded uniformly in $M$ by the present estimates.
+
+The [far-pair transfer kernel](../work/far-pair-transfer-budget.md) retains all pair separations in the actual infinite selected chain and obeys
+
+\[
+\int_0^\infty\|h_N(\lambda,g)\|_2^2\lambda^{-3}\,d\lambda
+\leq\tfrac12\|Z_N(g)\|_2^2.
+\]
+
+It supplies positive control and weak compactness across frequency and separation, together with the appropriate reflection antisymmetry. It does not make the kernel vanish or evaluate its feedback into spin. Common chiral transport constrains total momentum while leaving relative separation unresolved.
 
 ## Projected response and direct determinant continuation
 
