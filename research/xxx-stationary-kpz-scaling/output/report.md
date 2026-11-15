@@ -1,8 +1,34 @@
 # Stationary KPZ research report
 
-Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The selected classical spin has a proved joint Euler law, positive-power perpendicular-current decay, and quantitative spatial/frame estimates. Quantum prefix reconstruction holds for $N/[a^2\log^2(e+aN)]\to\infty$. The direct rational candidate now has fixed contours, normal convergence, finite-order time coefficients, and an evaluated first source coefficient, while its physical identification remains open. Actual finite-chain estimates suppress the shrinking small-gap portion of the current moments; the complementary moment region, macroscopic far-pair feedback, and full-chain propagation remain unresolved. Neither route identifies the stationary profile. The derivations await independent review.
+Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The normally convergent rational series is now identified with the fixed-time physical XXX spin source, relative to the adopted finite-temperature master equation. The direct route therefore has a controlled microscopic representation and still lacks its collective KPZ asymptotic. The classical and comoving routes retain their unresolved propagation, moment, and feedback estimates. All new derivations await independent review.
+
+## Physical endpoint identification
+
+The [physical rational-source theorem](../work/physical-rational-source.md) closes the identification gap left by the compact-series construction. Taking Sakai's published finite-temperature master equation as input, it proves for every fixed real time and integer $m\geq1$,
+
+\[
+\boxed{4C(m,t)=2\Delta_m
+\left.\partial_\kappa^2\mathcal Q_\kappa^{\rm rat}(m,t)\right|_{\kappa=1}-1.}
+\]
+
+The [auxiliary control](../work/high-temperature-auxiliary-control.md) uses a nilpotent compact-contour linearization to bound the actual occupation and dressed source uniformly near the high-temperature/isotropic endpoints. The [thermal branch argument](../work/thermal-annulus-branch.md) identifies that small branch using the rigorous high-temperature QTM result within its stated massless regime. It also encloses the thermal-root cluster and justifies contour contraction. The determinant alternants then give a summable majorant before either endpoint is taken, preventing integration-order mass from escaping. This is stronger than normal convergence proved only after a coefficientwise limit.
+
+A fixed positive auxiliary field is kept while $\beta\downarrow0$ at each fixed massless anisotropy; it leaves longitudinal dynamics unchanged and disappears from the state as $\beta h_*\to0$. The isotropic limit follows afterward at fixed physical time. An entropy bound proves local convergence to the full product trace, and locality plus finite-volume Duhamel controls the dynamics. The thermodynamic limit remains first. Reflection and conservation restore the origin in the exact Schwartz pairing. The theorem identifies the spin source; it does not equate the entire generating function with an independently defined counting-statistics law.
+
+An independent [separated coefficient calculation](../work/rational-source-separated-jet.md), with [explicit lower-order residues](../work/rational-source-separated-jet-calculation.md), gives $[t^2]F(1,t)=1/4$. At source separation one it retains the cancellation $-1/8+1/8$ between the two- and three-variable orders. Shrinking each source family separately also sharpens the fixed time-jet cutoff to $n\leq\sqrt{m^2+4k}$. The [microscopic propagation calculation](../work/microscopic-propagation-jet.md) derives, for every distance $m\geq1$,
+
+\[
+[t^{2m}]F(m,t)=\frac1{4^m(m!)^2},\qquad
+\partial_t^kF(m,0)=0\quad(k<2m),
+\]
+
+and evaluates the complete quartic spatial stencil. These are exact local coefficients, not hydrodynamic estimates. The physical endpoint argument does not depend on verifying all of them separately.
+
+The outstanding direct task is now the large-time, growing-order asymptotic of the physically identified source at $m\asymp t^{2/3}$, with its spin mark and both source contours retained. Neither a finite-order Taylor expansion nor the sufficient order cutoff $n=O(t)$ identifies the Prähofer–Spohn function or the single scale constant required by the input.
 
 ## Contour convergence and source comparison
+
+This preceding batch established convergence while leaving physical identification separate. The endpoint theorem above resolves that particular gap by extending the bounds before the thermal limits.
 
 The [source-contour theorem](../work/rational-source-contour.md) shows that integrated collision residues between the two source families vanish and that each thermal contour can be compactified coefficientwise. The [all-order bound](../work/rational-series-convergence.md) then makes the compact rational candidate normally convergent, including counting derivatives. Its order tail has Gaussian suppression after a sufficient cutoff $n=O(|t|+m)$; for the $k$th time derivative at zero, orders $n>2\sqrt{k+m^2/3}$ vanish exactly. This defines an entire candidate for each fixed separation. It does not identify that candidate with the physical endpoint of the finite-Trotter source.
 

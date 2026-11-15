@@ -4,7 +4,7 @@ Date: 2026-11-15. Status: exact microscopic analyticity estimate and an identifi
 
 The compact rational series can be identified with the physical XXX correlation by proving equality of every time Taylor coefficient at zero. Uniform convergence of a finite-Trotter precursor for all real times would be sufficient, but is not necessary for this route. The reason is an explicit microscopic derivative bound, uniform on the real axis, together with the finite integration-order cutoff for each candidate Taylor coefficient.
 
-The all-order coefficient identification is not established here. A normally convergent rational series is an analytic candidate until that identity, or another physical identification theorem, is supplied.
+The all-order coefficient identification is not established by this criterion. The subsequent [physical endpoint theorem](physical-rational-source.md) supplies another identification route: uniform finite-temperature source bounds, followed by the ordered endpoints, relative to the adopted published master equation. The local coefficient criterion below remains a distinct sufficient method and a source of exact microscopic tests.
 
 ## Exact local microscopic coefficient
 
