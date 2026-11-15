@@ -2,6 +2,30 @@
 
 Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The normally convergent rational series is now identified with the fixed-time physical XXX spin source, relative to the adopted finite-temperature master equation. The direct route therefore has a controlled microscopic representation and still lacks its collective KPZ asymptotic. The classical and comoving routes retain their unresolved propagation, moment, and feedback estimates. All new derivations await independent review.
 
+## Full anchor fugacity source
+
+The one-mark result now extends to the whole auxiliary positive-anchor fugacity family in the specified chamber. [Multiple-anchor transport](../work/rational-multiple-anchor-transport.md) retains all deleted-source markers and controls mutual source contacts through exact common-top zeros. [The higher-mark telescope](../work/rational-higher-marked-anchor-telescoping.md) then gives every derivative at fugacity one: $j$ marked anchors leave $j$ compact decorated pairs and $n-3j$ ordinary singleton rows, with $n-j$ remaining sources and coefficient
+
+\[
+\frac{2^{-n}}{(n-3j)!}\frac1{\ell!r!},
+\qquad \ell+r=n-j.
+\]
+
+The pairs are ordered; the Taylor factor $1/j!$ is inserted only when reconstructing the fugacity polynomial. This recovers the full nonempty positive-anchor family counted once, rather than only its marked-occurrence sum.
+
+The reconstruction also has [a uniform analytic majorant](../work/rational-marked-series-convergence.md). [Polynomial clearing and controlled division](../work/rational-decorated-pair-polynomial-bound.md) preserve both source alternants and remove apparent pair-center poles, uniformly over the number of pairs. The result is
+
+\[
+|\partial_\zeta^j\mathscr P_n(1)|
+\leq C\exp[-cn^2+Cn(1+m+|t|)+Cm].
+\]
+
+Thus the order sum is normally convergent and entire in time and anchor fugacity. Its full physical counting/spatial operation and static subtraction retain the sufficient cutoff $n=O(t+m)$. The fugacity is auxiliary; its components are not asserted to be separate positive physical distributions.
+
+[The temporal grading](../work/rational-anchor-temporal-grading.md) supplies an additional exact structure. Mark order $j$ begins no earlier than time degree $j(M+j)$, and its entire pair-origin block is a Bessel-minor operation at time $t/2$ with the actual source amplitude retained. The static source is fugacity independent. These are identities and convergence controls, not evaluations of the critical long-time behavior.
+
+The full anchor family is therefore now represented with its normalization and convergence established. What remains is its collective asymptotic on the $t^{2/3}$ spatial scale, including the actual source weight and the scale constant. The specified KPZ conjecture remains unresolved; the new derivations await independent review.
+
 ## Joint anchor transport and marked resummation
 
 The deleted-source reference can now be treated as part of an exact integrated operation. [The joint-anchor theorem](../work/rational-joint-source-anchor.md) identifies the decorated overlap with its parent positive/negative double-anchor block. [The complete inherited signed-product theorem](../work/rational-inherited-product-transport.md) replaces the entire spectator operation by a finite compact-contour/merger expression, then transports the promoted root after source integration. This includes the old reference to the deleted source and all lower attachments. The resulting complete value is independent of the deleted source's original radial rank.
