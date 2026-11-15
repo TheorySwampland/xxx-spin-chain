@@ -269,3 +269,5 @@ Take profiles with $\int f'g\ne0$, the filtered source above, and $z=\lambda N^{
 for sufficiently large $N$. The right side tends to zero. An $O(N^{-3/2})$ force norm for a contact-preserving source of bounded norm would instead make (19) an order-one critical deficit bound. The current force estimate is larger by $N^{1/2}\sqrt{\log(e+N)}$.
 
 Thus contact preservation supplies a genuine generator-domain trial with a calibrated cubic coupling. It does not supply an order-one critical response, a derivative of a limiting time correlation, or the stationary KPZ profile. The remaining task is dynamical cancellation in the filtered Yangian residual, beyond its known spatial cutoff norm.
+
+The subsequent [residual-feedback construction](area-residual-feedback.md) supplies a bounded temporal corrector whose force does have cubic order. Its contact acquires a specific mixed residual-feedback term, which is not controlled by the static orthogonality (17b). This moves the missing estimate from force size to dynamical contact retention; it does not establish an order-one critical spin deficit.

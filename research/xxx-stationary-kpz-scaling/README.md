@@ -8,7 +8,7 @@ Read [ENTRY.md](ENTRY.md) in full when resuming. The authoritative problem is [P
 
 The [research report](output/report.md) gives the current assessment, evidence, and continuation priority.
 
-Owner resumed the exploration on 2026-11-15. The new batch identifies the quantum bond current as an exact harmonic projection, compares critical initial sources in negative angular Sobolev norm, controls complete finite spatial packets under a large probe, and preserves the cubic area–spin contact under the actual chiral filter. The spatially comoving response and critical propagation remain open. See [the current handoff](HANDOFF.md) and [the resumed batch](output/report.md#resumed-analytic-batch).
+Owner resumed the exploration on 2026-11-15. The first batch identifies the quantum bond current as an exact harmonic projection and preserves the cubic area–spin contact under the actual chiral filter. The continuation constructs an actual temporal corrector with critical force, isolates its remaining spin feedback, and finds an interacting three-spin obstruction to generic angular resolvent smoothing. Exact parity and current-harmonic projections leave a narrower detector route open. The spatially comoving response and critical propagation remain unresolved. See [the current handoff](HANDOFF.md) and [the resolvent continuation](output/report.md#residual-and-resolvent-continuation).
 
 Owner's supplied [later current-spectrum attempt](input/README.md) is read-only prior work. The [adopted baseline](work/current-spectrum-baseline.md) records its ten results and their effect on the present research, without repeating their proofs.
 
@@ -20,6 +20,12 @@ The classical target also has a controlled [finite-periodic-chain limit](work/cr
 
 | Record | Main contribution | Status |
 | --- | --- | --- |
+| [Area residual feedback](work/area-residual-feedback.md) | Actual residual response $O(N^{-3/2})$ and an explicit bounded temporal corrector with cubic force | Derived; a mixed feedback term can cancel its contact |
+| [Bilocal force capacity](work/bilocal-force-capacity.md) | Every bounded static bilocal source retaining cubic contact has a three-spin force projection of order at least $N^{-1}$ | Derived for arbitrary finite kernels; temporal filters are outside the obstruction |
+| [Comoving current return](work/comoving-current-return.md) | Exact one-step right-half annihilation and strict two-step return, including a scalar return defect for the actual difference current | Derived obstruction to fresh-reset compression; retained memory unresolved |
+| [Three-spin orbit](work/three-spin-elliptic-orbit.md), [resolvent cusp](work/three-spin-resolvent-cusp.md), [angular logarithmic model](work/angular-logarithmic-cusp.md) | Interacting open-chain resolvent has an inverse-logarithmic cusp and fails every angular $H^{1+\epsilon}$ bound | Derived finite-chain obstruction; its displayed scalar cusp cancels in the current parity sector |
+| [Three-spin Floquet resolvent](work/three-spin-floquet-resolvent.md) | Exact accumulated rotation and retained one-period impulse; time-odd vector response is $O(z\sqrt E)$ away from resonance | Derived finite-chain estimate; resonant current projection open |
+| [Parity current resolvent](work/parity-current-resolvent.md) | Exact detector projections and log-refined order-one source matching, compatible with the prefix window precisely for logarithmic exponent $\beta>1$ | Derived source test; projected detector regularity remains open |
 | [Exact harmonic current](work/harmonic-current-projection.md), [negative Sobolev source](work/negative-sobolev-source-comparison.md) | Exact uncut quantum current symbol and critical initial-source comparison on the square-root prefix window | Derived; propagation of nonlinear sources remains open |
 | [Pair resolvent smoothing](work/pair-resolvent-smoothing.md) | Immediate angular $H^1$ loss under an isolated bond, alongside an exactly smooth Abel resolvent | Derived two-spin mechanism; interacting-chain extension open |
 | [Finite packet carrier response](work/finite-packet-carrier-response.md) | Complete spatial Gram bound for $L$ bonds when $c\geq C(a+L)^2$, and joint spectral rectangle control | Derived; resolution does not control the comoving curve |
