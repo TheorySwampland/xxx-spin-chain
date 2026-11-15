@@ -2,6 +2,49 @@
 
 Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The normally convergent rational series is now identified with the fixed-time physical XXX spin source, relative to the adopted finite-temperature master equation. The direct route therefore has a controlled microscopic representation and still lacks its collective KPZ asymptotic. The classical and comoving routes retain their unresolved propagation, moment, and feedback estimates. All new derivations await independent review.
 
+## Collective source and train residue
+
+The physically identified rational series now has an [absolutely integrable Fredholm representation](../work/gaussian-fredholm-source.md):
+
+\[
+\boxed{\mathcal Q_\kappa^{\rm rat}(m,t)
+=\kappa^m\mathbb E\operatorname{Det}(I-\mathsf L^V_{\kappa,m,t}).}
+\]
+
+Here $\mathsf L$ is a scalar trace-class operator on a fixed circle, and $V$ is a static complex Gaussian auxiliary field on four labelled contour components. Its explicit covariance is independent of $m,t,\kappa$ and reproduces the coherent rational pair factors. Winding and Wick normalization are retained. The source alternants outweigh the absolute Gaussian moments, which justifies averaging the full expansion, its spin counting derivatives and time subtraction. This is a full-series reorganization; it does not replace the quantum evolution by a Gaussian process. The remaining analytic object is its averaged spin response. The auxiliary determinant is not identically one sample by sample at zero counting field. A [separate shifted Cauchy factorization](../work/rational-shifted-cauchy-factor.md) provides a complementary operator form with empirical-variable dependence.
+
+The [controlled rational-window theorem](../work/hydrodynamic-rational-window.md) reduces the original weak observable to finite spatial and integration-order sums. For $F=4C$, $A_{n,m}(t)=\partial_\kappa^2[Q_n(\kappa;m,t)-Q_n(\kappa;m,0)]|_1$, and $\omega_m=\varphi(m/\ell)+\varphi(-m/\ell)-2\varphi(0)$, fixed constants give $M_t,K_t=O(t)$ such that
+
+\[
+\sum_xF(x,t)\varphi(x/\ell)
+=\varphi(0)+2\sum_{m=1}^{M_t}\omega_m\Delta_m
+\sum_{n=1}^{K_t}A_{n,m}(t)
++O(\|\varphi\|_\infty e^{-ct}).
+\]
+
+The error is uniform over $\ell>0$, including $\ell=at^{2/3}$. The finite spatial sum becomes an explicit polynomial inside the forest mark. This preserves the contact and all source differences without an uncontrolled infinite spatial rearrangement. The sufficient linear cutoffs do not identify the dominant scales.
+
+The pole route now has actual marked weights. [The arbitrary-train calculation](../work/rational-row-train-residue.md) evaluates the complete first-determinant counting polynomial and both derivatives for every full train length. [The dressed determinant product](../work/rational-train-dressed-determinant.md) evaluates the second determinant as well:
+
+\[
+\det[g(u+j-q_k)]_{\substack{0\leq j<s\\1\leq k\leq s}}
+=\frac{(-1)^{s(s-1)/2}}{2^s}
+\frac{\Delta(q)\prod_{r=1}^{s+1}r!}
+{\prod_{r=-1}^{s}\prod_k(u+r-q_k)}.
+\]
+
+After dressing, all interior train factors cancel and an explicit endpoint rational weight remains. [Source integration at the first static separation](../work/rational-train-first-source-coefficient.md) then yields a nonzero spin weight at separation $s-1$ for every $s\geq2$. [The remaining train-position integral](../work/rational-train-fused-residue.md) has strict sign $(-1)^s$. Neither determinant nor either integration imposes a universal finite train cutoff.
+
+The static physical correlation is zero at those nonzero separations. These surviving ordered residues therefore require cancellation partners in any complete contour deformation. [A surviving order-one source-pole family](../work/rational-source-pole-residue.md) likewise has an algebraic static spatial tail. The [complete pair-train calculation](../work/rational-pair-train-source.md) gives
+
+\[
+\mathscr T(t)=\frac38+\frac{3i}{16}t+\frac{15}{128}t^2+O(t^3),
+\]
+
+including both source families and the spin mark. Thus subtraction of its static term still leaves a nonzero residue; the odd imaginary term also needs cancellation in the physical correlation. These facts prevent treating an isolated train as a positive physical mode.
+
+The next task is a global contour decomposition with interacting trains and controlled cancellations, or a direct asymptotic of the averaged Fredholm response. No limiting kernel, dominant train measure, scale constant, or Prähofer–Spohn profile has been obtained. The supplied conjecture remains unresolved.
+
 ## Physical endpoint identification
 
 The [physical rational-source theorem](../work/physical-rational-source.md) closes the identification gap left by the compact-series construction. Taking Sakai's published finite-temperature master equation as input, it proves for every fixed real time and integer $m\geq1$,
