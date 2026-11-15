@@ -135,7 +135,7 @@ Alternatively, iterate that complete-train one-anchor formula as a meromorphic i
 
 ## Contour and closure limitation
 
-The recurrence is exact on the specified local anchor sequence. It does not authorize enlarging an inherited inner source circle into a new row contour, or replacing its grouped cutoff order. After a source deletion, the remaining root carries the deleted source circle and any other anchor references to that variable. Encountering a later positive anchor requires a further justified contour continuation.
+The recurrence is exact on the specified local anchor sequence. After a source deletion, the remaining root carries the deleted source circle and any other anchor references to that variable. The separate [complete-train transport theorem](rational-anchor-contour-transport.md) now enlarges that inner circle to the standard row circle after the remaining source integrations, for a complete train without extra deleted-source factors. Its rational insertion is retained. General interacting anchor histories still require their own contour continuation.
 
 The decorated kernel also changes row-collision structure. The original double-alternant train-selection theorem cannot be reapplied to a modified row as though it were the common bare kernel. Formula (6) concerns the prescribed train and its next source anchor; it does not prove closure under arbitrary new train joins or all contour histories. The [history multiplicity theorem](rational-anchor-history-multiplicity.md) separately keeps induced-cycle averages and distinguished-anchor counting.
 

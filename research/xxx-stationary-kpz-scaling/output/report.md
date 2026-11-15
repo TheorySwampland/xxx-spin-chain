@@ -2,6 +2,27 @@
 
 Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The normally convergent rational series is now identified with the fixed-time physical XXX spin source, relative to the adopted finite-temperature master equation. The direct route therefore has a controlled microscopic representation and still lacks its collective KPZ asymptotic. The classical and comoving routes retain their unresolved propagation, moment, and feedback estimates. All new derivations await independent review.
 
+## Integrated transport and partition formula
+
+The contour representation now has a [fixed-order absolute-integrability theorem](../work/rational-chamber-absolute-integrability.md). When $p$ physical rows escape in any arrangement of large clusters, the complete rational density has degree at most $-3p$. An ordered-gap argument handles simultaneous and hierarchical escape. Thus individual bare leaves and their compact source/anchor integrals are absolutely convergent at each original order. The constants are not controlled uniformly in order or time.
+
+This makes the [closed finite partition formula](../work/rational-train-partition-sum.md) possible: row labels and cutoff chronology disappear, leaving source factorials, a $1/k!$ sum over ordered train-length compositions, the universal Cauchy determinant, and the exact signed root operation
+
+\[
+\int_{\Re v=1/2}\frac{dv}{2\pi i}
+-\sum_j\oint_{v\sim q_j-1}\frac{dv}{2\pi i}.
+\]
+
+The complete joint source weight remains inside this operation. The theorem applies to the controlled physical finite window; it does not justify an independent absolute sum over arbitrarily many trains.
+
+Inherited anchor circles can now be transported in two substantial regimes. [The complete-train theorem](../work/rational-anchor-contour-transport.md) covers every permitted consecutive anchor chain. [The free-spectator theorem](../work/rational-free-spectator-transport.md) allows one decorated train with arbitrary ordinary spectators on the common vertical line. Every crossed source contact vanishes after its own source integral, with the mixed denominators and exact row/source phase cancellation retained. The rational kernel insertion remains. The [multiplicity result](../work/rational-anchor-history-multiplicity.md) consequently loses its row-cutoff ambiguity in the covered cases, while source-rank and first-anchor restrictions remain explicit.
+
+General interacting transport has a concrete extra term. [The decorated-collision theorem](../work/rational-decorated-train-collision.md) proves new overlap poles that the ordinary double-alternant cancellation does not remove. Their residues involve a union spectral mesh and derivative Cauchy rows, while the physical row multiset and its phases remain distinct. A decorated length-three train against a singleton gives a generically nonzero complete residue with coefficient $1/48$. These terms must be retained or canceled in the full source/history sum before a simpler transport recurrence can be used.
+
+On the Bessel-block route, [source integration gives local analytic continuation](../work/rational-source-integrated-continuation.md) independent of the original tiny source radius. It also yields an exact contact jump whose phased loop vanishes. However, [the actual one-row marked block](../work/rational-marked-source-obstruction.md) retains a shifted essential singularity at momentum coordinate $x=1/2$ after both source families, counting differentiation, the spatial stencil and time subtraction. Its anchor loop is nonzero. Thus source integration alone does not supply a unit-disk Hardy amplitude; explicit shifted-source corrections or collective cancellations are necessary.
+
+These results narrow the problem to integrated old-anchor/decorated-overlap terms and their growing-time behavior. They do not identify a limiting kernel, the scale constant, or the specified stationary KPZ density. The verdict remains unresolved, and the new derivations await independent review.
+
 ## Anchor operation and remaining cancellation
 
 The [complete shifted-source anchor](../work/rational-shifted-source-anchor.md) now has an exact deletion law: removing a train's top row and its matching shifted source multiplies the normalized shorter density by $-1/(2n^2)$ and inserts one or two explicit rows in the second kernel. The counting Hessian, spatial difference and time subtraction commute with this operation. The longer-train formula retains the third kernel pole at $b-1$; omitting it would give an incorrect insertion.

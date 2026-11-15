@@ -4,7 +4,7 @@ Date: 2026-11-15. Status: an exact finite-window contour reorganization, not ind
 
 The compact row contours can be replaced by a complete, finite recursion of interacting train contours and source-anchor contours. Every crossed divisor is retained. A second deformation centers every free train of length at least three, introducing a second explicit anchor family. Essential singularities remain on their prescribed sides throughout. Length two retains a source-band obstruction and is not silently moved to its centered line.
 
-The result is stated with ordered, grouped limits of vertical cutoffs. It does not assert joint absolute integrability of separately isolated residue families. Applied after [the finite weak-observable cutoff](hydrodynamic-rational-window.md), it changes no error term: the resulting finite contour expression still represents the physical Schwartz pairing up to the established exponentially small remainder.
+The construction below is stated with ordered, grouped limits of vertical cutoffs. The subsequent [fixed-order integrability theorem](rational-chamber-absolute-integrability.md) proves absolute convergence of each bare leaf on these prescribed cycles, allowing its finite-order row cutoffs to be reordered. This does not give an absolute sum over an unbounded family of orders. Applied after [the finite weak-observable cutoff](hydrodynamic-rational-window.md), the construction changes no error term: the resulting finite contour expression still represents the physical Schwartz pairing up to the established exponentially small remainder. [The partition formula](rational-train-partition-sum.md) gives the resulting closed finite-order sum without labelled histories.
 
 ## Full row density
 

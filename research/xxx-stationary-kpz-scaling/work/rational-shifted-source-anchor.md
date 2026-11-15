@@ -229,7 +229,7 @@ before any mixed-sector multiplicity, as required. The nontrivial rational multi
 
 ## Induced contour and scope
 
-The right side of (6) or (15) inherits its shortened top contour from the removed shifted source variable $b$. It is not the original compact row circle. In particular, the shortened top lies inside every unshifted source circle in the fixed nested prescription, and retains its actual order relative to the other distinct shifted-source circles. Replacing that contour by the standard row circle would cross additional divisors and needs its own complete contour identity.
+The right side of (6) or (15) inherits its shortened top contour from the removed shifted source variable $b$. It is not the original compact row circle. In particular, the shortened top lies inside every unshifted source circle in the fixed nested prescription, and retains its actual order relative to the other distinct shifted-source circles. [The complete-train contour theorem](rational-anchor-contour-transport.md) now proves this transport after source integration for a complete train and every permitted consecutive chain. Several interacting trains, extra marker dependencies and their new decorated collisions remain outside that theorem.
 
 There is a complete transport calculation in the mixed two-row example displayed above. Enlarge the shortened $b$ circle from inside $|a|=\epsilon$ to the standard row circle $|b|=c$, with $\epsilon<c<1/2$. The only crossed pole is $b=a$, and its residue is
 
