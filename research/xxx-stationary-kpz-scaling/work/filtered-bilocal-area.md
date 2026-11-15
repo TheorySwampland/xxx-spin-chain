@@ -12,6 +12,8 @@ Chiral filtering puts a translation-covariant bilocal area source in the Hilbert
 
 This is a finite-$N$ graph-norm estimate with the singular residual included. A separate estimate below also records how signed-current decay enters a varying packet coefficient. Neither bound puts the force on the cubic $N^{-3/2}$ scale, preserves its unfiltered weak derivative contact by assertion, or gives a closed spin equation. Qualitative Euler freezing of the area follows already from the corresponding spin theorem; the distinct gain here is the graph domain and its quantitative force norm.
 
+The 2026-11-15 [contact-preservation theorem](filtered-area-contact.md) subsequently proves that weak cubic derivative contact for $\eta=N^{-\epsilon}$, $0<\epsilon<1/2$, using a quantitative chiral source modulus. The force estimate (1) is unchanged.
+
 ## Translation-covariant source and exact weak contact
 
 Use unit clocks and $\langle F,G\rangle=\mathbb E[F\cdot G]/3$. Let $f\in C_c^\infty(\mathbb R)$ be real and let $\psi\in C_c^\infty(\mathbb R)$ be real and even, with $\psi(0)=1$. For $i<j$, put

@@ -1,6 +1,40 @@
 # Stationary KPZ research report
 
-Date: 2026-11-01. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The selected classical spin has a proved joint Euler law, positive-power perpendicular-current decay, and quantitative spatial/frame estimates. Quantum prefix reconstruction now holds for $N/[a^2\log^2(e+aN)]\to\infty$, reaching within logarithms of the square-root auxiliary scale. An exact retained channel also bounds the actual difference current's point-Poisson response, but its spatially summed comoving response remains open. Regularized-source matching and area graph estimates still do not supply critical-time propagation. The fundamental Hamiltonian comparison and stationary KPZ profile are unproved; the derivations await independent review.
+Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The selected classical spin has a proved joint Euler law, positive-power perpendicular-current decay, and quantitative spatial/frame estimates. Quantum prefix reconstruction holds for $N/[a^2\log^2(e+aN)]\to\infty$, reaching within logarithms of the square-root auxiliary scale. The new batch gives an exact harmonic current identity, weak critical initial-source matching, finite spatial-packet response, and a contact-preserving area source in the actual generator domain. The spatially comoving response, critical-time propagation, and exact stationary profile remain open. The derivations await independent review.
+
+## Resumed analytic batch
+
+Owner resumed the research on 2026-11-15. The new [harmonic projection identity](../work/harmonic-current-projection.md) identifies the calibrated spin-$s$ bond current with the product-harmonic truncation of the singular classical Ishimori current through rank $2a-1$, where $a=s+1/2$. It follows from the exact angular-super-Laplacian identity $\Lambda_1(2H_J)=I-(2a)^2P_0$. The [negative angular Sobolev comparison](../work/negative-sobolev-source-comparison.md) gives initial packet-generator error at most $C_rN^{-1}a^{-r}$. After the critical clock $N^{3/2}$, this vanishes on $a\asymp\sqrt N/(\log N)^q$, $q>1$, for every fixed $r>1$, consistently with the existing prefix window. Angular negative norm convergence is weaker than propagator comparison; it does not control the quantum product on evolved nonlinear observables.
+
+The [isolated pair calculation](../work/pair-resolvent-smoothing.md) makes the relevant regularity distinction explicit. A bare spin leaves angular $H^1$ immediately under pair evolution, whereas its normalized Abel resolvent is a smooth rational function with uniformly bounded fixed Sobolev norms for $0<z\leq1$. This supports testing a full-chain resolvent mechanism; it supplies no full-chain smoothing theorem.
+
+The [finite packet response](../work/finite-packet-carrier-response.md) keeps every spatial cross term. For a packet on $L$ bonds and $c\geq C(a+L)^2$, the full positive probe-Poisson Gram is uniformly bounded. The joint space–probe spectral measure satisfies
+
+\[
+\mu_{a,c}(I\times J)\leq C(|I|+c^{-1/2})|J|.
+\]
+
+The explicit slanted-strip bound in that note explains the remaining obstruction: the available spatial resolution is $c^{-1/2}$, whereas the comoving drift is of order $c^2$. The estimate therefore supplies no small-width gain along the required comoving curve. Separately, [the antipodal residue theorem](../work/antipodal-gauge-residue.md) proves that a fixed smooth finite-range density correction has instantaneous current susceptibility coefficient $1/3+\kappa^2\mathcal E_h/2$, with $\mathcal E_h\geq0$. It cannot reduce the original logarithmic divergence. Temporal regularization and controlled cutoff-dependent or nonlocal gauges remain outside this obstruction.
+
+The [bilocal chiral modulus](../work/bilocal-chiral-modulus.md) closes the derivative-contact gap of the earlier area construction. For the actual filter $F_{N,\eta}=Q_\eta^B Y_N(f)$ and $\eta=N^{-\epsilon}$, $0<\epsilon<1/2$, [contact preservation](../work/filtered-area-contact.md) proves
+
+\[
+F_{N,\eta}\in D(A)\cap D(B),
+\qquad
+N^{3/2}\langle AF_{N,\eta},Z_N(g)\rangle
+\longrightarrow2\sqrt3\int f'(x)g(x)\,dx.
+\]
+
+At $\eta=N^{-1/4}$ the contact error is $O(N^{-1/16}\log(e+N)^{7/8})$. The full filtered Yangian residual is asymptotically orthogonal to smooth initial spin packets on the cubic scale, but its later-time feedback remains unknown. The available force bound is still $CN^{-1}\sqrt{\log(e+N)}$, so the resulting positive critical spin-deficit lower bound is only $c/[N\log(e+N)]$. This establishes a nonzero cubic coupling, while leaving the needed force cancellation and order-one critical response unresolved.
+
+Finally, [the critical spectral-tail theorem](../work/critical-profile-spectral-tail.md) derives a necessary consequence directly from the original weak conjecture. A normalized nonnegative momentum packet with second moment $m_2$ must have limiting temporal spectral tail
+
+\[
+P_{a,\psi}(|\Omega|>R)
+\sim\frac{\sqrt3\,\Gamma(4/3)}{2\pi}a^2m_2R^{-4/3}.
+\]
+
+Its cyclic source lies in the fractional temporal-generator domain precisely below order $2/3$, with logarithmic failure at the endpoint. This conditional test uses no microscopic spatial moment convergence. It rules out uniform critical graph bounds at or above that order and stationary reversible dissipative realizations of the target covariance; it does not rule out the microscopic unitary dynamics or compare the two singular propagators.
 
 ## Fixed question
 
@@ -838,7 +872,7 @@ A distinct [Gaussian current-algebra exploration](../work/gaussian-current-algeb
 
 ## Latest quota-limited batch
 
-Owner renewed the request to work until about 1% weekly quota remained, then save the natural batch and pause. Live reads moved from 6% to 2% to 0%; new derivation stopped at the final read. The goal is being paused as requested, with the original conjecture unresolved and all new results awaiting independent review.
+Before the 2026-11-15 resumption, Owner renewed the request to work until about 1% weekly quota remained, then save the natural batch and pause. Live reads moved from 6% to 2% to 0%; new derivation stopped at the final read and that batch was saved for the requested pause, with the original conjecture unresolved and all new results awaiting independent review.
 
 The [linear-bath theorem](../work/linear-bath-current-average.md) strengthens the actual difference-current point estimate to $c\geq2a$:
 
@@ -855,4 +889,4 @@ The classical passage branch evaluates the [complete vector impulse](../work/ful
 
 The [short-window response inequality](../work/short-window-spatial-response.md) and [initial root-field calculation](../work/initial-defect-root-field.md) provide exact positive transfer, static root probabilities, and an ideal cross-root bound. They do not finish the full stationary spatial estimate. The [local seam gauge](../work/passage-seam-gauge.md) identifies the precise obstruction to one proposed repair: differentiating its finite exterior dependence creates a fresh singular boundary current. Its stopped interior error cannot be promoted to an unconditional finite-range $L^2$ error. Actual boundary response, complete volume-weighted diagonal/source coverage, and endcap control remain open. The earlier positive-power point-current theorem is unaffected.
 
-The final agent audit found no running subagent. All saved derivations and gaps are indexed in [the handoff](../HANDOFF.md); the requested goal pause follows batch synchronization.
+That batch's final agent audit found no running subagent, and its requested goal pause followed synchronization. Owner has since resumed the research; the current result and continuation target are indexed in [the handoff](../HANDOFF.md).
