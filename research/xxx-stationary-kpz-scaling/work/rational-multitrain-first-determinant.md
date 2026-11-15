@@ -128,7 +128,7 @@ Applying (10) to the two differences defining $C$ yields
 \boxed{
 (H_\kappa)_{ij}
 =(\kappa B_i-A_i)\delta_{ij}
-q_j\left[\frac1{w_i-w_j-1}-\frac{\kappa}{w_i-w_j+1}\right].
+{}+q_j\left[\frac1{w_i-w_j-1}-\frac{\kappa}{w_i-w_j+1}\right].
 }
 \tag{11}
 \]

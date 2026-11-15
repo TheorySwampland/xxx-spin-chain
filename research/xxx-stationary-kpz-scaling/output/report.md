@@ -2,6 +2,27 @@
 
 Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The normally convergent rational series is now identified with the fixed-time physical XXX spin source, relative to the adopted finite-temperature master equation. The direct route therefore has a controlled microscopic representation and still lacks its collective KPZ asymptotic. The classical and comoving routes retain their unresolved propagation, moment, and feedback estimates. All new derivations await independent review.
 
+## Anchor operation and remaining cancellation
+
+The [complete shifted-source anchor](../work/rational-shifted-source-anchor.md) now has an exact deletion law: removing a train's top row and its matching shifted source multiplies the normalized shorter density by $-1/(2n^2)$ and inserts one or two explicit rows in the second kernel. The counting Hessian, spatial difference and time subtraction commute with this operation. The longer-train formula retains the third kernel pole at $b-1$; omitting it would give an incorrect insertion.
+
+[Consecutive anchors](../work/rational-anchor-chain.md) propagate through Schur elimination of a discrete second-difference matrix. For a complete initial length-$s$ train and a permitted chain of $h\leq s-1$ removals, the exact multiplier of the ordinary shorter train is
+
+\[
+\frac{(-1)^h(s+1)}{4^h(s-h+1)h!(h+1)!}
+\frac{P_q(v)P_q(v+1)}{P_q(v+h)P_q(v+h+1)},
+\]
+
+where $P_q$ contains the surviving common source coordinates and $v$ is the final top. This is a local ordered-residue identity. It does not place that top on the original lower-order row contour.
+
+The [history count](../work/rational-anchor-history-multiplicity.md) removes a separate combinatorial uncertainty. Every ordered labelled train partition has one deterministic chamber history. A distinguished anchor has exactly $nr$ lifts, reducing the normalized coefficient to $-1/2$ times an induced-contour average, or $+1/2$ with the chamber crossing sign. The source-circle ranks, cutoff order, marker references and kernel insertions remain in this average. A first-anchor selector or equivalent weight is still needed to count each nonempty-anchor family once. Consequently these identities have not yet become a scalar recurrence for the physical coefficients.
+
+The [pair boundary prescription](../work/rational-pair-boundary-chamber.md) is now complete at finite contours. A common left detour centers every free length-two train without crossing a pole. Its right-detour counterpart retains the whole source band and all old-anchor upper joins. The translated loop from a pair joined above an old unshifted anchor vanishes exactly; shifted channels can survive. [Uniform free-factor estimates](../work/rational-pair-detour-bound.md) allow a shrinking detour with no growing row-phase or free-interaction factor on the controlled physical window. They do not show that the full source-weighted arc is negligible.
+
+There is also a new all-order dynamic cancellation. [The holomorphic-row theorem](../work/rational-holomorphic-row-delay.md) proves that $k$ regular-kernel rows begin no earlier than time degree $k(M+k)$, separately in each source sector. It retains the mixed-family contact cancellation and both row alternants. [The exact origin transform](../work/rational-origin-bessel-transform.md) evaluates the complete remaining block by Bessel propagator minors, including its actual spectator amplitude and a convergent Schur expansion. The amplitude's available analytic radius is still set by the source contours, preventing an immediate unitary bound on the full spin source.
+
+The next obstacle is integrated cancellation: transport of the inherited anchor circles, control of their induced average, or source-integrated analytic continuation of the Bessel-block amplitude. The exact stationary KPZ profile remains unresolved; the new results await independent review.
+
 ## Interacting train and controlled Fredholm source
 
 The local residue calculation now retains interactions between arbitrarily long trains. [The first determinant](../work/rational-multitrain-first-determinant.md) reduces to a $k\times k$ counting matrix for $k$ trains, while [the dressed second determinant](../work/rational-multitrain-dressed-determinant.md) reduces to size $2(k-1)$. The latter note gives the complete normalized spin residue in one formula. [Its counting Hessian](../work/rational-train-laplacian-mark.md) is a tree/two-component-forest source on the train graph, retaining both source families and the spatial difference. No train interaction or counting root is discarded.
