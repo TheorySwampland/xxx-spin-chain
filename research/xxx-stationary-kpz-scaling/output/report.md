@@ -2,6 +2,47 @@
 
 Date: 2026-11-15. **Verdict: unresolved.** The exploration has neither proved nor disproved the specified zero-field XXX-chain limit. The adopted microscopic bounds remain $ct^{5/7}(\log t)^{-1/4}\leq M_2(t)\leq Ct^{12/7}$ at every sufficiently large time, with the stronger dyadic-average lower bound $cT^{8/7}(\log T)^{-1/7}$. The normally convergent rational series is now identified with the fixed-time physical XXX spin source, relative to the adopted finite-temperature master equation. The direct route therefore has a controlled microscopic representation and still lacks its collective KPZ asymptotic. The classical and comoving routes retain their unresolved propagation, moment, and feedback estimates. All new derivations await independent review.
 
+Owner ended this batch at its compute budget on 2026-11-15 and requested a pause. The saved [handoff](../HANDOFF.md) records the continuation priority and completed branches. The research goal remains unresolved.
+
+## Source evolution and cancellation
+
+The strongest new result is [exponential growth of the complete original order-one spin source](../work/rational-order-one-growth.md). After both source families, all same-order contour pieces, the counting Hessian, spatial difference and static subtraction, it obeys
+\[
+\log|S_1(m,t)|
+=\gamma t+m\log R_*+O_B(m^2/t+\log t),
+\qquad 1\leq m\leq Bt^{2/3},
+\]
+where
+\[
+\gamma^2=\frac{13\sqrt{13}-35}{18},\qquad
+R_*=\frac{\sqrt{13}-1}{\sqrt{13}+11}.
+\]
+[The old-anchor saddle](../work/rational-negative-anchor-growth.md) has an exact contour maximum certificate and a nonzero leading coefficient. The actual free-line contribution is subexponential: its projected terms have polynomial bounds, and [the outer source channel](../work/rational-outer-anchor-channel.md) has an inverse branch on the complement of a real spectral slit. Thus recombining contour pieces at order one does not remove the exponential. Physical boundedness forces
+\[
+\sum_{n\geq2}S_n=-S_1+O(1),\qquad
+\sum_{n\geq1}|S_n|\geq2|S_1|-1.
+\]
+Cancellation must therefore occur across original orders, and the absolute order sum is exponentially large even on the KPZ spatial window. This is not growth of the physical correlation or an evaluation of the full zero-fugacity source. It makes an exact collective resummation the main asymptotic priority.
+
+[The elementary two-source evolution](../work/rational-one-source-channel-evolution.md) closes exactly through two projected functions $F_M,G_M$ and their boundary values. Their common boundary drive is $e^{-it}i^M J_M(t)$, and their actual physical-divider norm satisfies
+\[
+\int_{\mathbb R}\left(
+|F_M(1/2+iy,t)|^2+|G_M(-1/2+iy,t)|^2
+\right)dy\leq2\pi M+4\pi\sqrt{|t|}.
+\]
+The derivative norm is exactly $4\pi M^2+2\pi t^2$. These estimates retain the essential phase and both source families. The complete marked one-row density separates into controlled projected terms and an explicit translated phase; the latter is kept.
+
+[Source elimination](../work/rational-source-elimination-channel.md) extends this to one exact integration in every compact marked-pair density. Partial fractions have a finite pole alphabet, at most double poles and no polynomial remainder. Their complete residues multiply signed Cauchy-projection kernels whose jumps retain the actual row/source contact phases. [Same-family source contacts](../work/rational-source-string-contact.md) generate length-$s$ phases $b_{M,t/s}(v/s)^{-1}$, with the full determinant column block and external rational interactions retained. Their projected norm is at most $2\pi sM+4\pi\sqrt{s|t|}$. A fully integrated length-two contact has nonzero time-four spin coefficient, so this family is not universally null. Repeated elimination still produces spectator-dependent coefficients and compositions of projections; a closed uniformly controlled operator for the whole source is missing.
+
+The compact pair itself has [an exact four-node stencil and source evolution](../work/rational-pair-source-phase.md). A fixed finite rational source span cannot be invariant under the dispersion, and the gauge-normalized phase requires Laurent bandwidth proportional to time on a fixed source circle. [The exact pair vertex](../work/rational-pair-vertex-closure.md) is decomposable but depends on every spectator. Its direct Gaussian extension separates a $d^{-4}(d^2-1)^{-2}$ pair-center factor whose singularity cancels only with confluent determinant zeros; bounded auxiliary second moments therefore cannot transfer unchanged. A local Gaussian fermion closure preserving the original sources also cannot reproduce its nonzero quartic vertex. These are restrictions on stated representation classes, not impossibility theorems for a general Fredholm or finite matrix jump formulation.
+
+[The complete-train negative resummation](../work/rational-complete-train-negative-resummation.md) writes the positive-chain multiplier as a finite sum of the universal shift resolvent $H(x)=\sum_{h\geq0}4^{-h}/(x+h)$. It sums both negative endpoint bands, gives every deep-pole residue explicitly, and proves an absolute depth bound $C_{L,m,t}4^{-d}(1+d)^L$ at fixed terminal length. [The actual compact source norm](../work/rational-compact-train-length-bound.md) has Gaussian decay in terminal length beyond $O(t+m)$, also after summing positive-chain depth. These results close the complete one-train telescope:
+\[
+\sum_{n\geq2}Q_n^{[1]}=\sum_{L\geq2}(\mathcal F_L+\mathcal N_L).
+\]
+Free and negative stopping terms remain grouped at each terminal length. The estimate does not assert their separate absolute length sums, dominance of one-train contributions, or the large-time cancellation of the full physical source.
+
+
 ## Full anchor fugacity source
 
 The one-mark result now extends to the whole auxiliary positive-anchor fugacity family in the specified chamber. [Multiple-anchor transport](../work/rational-multiple-anchor-transport.md) retains all deleted-source markers and controls mutual source contacts through exact common-top zeros. [The higher-mark telescope](../work/rational-higher-marked-anchor-telescoping.md) then gives every derivative at fugacity one: $j$ marked anchors leave $j$ compact decorated pairs and $n-3j$ ordinary singleton rows, with $n-j$ remaining sources and coefficient
