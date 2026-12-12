@@ -66,7 +66,7 @@ Let $F$ act on the physical interval $[x,y]$ and the auxiliary factor, allowing 
 Use $n=2s$ fresh physical sites. We first prove injectivity of the map from auxiliary to physical matrices given by
 \fi
 \begin{equation*}
-    Z\longmapsto \tr_a\!\left(W_{1,n}^\dagger(I\otimes Z)W_{1,n}\right).
+    \mathcal{D}_n(Z)=\tr_a\!\left(W_{1,n}^\dagger(I\otimes Z)W_{1,n}\right).
 \end{equation*}
 \ifChinese
 对单个物理格点 $p$ 上的矩阵 $P$，记 $\tr_p$ 为该格点的归一偏迹，置
@@ -77,9 +77,9 @@ For a matrix $P$ on a single physical site $p$, write $\tr_p$ for normalized par
     \Psi_P(X)=\tr_p\!\left(U_p(P\otimes X)U_p^\dagger\right).
 \end{equation*}
 \ifChinese
-上述映射的 Hilbert 空间伴随作用在 $P_1\otimes\cdots\otimes P_n$ 上时，从辅助恒等矩阵出发，依次作 $\Psi_{P_n},\ldots,\Psi_{P_1}$。令 $J_+=J^x+iJ^y$，$\sigma_+=(\sigma^x+i\sigma^y)/2$，$z=1/2+i\lambda$。利用 $[J^z,J_+]=J_+$，计算两个对角块之和得到
+映射 $\mathcal{D}_n$ 的 Hilbert 空间伴随作用在 $P_1\otimes\cdots\otimes P_n$ 上时，从辅助恒等矩阵出发，依次作 $\Psi_{P_n},\ldots,\Psi_{P_1}$。令 $J_+=J^x+iJ^y$，$\sigma_+=(\sigma^x+i\sigma^y)/2$，$z=1/2+i\lambda$。利用 $[J^z,J_+]=J_+$，计算两个对角块之和得到
 \else
-The Hilbert space adjoint of this map acts on $P_1\otimes\cdots\otimes P_n$ by starting at the auxiliary identity and applying $\Psi_{P_n},\ldots,\Psi_{P_1}$ in that order. Put $J_+=J^x+iJ^y$, $\sigma_+=(\sigma^x+i\sigma^y)/2$ and $z=1/2+i\lambda$. Summing the two diagonal blocks and using $[J^z,J_+]=J_+$ gives
+The Hilbert space adjoint of $\mathcal{D}_n$ acts on $P_1\otimes\cdots\otimes P_n$ by starting at the auxiliary identity and applying $\Psi_{P_n},\ldots,\Psi_{P_1}$ in that order. Put $J_+=J^x+iJ^y$, $\sigma_+=(\sigma^x+i\sigma^y)/2$ and $z=1/2+i\lambda$. Summing the two diagonal blocks and using $[J^z,J_+]=J_+$ gives
 \fi
 \begin{equation*}
     2D\,\Psi_{\sigma_+}(J_+^d)

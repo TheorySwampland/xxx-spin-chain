@@ -1,40 +1,40 @@
 \section{\lang{Spin transport at zero field}{零场自旋输运}}\label{sec:intro}
 
 \ifChinese
-一条键上积累了多少自旋流，和整条链上的流在多大范围内相干，是同一动力学的两个问题。
-在无限温度 XXX 链中，它们分别由两点函数的 $|x|$ 加权矩和 $x^2$ 加权矩测量。前者需要对动量积分，后者只取零动量。我们将从同一组微观估计同时求出两者的增长指数，再研究第一个矩的首项系数。
+穿过一条键的净自旋有多大涨落？不同键上的流合在一起，方差又怎样增长？
+在无限温度 XXX 链中，它们分别由两点函数的 $|x|$ 加权矩和 $x^2$ 加权矩测量。前者需要对动量积分，后者只取零动量。我们将从同一组微观估计同时求出两者的增长指数，再求出两个矩的首项系数。
 \else
-How much spin current accumulates across one bond, and how far do currents on different bonds remain correlated?
+How large are the fluctuations of the net spin transferred through one bond? How does the variance grow when the currents through many bonds are added?
 In the infinite-temperature XXX chain these questions are measured by the $|x|$-weighted and $x^2$-weighted moments of the two-point function.
 The first requires an integral over momenta, the second only zero momentum.
-We derive both growth exponents from the same microscopic estimates and then study the leading coefficient of the first moment.
+We derive both growth exponents from the same microscopic estimates and then determine both leading coefficients.
 \fi
 
 \subsection{\lang{Model and main result}{模型与主要结论}}
 
 \ifChinese
-在周期链 $\mathbb Z/L\mathbb Z$ 上，取 $S_x^\alpha=\sigma_x^\alpha/2$，其中 $\sigma^\alpha$ 是 Pauli 矩阵。格距、交换系数和 $\hbar$ 均为一，外场为零。取
+在周期链 $\mathbb{Z}/L\mathbb{Z}$ 上，取 $S_x^\alpha=\sigma_x^\alpha/2$，其中 $\sigma^\alpha$ 是 Pauli 矩阵。格距、交换系数和 $\hbar$ 均为一，外场为零。取
 \else
-On the periodic chain $\mathbb Z/L\mathbb Z$ take $S_x^\alpha=\sigma_x^\alpha/2$ with $\sigma^\alpha$ the Pauli matrices.
+On the periodic chain $\mathbb{Z}/L\mathbb{Z}$ take $S_x^\alpha=\sigma_x^\alpha/2$ with $\sigma^\alpha$ the Pauli matrices.
 Set the lattice spacing, exchange coupling and $\hbar$ to one and the external field to zero.
 Put
 \fi
 \begin{equation}\label{main:model}
- H_L=\sum_{x\in\mathbb Z/L\mathbb Z}h_x,\qquad
- h_x=\boldsymbol S_x\cdot\boldsymbol S_{x+1}
-   =\tfrac12\operatorname{Swap}_{x,x+1}-\tfrac14 I .
+ H_L=\sum_{x\in\mathbb{Z}/L\mathbb{Z}}h_x,\qquad
+ h_x=\boldsymbol{S}_x\cdot\boldsymbol{S}_{x+1}
+   =\tfrac{1}{2}\operatorname{Swap}_{x,x+1}-\tfrac{1}{4} I .
 \end{equation}
 \ifChinese
-固定 $x\in\mathbb Z$ 和 $t\in\mathbb R$，把格点按模 $L$ 嵌入，定义
+固定 $x\in\mathbb{Z}$ 和 $t\in\mathbb{R}$，把格点按模 $L$ 嵌入，定义
 \else
-At fixed $x\in\mathbb Z$ and $t\in\mathbb R$, reducing site labels modulo $L$, define
+At fixed $x\in\mathbb{Z}$ and $t\in\mathbb{R}$, reducing site labels modulo $L$, define
 \fi
 \begin{equation}\label{main:trace}
  C(x,t)=\lim_{L\to\infty}2^{-L}
    \operatorname{Tr}\!\left(e^{itH_L}S_x^z e^{-itH_L} S_0^z\right).
 \end{equation}
 \ifChinese
-迹遍历全部 $2^L$ 个基矢对应的自旋构型，未对总磁化作投影。第 \ref{sec:space} 节证明该极限存在，固定时间的空间尾指数衰减，且 $\sum_x C(x,t)=1/4$。
+迹遍历全部 $2^L$ 个自旋构型，未对总磁化作投影。第 \ref{sec:space} 节证明该极限存在，固定时间的空间尾指数衰减，且 $\sum_x C(x,t)=1/4$。
 在取完 \eqref{main:trace} 的极限后才定义
 \else
 The trace uses all $2^L$ spin configurations, with no projection onto a fixed total magnetization.
@@ -42,8 +42,8 @@ Section~\ref{sec:space} proves existence of this limit, exponential spatial deca
 Only after \eqref{main:trace} do we form
 \fi
 \begin{equation}\label{main:definition}
- M_1(t)=4\sum_{x\in\mathbb Z}|x|\,C(x,t),\qquad
- M_2(t)=4\sum_{x\in\mathbb Z}x^2 C(x,t).
+ M_1(t)=4\sum_{x\in\mathbb{Z}}|x|\,C(x,t),\qquad
+ M_2(t)=4\sum_{x\in\mathbb{Z}}x^2 C(x,t).
 \end{equation}
 \ifChinese
 这里绝对值只作用于位置。逐点的 $C(x,t)$ 无需非负。因子四来自全迹的静态磁化率归一化。
@@ -73,18 +73,17 @@ For every $\eta>0$ there are $c_\eta,C_\eta>0$ and $t_\eta<\infty$ such that sim
 \else
 Thus $\log M_j(t)/\log t\to2j/3$ for $j=1,2$. We write $t^{a+o(1)}$ for such a statement on the logarithmic scale.
 In particular, $M_2(t)/t\to\infty$ and $M_2(t)/t^2\to0$.
-
 \fi
 
 \ifChinese
-以 $j_x=(\boldsymbol S_x\times\boldsymbol S_{x+1})^z$ 记物理流，$\alpha_t$ 表示无限体积演化，$\tau$ 是乘积归一迹。流的时间谱测度由下式确定，
+以 $j_x=(\boldsymbol{S}_x\times\boldsymbol{S}_{x+1})^z$ 记物理流，$\alpha_t$ 表示无限体积演化，$\tau$ 是乘积归一迹。流的时间谱测度由下式确定，
 \else
-Let $j_x=(\boldsymbol S_x\times\boldsymbol S_{x+1})^z$ be the physical current, $\alpha_t$ the infinite-volume dynamics and $\tau$ the normalized product trace.
+Let $j_x=(\boldsymbol{S}_x\times\boldsymbol{S}_{x+1})^z$ be the physical current, $\alpha_t$ the infinite-volume dynamics and $\tau$ the normalized product trace.
 Define the time spectral measure of the current by
 \fi
 \begin{equation}\label{main:spectrum}
- \int_{\mathbb R}e^{it\omega}\,\dd\mu_k(\omega)
- =\sum_{x\in\mathbb Z}e^{ikx}\tau(j_x\alpha_t j_0),\qquad
+ \int_{\mathbb{R}}e^{it\omega}\,\dd\mu_k(\omega)
+ =\sum_{x\in\mathbb{Z}}e^{ikx}\tau(j_x\alpha_t j_0),\qquad
  G(t)=\sum_x \tau(j_x\alpha_t j_0).
 \end{equation}
 
@@ -111,46 +110,50 @@ In particular as $w\downarrow0$,
 \end{theorem}
 
 \ifChinese
-该结论针对谱质量和 Laplace 变换。它没有预设谱密度，也不确定 $G(t)$ 的逐时衰减率。最后一个结果进一步研究自旋本身的时间谱。
+该结论针对谱质量和 Laplace 变换。它没有预设谱密度，也不确定 $G(t)$ 的逐时衰减率。下一个定理利用自旋本身的时间谱，进一步给出两个首项系数。
 \else
 These estimates concern spectral mass and a Laplace transform.
 They presume no spectral density and give no pointwise decay law for $G(t)$.
-Our last result uses the time spectrum of the spin itself.
+The next theorem uses the time spectrum of the spin itself to give both leading coefficients.
 \fi
 
-\begin{theorem}[\lang{A fixed-scale limit and a first-moment constant}{固定尺度极限与一阶矩常数}]\label{main:limit}
+\begin{theorem}[\lang{A fixed-scale limit and two moment constants}{固定尺度极限与两个矩常数}]\label{main:limit}
 \ifChinese
-存在一个由 \eqref{lim:packet} 唯一确定的对称时间谱概率律 $\mathcal L_*$，具有有限 $9/8$ 阶矩和严格正的一阶绝对矩。令 $\mathcal F(p)=\int\cos(|p|^{3/2}v)\,\dd\mathcal L_*(v)$。
+存在一个对称概率律 $\mathcal{L}_*$，由自旋时间谱的缩放极限 \eqref{lim:char} 唯一确定。令 $\mathcal{F}(p)=\int\cos(|p|^{3/2}v)\,\dd\mathcal{L}_*(v)$。
 对每个固定 $a>0$ 和每个复 Schwartz 函数 $\varphi$，
 \else
-There exists a symmetric time spectral probability law $\mathcal L_*$ uniquely determined by \eqref{lim:packet}, with finite $9/8$ moment and strictly positive first absolute moment.
-Let $\mathcal F(p)=\int\cos(|p|^{3/2}v)\,\dd\mathcal L_*(v)$.
+There is a symmetric probability law $\mathcal{L}_*$ uniquely determined by the scaling limit \eqref{lim:char} of the spin spectrum.
+Let $\mathcal{F}(p)=\int\cos(|p|^{3/2}v)\,\dd\mathcal{L}_*(v)$.
 For every fixed $a>0$ and every complex Schwartz function $\varphi$,
 \fi
 \begin{equation}\label{main:distribution}
  \lim_{t\to\infty}4\sum_x C(x,t)\varphi\!\left(\frac{x}{a t^{2/3}}\right)
-  =\int_{\mathbb R}\widehat\varphi(p)\,\mathcal F(p/a)\frac{\dd p}{2\pi}.
+  =\int_{\mathbb{R}}\widehat{\varphi}(p)\,\mathcal{F}(p/a)\frac{\dd p}{2\pi}.
 \end{equation}
 \ifChinese
-此处 $\widehat\varphi(p)=\int e^{-ipu}\varphi(u)\,\dd u$。此外，
+此处 $\widehat{\varphi}(p)=\int e^{-ipu}\varphi(u)\,\dd u$。此外，
 \else
-Here $\widehat\varphi(p)=\int e^{-ipu}\varphi(u)\,\dd u$. Moreover,
+Here $\widehat{\varphi}(p)=\int e^{-ipu}\varphi(u)\,\dd u$. Moreover,
 \fi
-\begin{equation}\label{main:C1}
+\begin{align}
  \lim_{t\to\infty}\frac{M_1(t)}{t^{2/3}}
- = C_1 = \frac1\pi\int_{\mathbb R}\frac{1-\mathcal F(p)}{p^2}\,\dd p\in(0,\infty).
-\end{equation}
+ &= C_1 = \frac{1}{\pi}\int_{\mathbb{R}}\frac{1-\mathcal{F}(p)}{p^2}\,\dd p\in(0,\infty),
+ \label{main:C1}\\
+ \lim_{t\to\infty}\frac{M_2(t)}{t^{4/3}}
+ &=D_*=\lim_{p\to0}\frac{2(1-\mathcal{F}(p))}{p^2}\in(0,\infty).
+ \label{main:C2}
+\end{align}
 \end{theorem}
 
 \ifChinese
 定理 \ref{main:limit} 不需要选择时间子列。其概率律在频率一侧。空间极限以测试函数配对给出，本文没有证明该极限是非负密度。
-第 \ref{sec:profile} 节把指定的平稳 Kardar--Parisi--Zhang 两点剖面问题 \cite{atlas,ps} 写成一个仍未解决的函数等式。即使两个输运指数都吻合，剖面也还需单独判定。
+第 \ref{sec:profile} 节把指定的平稳 Kardar--Parisi--Zhang 两点剖面问题 \cite{atlas,ps} 写成一个仍未解决的函数等式。方差归一化使 $\sqrt{D_*}$ 成为唯一可能的尺度 $a$。
 \else
 Theorem~\ref{main:limit} requires no time subsequence.
 The probability law is on the frequency side.
 The spatial limit is given by its test function pairings. We do not establish that it is a nonnegative density.
 Section~\ref{sec:profile} expresses the prescribed stationary Kardar--Parisi--Zhang two-point profile problem \cite{atlas,ps} as a functional identity that remains open.
-Agreement of both transport exponents leaves the profile to be determined separately.
+Variance normalization makes $\sqrt{D_*}$ the only possible scale $a$.
 \fi
 
 \subsection{\lang{Relation to earlier work}{与先行工作的关系}}\label{sec:history}
@@ -203,23 +206,25 @@ The emphasis is on uniform estimates for the half-chain transformations generate
 \subsection{\lang{Structure of the proof}{证明结构}}
 
 \ifChinese
-有两处需要从微观代数走向大尺度估计。第一处是控制积分流 $J_t$。第 \ref{sec:space} 节将 $M_1/4$ 化为 $\|J_t\|_2^2$，将 $M_2/4$ 化为 $\|J_t\|_{k=0}^2$。第 \ref{sec:carrier} 节给出流与辅助变换之间的精确时间导数关系。第 \ref{sec:tensor} 节通过低张量阶上的压缩控制乘积迹范数，第 \ref{sec:cut} 节在同一个切口配对两段流，消去反序源，将估计推广到每个动量。第 \ref{sec:transport} 节选择有限多个尺度，利用非零快度载体把上界转为匹配的低频下界，完成前两个定理。
+有两处需要从微观代数走向大尺度估计。第一处是控制积分流 $J_t$。第 \ref{sec:space} 节将 $M_1/4$ 化为 $\|J_t\|_2^2$，将 $M_2/4$ 化为 $\|J_t\|_{k=0}^2$。第 \ref{sec:carrier} 节给出流与辅助变换之间的精确时间导数关系。第 \ref{sec:tensor} 节通过低张量阶上的压缩控制乘积迹下的 $L^2$ 范数，第 \ref{sec:cut} 节在同一个切口配对两段流，消去反序源，将估计推广到每个动量。第 \ref{sec:transport} 节选择有限多个尺度，利用非零快度载体把上界转为匹配的低频下界，完成前两个定理。
 \else
 Two passages from microscopic algebra to large scales are needed.
 The first controls the integrated current $J_t$.
 Section~\ref{sec:space} identifies $M_1/4$ with $\|J_t\|_2^2$ and $M_2/4$ with $\|J_t\|_{k=0}^2$.
 Section~\ref{sec:carrier} connects the current to auxiliary transformations by an exact time derivative.
-Compression at low tensor degree in Section~\ref{sec:tensor} controls the product-trace norm.
+Compression at low tensor degree in Section~\ref{sec:tensor} controls the $L^2$ norm for the product trace.
 Section~\ref{sec:cut} pairs two segments at a common cut and cancels a reversed source to reach every momentum.
 Section~\ref{sec:transport} chooses finitely many scales and uses a carrier of nonzero rapidity to turn the upper bound into a matching low-frequency lower bound, proving the first two theorems.
 \fi
 
 \ifChinese
-第二处是防止临界频率的信息在弱极限中流失。第 \ref{sec:frequency} 节给出自旋谱的一阶绝对矩下界。第 \ref{sec:translation}、\ref{sec:packet} 节把动量和有限个辅助相位的联合律化为球面积分。第 \ref{sec:column}、\ref{sec:bridge} 节用同一多项式消去相邻尺度间的流差，得到缩放频率的 $9/8$ 阶矩界与逼近式。最后，第 \ref{sec:limit} 节先取动量区间上的弱极限，再控制一阶空间权重带来的奇性，证明定理 \ref{main:limit}。
+第二处是从动量平均得到直至零动量的控制。第 \ref{sec:frequency} 节给出自旋谱的一阶绝对矩下界。第 \ref{sec:translation}、\ref{sec:packet} 节把动量和有限个辅助相位的联合律化为球面积分。第 \ref{sec:column}、\ref{sec:bridge} 节用同一多项式消去相邻尺度间流差的低阶项。第 \ref{sec:uniform} 节再控制每个动量上的误差，使得除以动量平方后仍可在零点取极限。第 \ref{sec:limit} 节由此证明定理 \ref{main:limit}。第 \ref{sec:spectrum} 节将 $D_*$ 与低频流谱及极限频率律的尾常数联系起来。
 \else
-The second passage keeps information at critical frequencies from escaping under weak convergence.
+The second passage goes from momentum averages to estimates valid down to zero momentum.
 Section~\ref{sec:frequency} gives a first absolute moment lower bound for the spin spectrum.
 Sections~\ref{sec:translation} and~\ref{sec:packet} reduce the joint law of momentum and finitely many auxiliary phases to spherical integrals.
-Sections~\ref{sec:column} and~\ref{sec:bridge} cancel a common polynomial in a difference of currents at neighboring scales, yielding an approximation and a $9/8$ moment bound for the rescaled frequency.
-Finally Section~\ref{sec:limit} takes the weak limit on momentum intervals and controls the singularity introduced by the first spatial weight, proving Theorem~\ref{main:limit}.
+Sections~\ref{sec:column} and~\ref{sec:bridge} cancel low-degree terms of a common polynomial in a current difference at neighboring scales.
+Section~\ref{sec:uniform} controls the error at every momentum, allowing division by momentum squared before passage to the limit at zero.
+Section~\ref{sec:limit} uses this to prove Theorem~\ref{main:limit}.
+Section~\ref{sec:spectrum} connects $D_*$ to the low-frequency current spectrum and the tail constant of the limiting frequency law.
 \fi

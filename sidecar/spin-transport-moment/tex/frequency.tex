@@ -19,7 +19,7 @@ Put $u=|k|$. As $u\downarrow0$,
 \begin{equation}\label{freq:moment}
  \liminf_{k\to0}
  \frac{\int|\omega|\,\dd\nu_k(\omega)}{|k|^{3/2}}
- \ge \frac{2\,3^{1/4}}9,\qquad
+ \ge \frac{2\,3^{1/4}}{9},\qquad
  \int|\omega|\,\dd\nu_k(\omega)=u^{3/2+o(1)} .
 \end{equation}
 \ifChinese
@@ -47,28 +47,28 @@ For $l\ge1$, apply the conditional expectation at cut $1$ to $\delta X$ in \eqre
  \langle T^l X,\delta X\rangle=-v_a\lambda'D^{-2}r^{l-1}.
 \end{equation*}
 \ifChinese
-因 $X$ 和 $\delta X$ 均自伴，所有位移的迹配对都是实数。由 $\delta$ 的反自伴性，负位移的值变号，零位移为零。求几何和并用 $\mathcal L=-i\delta$ 得
+因 $X$ 和 $\delta X$ 均自伴，所有位移的迹配对都是实数。由 $\delta$ 的反自伴性，负位移的值变号，零位移为零。求几何和并用 $\mathcal{L}=-i\delta$ 得
 \else
 Since $X$ and $\delta X$ are self-adjoint, these pairings are real at all shifts. Skew-adjointness of $\delta$ reverses the sign at negative shifts and gives zero at zero shift.
-Summing the geometric series and using $\mathcal L=-i\delta$ gives
+Summing the geometric series and using $\mathcal{L}=-i\delta$ gives
 \fi
 \begin{equation}\label{freq:drift}
- (X,\mathcal L X)_k
+ (X,\mathcal{L} X)_k
  =\frac{-2v_a\lambda'\sin k}{1+D(D-1)q(k)^2}.
 \end{equation}
 \ifChinese
-由 \eqref{car:exchange}，$(T-I)X=(U-I)Q$。又 $(Q,\mathcal L Q)_k=0$，故
+由 \eqref{car:exchange}，$(T-I)X=(U-I)Q$。又 $(Q,\mathcal{L} Q)_k=0$，故
 \else
-Equation~\eqref{car:exchange} gives $(T-I)X=(U-I)Q$. Since $(Q,\mathcal L Q)_k=0$,
+Equation~\eqref{car:exchange} gives $(T-I)X=(U-I)Q$. Since $(Q,\mathcal{L} Q)_k=0$,
 \fi
 \begin{equation*}
- q(k)^2(X,\mathcal L X)_k=-(Q,(U+U^\dagger)\mathcal L Q)_k .
+ q(k)^2(X,\mathcal{L} X)_k=-(Q,(U+U^\dagger)\mathcal{L} Q)_k .
 \end{equation*}
 \ifChinese
-$U+U^\dagger$ 与时间谱投影对易且范数至多为二。右端的模至多为 $2\int|\omega|\,\dd\nu_k$，例如可将 $|\mathcal L|^{1/2}$ 分配到内积的两侧。因此
+$U+U^\dagger$ 与时间谱投影对易且范数至多为二。右端的模至多为 $2\int|\omega|\,\dd\nu_k$，例如可将 $|\mathcal{L}|^{1/2}$ 分配到内积的两侧。因此
 \else
 The operator $U+U^\dagger$ commutes with the time spectral projections and has norm at most two.
-Splitting $|\mathcal L|$ into square roots on the two sides of the pairing bounds the modulus by $2\int|\omega|\,\dd\nu_k$.
+Splitting $|\mathcal{L}|$ into square roots on the two sides of the pairing bounds the modulus by $2\int|\omega|\,\dd\nu_k$.
 Consequently,
 \fi
 \begin{equation}\label{freq:witness}
@@ -76,9 +76,9 @@ Consequently,
  \frac{v_a|\lambda'\sin k|\,q(k)^2}{1+D(D-1)q(k)^2}.
 \end{equation}
 \ifChinese
-令 $D_*=\sqrt3/q(k)$，取 $\lambda'=\sqrt{D_*/3}$，$a$ 为距 $\sqrt{2D_*/3}$ 最近的允许标签。则 $D/D_*\to1$，$v_a/D_*\to8/9$，分母趋于四，直接得到 \eqref{freq:moment} 的下极限。
+令 $D_*=\sqrt{3}/q(k)$，取 $\lambda'=\sqrt{D_*/3}$，$a$ 为距 $\sqrt{2D_*/3}$ 最近的允许标签。则 $D/D_*\to1$，$v_a/D_*\to8/9$，分母趋于四，直接得到 \eqref{freq:moment} 的下极限。
 \else
-Put $D_*=\sqrt3/q(k)$, take $\lambda'=\sqrt{D_*/3}$ and choose the allowed label $a$ nearest to $\sqrt{2D_*/3}$.
+Put $D_*=\sqrt{3}/q(k)$, take $\lambda'=\sqrt{D_*/3}$ and choose the allowed label $a$ nearest to $\sqrt{2D_*/3}$.
 Then $D/D_*\to1$, $v_a/D_*\to8/9$ and the denominator tends to four, giving the lower limit in \eqref{freq:moment}.
 \fi
 
@@ -107,14 +107,14 @@ Division by the upper edge gives the second one.
 \subsection{\lang{Spatial tests}{空间测试}}
 
 \ifChinese
-固定 Fourier 变换 $\widehat\varphi(p)=\int_{\mathbb R}e^{-ipu}\varphi(u)\,\dd u$。由 \eqref{space:tail} 和反射对称性，每个实数 $t$、每个 $\ell>0$ 及每个复 Schwartz 函数均满足
+固定 Fourier 变换 $\widehat{\varphi}(p)=\int_{\mathbb{R}}e^{-ipu}\varphi(u)\,\dd u$。由 \eqref{space:tail} 和反射对称性，每个实数 $t$、每个 $\ell>0$ 及每个复 Schwartz 函数均满足
 \else
-Use $\widehat\varphi(p)=\int_{\mathbb R}e^{-ipu}\varphi(u)\,\dd u$.
+Use $\widehat{\varphi}(p)=\int_{\mathbb{R}}e^{-ipu}\varphi(u)\,\dd u$.
 By \eqref{space:tail} and reflection symmetry, for every real $t$, every $\ell>0$ and every complex Schwartz function,
 \fi
 \begin{equation}\label{freq:fourier}
  4\sum_x C(x,t)\varphi(x/\ell)
- =\int_{\mathbb R}\widehat\varphi(p)\,F(p/\ell,t)\frac{\dd p}{2\pi}.
+ =\int_{\mathbb{R}}\widehat{\varphi}(p)\,F(p/\ell,t)\frac{\dd p}{2\pi}.
 \end{equation}
 \ifChinese
 若对固定 $\eta>0$ 有 $\ell(t)\ge t^{2/3+\eta}$，则由 \eqref{space:continuity}、\eqref{trans:upper} 和 $q(k)\le|k|$，固定 $p$ 时 $1-F(p/\ell(t),t)=O_\varepsilon(p^2 t^{\varepsilon-2\eta})$。取 $\varepsilon<2\eta$ 并用 $|F|\le1$ 作支配收敛，左端趋于 $\varphi(0)$。
@@ -130,7 +130,7 @@ At scale $t^{2/3}$ the estimates so far give a weaker piece of information.
 For fixed $a>0$ and any nonnegative Schwartz weight $\psi$ with $\psi(0)>0$,
 \fi
 \begin{equation}\label{freq:test}
- \int_{\mathbb R}\psi(p)\big[1-F(p/(a t^{2/3}),t)\big]\,\dd p=t^{o(1)} .
+ \int_{\mathbb{R}}\psi(p)\big[1-F(p/(a t^{2/3}),t)\big]\,\dd p=t^{o(1)} .
 \end{equation}
 \ifChinese
 事实上，被积函数非负。取 $p\in[a/8,a/4]t^{-\eta}$，由 \eqref{trans:time} 可知方括号至少为 $c_\eta t^{-3\eta}$。积分区间再给出一个 $t^{-\eta}$ 因子。另一方向用 $1-F\le2$ 即可。这一推理仍允许积分比任意负幂更慢地趋零。要决定常数尺度上的行为，还须控制频率随动量同时缩放后的分布。

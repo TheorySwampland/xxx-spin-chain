@@ -3,14 +3,14 @@
 \subsection{\lang{Taking the trace limit}{先取全迹的热力学极限}}
 
 \ifChinese
-在无限链上以 $\tau$ 记乘积归一迹，$\mathcal M$ 为其迹表示中的 von Neumann 代数，$\langle X,Y\rangle=\tau(X^\dagger Y)$，$\|X\|_2^2=\langle X,X\rangle$。
-对格点集 $I$，$\mathbb E_I$ 表示保迹条件期望，即在 $I$ 外取归一迹。写 $\mathcal M_{\ge x}$ 和 $\mathbb E_{\ge x}$ 表示右半链代数和相应的条件期望。
+在无限链上以 $\tau$ 记乘积归一迹，$\mathcal{M}$ 为其迹表示中的 von Neumann 代数，$\langle X,Y\rangle=\tau(X^\dagger Y)$，$\|X\|_2^2=\langle X,X\rangle$。
+对格点集 $I$，$\mathbb{E}_I$ 表示保迹条件期望，即在 $I$ 外取归一迹。写 $\mathcal{M}_{\ge x}$ 和 $\mathbb{E}_{\ge x}$ 表示右半链代数和相应的条件期望。
 以 $T$ 表示右移一站，$\delta$ 在局域元上是 $i\sum_x[h_x,\cdot]$，该和仅有有限项非零。
 \else
-Write $\tau$ for the normalized product trace on the infinite chain and $\mathcal M$ for the von Neumann algebra in its trace representation.
+Write $\tau$ for the normalized product trace on the infinite chain and $\mathcal{M}$ for the von Neumann algebra in its trace representation.
 Put $\langle X,Y\rangle=\tau(X^\dagger Y)$ and $\|X\|_2^2=\langle X,X\rangle$.
-For a set $I$ of sites, the trace-preserving conditional expectation $\mathbb E_I$ takes the normalized trace outside $I$.
-Use $\mathcal M_{\ge x}$ and $\mathbb E_{\ge x}$ for the right half-chain algebra and its conditional expectation.
+For a set $I$ of sites, the trace-preserving conditional expectation $\mathbb{E}_I$ takes the normalized trace outside $I$.
+Use $\mathcal{M}_{\ge x}$ and $\mathbb{E}_{\ge x}$ for the right half-chain algebra and its conditional expectation.
 Let $T$ shift sites one step to the right.
 On local observables, $\delta=i\sum_x[h_x,\cdot]$ is a finite sum of nonzero terms.
 \fi
@@ -82,22 +82,22 @@ The approximant has zero correlation with $S_0^z$ by trace factorization, and th
 \subsection{\lang{A Hilbert space for each momentum}{每个动量上的 Hilbert 空间}}
 
 \ifChinese
-以下只对已经取过热力学极限的密度作空间求和。称 $X$ 有指数 $L^2$ 尾，若存在固定有限区间 $I$ 和常数 $K,c>0$，使得 $\|X-\mathbb E_{I_r}X\|_2\le K e^{-cr}$，其中 $I_r$ 是 $I$ 向两边各扩大 $r$ 站所得的区间。
+以下只对已经取过热力学极限的密度作空间求和。称 $X$ 有指数 $L^2$ 尾，若存在固定有限区间 $I$ 和常数 $K,c>0$，使得 $\|X-\mathbb{E}_{I_r}X\|_2\le K e^{-cr}$，其中 $I_r$ 是 $I$ 向两边各扩大 $r$ 站所得的区间。
 对均值为零、有这种尾的 $X,Y$，置
 \else
 All spatial sums below concern densities after the thermodynamic limit.
-Say that $X$ has exponential $L^2$ tails if $\|X-\mathbb E_{I_r}X\|_2\le K e^{-cr}$ for some fixed finite interval $I$ and $K,c>0$, where $I_r$ extends $I$ by $r$ sites in each direction.
+Say that $X$ has exponential $L^2$ tails if $\|X-\mathbb{E}_{I_r}X\|_2\le K e^{-cr}$ for some fixed finite interval $I$ and $K,c>0$, where $I_r$ extends $I$ by $r$ sites in each direction.
 For centered $X,Y$ with such tails, put
 \fi
 \begin{equation}\label{space:fiber}
- (X,Y)_k=\sum_{\ell\in\mathbb Z}e^{ik\ell}\langle T^\ell X,Y\rangle ,
+ (X,Y)_k=\sum_{\ell\in\mathbb{Z}}e^{ik\ell}\langle T^\ell X,Y\rangle ,
  \qquad \|X\|_k^2=(X,X)_k,\qquad -\pi\le k\le\pi .
 \end{equation}
 \ifChinese
 这里 $\|\cdot\|_2$ 始终表示归一化 Hilbert--Schmidt 范数。两种内积均对第二变量线性。
 当 $|\ell|$ 充分大时，取半径为 $\lfloor|\ell|/3\rfloor$ 的局域逼近。两个区间不交，利用迹因子化可见各项绝对值有指数界。
 记 $X_{n,k}=n^{-1/2}\sum_{a=0}^{n-1}e^{-ika}T^aX$。则 $(X,Y)_k=\lim_{n\to\infty}\langle X_{n,k},Y_{n,k}\rangle$，因为有限和多出的权重是 $(1-|\ell|/n)_+$。
-因而该形式半正定。对局域零均值密度按零空间取商并完备化，得 $\mathcal H_k$。在这个空间上 $T=e^{ik}I$，包括 $k=0$ 在内的每个纤维都由此定义。
+因而该形式半正定。对局域零均值密度按零空间取商并完备化，得 $\mathcal{H}_k$。在这个空间上 $T=e^{ik}I$，包括 $k=0$ 在内的每个纤维都由此定义。
 \else
 Here $\|\cdot\|_2$ always denotes the normalized Hilbert--Schmidt norm.
 The two inner products are linear in the second variable.
@@ -106,14 +106,14 @@ These intervals are disjoint, so trace factorization gives exponential summabili
 Set $X_{n,k}=n^{-1/2}\sum_{a=0}^{n-1}e^{-ika}T^aX$.
 Then $(X,Y)_k=\lim_{n\to\infty}\langle X_{n,k},Y_{n,k}\rangle$, since the finite sum inserts the weight $(1-|\ell|/n)_+$.
 This proves positive semidefiniteness.
-Quotienting the centered local densities by the null space and completing gives $\mathcal H_k$, on which $T=e^{ik}I$.
+Quotienting the centered local densities by the null space and completing gives $\mathcal{H}_k$, on which $T=e^{ik}I$.
 This construction specifies every fiber, including $k=0$.
 \fi
 
 \ifChinese
-若中心化的 $X$ 支撑于长度为 $l$ 的区间，则
+令 $J_*=\|h_0\|_\infty=3/4$。若中心化的 $X$ 支撑于长度为 $l$ 的区间，则
 \else
-For centered $X$ supported on an interval of length $l$,
+With $J_*=\|h_0\|_\infty=3/4$, for centered $X$ supported on an interval of length $l$,
 \fi
 \begin{equation}\label{space:graph}
  \|X\|_k\le\sqrt{2l-1}\,\|X\|_2,\qquad
@@ -121,16 +121,16 @@ For centered $X$ supported on an interval of length $l$,
 \end{equation}
 \ifChinese
 第一式计数可能重叠的平移，第二式计数相交的键，且 $\delta X$ 的支撑长度至多增加二。
-把有指数尾的密度按 $\mathbb E_{I_r}X-\mathbb E_{I_{r-1}}X$ 展开，加上起始项，便得到在每个纤维上一致收敛的向量级数和导数级数。这一表示给出的内积正是 \eqref{space:fiber}，因为逐对局域项的平移和至多多出支撑长度之和的因子。
+把有指数尾的密度按 $\mathbb{E}_{I_r}X-\mathbb{E}_{I_{r-1}}X$ 展开，加上起始项，便得到在每个纤维上一致收敛的向量级数和导数级数。这一表示给出的内积正是 \eqref{space:fiber}，因为逐对局域项的平移和至多多出支撑长度之和的因子。
 \else
 The first estimate counts the translates that can overlap and the second counts the bonds meeting the support.
 The support length of $\delta X$ grows by at most two.
-Expanding a density with exponential tails as its initial conditional expectation plus the increments $\mathbb E_{I_r}X-\mathbb E_{I_{r-1}}X$ therefore gives convergent series for the vector and its derivative, uniformly in $k$.
+Expanding a density with exponential tails as its initial conditional expectation plus the increments $\mathbb{E}_{I_r}X-\mathbb{E}_{I_{r-1}}X$ therefore gives convergent series for the vector and its derivative, uniformly in $k$.
 The resulting inner product agrees with \eqref{space:fiber} because summing translates of any pair of local terms costs at most the sum of their support lengths.
 \fi
 
 \ifChinese
-有界时间内，$\alpha_t$ 保持指数 $L^2$ 尾。事实上，先把输入截至 $I_{\lfloor r/4\rfloor}$，迹范数误差在演化下不变。对留下的项用 \eqref{space:lr} 导出的开区间逼近，区间取 $I_r$。从归一化 Hilbert--Schmidt 范数换到算子范数的代价至多为 $2^{(|I|+r/2)/2}$，被距离带来的 $e^{-3r/4}$ 吸收。局域元上的时间连续性由同一局域逼近及 \eqref{space:graph} 传入纤维，保迹和平移协变给出等距性。对演化后的向量也作上述增量展开，或用指数尾较弱的界估计截断余项，便可传递群律和逆，得到 $\mathcal H_k$ 上的强连续酉群。
+有界时间内，$\alpha_t$ 保持指数 $L^2$ 尾。事实上，先把输入截到 $I_{\lfloor r/4\rfloor}$，指数小的 $L^2$ 误差在演化下不变。对留下的项用 \eqref{space:lr} 导出的开区间逼近，区间取 $I_r$。从归一化 Hilbert--Schmidt 范数 $\|\cdot\|_2$ 换到算子范数的代价至多为 $2^{(|I|+r/2)/2}$，被距离带来的 $e^{-3r/4}$ 吸收。局域元上的时间连续性由同一局域逼近及 \eqref{space:graph} 传入纤维，保迹和平移协变给出等距性。对演化后的向量也作上述增量展开，或用指数尾较弱的界估计截断余项，便可传递群律和逆，得到 $\mathcal{H}_k$ 上的强连续酉群。
 \else
 On bounded time intervals, $\alpha_t$ preserves exponential $L^2$ tails.
 First truncate the input to $I_{\lfloor r/4\rfloor}$, which costs an exponentially small $L^2$ error preserved by the evolution.
@@ -138,15 +138,15 @@ For the remaining term use the open-interval approximation from \eqref{space:lr}
 Conversion from the normalized Hilbert--Schmidt norm $\|\cdot\|_2$ to operator norm costs at most $2^{(|I|+r/2)/2}$, absorbed by the distance factor $e^{-3r/4}$.
 For local inputs the same approximations and \eqref{space:graph} yield time continuity in the fibers.
 Trace invariance and translation covariance give isometry.
-Applying the increment expansion also to the evolved vectors passes the group law and inverse to the completion, giving a strongly continuous unitary group on $\mathcal H_k$.
+Applying the increment expansion also to the evolved vectors passes the group law and inverse to the completion, giving a strongly continuous unitary group on $\mathcal{H}_k$.
 \fi
 
 \ifChinese
-具体地，局域输入的演化在紧时间区间上可用同一列条件期望在纤维范数下一致逼近，故积分公式在每个 $\mathcal H_k$ 中成立。先对局域项求导，再用生成元的闭性和 \eqref{space:graph}，可知任一有指数尾的中心化密度均在生成元域中。以下在迹空间和各纤维上均记 $\alpha_t=e^{it\mathcal L}$，$\delta=i\mathcal L$，$\mathcal L$ 自伴。所有尾界至此只对固定输入成立。
+具体地，局域输入的演化在紧时间区间上可用同一列条件期望在纤维范数下一致逼近，故积分公式在每个 $\mathcal{H}_k$ 中成立。先对局域项求导，再用生成元的闭性和 \eqref{space:graph}，可知任一有指数尾的中心化密度均在生成元域中。以下在迹空间和各纤维上均记 $\alpha_t=e^{it\mathcal{L}}$，$\delta=i\mathcal{L}$，$\mathcal{L}$ 自伴。所有尾界至此只对固定输入成立。
 \else
-More explicitly, on compact time intervals the evolution of a local input is uniformly approximated in fiber norm by its conditional expectations, so the integral identity holds in every $\mathcal H_k$.
+More explicitly, on compact time intervals the evolution of a local input is uniformly approximated in fiber norm by its conditional expectations, so the integral identity holds in every $\mathcal{H}_k$.
 Differentiating first on local terms and then using closedness and \eqref{space:graph} puts every centered density with exponential tails in the generator domain.
-In trace space and on each fiber we write $\alpha_t=e^{it\mathcal L}$ and $\delta=i\mathcal L$, with $\mathcal L$ self-adjoint.
+In trace space and on each fiber we write $\alpha_t=e^{it\mathcal{L}}$ and $\delta=i\mathcal{L}$, with $\mathcal{L}$ self-adjoint.
 The tail bounds here apply to each fixed input.
 \fi
 
@@ -158,16 +158,16 @@ The tail bounds here apply to each fixed input.
 On the bond $(x,x+1)$ put
 \fi
 \begin{equation}\label{space:current}
- j_x=(\boldsymbol S_x\times\boldsymbol S_{x+1})^z,\qquad
+ j_x=(\boldsymbol{S}_x\times\boldsymbol{S}_{x+1})^z,\qquad
  j=j_0,\quad Q=2S_0^z,\quad
  J_t=\int_0^t\alpha_s j\,\dd s,\quad V(k,t)=\|J_t\|_k^2 .
 \end{equation}
 \ifChinese
-Pauli 矩阵的交换关系给 $\delta Q=2(T^{-1}-I)j$。在全迹中，不同位置的 Pauli 串正交，故 $\|Q\|_k^2=1$，$\|j\|_k^2=1/8$。取 $\mathcal L$ 在这两个向量上的谱测度，分别记作 $\nu_k$ 和 $\mu_k$。以 $q(k)=|1-e^{ik}|$ 记离散差分的模。
+Pauli 矩阵的交换关系给 $\delta Q=2(T^{-1}-I)j$。在全迹中，不同位置的 Pauli 串正交，故 $\|Q\|_k^2=1$，$\|j\|_k^2=1/8$。取 $\mathcal{L}$ 在这两个向量上的谱测度，分别记作 $\nu_k$ 和 $\mu_k$。以 $q(k)=|1-e^{ik}|$ 记离散差分的模。
 \else
 The Pauli commutators give $\delta Q=2(T^{-1}-I)j$.
 Orthogonality of distinct Pauli strings under the full trace gives $\|Q\|_k^2=1$ and $\|j\|_k^2=1/8$.
-Let $\nu_k$ and $\mu_k$ denote the spectral measures of $\mathcal L$ on these respective vectors.
+Let $\nu_k$ and $\mu_k$ denote the spectral measures of $\mathcal{L}$ on these respective vectors.
 Write $q(k)=|1-e^{ik}|$ for the modulus of the discrete difference.
 \fi
 
@@ -179,10 +179,10 @@ Both spectral measures are positive and even, with masses $1$ and $1/8$, respect
 For every $k,t$,
 \fi
 \begin{align}
- F(k,t)&=4\sum_{x\in\mathbb Z} e^{-ikx}C(x,t)
-       =(Q,\alpha_t Q)_k=\int_{\mathbb R}\cos(t\omega)\,\dd\nu_k(\omega),
+ F(k,t)&=4\sum_{x\in\mathbb{Z}} e^{-ikx}C(x,t)
+       =(Q,\alpha_t Q)_k=\int_{\mathbb{R}}\cos(t\omega)\,\dd\nu_k(\omega),
        \label{space:F}\\
- V(k,t)&=\int_{\mathbb R} K_t(\omega)\,\dd\mu_k(\omega),
+ V(k,t)&=\int_{\mathbb{R}} K_t(\omega)\,\dd\mu_k(\omega),
  \qquad K_t(\omega)=\frac{4\sin^2(t\omega/2)}{\omega^2},\quad K_t(0)=t^2 ,
        \label{space:kernel}\\
  1-F(k,t)&=2 q(k)^2 V(k,t),\qquad
@@ -220,12 +220,12 @@ Integrating the same equation from $0$ to $t$ yields
 \end{equation*}
 
 \ifChinese
-由此 $F(0,t)=1$。固定 $t$ 时，\eqref{space:tail} 允许逐项展开，得 $1-F(k,t)=\tfrac12 k^2 M_2(t)+O_t(k^4)$。
+由此 $F(0,t)=1$。固定 $t$ 时，\eqref{space:tail} 允许逐项展开，得 $1-F(k,t)=\tfrac{1}{2} k^2 M_2(t)+O_t(k^4)$。
 由局域近似，$V(k,t)$ 关于 $k$ 连续，所以比较二阶系数便得 $M_2$ 的表示。这里没有在 $k=0$ 处将测度恒等式除以 $q(k)^2$。
 对一阶矩，用有限几何级数的平方积分得到
 \else
 In particular $F(0,t)=1$.
-At fixed $t$, \eqref{space:tail} allows termwise expansion, giving $1-F(k,t)=\tfrac12 k^2 M_2(t)+O_t(k^4)$.
+At fixed $t$, \eqref{space:tail} allows termwise expansion, giving $1-F(k,t)=\tfrac{1}{2} k^2 M_2(t)+O_t(k^4)$.
 Local approximation makes $V(k,t)$ continuous in $k$, so comparison of quadratic coefficients gives the formula for $M_2$.
 This avoids division of the measure identity by $q(k)^2$ at $k=0$.
 For the first moment, squaring a finite geometric sum and integrating gives

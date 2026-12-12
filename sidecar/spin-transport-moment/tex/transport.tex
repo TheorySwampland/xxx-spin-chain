@@ -82,7 +82,7 @@ Telescoping first over powers within a layer and then over layers gives
 \fi
 \begin{align}
  D_R&=\sum_{i=1}^{d}\left(\prod_{r<i}P_r\right)
- \frac1m\sum_{\ell=0}^{m-2}(m-1-\ell)\theta_{a_i}^{\ell} B_i ,
+ \frac{1}{m}\sum_{\ell=0}^{m-2}(m-1-\ell)\theta_{a_i}^{\ell} B_i ,
  \label{trans:primitive}\\
  \delta D_R&=\sum_{i=1}^{d}\left(\prod_{r<i}P_r\right)(I-P_i)j
             =(I-P)j . \notag
@@ -132,7 +132,7 @@ Since $q(k)\ge2|k|/\pi$ on $[-\pi,\pi]$, for $H\ge1$ we have
 \begin{equation}\label{trans:integral}
  \int_{-\pi}^{\pi}\min\{H,q(k)^{-2}\}\frac{\dd k}{2\pi}
  \le C\left(H\int_0^{H^{-1/2}}\dd k+
-       \int_{H^{-1/2}}^\pi k^{-2}\,\dd k\right)\le C'\sqrt H .
+       \int_{H^{-1/2}}^\pi k^{-2}\,\dd k\right)\le C'\sqrt{H} .
 \end{equation}
 \ifChinese
 代 $H=\max\{1,C_\varepsilon t^{4/3+\varepsilon}\}$，利用 \eqref{space:two}，两个矩的上界分别为 $C'_\varepsilon t^{2/3+\varepsilon/2}$ 和 $C'_\varepsilon t^{4/3+\varepsilon}$。
@@ -159,7 +159,7 @@ For each $\eta>0$ there exist $c_\eta>0$ and $w_\eta>0$ such that
 \begin{equation}\label{trans:lower}
  \mu_k([-w,w])\ge c_\eta w^{2/3+\eta}
  \qquad\left(0<w\le w_\eta,\quad
-        |k|\le \tfrac14 w^{2/3+\eta}\right).
+        |k|\le \tfrac{1}{4} w^{2/3+\eta}\right).
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -174,9 +174,9 @@ By \eqref{car:generator} and \eqref{car:probe},
  \|Y\|_k\le C A^2,\qquad |(j,Y)_k|\ge c A\quad (|k|\le A^{-2}).
 \end{equation}
 \ifChinese
-在纤维 $\mathcal H_k$ 记 $\Pi_E$ 为 $\mathcal L$ 对 Borel 集 $E$ 的谱投影。由于 $U,T$ 与 $\Pi_E$ 对易且均为酉算子，复测度 $\gamma(E)=(j,\Pi_E(I-U)T^{-1}j)_k$ 满足
+在纤维 $\mathcal{H}_k$ 记 $\Pi_E$ 为 $\mathcal{L}$ 对 Borel 集 $E$ 的谱投影。由于 $U,T$ 与 $\Pi_E$ 对易且均为酉算子，复测度 $\gamma(E)=(j,\Pi_E(I-U)T^{-1}j)_k$ 满足
 \else
-In $\mathcal H_k$ let $\Pi_E$ be the spectral projection of $\mathcal L$ on a Borel set $E$.
+In $\mathcal{H}_k$ let $\Pi_E$ be the spectral projection of $\mathcal{L}$ on a Borel set $E$.
 Since $U,T$ are unitary and commute with $\Pi_E$, the complex measure $\gamma(E)=(j,\Pi_E(I-U)T^{-1}j)_k$ satisfies
 \fi
 \begin{equation*}
@@ -231,7 +231,7 @@ Using the lower bound for the kernel in \eqref{space:kernel} once more on the in
 \fi
 \begin{equation}\label{trans:time}
  V(k,t)\ge c_\eta t^{4/3-\eta}
- \qquad \left(|k|\le\tfrac14 t^{-2/3-\eta}\right).
+ \qquad \left(|k|\le\tfrac{1}{4} t^{-2/3-\eta}\right).
 \end{equation}
 \ifChinese
 在 $k=0$ 处求值给出 $M_2(t)\ge c'_\eta t^{4/3-\eta}$。对整个窗口积分则由 \eqref{space:two} 得 $M_1(t)\ge c''_\eta t^{2/3-2\eta}$。可先把 $\eta$ 取为容许损失的一半。这与 \eqref{trans:upper}、\eqref{trans:integral} 所得上界合起来即为所求。每个 $t$ 使用自己的正核下界，无须对 $t$ 再作平均。
@@ -254,7 +254,7 @@ For $w>0$, by evenness of the spectral measure and Fubini's theorem,
 \fi
 \begin{equation}\label{trans:laplace}
  \int_0^\infty e^{-wt}G(t)\,\dd t
- =\int_{\mathbb R}\frac{w}{w^2+\omega^2}\,\dd\mu_0(\omega).
+ =\int_{\mathbb{R}}\frac{w}{w^2+\omega^2}\,\dd\mu_0(\omega).
 \end{equation}
 \ifChinese
 在 $[-w,w]$ 内，核介于 $1/(2w)$ 与 $1/w$ 之间。外侧只需 \eqref{trans:high} 对 $1/|\omega|$ 积分的上界。由此得到 $w^{-1/3+o(1)}$。
@@ -267,24 +267,24 @@ This gives $w^{-1/3+o(1)}$.
 
 \begin{remark}[\lang{A time-domain check}{时域中的另一种检验}]
 \ifChinese
-还可直接从 \eqref{trans:upper} 的时间界与 \eqref{trans:probe} 推出 \eqref{trans:time}。置 $\bar j_s=J_s/s$。群律给 $\bar j_{2s}-\bar j_s=(\alpha_s-I)\bar j_s/2$。由 $(\alpha_s-I)Y=(I-U)T^{-1}J_s$ 和酉性，
+还可直接从 \eqref{trans:upper} 的时间界与 \eqref{trans:probe} 推出 \eqref{trans:time}。置 $\bar{j}_s=J_s/s$。群律给 $\bar{j}_{2s}-\bar{j}_s=(\alpha_s-I)\bar{j}_s/2$。由 $(\alpha_s-I)Y=(I-U)T^{-1}J_s$ 和酉性，
 \else
 One can also derive \eqref{trans:time} directly from the time bound in \eqref{trans:upper} and \eqref{trans:probe}.
-Write $\bar j_s=J_s/s$.
-The group law gives $\bar j_{2s}-\bar j_s=(\alpha_s-I)\bar j_s/2$.
+Write $\bar{j}_s=J_s/s$.
+The group law gives $\bar{j}_{2s}-\bar{j}_s=(\alpha_s-I)\bar{j}_s/2$.
 By $(\alpha_s-I)Y=(I-U)T^{-1}J_s$ and unitarity,
 \fi
 \begin{equation*}
- |(\bar j_{2s}-\bar j_s,Y)_k|
+ |(\bar{j}_{2s}-\bar{j}_s,Y)_k|
  \le\frac{\|J_s\|_k}{2s}\|(\alpha_{-s}-I)Y\|_k
- \le\frac{V(k,s)}s .
+ \le\frac{V(k,s)}{s} .
 \end{equation*}
 \ifChinese
-在 $s=t/2,t/4,\ldots$ 求和。对 $s\le1$ 用 $V(k,s)\le s^2/8$，并用强连续性令 $\bar j_s\to j$，得 $|(j-\bar j_t,Y)_k|\le C_\varepsilon t^{1/3+\varepsilon}$，与 $A$ 无关。取 $A=\lceil t^{1/3+\eta/2}\rceil$ 且 $\varepsilon<\eta/2$，由 \eqref{trans:probe} 与 Cauchy--Schwarz 不等式再得 $\|\bar j_t\|_k\ge c/A$，窗口与 \eqref{trans:time} 相同。
+在 $s=t/2,t/4,\ldots$ 求和。对 $s\le1$ 用 $V(k,s)\le s^2/8$，并用强连续性令 $\bar{j}_s\to j$，得 $|(j-\bar{j}_t,Y)_k|\le C_\varepsilon t^{1/3+\varepsilon}$，与 $A$ 无关。取 $A=\lceil t^{1/3+\eta/2}\rceil$ 且 $\varepsilon<\eta/2$，由 \eqref{trans:probe} 与 Cauchy--Schwarz 不等式再得 $\|\bar{j}_t\|_k\ge c/A$，窗口与 \eqref{trans:time} 相同。
 \else
-Sum over $s=t/2,t/4,\ldots$, using $V(k,s)\le s^2/8$ for $s\le1$ and $\bar j_s\to j$ by strong continuity.
-This gives $|(j-\bar j_t,Y)_k|\le C_\varepsilon t^{1/3+\varepsilon}$ independently of $A$.
+Sum over $s=t/2,t/4,\ldots$, using $V(k,s)\le s^2/8$ for $s\le1$ and $\bar{j}_s\to j$ by strong continuity.
+This gives $|(j-\bar{j}_t,Y)_k|\le C_\varepsilon t^{1/3+\varepsilon}$ independently of $A$.
 Take $A=\lceil t^{1/3+\eta/2}\rceil$ and $\varepsilon<\eta/2$.
-Equation~\eqref{trans:probe} and Cauchy--Schwarz again give $\|\bar j_t\|_k\ge c/A$ on the window in \eqref{trans:time}.
+Equation~\eqref{trans:probe} and Cauchy--Schwarz again give $\|\bar{j}_t\|_k\ge c/A$ on the window in \eqref{trans:time}.
 \fi
 \end{remark}

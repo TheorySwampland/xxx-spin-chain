@@ -18,23 +18,23 @@ For a label $A=(a,\lambda)$ write
 \fi
 \begin{equation}\label{pkt:notation}
  U_A=\theta_A,\quad Q_A=2B_{A,0},\quad
- Q_A^-=U_A^{-1}Q_A,\quad v_a=4\chi_a=\frac{4a^2-1}3,\quad E_+=\mathbb E_{\ge0}.
+ Q_A^-=U_A^{-1}Q_A,\quad v_a=4\chi_a=\frac{4a^2-1}{3},\quad E_+=\mathbb{E}_{\ge0}.
 \end{equation}
 \ifChinese
-从这里起 $U_A$ 表示全链变换，单站门会另行指明。对有限多个这样的变换连同 $T$ 和 $\mathcal L$，在物理迹空间中取向量 $Q$ 的联合谱概率 $\mathbb P$。这些酉变换相互对易并与时间谱投影对易。以下用同一符号 $U_A$ 记圆周值谱函数，$T=e^{ik}$、$-\pi<k\le\pi$，$\mathcal L$ 的谱变量为 $\omega$。所选有限族增大时原来的边缘分布不变。由 \eqref{space:fiber}、\eqref{space:F} 的 Fourier 系数，
+从这里起 $U_A$ 表示全链变换，单站门会另行指明。对有限多个这样的变换连同 $T$ 和 $\mathcal{L}$，在物理迹空间中取向量 $Q$ 的联合谱概率 $\mathbb{P}$。这些酉变换相互对易并与时间谱投影对易。以下用同一符号 $U_A$ 记圆周值谱函数，$T=e^{ik}$、$-\pi<k\le\pi$，$\mathcal{L}$ 的谱变量为 $\omega$。所选有限族增大时原来的边缘分布不变。由 \eqref{space:fiber}、\eqref{space:F} 的 Fourier 系数，
 \else
 From now on $U_A$ denotes the full-chain transformation. We will specify single-site gates separately.
-In the physical trace space take the joint spectral probability $\mathbb P$ of $Q$ for any finite family of these transformations together with $T$ and $\mathcal L$.
+In the physical trace space take the joint spectral probability $\mathbb{P}$ of $Q$ for any finite family of these transformations together with $T$ and $\mathcal{L}$.
 The unitaries commute with each other and with the time spectral projections.
-We also write $U_A$ for the circle-valued spectral function, $T=e^{ik}$ with $-\pi<k\le\pi$, and $\omega$ for the spectral variable of $\mathcal L$.
+We also write $U_A$ for the circle-valued spectral function, $T=e^{ik}$ with $-\pi<k\le\pi$, and $\omega$ for the spectral variable of $\mathcal{L}$.
 Enlarging the finite family preserves all earlier marginals.
 By the Fourier coefficients in \eqref{space:fiber} and \eqref{space:F},
 \fi
 \begin{equation}\label{pkt:physical}
- \dd\mathbb P(k,\omega)=\frac{\dd k}{2\pi}\,\dd\nu_k(\omega).
+ \dd\mathbb{P}(k,\omega)=\frac{\dd k}{2\pi}\,\dd\nu_k(\omega).
 \end{equation}
 \ifChinese
-事实上，右侧与 $\mathbb P$ 对 $e^{-ilk}e^{it\omega}$ 的积分均为 $\langle T^l Q,\alpha_t Q\rangle$。同理，对任一有指数尾的中心化密度，平移谱相对于 $\dd k/(2\pi)$ 的密度为其纤维范数的平方。
+事实上，右侧与 $\mathbb{P}$ 对 $e^{-ilk}e^{it\omega}$ 的积分均为 $\langle T^l Q,\alpha_t Q\rangle$。同理，对任一有指数尾的中心化密度，平移谱相对于 $\dd k/(2\pi)$ 的密度为其纤维范数的平方。
 \else
 Indeed the two sides agree on $e^{-ilk}e^{it\omega}$, with integral $\langle T^l Q,\alpha_t Q\rangle$.
 Likewise the translation spectrum of any centered density with exponential tails has density equal to its squared fiber norm relative to $\dd k/(2\pi)$.
@@ -49,15 +49,15 @@ The marginal of $k$ is uniform, so $Q_A$ in the cyclic space is represented by $
 Consequently
 \fi
 \begin{equation}\label{pkt:change}
- \dd\rho_N=\frac{\dd\mathbb P}{N|1-T|^2},
+ \dd\rho_N=\frac{\dd\mathbb{P}}{N|1-T|^2},
  \qquad
- \dd\mathbb P_A=\frac{N}{v_a}|1-U_A|^2\,\dd\rho_N
+ \dd\mathbb{P}_A=\frac{N}{v_a}|1-U_A|^2\,\dd\rho_N
  \qquad (N>0)
 \end{equation}
 \ifChinese
-中的 $\mathbb P_A$ 是 $Q_A/\sqrt{v_a}$ 的谱概率。第一式定义的是 $\sigma$ 有限测度。令 $p=Nk$，它在 $\rho_N$ 下的边缘为
+中的 $\mathbb{P}_A$ 是 $Q_A/\sqrt{v_a}$ 的谱概率。第一式定义的是 $\sigma$ 有限测度。令 $p=Nk$，它在 $\rho_N$ 下的边缘为
 \else
-expresses the spectral probability $\mathbb P_A$ of $Q_A/\sqrt{v_a}$ through a $\sigma$-finite measure $\rho_N$.
+expresses the spectral probability $\mathbb{P}_A$ of $Q_A/\sqrt{v_a}$ through a $\sigma$-finite measure $\rho_N$.
 The marginal of $p=Nk$ under $\rho_N$ is
 \fi
 \begin{equation}\label{pkt:marginal}
@@ -75,11 +75,11 @@ All limits $N\to\infty$ below allow real $N$.
 \subsection{\lang{A finite spherical integral}{有限个球面上的积分}}
 
 \ifChinese
-用 $A_N=(a_N,\lambda_N)$ 记一列标签，满足 $(a_N,\lambda_N)/\sqrt N\to(\alpha,\beta)$ 且 $\alpha>0$。
+用 $A_N=(a_N,\lambda_N)$ 记一列标签，满足 $(a_N,\lambda_N)/\sqrt{N}\to(\alpha,\beta)$ 且 $\alpha>0$。
 另取固定多个标签 $B_{i,N}$，经同样缩放后趋于 $(\xi_i,y_i)$，$\xi_i>0$。
 为了避免任何近重合的分母，假定每对槽位的极限参数互异，或其微观标签对所有充分大的 $N$ 完全相同。重复的标签始终保留各自的槽位。记 $Z_{i,N}=U_{B_{i,N}}$。
 \else
-Let $A_N=(a_N,\lambda_N)$ satisfy $(a_N,\lambda_N)/\sqrt N\to(\alpha,\beta)$ with $\alpha>0$.
+Let $A_N=(a_N,\lambda_N)$ satisfy $(a_N,\lambda_N)/\sqrt{N}\to(\alpha,\beta)$ with $\alpha>0$.
 Consider a fixed number of further labels $B_{i,N}$ converging after the same rescaling to $(\xi_i,y_i)$ with $\xi_i>0$.
 To keep denominators away from near coincidences, require that for each pair of slots the limits are distinct or the microscopic labels agree exactly for all sufficiently large $N$.
 Repeated labels always occupy separate slots.
@@ -88,12 +88,12 @@ Write $Z_{i,N}=U_{B_{i,N}}$.
 
 \begin{lemma}\label{pkt:sphere}
 \ifChinese
-在 $\mathbb P_{A_N}$ 下，$Z_{i,N}$ 的联合律收敛。其所有整数矩可由以下规则求得。
-对指数 $n_i\in\mathbb Z$，将正幂与负幂按重数分别写成正向列表 $W_+$、$W_-$。取列表 $(W_-,A_N,W_+)$，给中间的 $A_N$ 作标记。用相邻交换把列表变为 $(W_+,A_N,W_-)$，始终跟踪同一标记槽。
+在 $\mathbb{P}_{A_N}$ 下，$Z_{i,N}$ 的联合律收敛。其所有整数矩可由以下规则求得。
+对指数 $n_i\in\mathbb{Z}$，将正幂与负幂按重数分别写成正向列表 $W_+$、$W_-$。取列表 $(W_-,A_N,W_+)$，给中间的 $A_N$ 作标记。用相邻交换把列表变为 $(W_+,A_N,W_-)$，始终跟踪同一标记槽。
 \else
-Under $\mathbb P_{A_N}$ the joint law of $Z_{i,N}$ converges.
+Under $\mathbb{P}_{A_N}$ the joint law of $Z_{i,N}$ converges.
 Its integer moments are given by the following rule.
-For $n_i\in\mathbb Z$, form forward lists $W_+,W_-$ from the positive and negative powers, respectively, repeating each label with its absolute multiplicity.
+For $n_i\in\mathbb{Z}$, form forward lists $W_+,W_-$ from the positive and negative powers, respectively, repeating each label with its absolute multiplicity.
 Mark the middle slot in $(W_-,A_N,W_+)$.
 Use adjacent interchanges to reorder the list to $(W_+,A_N,W_-)$, following the same marked slot throughout.
 \fi
@@ -117,8 +117,8 @@ For identical labels interchange the two vectors directly, including at antipoda
 With $x_*,x_*'$ the initial and final vectors at the mark,
 \fi
 \begin{equation}\label{pkt:moment}
- \lim_{N\to\infty}\mathbb E_{\mathbb P_{A_N}}\prod_i Z_{i,N}^{n_i}
- =\frac{3}{\alpha^2}\,\mathbb E\big[x_*^z(x_*')^z\big].
+ \lim_{N\to\infty}\mathbb{E}_{\mathbb{P}_{A_N}}\prod_i Z_{i,N}^{n_i}
+ =\frac{3}{\alpha^2}\,\mathbb{E}\big[x_*^z(x_*')^z\big].
 \end{equation}
 \end{lemma}
 
@@ -142,25 +142,25 @@ No assumption of independence of the updated vectors is needed.
 \fi
 
 \ifChinese
-将各自旋矩阵除以 $\sqrt N$。初始各槽的联合迹矩趋于上述独立球面矩。事实上，各槽分量的交换子为 $O(N^{-1/2})$，完全对称矩可由单轴归一迹的 Riemann 和通过旋转与极化得到，各槽间的迹恰好因子化。
+将各自旋矩阵除以 $\sqrt{N}$。初始各槽的联合迹矩趋于上述独立球面矩。事实上，各槽分量的交换子为 $O(N^{-1/2})$，完全对称矩可由单轴归一迹的 Riemann 和通过旋转与极化得到，各槽间的迹恰好因子化。
 \else
-Divide the spin matrices by $\sqrt N$.
+Divide the spin matrices by $\sqrt{N}$.
 Their initial joint trace moments converge to those of the independent spherical vectors.
 Indeed component commutators in each slot are $O(N^{-1/2})$, symmetrized moments follow by rotation and polarization from the one-axis Riemann sums for the normalized trace, and the trace factorizes between slots.
 \fi
 
 \ifChinese
-对不同极限标签，令 $a,b$ 为两槽的微观偏移标签，$\boldsymbol J$ 为两自旋之和，$u_N$ 为快度差除以 $\sqrt N$。
-在 \eqref{car:action} 中，$\mathcal M_J$ 是 $\boldsymbol J^2$ 的左右乘平均。归一化后的逆映射为
+对不同极限标签，令 $a,b$ 为两槽的微观偏移标签，$\boldsymbol{J}$ 为两自旋之和，$u_N$ 为快度差除以 $\sqrt{N}$。
+在 \eqref{car:action} 中，$\mathcal{M}_J$ 是 $\boldsymbol{J}^2$ 的左右乘平均。归一化后的逆映射为
 \else
-For distinct limiting labels let $a,b$ denote the two microscopic offset labels, $\boldsymbol J$ the sum of the two spins and $u_N$ the rapidity difference divided by $\sqrt N$.
-In \eqref{car:action} the map $\mathcal M_J$ averages left and right multiplication by $\boldsymbol J^2$.
+For distinct limiting labels let $a,b$ denote the two microscopic offset labels, $\boldsymbol{J}$ the sum of the two spins and $u_N$ the rapidity difference divided by $\sqrt{N}$.
+In \eqref{car:action} the map $\mathcal{M}_J$ averages left and right multiplication by $\boldsymbol{J}^2$.
 The rescaled inverse is
 \fi
 \begin{equation*}
- (u_N^2+\mathcal M_J/N)^{-1}X
+ (u_N^2+\mathcal{M}_J/N)^{-1}X
  =\int_0^\infty e^{-s u_N^2}
- e^{-s\boldsymbol J^2/(2N)}X e^{-s\boldsymbol J^2/(2N)}\,\dd s .
+ e^{-s\boldsymbol{J}^2/(2N)}X e^{-s\boldsymbol{J}^2/(2N)}\,\dd s .
 \end{equation*}
 \ifChinese
 由最小总自旋，积分中映射的算子范数至多为 $e^{-s[u_N^2+(a-b)^2/N]}$。方括号趋于严格正数。各归一化自旋的范数在换序下不变，因此可先一致截去积分尾，再在有界区间内用多项式一致逼近指数。这样每一步更新均可在算子范数中一致逼近为有界矩阵的固定多项式。对每个固定有限列表逐步传递联合矩极限，再令逼近误差趋零。由 \eqref{car:action} 的分子及 $|L|^2+\xi_i^2-\xi_j^2=2x_i\cdot L$，所得更新正是 \eqref{pkt:rotation}。相同标签的换序矩阵就是翻转，故无需逆映射。
@@ -187,9 +187,9 @@ Density of trigonometric polynomials on the compact torus gives joint weak conve
 \subsection{\lang{Recovering the physical momentum}{恢复物理动量}}
 
 \ifChinese
-为简化记号，写 $b_N(\xi)=\lceil\xi\sqrt N\rceil$，$Z_{\xi,N}=U_{(b_N(\xi),0)}$，$V_\xi=4\xi^2/3$。固定 $t_*>0$，对 $|t|\le t_*$ 取 $m$ 为距 $t/V_\xi$ 最近的整数。这里 $t$ 只是傅里叶参数。
+为简化记号，写 $b_N(\xi)=\lceil\xi\sqrt{N}\rceil$，$Z_{\xi,N}=U_{(b_N(\xi),0)}$，$V_\xi=4\xi^2/3$。固定 $t_*>0$，对 $|t|\le t_*$ 取 $m$ 为距 $t/V_\xi$ 最近的整数。这里 $t$ 只是傅里叶参数。
 \else
-For short write $b_N(\xi)=\lceil\xi\sqrt N\rceil$, $Z_{\xi,N}=U_{(b_N(\xi),0)}$ and $V_\xi=4\xi^2/3$.
+For short write $b_N(\xi)=\lceil\xi\sqrt{N}\rceil$, $Z_{\xi,N}=U_{(b_N(\xi),0)}$ and $V_\xi=4\xi^2/3$.
 Fix $t_*>0$. For $|t|\le t_*$ choose $m$ to be a nearest integer to $t/V_\xi$.
 Here $t$ is just a Fourier parameter.
 \fi
@@ -208,13 +208,13 @@ For $0<\xi\le1$,
 \end{lemma}
 \begin{proof}
 \ifChinese
-记 $b=b_N(\xi)$。在 $\mathbb P$ 下按 $k$ 条件化，\eqref{trn:shift} 给出
+记 $b=b_N(\xi)$。在 $\mathbb{P}$ 下按 $k$ 条件化，\eqref{trn:shift} 给出
 \else
 Write $b=b_N(\xi)$.
-Conditioning on $k$ under $\mathbb P$, \eqref{trn:shift} gives
+Conditioning on $k$ under $\mathbb{P}$, \eqref{trn:shift} gives
 \fi
 \begin{equation*}
- \mathbb E_{\mathbb P}\!\left[|Z_{\xi,N}^m-e^{imv_b k}|^2\mid k\right]
+ \mathbb{E}_{\mathbb{P}}\!\left[|Z_{\xi,N}^m-e^{imv_b k}|^2\mid k\right]
  \le C |k|^2 b^4\left(|m|^{12/7}+m^2 b^4 |k|^2\right).
 \end{equation*}
 \ifChinese
@@ -237,7 +237,7 @@ For the last substitution use
 \fi
 \begin{equation*}
  |m V_\xi-t|\le V_\xi/2,\qquad
- \int_{\mathbb R}\min(4,h^2p^2)\frac{\dd p}{p^2}\le C|h|.
+ \int_{\mathbb{R}}\min(4,h^2p^2)\frac{\dd p}{p^2}\le C|h|.
 \end{equation*}
 \ifChinese
 故将 $mv_b/N$ 换为 $t$ 增加的平方误差上极限至多为 $C\xi^2$，结论随之成立。
@@ -248,32 +248,32 @@ Replacing $mv_b/N$ by $t$ thus costs at most $C\xi^2$ in the upper limit of the 
 
 \begin{lemma}[\lang{Momentum localization}{动量局部化}]\label{pkt:limit}
 \ifChinese
-设 $B_{i,N}$ 满足引理 \ref{pkt:sphere} 的两两条件。对每个 $\psi\in C_c(\mathbb R)$ 和相应有限维环面上的连续函数 $G$，以下极限存在，并由 \eqref{pkt:moment} 决定。
+设 $B_{i,N}$ 满足引理 \ref{pkt:sphere} 的两两条件。对每个 $\psi\in C_c(\mathbb{R})$ 和相应有限维环面上的连续函数 $G$，以下极限存在，并由 \eqref{pkt:moment} 决定。
 \else
 Suppose the $B_{i,N}$ meet the pairwise condition in Lemma~\ref{pkt:sphere}.
-For every $\psi\in C_c(\mathbb R)$ and continuous function $G$ on the corresponding finite torus, the following limit exists and is determined by \eqref{pkt:moment},
+For every $\psi\in C_c(\mathbb{R})$ and continuous function $G$ on the corresponding finite torus, the following limit exists and is determined by \eqref{pkt:moment},
 \fi
 \begin{equation}\label{pkt:local}
- \lim_{N\to\infty}\int N\psi(Nk)\,G\big((Z_{i,N})_i\big)\,\dd\mathbb P .
+ \lim_{N\to\infty}\int N\psi(Nk)\,G\big((Z_{i,N})_i\big)\,\dd\mathbb{P} .
 \end{equation}
 \ifChinese
-因而在每个 $K>0$ 上，$N\mathbf1_{\{|Nk|\le K\}}\dd\mathbb P$ 在 $(p,(Z_{i,N})_i)$ 下的像弱收敛，且 $p$ 的极限边缘为 $\mathbf1_{[-K,K]}\dd p/(2\pi)$。
+因而在每个 $K>0$ 上，$N\mathbf{1}_{\{|Nk|\le K\}}\dd\mathbb{P}$ 在 $(p,(Z_{i,N})_i)$ 下的像弱收敛，且 $p$ 的极限边缘为 $\mathbf{1}_{[-K,K]}\dd p/(2\pi)$。
 \else
-In particular for every $K>0$ the image of $N\mathbf1_{\{|Nk|\le K\}}\dd\mathbb P$ under $(p,(Z_{i,N})_i)$ converges weakly, with limiting $p$ marginal $\mathbf1_{[-K,K]}\dd p/(2\pi)$.
+In particular for every $K>0$ the image of $N\mathbf{1}_{\{|Nk|\le K\}}\dd\mathbb{P}$ under $(p,(Z_{i,N})_i)$ converges weakly, with limiting $p$ marginal $\mathbf{1}_{[-K,K]}\dd p/(2\pi)$.
 \fi
 \end{lemma}
 \begin{proof}
 \ifChinese
-先在 $\mathbb P_{A_N}$ 下给引理 \ref{pkt:sphere} 增加坐标 $p$。由 \eqref{pkt:change}，$\dd\mathbb P_{A_N}/\dd\rho_N\le 4N/v_{a_N}\le C_\alpha$。所以 \eqref{pkt:marginal} 在无穷远给出紧性。在任一混合特征函数中，按 \eqref{pkt:phase} 将 $e^{itp}$ 换成 $Z_{\xi,N}^{m}$，误差上极限至多为 $C_{\alpha,t}\xi^{1/7}$。选择 $\xi$ 小于所有现有极限半径，故无需处理近重合。固定 $\xi$ 时，替换后的特征函数由 \eqref{pkt:moment} 有唯一极限。再令 $\xi\downarrow0$，每个子列极限的特征函数相同，故 $\mathbb P_{A_N}$ 下的 $(p,(Z_{i,N})_i)$ 联合收敛。
+先在 $\mathbb{P}_{A_N}$ 下给引理 \ref{pkt:sphere} 增加坐标 $p$。由 \eqref{pkt:change}，$\dd\mathbb{P}_{A_N}/\dd\rho_N\le 4N/v_{a_N}\le C_\alpha$。所以 \eqref{pkt:marginal} 在无穷远给出紧性。在任一混合特征函数中，按 \eqref{pkt:phase} 将 $e^{itp}$ 换成 $Z_{\xi,N}^{m}$，误差上极限至多为 $C_{\alpha,t}\xi^{1/7}$。选择 $\xi$ 小于所有现有极限半径，故无需处理近重合。固定 $\xi$ 时，替换后的特征函数由 \eqref{pkt:moment} 有唯一极限。再令 $\xi\downarrow0$，每个子列极限的特征函数相同，故 $\mathbb{P}_{A_N}$ 下的 $(p,(Z_{i,N})_i)$ 联合收敛。
 \else
-First add the coordinate $p$ to Lemma~\ref{pkt:sphere} under $\mathbb P_{A_N}$.
-By \eqref{pkt:change}, $\dd\mathbb P_{A_N}/\dd\rho_N\le4N/v_{a_N}\le C_\alpha$, so \eqref{pkt:marginal} gives tightness at infinity.
+First add the coordinate $p$ to Lemma~\ref{pkt:sphere} under $\mathbb{P}_{A_N}$.
+By \eqref{pkt:change}, $\dd\mathbb{P}_{A_N}/\dd\rho_N\le4N/v_{a_N}\le C_\alpha$, so \eqref{pkt:marginal} gives tightness at infinity.
 In any mixed characteristic function replace $e^{itp}$ by $Z_{\xi,N}^m$ using \eqref{pkt:phase}.
 The upper limit of the error is at most $C_{\alpha,t}\xi^{1/7}$.
 Take $\xi$ smaller than every existing limiting radius to avoid near coincidences.
 For fixed $\xi$ the modified characteristic function has a unique limit by \eqref{pkt:moment}.
 Letting $\xi\downarrow0$ shows that all subsequential limits have the same characteristic function.
-This proves joint convergence of $(p,(Z_{i,N})_i)$ under $\mathbb P_{A_N}$.
+This proves joint convergence of $(p,(Z_{i,N})_i)$ under $\mathbb{P}_{A_N}$.
 \fi
 
 \ifChinese
@@ -308,8 +308,8 @@ The modified measure is exactly
 \fi
 \begin{equation}\label{pkt:restore}
  g(p)|1-Z_{\xi,N}^{m}|^2\,\dd\rho_N
- =\frac{v_{b_N(\xi)}}N\,g(p)
-    \left|\sum_{l=0}^{m-1}Z_{\xi,N}^l\right|^2\dd\mathbb P_{A_N}.
+ =\frac{v_{b_N(\xi)}}{N}\,g(p)
+    \left|\sum_{l=0}^{m-1}Z_{\xi,N}^l\right|^2\dd\mathbb{P}_{A_N}.
 \end{equation}
 \ifChinese
 固定足够小的 $\xi$，右侧对 $G$ 的积分由本证明第一段收敛，再令 $\xi\downarrow0$ 即得 \eqref{pkt:local}。两次使用辅助标签时，均先固定标签比和整数幂，再取 $N\to\infty$。所需的两个小半径可依次选取。最后，物理动量边缘在每个有界区间上最终恰为 $\dd p/(2\pi)$，所以可逼近端点指标函数并用乘积函数的稠密性得到弱收敛。

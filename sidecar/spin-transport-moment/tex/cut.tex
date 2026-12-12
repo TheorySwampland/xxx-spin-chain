@@ -392,6 +392,38 @@ Prepend a fixed list $A_0$ to the full list and to every initial segment, keepin
 This identity uses the forward embedding in \eqref{cut:reverse-source}. The reversed embedding in \eqref{cut:lift} serves to compute the $L^2$ norm of the second sum.
 \fi
 
+\begin{remark}[\lang{A nonzero reversed source}{非零反序源的例子}]
+\ifChinese
+取四个槽 $A,C,D,B$，其辅助维数依次为 $2,3,2,2$，快度均为零。在列表 $(C,D,B)$ 和 $(A,C,D,B)$ 中都让 $B$ 先越过 $D$、再越过 $C$，分别在 $B$ 与 $C$ 之间切分。结果为
+\else
+Take four slots $A,C,D,B$ of respective auxiliary dimensions $2,3,2,2$, all at zero rapidity.
+In each of the lists $(C,D,B)$ and $(A,C,D,B)$ move $B$ past $D$ and then $C$, and split between $B$ and $C$.
+The two splits are
+\fi
+\begin{equation*}
+ (B\mid C,D),\qquad (A,B\mid C,D).
+\end{equation*}
+\ifChinese
+由于基本变换就是 $T$，前段在取完两站偏迹后分别给出 $E_2Tj=0$ 和 $E_2T^2j=T^2j$，平方范数为 $0$ 和 $1/8$。
+反序源在前置 $A$ 后按 \eqref{cut:prepend} 恰好平移一站。为计算其范数，可把反序矩阵单独嵌入顺序 $(D,C)$，因为任一列表的嵌入都是等距的。由 \eqref{cut:current}、\eqref{cut:loss} 及 $E_1j=0$，两个反序源的平方范数都是
+\else
+Since the fundamental transformation is $T$, the two initial segments after tracing out two sites give $E_2Tj=0$ and $E_2T^2j=T^2j$, with squared norms zero and $1/8$.
+By \eqref{cut:prepend} the reversed source shifts by exactly one site when $A$ is prepended.
+To compute its norm we can embed its matrix separately in order $(D,C)$, since every list embedding is isometric.
+By \eqref{cut:current}, \eqref{cut:loss} and $E_1j=0$, both reversed sources have squared norm
+\fi
+\begin{equation*}
+ \|E_2T\theta_{3/2}j\|_2^2=\|E_1\theta_{3/2}j\|_2^2
+ =\frac{1-t_{3/2}}{8}=\frac{16}{243}.
+\end{equation*}
+\ifChinese
+对应项相消所用的是 \eqref{cut:prepend} 的向量等式。范数相等本身不足以消去反序源。
+\else
+Cancellation uses the vector identity \eqref{cut:prepend}.
+Equality of the two norms alone would not suffice.
+\fi
+\end{remark}
+
 \subsection{\lang{Bisection of a suffix}{后缀二分}}
 
 \begin{proof}[\lang{Proof of Lemma~\ref{cut:uniform}}{引理~\ref{cut:uniform} 的证明}]

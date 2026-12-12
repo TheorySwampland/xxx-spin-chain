@@ -1,11 +1,11 @@
 \section{\lang{Comparison with the physical frequency}{与物理频率的比较}}\label{sec:bridge}
 
 \ifChinese
-在宽度为 $O(N^{-1})$ 的动量区间上，我们用有限多个辅助变换逼近 $N^{3/2}\omega$。
+我们的目标是用有限多个辅助变换逼近动量 $k=O(1/N)$、时间 $N^{3/2}t$ 上的酉演化。第 \ref{sec:uniform} 节将给出逐动量误差界 \eqref{un:comparison}。
 先用基本标签的快度导数表示物理流，再比较两组尺度相邻的差商。
 两组差商对同一多项式给出相同的外推值。这一消去使我们能在引入依赖动量的相位之前，先控制流在右半链上的投影。
 \else
-On a momentum interval of width $O(N^{-1})$ we approximate $N^{3/2}\omega$ by a finite combination of auxiliary transformations.
+Our goal is to approximate the unitary evolution at momentum $k=O(1/N)$ and time $N^{3/2}t$ by a function of finitely many auxiliary transformations. Section~\ref{sec:uniform} gives the error bound \eqref{un:comparison} at each momentum.
 We first represent the physical current by a rapidity derivative at the fundamental label and then compare two sets of difference quotients at neighboring scales.
 The two sets extrapolate a common polynomial to the same value.
 This cancellation controls the projection of the current onto the right half-chain before we introduce momentum-dependent phases.
@@ -14,19 +14,8 @@ This cancellation controls the projection of the current onto the right half-cha
 \subsection{\lang{A finite set of rapidities}{有限个快度}}
 
 \ifChinese
-取实数 $N\ge1$，固定 $K>0$。写 $W_{N,K}=\{k\in(-\pi,\pi]:|k|\le K/N\}$。对联合谱概率 $\mathbb{P}$ 定义
-\else
-For real $N\ge1$ and fixed $K>0$, put $W_{N,K}=\{k\in(-\pi,\pi]:|k|\le K/N\}$. Use the joint spectral probability $\mathbb{P}$ to define
-\fi
-\begin{equation}\label{br:measure}
- \dd\mathfrak{m}_{N,K}=N\mathbf{1}_{W_{N,K}}(k)\,\dd\mathbb{P},\qquad
- \|f\|_{s,N,K}=\left(\int |f|^s\,\dd\mathfrak{m}_{N,K}\right)^{1/s}.
-\end{equation}
-\ifChinese
-由于 $Q$ 的不同平移彼此正交，$k$ 的边缘分布是 $\dd k/(2\pi)$，所以 $\mathfrak{m}_{N,K}$ 的总质量至多为 $K/\pi$。
 本节取插值次数 $D=1024$，节点编号为 $\mathcal{J}=\{2,3,\ldots,D+2\}$。对正整数 $b$，定义
 \else
-Distinct translates of $Q$ are orthogonal, so the marginal distribution of $k$ is $\dd k/(2\pi)$ and the mass of $\mathfrak{m}_{N,K}$ is at most $K/\pi$.
 In this section take interpolation degree $D=1024$ and index the nodes by $\mathcal{J}=\{2,3,\ldots,D+2\}$. For positive integers $b$ define
 \fi
 \begin{equation}\label{br:node}
@@ -50,23 +39,6 @@ Lagrange interpolation gives, for any vector-valued polynomial $F$ of degree at 
 \begin{equation}\label{br:interpolate}
  \sum_{j\in\mathcal{J}} w_j(b) F\bigl((jb)^2\bigr)=F(1).
 \end{equation}
-
-\begin{theorem}[\lang{Frequency comparison}{频率比较}]\label{br:theorem}
-\ifChinese
-取 $s=9/8$。对一切 $N\ge1$ 和整数 $1\le b\le\sqrt{N}$，有
-\else
-Let $s=9/8$. For all $N\ge1$ and integers $1\le b\le\sqrt{N}$,
-\fi
-\begin{equation}\label{br:compare}
- \boxed{\displaystyle
- \|N^{3/2}(\omega-L_b)\|_{s,N,K}\le C_K(b^2/N)^{1/124}.}
-\end{equation}
-\ifChinese
-特别地，$\sup_{N\ge1}\|N^{3/2}\omega\|_{s,N,K}<\infty$。
-\else
-In particular, $\sup_{N\ge1}\|N^{3/2}\omega\|_{s,N,K}<\infty$.
-\fi
-\end{theorem}
 
 \subsection{\lang{The current at the left cut}{左切口的流}}
 
@@ -365,216 +337,3 @@ This gives \eqref{br:phase} when $|k|b^2 R^\rho\le1$.
 Otherwise use $\|Q\|_k=1$ and contractivity.
 \fi
 \end{proof}
-
-\subsection{\lang{Localization before choosing the phase}{先局域化再选相位}}
-
-\ifChinese
-以下令 $P_R=P_R(z(k))$，视为联合谱乘子，亦表示它在迹空间上的作用。
-常相位的点估计 \eqref{br:point} 控制的是固定线性组合的范数。为允许相位随 $k$ 改变，先把每个词按最左非恒等站点分解。
-\else
-From now on let $P_R=P_R(z(k))$, denoting both the joint spectral multiplier and its action on trace space.
-The constant-phase estimate \eqref{br:point} controls the norm of a fixed linear combination.
-To allow phases varying with $k$, we first decompose each word according to its leftmost nonidentity site.
-\fi
-
-\begin{lemma}\label{br:packet}
-\ifChinese
-令 $H=N/b^2\ge1$，$D_N=N^{3/2}\Delta$，其中 $\Delta$ 取自 \eqref{br:difference}。对充分大的 $R$，有
-\else
-Let $H=N/b^2\ge1$ and $D_N=N^{3/2}\Delta$ with $\Delta$ from \eqref{br:difference}.
-For sufficiently large $R$,
-\fi
-\begin{equation}\label{br:packet-bound}
- \begin{aligned}
- \|D_N\|_{2,N,K}&\le C_K\sqrt{H},\\
- \|P_R D_N\|_{2,N,K}
-     &\le C_K\left(\sqrt{H\log R}\,R^{-63/2}+H R^{-224}\right),\\
- \|1-P_R\|_{2,N,K}&\le C_K R^\rho/H .
- \end{aligned}
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-\ifChinese
-令 $\Pi_W$ 为 $T$ 在 $W=W_{N,K}$ 上的谱投影。
-对有限多个中心化且有指数尾的向量 $Z_h$ 以及有界 Borel 函数 $f_h$，有
-\else
-Let $\Pi_W$ be the spectral projection of $T$ onto $W=W_{N,K}$.
-For finitely many centered vectors $Z_h$ with exponential tails and bounded Borel functions $f_h$,
-\fi
-\begin{equation}\label{br:fourier}
- \left\|\Pi_W\sum_h f_h(T)Z_h\right\|_2^2
-     =\int_W\left\|\sum_h f_h(e^{ik})Z_h\right\|_k^2\frac{\dd k}{2\pi}.
-\end{equation}
-\ifChinese
-事实上，\eqref{space:fiber} 给出 $T$ 的各交叉谱测度相对于 $\dd k/(2\pi)$ 的密度，因为两侧所有 Fourier 系数相同。因而可以对每一对向量积分相应的乘子。
-对 $B=I$ 或 $P_R$，谱定理和 $i\Delta Q=b^{-2}(I-T)Y$ 给出
-\else
-Indeed \eqref{space:fiber} gives the densities of all cross spectral measures of $T$ relative to $\dd k/(2\pi)$ by agreement of their Fourier coefficients.
-We can thus integrate the multipliers for each pair of vectors.
-For $B=I$ or $P_R$, the spectral theorem and $i\Delta Q=b^{-2}(I-T)Y$ give
-\fi
-\begin{equation}\label{br:factor}
- \|B D_N\|_{2,N,K}
-   = N^2 b^{-2}\|\Pi_W(I-T)BY\|_2
-   \le K H\|\Pi_W BY\|_2 .
-\end{equation}
-\ifChinese
-对 $B=I$，由 \eqref{br:local} 得 $\|\Pi_W Y\|_2\le C_K b/\sqrt{N}$，即得第一行。另一方面，
-\else
-For $B=I$, \eqref{br:local} gives $\|\Pi_W Y\|_2\le C_K b/\sqrt{N}$, proving the first line. Also,
-\fi
-\begin{equation*}
- \|1-P_R\|_{2,N,K}^2
-   =N\int_W\|(I-P_R(z(k)))Q\|_k^2\frac{\dd k}{2\pi}
-   \le C_K R^{2\rho}/H^2
-\end{equation*}
-\ifChinese
-由 \eqref{br:phase} 成立。
-\else
-by \eqref{br:phase}.
-\fi
-
-\ifChinese
-为证第二行，取 $l=2+\lceil C_* b^2\log R\rceil$，其中 $C_*$ 充分大。简记 $E_x=\mathbb{E}_{\ge x}$，故 $E_0=E_+$。对 \eqref{br:average} 中每个词写
-\else
-For the second line set $l=2+\lceil C_* b^2\log R\rceil$ with $C_*$ sufficiently large.
-Write $E_x=\mathbb{E}_{\ge x}$, so $E_0=E_+$. For each word in \eqref{br:average} write
-\fi
-\begin{equation}\label{br:pieces}
- U_{\mathcal{I}}Y
- =\sum_{x=-l}^{-1}(E_x-E_{x+1})U_{\mathcal{I}}Y
-     +E_+U_{\mathcal{I}}Y+(I-E_{-l})U_{\mathcal{I}}Y .
-\end{equation}
-\ifChinese
-最后两项的 $\|\cdot\|_2$ 范数各至多为 $CR^{-224}$。前者由 \eqref{br:word} 得到。后者先用 \eqref{br:local} 截去 $Y$ 的左尾，再用正向词保持 $\mathcal{M}_{\ge-l}$。
-在每个词上乘以依赖 $k$ 的幺模因子仍保持迹空间范数，所以这两项在平均后对 $\|\Pi_W P_RY\|_2$ 的贡献至多为 $CR^{-224}$。
-\else
-The last two terms each have $\|\cdot\|_2$ norm at most $CR^{-224}$.
-For the first of these use \eqref{br:word}. For the last truncate the left tail of $Y$ by \eqref{br:local} and use that every forward word preserves $\mathcal{M}_{\ge-l}$.
-The unimodular multiplier attached to each word preserves its trace space norm, so these two terms together contribute at most $CR^{-224}$ to $\|\Pi_W P_RY\|_2$ after averaging.
-\fi
-
-\ifChinese
-固定 $x$。属于 $E_x-E_{x+1}$ 像空间的任意两个向量，在其中一个作非零平移后正交，因为两者最左非恒等站点不同。
-因此 \eqref{br:pieces} 中此位置上各词的 Gram 矩阵在每个纤维中都等于迹空间的 Gram 矩阵。这里所用向量都有指数尾，因固定参数下每个词和各条件期望都保持这一性质。
-先固定 $z$，对 $x$ 求和，用 Cauchy--Schwarz 和 \eqref{br:point} 得
-\else
-Fix $x$. Any two vectors in the range of $E_x-E_{x+1}$ become orthogonal after a nonzero translation of one of them, since their leftmost nonidentity sites then differ.
-Thus the Gram matrix of all word components at this position in \eqref{br:pieces} agrees in each fiber with its trace space value.
-The vectors here have exponential tails because each word at fixed parameters and each conditional expectation preserve this property.
-For fixed $z$, summing over $x$ by Cauchy--Schwarz and using \eqref{br:point} gives
-\fi
-\begin{align*}
- \left\|\sum_{x=-l}^{-1}(E_x-E_{x+1})P_R(z)Y\right\|_k
- &\le \sqrt{l}\left(\sum_{x=-l}^{-1}\|(E_x-E_{x+1})P_R(z)Y\|_2^2\right)^{1/2}\\
- &\le \sqrt{l}\,\|P_R(z)Y\|_2
- \le Cb\sqrt{\log R}\,R^{-63/2}.
-\end{align*}
-\ifChinese
-该界对所有 $z,k$ 同时成立。因此可在 \eqref{br:fourier} 的被积函数中代入 $z=z(k)$。此处先对每个词作用条件期望，再在纤维中求和。结合 $|W|\le 2K/N$，得到
-\else
-The bound holds simultaneously for all $z,k$, so we can set $z=z(k)$ in the integrand of \eqref{br:fourier}.
-The conditional expectations act on each word before summation in the fiber.
-Since $|W|\le2K/N$, this gives
-\fi
-\begin{equation*}
- \|\Pi_W P_RY\|_2\le C_K\left(N^{-1/2}b\sqrt{\log R}\,R^{-63/2}+R^{-224}\right).
-\end{equation*}
-\ifChinese
-代入 \eqref{br:factor} 得到第二行。
-\else
-Substitution in \eqref{br:factor} gives the second line.
-\fi
-\end{proof}
-
-\subsection{\lang{Summing the errors across scales}{逐尺度累加误差}}
-
-\begin{proof}[\lang{Proof of Theorem~\ref{br:theorem}}{定理~\ref{br:theorem} 的证明}]
-\ifChinese
-记 $\mathfrak{m}=\mathfrak{m}_{N,K}$。先估计 \eqref{br:difference} 任一行的 $D_N$。
-当 $H$ 有界时，只需 \eqref{br:packet-bound} 的第一行和 $\mathfrak{m}$ 的质量界。
-下面取 $H$ 充分大。从 $R_0=H^{1/256}$ 开始，按 $R'=\min(2R,R_*)$ 递推，直至 $R_*=H^{1/\rho}$。
-将这有限个尺度的全部探针置于同一个联合谱概率空间中。
-对每个这样的 $R$，令 $G_R=\{|P_R|\ge1/2\}$。由 \eqref{br:packet-bound}，
-\else
-Write $\mathfrak{m}=\mathfrak{m}_{N,K}$. We first estimate $D_N$ for either row of \eqref{br:difference}.
-For bounded $H$ the first line of \eqref{br:packet-bound} and the mass bound for $\mathfrak{m}$ suffice.
-Take $H$ sufficiently large, start at $R_0=H^{1/256}$ and iterate $R'=\min(2R,R_*)$ until reaching $R_*=H^{1/\rho}$.
-Include all probes from these finitely many scales in the same joint spectral probability space.
-For each such $R$ put $G_R=\{|P_R|\ge1/2\}$. By \eqref{br:packet-bound},
-\fi
-\begin{equation}\label{br:good}
- \|D_N\mathbf{1}_{G_R}\|_{2,N,K}\le C_K\sqrt{H\log R}\, R^{-63/2},\qquad
- \mathfrak{m}(G_R^c)\le C_K(R^\rho/H)^2 .
-\end{equation}
-\ifChinese
-第一式用 $R^{448-63}\ge H$ 吸收尾项，第二式用 $G_R^c$ 上的 $|1-P_R|\ge1/2$。
-集合 $G_{R_*}$、各相邻尺度的 $G_R\setminus G_{R'}$ 以及 $G_{R_0}^c$ 覆盖整个空间，即使各 $G_R$ 并不嵌套。
-对 $s=9/8$，由 Hölder 不等式，
-\else
-The first bound absorbs the tail using $R^{448-63}\ge H$. The second uses $|1-P_R|\ge1/2$ on $G_R^c$.
-The sets $G_{R_*}$, all successive differences $G_R\setminus G_{R'}$, and $G_{R_0}^c$ cover the whole space even if the $G_R$ are not nested.
-For $s=9/8$, Hölder's inequality gives
-\fi
-\begin{align*}
- \int_{G_R\setminus G_{R'}} |D_N|^s\,\dd\mathfrak{m}
- &\le \|D_N\mathbf{1}_{G_R}\|_{2,N,K}^s\,\mathfrak{m}(G_{R'}^c)^{1-s/2}\\
- &\le C_K(\log R)^{s/2}H^{3s/2-2}R^{2\rho-(\rho+63/2)s}.
-\end{align*}
-\ifChinese
-这里用到 $R'\le2R$。由于 $2\rho-(\rho+63/2)s=147/8>0$，上述各项之和由最大尺度控制。
-代入 $R_*=H^{1/\rho}$ 得 $C_K(\log H)^{s/2}H^{-s/82}$，因为 $(1-63/\rho)/2=-1/82$。
-对 $G_{R_*}$ 使用 \eqref{br:good} 和总质量界，得到同一上界。对初始尺度的补集，用 \eqref{br:packet-bound} 第一行和 \eqref{br:good} 得
-\else
-Here $R'\le2R$. Since $2\rho-(\rho+63/2)s=147/8>0$, the sum is bounded by a constant times the expression at the largest scale.
-Substituting $R_*=H^{1/\rho}$ gives $C_K(\log H)^{s/2}H^{-s/82}$, since $(1-63/\rho)/2=-1/82$.
-The same bound follows on $G_{R_*}$ by \eqref{br:good} and the mass bound. On the initial exceptional set, the first line of \eqref{br:packet-bound} and \eqref{br:good} give
-\fi
-\begin{equation*}
- \int_{G_{R_0}^c}|D_N|^s\,\dd\mathfrak{m}
- \le C_K H^{s/2-(1-\rho/256)(2-s)}=C_K H^{-419/4096}.
-\end{equation*}
-\ifChinese
-取 $s$ 次方根并吸收对数，得
-\else
-Taking the $s$th root and absorbing the logarithm yields
-\fi
-\begin{equation}\label{br:step}
- \|N^{3/2}\Delta\|_{s,N,K}
-   \le C_K\sqrt{\log(eH)}\,H^{-1/82}
-   \le C'_K(b^2/N)^{1/124}.
-\end{equation}
-
-\ifChinese
-从 $1$ 开始逐次加倍到 $b$，末步比值允许小于二。对每一对相邻尺度用 \eqref{br:step}，再加上 $b=1$ 时的基本差。
-由三角不等式和几何级数求和，$\|N^{3/2}(\omega e^{-ik}-L_b)\|_{s,N,K}\le C_K(b^2/N)^{1/124}$。
-最后由 \eqref{pkt:physical}、\eqref{space:continuity} 和 $\mu_k$ 的质量 $1/8$，
-\else
-Start at $1$ and double up to $b$, allowing a smaller ratio on the last step.
-Apply \eqref{br:step} to each adjacent pair and add the fundamental difference at $b=1$.
-The triangle inequality and a geometric sum give $\|N^{3/2}(\omega e^{-ik}-L_b)\|_{s,N,K}\le C_K(b^2/N)^{1/124}$.
-Finally, by \eqref{pkt:physical}, \eqref{space:continuity} and the mass $1/8$ of $\mu_k$,
-\fi
-\begin{equation*}
- \|N^{3/2}(e^{-ik}-1)\omega\|_{2,N,K}^2
-   =N^4\int_{W_{N,K}}\frac{q(k)^4}{2}\frac{\dd k}{2\pi}\le C_K N^{-1}.
-\end{equation*}
-\ifChinese
-由 $\mathfrak{m}$ 的质量界即可在 $L^s$ 中消去该相位，证明 \eqref{br:compare}。
-取 $b=\lfloor\sqrt{N}\rfloor$，由 \eqref{br:node} 得 $|L_b|\le Cb^{-3}$，故 $N^{3/2}L_b$ 一致有界，定理的最后一项随之成立。
-\else
-The mass bound for $\mathfrak{m}$ allows removal of the phase in $L^s$, proving \eqref{br:compare}.
-Taking $b=\lfloor\sqrt{N}\rfloor$ in \eqref{br:node} gives $|L_b|\le Cb^{-3}$, so $N^{3/2}L_b$ is uniformly bounded. This proves the last assertion.
-\fi
-\end{proof}
-
-\ifChinese
-由于 $s>1$，在这些动量区间上，$|N^{3/2}\omega|$ 超过 $M$ 的部分对一阶绝对矩的贡献至多为 $C_K M^{1-s}$。
-因此在取得联合弱极限时，可以同时传递乘有有界连续测试函数的一阶矩。
-以上比较只在基本标签处对快度求导。
-\else
-Since $s>1$, the contribution of $|N^{3/2}\omega|>M$ to the first absolute moment on these momentum intervals is at most $C_K M^{1-s}$.
-Consequently, along a joint weak limit one may also pass to first moments weighted by bounded continuous test functions.
-The comparison uses a rapidity derivative only at the fundamental label.
-\fi
