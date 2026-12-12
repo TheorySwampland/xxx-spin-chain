@@ -34,7 +34,7 @@ The [proof map](PROOF.md) records the exact source snapshots and the independent
 
 The arguments remain subject to mathematical review. The recorded formal statement checks did not verify these proofs. No new numerical calculation, Lean build or Comparator replay was performed. The earlier [finite example](example.py) is retained as evidence of the signs and normalization in §5 only.
 
-The manuscript commit is the last commit changing the four PDF or TeX paths, obtainable from this directory with `git log -1 --format=%H -- output/pdf tex`. The [file digest list](SHA256SUMS) identifies this review copy independently of Git.
+**Final manuscript commit** `3ca71945c1d3e89251a1e857716b1cebb95bc559` contains the revised article sources, the PDFs, the proof map and the document check. The subsequent entry update records that identifier and refreshes the [file digest list](SHA256SUMS). The manuscript commit can also be located from this directory with `git log -1 --format=%H -- output/pdf tex`.
 
 ## Reproduction
 
