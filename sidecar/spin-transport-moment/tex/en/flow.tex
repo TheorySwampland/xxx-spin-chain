@@ -1,0 +1,226 @@
+\section{Physical time and ordered moments}\label{sec:flow}
+
+The comparison \eqref{un:comparison} involves a function of commuting unitaries.
+Such a function need not preserve multiplication of observables.
+Here we replace the entire time phase by a \emph{single word} of automorphisms.
+This will give both the group on the noise space and the higher moment bounds needed for the microscopic limit.
+
+\subsection{Integer powers in the time comparison}
+
+Put $\Omega_N=N^{3/2}\omega$.
+Use $\mathcal{J}$ from \eqref{br:node} and $w_j^\infty$ from \eqref{lim:sphere}.
+For $0<\xi<1$ define
+\begin{equation}\label{flow:word}
+ \begin{aligned}
+ z_{j,\pm}&=\pm j\xi+i j\xi,&
+ c_j&=\frac{3t w_j^\infty}{16(j\xi)^3},&
+ m_j&=\operatorname{round}(c_j),\\
+ V_{\xi,N}(t)&=\prod_{j\in\mathcal{J}}
+   \big(Z_{z_{j,-},N} Z_{z_{j,+},N}^{-1}\big)^{m_j},&
+ \mathcal{V}_\xi(t)&=\prod_{j\in\mathcal{J}}
+   \big(\mathcal{D}_{z_{j,-}}\mathcal{D}_{z_{j,+}}^{-1}\big)^{m_j}.
+ \end{aligned}
+\end{equation}
+Use odd rounding at ties.
+The word length may depend on $t,\xi$. It stays fixed as $N\to\infty$.
+
+\begin{lemma}\label{flow:comparison}
+For $\gamma=1/300$ and each $t\in\mathbb{R}$,
+\begin{equation}\label{flow:error}
+ \limsup_{N\to\infty}\|e^{it\Omega_N}-V_{\xi,N}(t)\|_{L^2(\rho_N)}
+       \le C_t \xi^\gamma .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First use the actual labels $A_{j,\pm}=(jb,\pm h_{jb})$ of \eqref{br:node}, with $b=\lceil\xi\sqrt{N}\rceil$, and denote their spectral angles by $\phi_{j,\pm}$.
+The real exponent of the comparing phase is
+\begin{equation*}
+ tN^{3/2}\operatorname{Re}L_b
+  =\sum_{j\in\mathcal{J}} c_{j,N}
+       (\sin\phi_{j,-}-\sin\phi_{j,+}),\qquad
+ c_{j,N}=\frac{tN^{3/2}w_j(b)}{4h_{jb}v_{jb}}\longrightarrow c_j .
+\end{equation*}
+This fixes the sign in \eqref{flow:word}.
+On each momentum fiber take principal angles by the joint functional calculus.
+For fixed $\xi$ and sufficiently large $N$, \eqref{car:exchange} and \eqref{car:overlap} give
+\begin{equation*}
+ \|\phi_{j,\pm} Q\|_k
+ \le \frac{\pi}{2}\|(U_{A_{j,\pm}}-I)Q\|_k
+ \le C_j |k|b^2\le C_j |p|\xi^2 .
+\end{equation*}
+Here $\|Q_{A_{j,\pm}}\|_k\le C_j b^2$.
+For $|\phi|\le\pi$, $c\in\mathbb{R}$ and an integer $m$,
+\begin{equation*}
+ |e^{ic\sin\phi}-e^{im\phi}|
+ \le \min(2,C|c|\phi^2)+|c-m|\,|\phi|
+ \le (C'\sqrt{|c|}+|c-m|)|\phi| .
+\end{equation*}
+Eventually $|c_{j,N}-m_j|\le 1$ and $|c_{j,N}|\le C_t\xi^{-3}$.
+Telescoping over the fixed nodes thus costs at most $C_t\xi^{1/2}|p|$ on the fiber.
+Lemma~\ref{un:time} bounds the total error there, applied to $Q$, by
+\begin{equation}\label{flow:fiber}
+ \min\!\left(2,C_t\left(\xi^{2\gamma}|p|+p^2/\sqrt{N}\right)\right).
+\end{equation}
+Integrate the squared bound against \eqref{pkt:marginal}.
+For each fixed finite list of labels the conditional joint spectral law on $Q$ given $k$ agrees almost everywhere with the fiber law.
+As in \eqref{pkt:physical}, test all monomials in that list and a countable dense set of time parameters. The exceptional set may depend on the list.
+The two integrals with weight $\dd p/p^2$ and numerators $\min(1,\xi^{4\gamma}p^2)$ and $\min(1,p^4/N)$ are $O(\xi^{2\gamma})$ and $O(N^{-1/4})$, respectively.
+Finally \eqref{joint:round} allows the actual labels to be replaced by those of \eqref{flow:word}, since each integer power is fixed in this limit.
+\end{proof}
+
+\begin{lemma}\label{flow:group}
+On probability $L^2$ the strong limit
+\begin{equation}\label{flow:time}
+ \mathcal{T}_t=\mathrm{s}\!-\!\lim_{\xi\downarrow0}\mathcal{V}_\xi(t)
+\end{equation}
+is a strongly continuous measure-preserving group, commuting with every $\mathcal{D}_z$, $D_x(s)$ and simultaneous rotation.
+In the norm rule \eqref{noise:dictionary} one can include $\mathcal{T}_t\longleftrightarrow e^{it\Omega_N}$.
+\end{lemma}
+
+\begin{proof}
+On $\mathcal{D}(V)q_z^a$ the norm of the difference at radii $\xi,\eta$ is at most $2C_t(\xi^\gamma+\eta^\gamma)$ by \eqref{joint:isometry} and \eqref{flow:error}.
+Use the generator and bounded-product argument of Lemma~\ref{noise:translation}.
+It applies also to the inverse words at $-t$, and gives a measure-preserving automorphism.
+The norm rule extends by \eqref{flow:error}, since the spectral vectors in \eqref{noise:dictionary} are bounded.
+In particular $\mathcal{T}_t\mathcal{T}_s$ and $\mathcal{T}_{t+s}$ coincide on the generators by multiplication of the time phases. They therefore agree on the whole algebra.
+For strong continuity at zero use
+\begin{equation*}
+ \|e^{it\Omega_N}-1\|_{L^2(\rho_N)}^2
+   =\frac{M_1(N^{3/2}t)}{N}\longrightarrow C_1|t|^{2/3}
+\end{equation*}
+by \eqref{space:continuity}, \eqref{space:two} and \eqref{main:C1}.
+This gives continuity on every generator and hence on $L^2$.
+The stated commutations hold for each approximant.
+Theorem~\ref{noise:complete} identifies this action on the space of the initial white noise.
+\end{proof}
+
+\subsection{From a linear comparison to each ordered product}
+
+For an interval $I=[l,r]$, write $l_N=\lfloor Nl\rfloor$, $d_N=\lfloor Nr\rfloor-l_N$.
+Replacing the cell averages of $\mathbf{1}_I$ by the indicator of the $d_N$ sites starting at $l_N$ costs at most $2/\sqrt{N}$ in every trace $L^q$.
+The resulting field at time $t$ and its candidate limit have the spectral expressions
+\begin{equation}\label{flow:interval}
+ \begin{aligned}
+ P_N &= e^{it\Omega_N}T^{l_N}(1-T^{d_N}),\\
+ \mathcal{T}_t W^a(I)&\ \longleftrightarrow\
+        e^{it\Omega_N}e^{ilp}(1-e^{i(r-l)p}) .
+ \end{aligned}
+\end{equation}
+Here $W^a(I)=W^a(\mathbf{1}_I)$.
+The first line follows by summing the translates of $\sigma_0^a$ in the isometry before \eqref{joint:isometry}.
+The two scalar expressions differ by $O(N^{-1/2})$ in $L^2(\rho_N)$ by the marginal bound.
+
+\begin{lemma}\label{flow:approximation}
+For any tolerance and any fixed finite list of interval fields, there are approximations to the microscopic fields and their proposed limits of the respective forms
+\begin{equation}\label{flow:approximant}
+ V_N q_{J,N}^a,\qquad \mathcal{D}(V)q_J^a,\qquad
+ J=(i\eta)^{m_\eta(r-l)} .
+\end{equation}
+Both $L^2$ errors are below the tolerance for all sufficiently large $N$.
+For each finite $q\ge 1$ their $L^q$ norms, taking the upper limit in $N$ for the first one, are at most $C\sqrt{q}\sqrt{r-l+1}$ independently of the tolerance.
+\end{lemma}
+
+\begin{proof}
+Choose $\xi$ for the time comparison \eqref{flow:error}, then choose $0<\eta<1$ for the spatial powers \eqref{noise:approx} at $l$ and $r-l$.
+Take $V_N=V_{\xi,N}(t)Z_{i\eta,N}^{m_\eta(l)}$.
+All phases have modulus one, and the increment factor has modulus at most two.
+Thus the replacements in \eqref{flow:interval} have arbitrarily small limiting error in both spaces by the norm rule.
+Finitely many choices can be made simultaneously.
+No list grows with $N$.
+
+For $q\ge1$ the unapproximated field satisfies
+\begin{equation}\label{flow:subgaussian}
+ \|X_N^a(f,t)\|_{L^q(\tau)}\le C\sqrt{q}\,\|f\|_2 .
+\end{equation}
+Remove the trace automorphism at this one time and use one fixed component.
+For a real test the finite sums are weighted sums of independent symmetric signs, with variance bounded by $N^{-1}\sum_j |f_{j,N}|^2\le\|f\|_2^2$.
+The exponential moment bound from $\cosh v\le e^{v^2/2}$ gives the Gaussian tail bound and hence \eqref{flow:subgaussian} by integration.
+Applying the bound to tails defines the infinite series in every such space. Treat real and imaginary parts separately.
+A classical linear noise has the same estimate.
+
+For \eqref{flow:approximant}, remove the outer automorphism.
+The $m=m_\eta(r-l)$ slots of a single component commute, are independent in the trace and have symmetric spectra bounded by $2\lceil\eta\sqrt{N}\rceil/\sqrt{N}$.
+The same exponential estimate gives
+\begin{equation*}
+ \|V_N q_{J,N}^a\|_{L^q(\tau)}
+       \le C\sqrt{qm}\,(\eta+N^{-1/2}).
+\end{equation*}
+Now $m\eta^2\le C(r-l+1)$, and the classical bound uses independent spheres of radius $2\eta$.
+The potentially much longer time word has cost one in every trace norm.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:flow}]
+For intervals, replace one factor at a time in the indicated product.
+When $m\ge 2$, tracial Hölder bounds the term for a replacement by the $L^2$ norm of that difference times the $L^{2(m-1)}$ norms of the other $m-1$ factors.
+For $m=1$ use $L^2$ alone.
+These inequalities apply first to bounded observables and extend by completion.
+Lemma~\ref{flow:approximation} controls the upper limit of the total error by a constant times the tolerance.
+The same argument holds on the classical side.
+For the fixed approximants take $N\to\infty$ by \eqref{joint:trace} after expanding the sums.
+Sending the tolerance to zero proves \eqref{field:mixed} on intervals.
+Use multilinearity for step functions and \eqref{flow:subgaussian} with the same Hölder inequality for $L^2$ approximation.
+Adjoints conjugate the tests. For Schwartz tests one may also sample $f(j/N)$, since
+\begin{equation*}
+ \frac{1}{N}\sum_{j\in\mathbb{Z}}|f(j/N)-f_{j,N}|^2\le N^{-2}\|f'\|_2^2 .
+\end{equation*}
+
+To compute the covariance, distinct components give zero by rotation invariance.
+In a fixed component polarize the norm rule with the two interval factors in \eqref{flow:interval}.
+Their spatial parts are $-ip\int_l^r e^{ipx}\,\dd x$.
+The marginal in \eqref{pkt:marginal} tends to $\dd p/(2\pi p^2)$, and the conditional time phase has mean $F(p/N,N^{3/2}t)$.
+The integrand is dominated by $C\min(1,p^2)/p^2$.
+Use \eqref{lim:quotient}, cancel $p^2$, and reverse $p$ by evenness.
+Extension by Plancherel gives \eqref{field:cov}.
+
+Finally suppose that the full fields at zero and at a fixed $t\ne0$ are jointly Gaussian.
+Project a real linear observable at $t$ orthogonally onto the closed real span of the initial linear fields, the first Gaussian chaos.
+The residual would be jointly Gaussian with and orthogonal to every finite set of initial coordinates, hence independent of their entire algebra.
+By Theorem~\ref{noise:complete} and Lemma~\ref{flow:group} it is measurable in that algebra.
+A centered residual with both properties vanishes.
+But \eqref{field:cov} identifies the projection on each component as the Fourier multiplier $\mathcal{F}(p|t|^{2/3})$.
+By \eqref{main:C2} its modulus is strictly below one for all sufficiently small nonzero $p$.
+A nonzero real test with Fourier support in such a symmetric band loses norm under projection, whereas $\mathcal{T}_t$ preserves it.
+This contradiction proves the assertion for zero and $t$.
+Stationarity gives every pair of distinct times.
+\end{proof}
+
+\subsection{Uniformity and ordered exponentials}
+
+\begin{theorem}\label{flow:regular}
+For fixed $m$ the convergence in \eqref{field:mixed} is uniform on compact sets of times and compact sets of $L^2$ tests.
+For real tests, uniformly for $(u_1,\ldots,u_m)$ in compact subsets of $\mathbb{C}^m$,
+\begin{equation}\label{flow:exponential}
+ \lim_{N\to\infty}\tau\!\left(\prod_{j=1}^m e^{iu_j X_N^{a_j}(f_j,t_j)}\right)
+    =\mathbb{E}\exp\!\left(i\sum_{j=1}^m u_j\mathcal{T}_{t_j}W^{a_j}(f_j)\right).
+\end{equation}
+For each fixed $f\in H^1(\mathbb{R})$, $t\mapsto\mathcal{T}_t W^a(f)$ has a version locally Hölder continuous of any order below $1/6$.
+\end{theorem}
+\begin{proof}
+By \eqref{sp:global} and discrete Plancherel, for $f\in H^1$,
+\begin{equation}\label{flow:increment}
+ \begin{aligned}
+ \|X_N^a(f,t)-X_N^a(f,s)\|_{L^2(\tau)}^2
+ &\le C |t-s|^{4/3} N\sum_j |f_{j+1,N}-f_{j,N}|^2\\
+ &\le C |t-s|^{4/3}\|f'\|_2^2 .
+ \end{aligned}
+\end{equation}
+The spectral multiplier in the squared norm is $2(1-F(k,N^{3/2}(t-s)))$.
+The last inequality uses Jensen's inequality on cells and the translation bound for $f$ in $L^2$.
+The estimate passes to the limit by \eqref{field:mixed}. The classical Kolmogorov continuity criterion gives the stated version.
+For finitely many $H^1$ tests, Hölder's inequality as above gives equicontinuity in the time tuple.
+Approximate a compact test set by a finite net in $H^1$ for the $L^2$ metric and apply \eqref{flow:subgaussian} to differences.
+This proves uniform convergence.
+
+Interpret each exponential by its series in every finite trace $L^q$, justified by \eqref{flow:subgaussian}.
+In the ordered expansion the sum of the absolute bounds at total degree $d\ge1$ is at most
+\begin{equation*}
+ \frac{1}{d!}\left(C\sqrt{d}\sum_j |u_j|\|f_j\|_2\right)^d
+\end{equation*}
+by tracial Hölder with exponent $d$ for each occurrence.
+This is summable locally uniformly, proving \eqref{flow:exponential} term by term.
+\end{proof}
+
+The Hölder assertion concerns a fixed test of the classical limit.
+No joint path probability for the finite-$N$ noncommuting fields has been assumed.
+The observables in \eqref{flow:exponential} are spatial averages. The argument gives no such law for unaveraged site spins or the full counting statistics of a single bond.

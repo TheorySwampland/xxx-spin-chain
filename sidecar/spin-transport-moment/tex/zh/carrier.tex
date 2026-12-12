@@ -1,46 +1,26 @@
-\section{\lang{One-sided spin carrier}{单侧自旋载体}}\label{sec:carrier}
+\section{单侧自旋载体}\label{sec:carrier}
 
-\ifChinese
 在格点 $x$ 之前切开链。让一个辅助自旋从 $x$ 起依次与右半链的物理自旋相互作用。取极限后，辅助自旋在半链上给出一个有界向量算子 $\boldsymbol{B}_{u,x}$，物理自旋则给出全链上的变换 $\theta_u$。我们将证明，载体的空间差分等于自旋密度的变化，其时间导数给出两股流之差。前者可计算载体与物理流的重叠，后者使我们能对流作平均并控制误差。
-\else
-Cut the chain just before site $x$ and couple an auxiliary spin successively to the physical spins from $x$ to the right. In the limit the auxiliary spin gives a bounded vector operator $\boldsymbol{B}_{u,x}$ on the half-chain, and the physical spins give a transformation $\theta_u$ of the full chain. We shall identify the spatial difference of the carrier with the change in spin density and its time derivative with a difference of currents. The spatial recursion will allow us to compute a current overlap. The time derivative will control the cost of averaging the current.
-\fi
 
-\subsection{\lang{Absorption of the auxiliary spin}{辅助自旋的吸收}}
+\subsection{辅助自旋的吸收}
 
 \begin{definition}\label{car:label}
-\ifChinese
 取标签 $u=(a,\lambda)$，其中 $a\in\{1,3/2,2,\ldots\}$，快度 $\lambda$ 为实数。记
-\else
-A label $u=(a,\lambda)$ consists of $a\in\{1,3/2,2,\ldots\}$ and a real rapidity $\lambda$. Write
-\fi
 \begin{equation}\label{car:parameter}
     s=a-\tfrac{1}{2},\qquad c_a=s(s+1)=a^2-\tfrac{1}{4},\qquad
     \chi_a=\frac{c_a}{3},\qquad D=a^2+\lambda^2,\qquad r=1-D^{-1}.
 \end{equation}
-\ifChinese
 在自旋 $s$ 的不可约表示 $V_s$ 上，令 $\boldsymbol{J}$ 为自旋矩阵，$\mathcal{A}_a=\operatorname{End}(V_s)$，$\tr_a=(2a)^{-1}\operatorname{Tr}_{V_s}$。在辅助因子、物理格点及其张量积上，$L^2$ 范数一律采用归一迹。格点 $x$ 处的酉矩阵和区间有序积定义为
-\else
-Let $\boldsymbol{J}$ denote the spin matrices in the irreducible spin-$s$ representation $V_s$. Put $\mathcal{A}_a=\operatorname{End}(V_s)$ and $\tr_a=(2a)^{-1}\operatorname{Tr}_{V_s}$. We use normalized traces for the $L^2$ norms on auxiliary factors, physical sites and their tensor products. Define the unitary at site $x$ and the ordered product on an interval by
-\fi
 \begin{equation}\label{car:gate}
     L_x=\tfrac{1}{2}I+\boldsymbol{\sigma}_x\cdot\boldsymbol{J},
     \qquad U_x=\frac{L_x+i\lambda I}{\sqrt{D}},
     \qquad W_{x,N}=U_x U_{x+1}\cdots U_N .
 \end{equation}
-\ifChinese
 空积为恒等矩阵。每个 $U_x$ 都使用同一个辅助因子。
-\else
-The empty product is the identity. Every $U_x$ uses the same auxiliary factor.
-\fi
 \end{definition}
 
-\ifChinese
 由 $[J^\alpha,J^\beta]=i\sum_\gamma\epsilon_{\alpha\beta\gamma}J^\gamma$ 和 Pauli 乘法公式，
 $(\boldsymbol{\sigma}_x\cdot\boldsymbol{J})^2=c_a I-\boldsymbol{\sigma}_x\cdot\boldsymbol{J}$，故 $L_x^2=a^2I$。这给出酉性以及 $U_x(a,\lambda)^\dagger=U_x(a,-\lambda)$。各门与物理自旋和辅助自旋的共同旋转对易。特别地，
-\else
-The relations $[J^\alpha,J^\beta]=i\sum_\gamma\epsilon_{\alpha\beta\gamma}J^\gamma$ and Pauli multiplication give $(\boldsymbol{\sigma}_x\cdot\boldsymbol{J})^2=c_a I-\boldsymbol{\sigma}_x\cdot\boldsymbol{J}$, hence $L_x^2=a^2I$. This proves unitarity and $U_x(a,\lambda)^\dagger=U_x(a,-\lambda)$. Each gate commutes with simultaneous rotations of the physical and auxiliary spins. In particular,
-\fi
 \begin{equation}\label{car:spin}
     [U_x,\boldsymbol{S}_x+\boldsymbol{J}]=0,
     \qquad \tr_a J^\alpha=0,\qquad
@@ -48,11 +28,7 @@ The relations $[J^\alpha,J^\beta]=i\sum_\gamma\epsilon_{\alpha\beta\gamma}J^\gam
 \end{equation}
 
 \begin{lemma}\label{car:absorption}
-\ifChinese
 设 $F$ 作用在物理区间 $[x,y]$ 和辅助因子上，允许再张量任意有限维旁观因子。记 $\Gamma_{x,N}(F)=W_{x,N}^\dagger F W_{x,N}$。当 $N\to\infty$ 时，$\Gamma_{x,N}(F)$ 在 $L^2$ 中收敛到辅助因子上为标量的算子 $F_\infty\otimes I$。存在只依赖于 $u$ 的 $C,\gamma>0$，使得
-\else
-Let $F$ act on the physical interval $[x,y]$ and the auxiliary factor, allowing also any finite-dimensional spectator factor. Write $\Gamma_{x,N}(F)=W_{x,N}^\dagger F W_{x,N}$. As $N\to\infty$, $\Gamma_{x,N}(F)$ converges in $L^2$ to an operator $F_\infty\otimes I$ scalar on the auxiliary factor. There are $C,\gamma>0$ depending only on $u$ such that
-\fi
 \begin{equation}\label{car:decay}
     \|\Gamma_{x,N}(F)-F_\infty\otimes I\|_2
         \le C e^{-\gamma(N-y)}\|F\|_2,\qquad N\ge y .
@@ -60,78 +36,42 @@ Let $F$ act on the physical interval $[x,y]$ and the auxiliary factor, allowing 
 \end{lemma}
 
 \begin{proof}
-\ifChinese
 先取 $n=2s$ 个新物理格点。我们证明以下从辅助矩阵到物理矩阵的映射为单射，
-\else
-Use $n=2s$ fresh physical sites. We first prove injectivity of the map from auxiliary to physical matrices given by
-\fi
 \begin{equation*}
     \mathcal{D}_n(Z)=\tr_a\!\left(W_{1,n}^\dagger(I\otimes Z)W_{1,n}\right).
 \end{equation*}
-\ifChinese
 对单个物理格点 $p$ 上的矩阵 $P$，记 $\tr_p$ 为该格点的归一偏迹，置
-\else
-For a matrix $P$ on a single physical site $p$, write $\tr_p$ for normalized partial trace over this site and put
-\fi
 \begin{equation*}
     \Psi_P(X)=\tr_p\!\left(U_p(P\otimes X)U_p^\dagger\right).
 \end{equation*}
-\ifChinese
 映射 $\mathcal{D}_n$ 的 Hilbert 空间伴随作用在 $P_1\otimes\cdots\otimes P_n$ 上时，从辅助恒等矩阵出发，依次作 $\Psi_{P_n},\ldots,\Psi_{P_1}$。令 $J_+=J^x+iJ^y$，$\sigma_+=(\sigma^x+i\sigma^y)/2$，$z=1/2+i\lambda$。利用 $[J^z,J_+]=J_+$，计算两个对角块之和得到
-\else
-The Hilbert space adjoint of $\mathcal{D}_n$ acts on $P_1\otimes\cdots\otimes P_n$ by starting at the auxiliary identity and applying $\Psi_{P_n},\ldots,\Psi_{P_1}$ in that order. Put $J_+=J^x+iJ^y$, $\sigma_+=(\sigma^x+i\sigma^y)/2$ and $z=1/2+i\lambda$. Summing the two diagonal blocks and using $[J^z,J_+]=J_+$ gives
-\fi
 \begin{equation*}
     2D\,\Psi_{\sigma_+}(J_+^d)
       =(zI+J^z)J_+^{d+1}+J_+^{d+1}(\bar{z} I-J^z)
       =(d+2)J_+^{d+1}.
 \end{equation*}
-\ifChinese
 因 $\Psi_I(I)=I$，前若干步可取恒等矩阵，故伴随的像含有全部 $J_+^d$，$0\le d\le 2s$。此像在旋转下不变。共轭表示 $\mathcal{A}_a\simeq V_s\otimes V_s^*$ 恰含各一份自旋 $d=0,\ldots,2s$，非零矩阵 $J_+^d$ 是相应的最高权向量。这里用到的自旋合成规则为
-\else
-Since $\Psi_I(I)=I$, the first few steps can be filled with identities. The adjoint range therefore contains all $J_+^d$ for $0\le d\le 2s$ and is invariant under rotations. In the conjugation representation $\mathcal{A}_a\simeq V_s\otimes V_s^*$ each spin $d=0,\ldots,2s$ occurs once, with nonzero highest weight vector $J_+^d$. The spin addition rule used here is
-\fi
 \begin{equation}\label{car:addition}
     V_s\otimes V_t\simeq\bigoplus_{F=|s-t|}^{s+t} V_F
 \end{equation}
-\ifChinese
 其中步长为一，取对偶不改变自旋。事实上，把两个因子的磁量子数相加，在非负权 $F$ 处的重数减去 $F+1$ 处的重数，恰在上述区间的允许权上等于一，其余为零。这一差即自旋 $F$ 的重数。因此伴随满射，原映射单射。
-\else
-in unit steps, with the dual carrying the same spin. Indeed, on adding the magnetic weights of the two factors, the multiplicity of a nonnegative weight $F$ exceeds that of $F+1$ by one precisely on the indicated range of allowed weights, and the difference vanishes elsewhere. This difference counts the copies of spin $F$. Thus the adjoint is onto, proving injectivity.
-\fi
 
-\ifChinese
 令 $\mathcal{P}$ 表示对辅助因子取归一偏迹再张量其恒等矩阵的正交投影。有限维单射的最小奇异值有正下界 $\kappa<1$。张量上已处理的物理格点及旁观因子上的恒等映射，仍有同一下界。于是对任意尚未接触新块的输入 $G$，经过该块的 $n$ 个门后，投到 $\mathcal{P}$ 的部分至少有范数 $\kappa\|G\|_2$。每一后续门都固定已成为辅助标量的部分，因为该部分只作用在先前的因子上。因此对进入新块时的 $(I-\mathcal{P})G$ 应用此界，离开该块时剩余辅助无迹部分的平方范数至多为
-\else
-Let $\mathcal{P}$ be the orthogonal projection given by taking the normalized auxiliary trace and tensoring back the auxiliary identity. The smallest singular value of the finite-dimensional injection has a positive lower bound $\kappa<1$. This bound persists on tensoring with the identity map on all previous physical sites and spectator factors. Thus for any input $G$ supported off the fresh block, projection by $\mathcal{P}$ after its $n$ gates retains at least $\kappa\|G\|_2$ in norm. All subsequent gates fix the part already scalar on the auxiliary space, since it acts only on previous factors. Applying the bound to $(I-\mathcal{P})G$ at the start of the block bounds the squared norm of the remaining auxiliary traceless part by
-\fi
 \begin{equation*}
     (1-\kappa^2)\|(I-\mathcal{P})G\|_2^2 .
 \end{equation*}
-\ifChinese
 不足一块的门也不会增加此余项的范数。从 $y+1$ 开始迭代得到指数衰减。将右端点从 $N$ 延至任意 $N'>N$，共轭结果的变化至多为 $2\|(I-\mathcal{P})\Gamma_{x,N}(F)\|_2$。这就给出极限及 \eqref{car:decay}，常数与输入区间长度无关。
-\else
-A partial block cannot increase the residual norm. Iterating from $y+1$ gives exponential decay. Moving the right endpoint from $N$ to any $N'>N$ changes the conjugate by at most $2\|(I-\mathcal{P})\Gamma_{x,N}(F)\|_2$. This proves convergence and \eqref{car:decay}, independently of the length of the input interval.
-\fi
 \end{proof}
 
-\subsection{\lang{The half-chain embedding and the inverse}{半链嵌入与逆变换}}
+\subsection{半链嵌入与逆变换}
 
-\ifChinese
 在扩大的空间中把物理算子与其张量辅助恒等矩阵的结果等同。对 $Z\in\mathcal{A}_a$ 及支撑在 $[x,\infty)$ 的局域物理算子 $X$，定义
-\else
-In the enlarged space we identify a physical operator with its tensor product with the auxiliary identity. For $Z\in\mathcal{A}_a$ and a local physical operator $X$ supported in $[x,\infty)$, define
-\fi
 \begin{equation}\label{car:limit}
     \iota_{u,x}(Z)=\lim_{N\to\infty}\Gamma_{x,N}(I\otimes Z),
     \qquad
     \theta_u X=\lim_{N\to\infty}\Gamma_{x,N}(X\otimes I).
 \end{equation}
-\ifChinese
 两个极限都取在 $L^2$ 中。第二个极限与满足支撑条件的 $x$ 无关，因为输入左侧的门在共轭中相消。记
-\else
-Both limits are taken in $L^2$. The second is independent of the choice of $x$ satisfying the support condition, since gates strictly to the left of the input cancel in the conjugation. Write
-\fi
 \begin{equation*}
     \boldsymbol{B}_{u,x}=\iota_{u,x}(\boldsymbol{J}),\qquad
     B_{u,x}=B_{u,x}^z,\qquad
@@ -139,96 +79,52 @@ Both limits are taken in $L^2$. The second is independent of the choice of $x$ s
 \end{equation*}
 
 \begin{lemma}\label{car:automorphism}
-\ifChinese
 $\theta_u$ 延拓为 $\mathcal{M}$ 上与 $T$ 及旋转对易的保迹自同构，将 $\mathcal{M}_{\ge x}$ 映入自身。映射 $\iota_{u,x}$ 是保迹嵌入，与共同旋转相容，且 $T\iota_{u,x}=\iota_{u,x+1}$。对 $X\in\mathcal{M}_{\ge x}$ 和 $Z\in\mathcal{A}_a$ 有
-\else
-The map $\theta_u$ extends to a trace-preserving automorphism of $\mathcal{M}$ commuting with $T$ and rotations and mapping $\mathcal{M}_{\ge x}$ into itself. The map $\iota_{u,x}$ is a trace-preserving embedding intertwining rotations, with $T\iota_{u,x}=\iota_{u,x+1}$. For $X\in\mathcal{M}_{\ge x}$ and $Z\in\mathcal{A}_a$,
-\fi
 \begin{equation}\label{car:independence}
     [\iota_{u,x}(Z),\theta_u X]=0,\qquad
     \tau\bigl(\iota_{u,x}(Z)\,\theta_u X\bigr)=\tr_a(Z)\,\tau(X).
 \end{equation}
-\ifChinese
 $\theta_u$ 及其逆都保持具有指数 $L^2$ 尾的向量，并在物理 $L^2$ 空间和每个动量纤维上给出酉算子。
-\else
-Both $\theta_u$ and its inverse preserve the class of vectors with exponential $L^2$ tails and act unitarily on physical $L^2$ and on each momentum fiber.
-\fi
 \end{lemma}
 
 \begin{proof}
-\ifChinese
 有限共轭保持算子范数。在一致有界的算子范数球内，$L^2$ 极限仍在该球中，乘法对 $L^2$ 收敛连续。对前者，左乘算子在有界局域向量组成的稠密集上强收敛且一致有界，故极限仍在该 von Neumann 代数中。后者由 $\|AB\|_2\le\|A\|_\infty\|B\|_2$ 及其右乘版本得到。因此共同的有限共轭在极限中仍保持乘法、伴随和迹，且保留输入两因子的对易性及乘积迹。由局域稠密性，等距映射延拓到 $L^2$。对有界输入用有限区间条件期望逼近，保持算子范数上界，便得到相应的保迹单同态和 \eqref{car:independence}。保迹性和迹的忠实正规性给出映射的正规性。支撑、平移和旋转性质均由有限乘积得到。
-\else
-Finite conjugations preserve the operator norm. An operator norm ball is closed under $L^2$ limits, and multiplication on such balls is continuous for $L^2$ convergence. For the first assertion, the left multiplication operators converge strongly on the dense set of bounded local vectors and are uniformly bounded, so their limit belongs to the von Neumann algebra. The second follows from $\|AB\|_2\le\|A\|_\infty\|B\|_2$ and its right multiplication analogue. Thus the common conjugation preserves products, adjoints and traces in the limit, including the commutation and product trace of the two input factors. The isometries extend by local density to $L^2$. Approximating bounded inputs by finite-interval conditional expectations preserves the operator norm bound and gives the corresponding trace-preserving monomorphisms and \eqref{car:independence}. Trace preservation and the faithfulness and normality of the trace imply normality of the maps. The support, translation and rotation properties follow from the finite products.
-\fi
 
-\ifChinese
 令 $l\to-\infty$、$N\to\infty$，在同一区间 $[l,N]$ 上考察 $\Gamma_{l,N}$ 及其逆。逆共轭中，局域物理输入右侧的门相消，余下的门从右向左依次作用，快度换为 $-\lambda$。由反射后的引理~\ref{car:absorption}，逆共轭在物理输入上也有纯物理极限，记为 $\beta$。两个方向的收敛都由等距性延拓到每个固定的物理 $L^2$ 向量。于是
-\else
-Let $l\to-\infty$ and $N\to\infty$, using the same interval $[l,N]$ for $\Gamma_{l,N}$ and its inverse. In the inverse conjugation the gates to the right of a local physical input cancel. The remaining gates act from right to left with rapidity $-\lambda$. By reflection of Lemma~\ref{car:absorption}, the inverse conjugation also has a purely physical limit on physical inputs, denoted by $\beta$. Isometry extends both convergences to each fixed physical $L^2$ vector. Consequently,
-\fi
 \begin{equation*}
     \|\Gamma_{l,N}^{-1}(\theta_u X)-X\|_2
        =\|\theta_u X-\Gamma_{l,N}(X)\|_2\longrightarrow0 .
 \end{equation*}
-\ifChinese
 这证明 $\beta\theta_u=I$。交换正逆共轭得到 $\theta_u\beta=I$。
-\else
-This proves $\beta\theta_u=I$. Interchanging the two conjugations gives $\theta_u\beta=I$.
-\fi
 
-\ifChinese
 若 $X$ 具有指数 $L^2$ 尾，先把 $X$ 截至半径 $\lfloor R/2\rfloor$ 的区间，再将右端点延至半径 $R$，对辅助因子取迹。第一个误差由等距性控制，第二个由 \eqref{car:decay} 控制，两者都随 $R$ 指数衰减。逆变换用左端点作同样的截断。故任意固定个数的变换及其逆都保持指数尾。对有指数尾的中心化向量，保迹性和平移协变性逐项保持 $(\cdot,\cdot)_k$ 的绝对收敛级数。由稠密性及逆变换可得每个 $k$ 上的酉性。
-\else
-For $X$ with exponential $L^2$ tails, first truncate to an interval of radius $\lfloor R/2\rfloor$, then extend the right endpoint to radius $R$ and trace out the auxiliary factor. Isometry controls the first error and \eqref{car:decay} the second, both exponentially in $R$. The inverse uses the left endpoint in the same way. Hence any fixed finite composition of these maps and their inverses preserves exponential tails. For centered vectors with such tails, trace preservation and translation covariance preserve each term of the absolutely convergent series defining $(\cdot,\cdot)_k$. Density and the inverse give unitarity at every $k$.
-\fi
 \end{proof}
 
-\ifChinese
 把首站门从 \eqref{car:limit} 分出，余下的乘积在辅助因子上给出 $\iota_{u,x+1}$。定义
-\else
-Separate the first gate in \eqref{car:limit}. The remaining product acts on the auxiliary factor by $\iota_{u,x+1}$ in the limit. Define
-\fi
 \begin{equation*}
     \widehat{U}_x=\frac{(\tfrac{1}{2}+i\lambda)I+
                      \boldsymbol{\sigma}_x\cdot\boldsymbol{B}_{u,x+1}}{\sqrt{D}} .
 \end{equation*}
-\ifChinese
 于是有
-\else
-We obtain
-\fi
 \begin{equation}\label{car:local}
     \boldsymbol{B}_{u,x}=\widehat{U}_x^\dagger\boldsymbol{B}_{u,x+1}\widehat{U}_x,
     \qquad
     \theta_u\boldsymbol{S}_x=\widehat{U}_x^\dagger\boldsymbol{S}_x\widehat{U}_x .
 \end{equation}
-\ifChinese
 由 \eqref{car:spin}，
-\else
-By \eqref{car:spin},
-\fi
 \begin{equation}\label{car:exchange}
     \theta_u\boldsymbol{S}_x-\boldsymbol{S}_x
         =\boldsymbol{B}_{u,x+1}-\boldsymbol{B}_{u,x}.
 \end{equation}
-\ifChinese
 特别地，基本标签 $(1,0)$ 的门是交换两个自旋 $1/2$ 的矩阵，故
-\else
-In particular, the gate for the fundamental label $(1,0)$ swaps two spins of size $1/2$, so
-\fi
 \begin{equation}\label{car:fundamental}
     \boldsymbol{B}_{(1,0),x}=\boldsymbol{S}_x,\qquad \theta_1=T .
 \end{equation}
 
-\subsection{\lang{Time evolution and the boundary term}{时间演化与边界项}}
+\subsection{时间演化与边界项}
 
 \begin{lemma}\label{car:dynamics}
-\ifChinese
 在物理 $L^2$ 空间和每个动量纤维上，$\theta_u$ 与 $\alpha_t$ 及 $\mathcal{L}$ 的谱投影对易。载体属于生成元的定义域，并满足
-\else
-On physical $L^2$ and on every momentum fiber, $\theta_u$ commutes with $\alpha_t$ and with the spectral projections of $\mathcal{L}$. The carrier belongs to the generator domain and satisfies
-\fi
 \begin{equation}\label{car:generator}
     \delta B_{u,x}
       =i\left[h_{x-1}+
@@ -239,11 +135,7 @@ On physical $L^2$ and on every momentum fiber, $\theta_u$ commutes with $\alpha_
 \end{lemma}
 
 \begin{proof}
-\ifChinese
 先在有限区间计算。令 $P$ 交换格点 $p,p+1$，记 $K_p=\boldsymbol{\sigma}_p\cdot\boldsymbol{J}$。由 Pauli 乘法，
-\else
-We start on a finite interval. Let $P$ swap sites $p,p+1$ and write $K_p=\boldsymbol{\sigma}_p\cdot\boldsymbol{J}$. Pauli multiplication gives
-\fi
 \begin{equation*}
     (\boldsymbol{\sigma}_p-\boldsymbol{\sigma}_{p+1})P
        =-i\boldsymbol{\sigma}_p\times\boldsymbol{\sigma}_{p+1},
@@ -252,21 +144,13 @@ We start on a finite interval. Let $P$ swap sites $p,p+1$ and write $K_p=\boldsy
        =i(\boldsymbol{\sigma}_p\times\boldsymbol{\sigma}_{p+1})
           \cdot\boldsymbol{J}.
 \end{equation*}
-\ifChinese
 故 $[P,K_p K_{p+1}]=[K_{p+1},K_p]P=K_p-K_{p+1}$。利用 $h_p=P/2-I/4$ 和 $[P,K_p+K_{p+1}]=0$ 得到局部交换子。沿区间求和时，缺少同一个内部门的两项符号相反，因而
-\else
-Hence $[P,K_p K_{p+1}]=[K_{p+1},K_p]P=K_p-K_{p+1}$. Use $h_p=P/2-I/4$ and $[P,K_p+K_{p+1}]=0$ to compute the local commutator. On summing over the interval, the two terms missing the same interior gate have opposite signs. Thus, with $H_{[x,N]}$ the sum of internal bonds,
-\fi
 \begin{equation*}
     [h_p,U_p U_{p+1}]=\frac{U_p-U_{p+1}}{2\sqrt{D}},
     \qquad
     [H_{[x,N]},W_{x,N}]=\frac{W_{x,N-1}-W_{x+1,N}}{2\sqrt{D}} .
 \end{equation*}
-\ifChinese
 此处 $H_{[x,N]}$ 是区间内的键之和。左乘 $W_{x,N}^\dagger$ 后，两个端点的标量部分相消，得到
-\else
-After multiplication on the left by $W_{x,N}^\dagger$, the scalar parts at the two endpoints cancel, giving
-\fi
 \begin{equation}\label{car:endpoint}
     W_{x,N}^\dagger H_{[x,N]}W_{x,N}-H_{[x,N]}
        =\frac{K_N-K_{x,N}^{\mathrm{L}}}{2D},
@@ -274,86 +158,46 @@ After multiplication on the left by $W_{x,N}^\dagger$, the scalar parts at the t
     K_{x,N}^{\mathrm{L}}=W_{x+1,N}^\dagger K_x W_{x+1,N}.
 \end{equation}
 
-\ifChinese
 对固定局域输入 $F$，允许含辅助因子，令 $Y_N=\Gamma_{x,N}(F)$，物理生成元在辅助因子上作用为零。将两条外侧键加回 \eqref{car:endpoint} 的交换子，得
-\else
-For a fixed local input $F$ which may include the auxiliary factor, let $Y_N=\Gamma_{x,N}(F)$ and let the physical generator act trivially on the auxiliary factor. Including both exterior bonds in the commutator from \eqref{car:endpoint} gives
-\fi
 \begin{equation}\label{car:finite}
     \delta Y_N
       =\Gamma_{x,N}\bigl(i[H_{[x,N]},F]\bigr)
        +i\left[h_{x-1}+h_N+
                \frac{K_{x,N}^{\mathrm{L}}-K_N}{2D},Y_N\right].
 \end{equation}
-\ifChinese
 这里假设 $F$ 的物理支撑包含于 $[x,N]$。沿用吸收证明中到辅助标量的投影 $\mathcal{P}$。取 $N$ 足够大，由 \eqref{car:decay}，$Y_N$ 与 $\mathcal{P} Y_{N-1}$ 的 $L^2$ 距离随 $N$ 指数衰减。后者既不含辅助因子也不含站点 $N$，故与 $h_N$、$K_N$ 都对易。两者算子范数有一致上界，所以相应交换子都在 $L^2$ 中趋于零。左端的 $K_{x,N}^{\mathrm{L}}$ 收敛到 $\boldsymbol{\sigma}_x\cdot\boldsymbol{B}_{u,x+1}$。取 $F=I\otimes J^z$，首项为零，由生成元的闭性得到 \eqref{car:generator} 的第一个等号。
-\else
-Here the physical support of $F$ is contained in $[x,N]$. Use the projection $\mathcal{P}$ onto auxiliary scalars from the absorption proof. For sufficiently large $N$, \eqref{car:decay} makes the $L^2$ distance between $Y_N$ and $\mathcal{P} Y_{N-1}$ exponentially small in $N$. The latter involves neither the auxiliary factor nor site $N$ and commutes with both $h_N$ and $K_N$. Their operator norms are bounded uniformly in $N$, so both commutators vanish in the $L^2$ limit. At the left endpoint $K_{x,N}^{\mathrm{L}}$ converges to $\boldsymbol{\sigma}_x\cdot\boldsymbol{B}_{u,x+1}$. For $F=I\otimes J^z$ the first term vanishes. Closedness of the generator now gives the first equality of \eqref{car:generator}.
-\fi
 
-\ifChinese
 对局域物理输入 $F=X$，选 $x$ 严格在其支撑左侧，$N$ 严格在右侧。此时 $i[H_{[x,N]},X]=\delta X$，且 $Y_N=W_{x+1,N}^\dagger X W_{x+1,N}$。故 $Y_N$ 与 $h_{x-1}$ 支撑不交，又因 $[K_x,X]=0$ 而与 $K_{x,N}^{\mathrm{L}}$ 对易。由 \eqref{car:finite} 及闭性得 $\delta\theta_u X=\theta_u\delta X$。
-\else
-For a local physical input $F=X$ choose $x$ strictly to the left of its support and $N$ strictly to the right. Then $i[H_{[x,N]},X]=\delta X$ and $Y_N=W_{x+1,N}^\dagger X W_{x+1,N}$. Thus $Y_N$ is disjoint from $h_{x-1}$ and commutes with $K_{x,N}^{\mathrm{L}}$ because $[K_x,X]=0$. Equation \eqref{car:finite} and closedness yield $\delta\theta_u X=\theta_u\delta X$.
-\fi
 
-\ifChinese
 局域输入的每阶导数仍局域，故可迭代这一等式。若初始支撑长度为 $\ell$，每次求导至多增加两站，因而
-\else
-All derivatives of a local input are local, so the identity iterates. If the initial support has length $\ell$, each derivative adds at most two sites, whence
-\fi
 \begin{equation*}
     \|\delta^n\theta_u X\|_2=\|\delta^n X\|_2
        \le (2\|h_0\|_\infty)^n
           \prod_{v=0}^{n-1}(\ell+2v+1)\,\|X\|_2 .
 \end{equation*}
-\ifChinese
 时间演化的 $n-1$ 阶 Taylor 余项范数至多为上式乘以 $|t|^n/n!$。当 $4|t|\|h_0\|_\infty<1$ 时余项趋零，故 $\theta_u\alpha_t=\alpha_t\theta_u$。由稠密性和群律，该等式在物理 $L^2$ 上对一切 $t$ 成立。
-\else
-The norm of the remainder in the time evolution after order $n-1$ is bounded by this expression times $|t|^n/n!$. For $4|t|\|h_0\|_\infty<1$ the remainder tends to zero, giving $\theta_u\alpha_t=\alpha_t\theta_u$. Density and the group law give this identity on physical $L^2$ for all $t$.
-\fi
 
-\ifChinese
 现在对 \eqref{car:exchange} 的 $z$ 分量求时间导数。由 $\delta S_x^z=j_{x-1}-j_x$，向量 $G_x=\delta B_{u,x}-(I-\theta_u)j_{x-1}$ 满足 $G_{x+1}=G_x$。它又满足 $G_{x+1}=TG_x$，且迹为零。在乘积迹 $L^2$ 中，中心化的局域向量与其充分远的平移正交，由稠密性可知 $\langle T^n G_x,G_x\rangle\to0$。故 $\|G_x\|_2=0$，得到 \eqref{car:generator} 的第二个等号。
-\else
-Now differentiate the $z$ component of \eqref{car:exchange} in time. Since $\delta S_x^z=j_{x-1}-j_x$, the vector $G_x=\delta B_{u,x}-(I-\theta_u)j_{x-1}$ satisfies $G_{x+1}=G_x$. Also $G_{x+1}=TG_x$ and its trace is zero. In product-trace $L^2$, centered local vectors are orthogonal to their sufficiently distant translates. By density, $\langle T^n G_x,G_x\rangle\to0$. Hence $\|G_x\|_2=0$, giving the second equality of \eqref{car:generator}.
-\fi
 
-\ifChinese
 至此再转到动量纤维。固定时间演化与载体变换都保持指数尾，两者的对易性因此在每个纤维的稠密子空间上成立，继而在整个纤维上成立。与谱投影的对易性由谱定理得到。载体的指数尾保证局域逼近在生成元的图范数下收敛，从而 \eqref{car:generator} 也在所有纤维上成立。
-\else
-We now pass to momentum fibers. Both fixed-time evolution and the carrier transformation preserve exponential tails, so their commutation holds on a dense subspace of each fiber and hence on the entire fiber. Commutation with spectral projections follows from the spectral theorem. The exponential tail of the carrier gives convergence of its local approximations in the graph norm of the generator, transferring \eqref{car:generator} to every fiber.
-\fi
 \end{proof}
 
-\subsection{\lang{Conditional expectation and current overlap}{条件期望与流的重叠}}
+\subsection{条件期望与流的重叠}
 
-\ifChinese
 为计算首站的作用，暂略去物理站标。由 \eqref{car:gate}，
-\else
-To compute the effect of the first gate, suppress the physical site index for a moment. By \eqref{car:gate},
-\fi
 \begin{equation*}
     U^\dagger J^\alpha U
        =J^\alpha+\frac{i\lambda[L,J^\alpha]-
                          \tfrac{1}{2}[L,[L,J^\alpha]]}{D}.
 \end{equation*}
-\ifChinese
 利用 $\{A,B\}=AB+BA$ 及
-\else
-Writing $\{A,B\}=AB+BA$, use
-\fi
 \begin{equation*}
     [\sigma^\beta J^\beta,\sigma^\gamma J^\nu]
        =\delta_{\beta\gamma}[J^\beta,J^\nu]
           +i\sum_\eta\epsilon_{\beta\gamma\eta}\sigma^\eta
                      \{J^\beta,J^\nu\}
 \end{equation*}
-\ifChinese
 可将两重交换子写为
-\else
-to evaluate the two commutators as
-\fi
 \begin{align*}
     i[L,J^\alpha]&=\sum_{\beta,\gamma}\epsilon_{\alpha\beta\gamma}
                                  \sigma^\beta J^\gamma,\\
@@ -361,22 +205,14 @@ to evaluate the two commutators as
        &=J^\alpha-\sum_\beta\sigma^\beta
                \left(c_a\delta_{\alpha\beta}I-\tfrac{1}{2}\{J^\alpha,J^\beta\}\right).
 \end{align*}
-\ifChinese
 在切口 $x+1$ 嵌入辅助因子，记 $\boldsymbol{B}=\boldsymbol{B}_{u,x+1}$，便得到
-\else
-Embedding the auxiliary factor at cut $x+1$ and writing $\boldsymbol{B}=\boldsymbol{B}_{u,x+1}$ gives
-\fi
 \begin{equation}\label{car:expansion}
     B_{u,x}^\alpha
        =rB^\alpha+\frac{1}{D}\sum_\beta\sigma_x^\beta
           \left(c_a\delta_{\alpha\beta}I-\tfrac{1}{2}\{B^\alpha,B^\beta\}
                      +\lambda\sum_\gamma\epsilon_{\alpha\beta\gamma}B^\gamma\right).
 \end{equation}
-\ifChinese
 零快度时，由单门总自旋守恒还可得到物理 Pauli 矩阵的展开
-\else
-At zero rapidity, conservation of the total spin at one gate also gives the expansion of a physical Pauli matrix,
-\fi
 \begin{equation}\label{car:pauli}
     U^\dagger(\sigma^\alpha\otimes I)U
        =I\otimes\frac{2J^\alpha}{a^2}
@@ -386,21 +222,13 @@ At zero rapidity, conservation of the total spin at one gate also gives the expa
 \end{equation}
 
 \begin{lemma}\label{car:geometry}
-\ifChinese
 对每个标签 $u$ 和切口 $x$ 有
-\else
-For every label $u$ and cut $x$,
-\fi
 \begin{equation}\label{car:conditional}
     \mathbb{E}_{\ge x+1} B_{u,x}=r B_{u,x+1},
     \qquad
     \mathbb{E}_{\ge x+1}\delta B_{u,x}=-\frac{\lambda}{D^2}B_{u,x+1}.
 \end{equation}
-\ifChinese
 令 $Y=B_{u,0}$。取 $r^0=1$，则对 $l\in\mathbb{Z}$，
-\else
-Let $Y=B_{u,0}$. With $r^0=1$, for $l\in\mathbb{Z}$ we have
-\fi
 \begin{equation}\label{car:covariance}
     \langle T^lY,Y\rangle=\chi_a r^{|l|},\qquad
     \langle T^l j,Y\rangle=
@@ -409,11 +237,7 @@ Let $Y=B_{u,0}$. With $r^0=1$, for $l\in\mathbb{Z}$ we have
           0,& l<0 .
        \end{cases}
 \end{equation}
-\ifChinese
 因此对每个动量 $k$，
-\else
-Consequently, at every momentum $k$,
-\fi
 \begin{equation}\label{car:overlap}
     \|Y\|_k^2=\frac{\chi_a(1-r^2)}{|1-r e^{ik}|^2}
              \le\chi_a(2D-1),\qquad
@@ -422,300 +246,168 @@ Consequently, at every momentum $k$,
 \end{lemma}
 
 \begin{proof}
-\ifChinese
 对 \eqref{car:expansion} 的首站取迹，即得 \eqref{car:conditional} 的第一式。对 \eqref{car:generator} 先迹掉站点 $x-1$，含 $h_{x-1}$ 的交换子消失。为计算余项，固定 $\boldsymbol{B}=\boldsymbol{B}_{u,x+1}$，只改变首站的快度。置
-\else
-Tracing out the first site in \eqref{car:expansion} gives the first identity of \eqref{car:conditional}. In \eqref{car:generator}, tracing out site $x-1$ first removes the commutator with $h_{x-1}$. To compute the remaining term, keep $\boldsymbol{B}=\boldsymbol{B}_{u,x+1}$ fixed and vary the rapidity of the first gate alone. Put
-\fi
 \begin{equation*}
     K=\tfrac{1}{2}I+\boldsymbol{\sigma}_x\cdot\boldsymbol{B},\qquad
     A(v)=\frac{K+ivI}{\sqrt{a^2+v^2}},\qquad
     Z(v)=A(v)^\dagger B^z A(v).
 \end{equation*}
-\ifChinese
 因 $K^2=a^2I$，有 $A(v)^\dagger A'(v)=iK/(a^2+v^2)$，故
-\else
-Since $K^2=a^2I$, we have $A(v)^\dagger A'(v)=iK/(a^2+v^2)$ and hence
-\fi
 \begin{equation*}
     -\tfrac{1}{2}Z'(\lambda)=i\left[\frac{K}{2D},B_{u,x}\right],
     \qquad
     \tr_x Z(v)=\left(1-\frac{1}{a^2+v^2}\right)B^z .
 \end{equation*}
-\ifChinese
 第二式用的是同一个单门展开。对它求导并乘以 $-1/2$，便得 \eqref{car:conditional} 的第二式。
-\else
-The second identity uses the same single-gate expansion. Differentiating it and multiplying by $-1/2$ proves the second identity of \eqref{car:conditional}.
-\fi
 
-\ifChinese
 由 $\|Y\|_2^2=\tr_a((J^z)^2)=\chi_a$，迭代首站偏迹得到几何协方差。对 $l\ge0$，同样的迭代将流的重叠化为 $r^l\langle j,Y\rangle$。对 $l<0$，$j_l$ 在最左站点有一个孤立的 Pauli 矩阵，故重叠为零。为计算 $l=0$，先由 \eqref{car:expansion}、\eqref{car:spin} 得
-\else
-The geometric covariance follows from $\|Y\|_2^2=\tr_a((J^z)^2)=\chi_a$ by iterating the first-site trace. For $l\ge0$ the same iteration reduces the current overlap to $r^l\langle j,Y\rangle$. For $l<0$ an unpaired Pauli matrix at the leftmost site of $j_l$ makes the overlap zero. For $l=0$, first use \eqref{car:expansion} and \eqref{car:spin} to obtain
-\fi
 \begin{equation*}
     \tau(\sigma_1^\beta B_{u,1}^\gamma)
        =\frac{c_a-\chi_a}{D}\delta_{\beta\gamma}
        =\frac{2\chi_a}{D}\delta_{\beta\gamma}.
 \end{equation*}
-\ifChinese
 在 $j=(\sigma_0^x\sigma_1^y-\sigma_0^y\sigma_1^x)/4$ 与 $Y$ 的乘积中，对站点 $0$ 取迹。反对易子项的迹均为零。例如，绕 $y$ 轴旋转 $\pi/2$ 保持 $\sigma_1^y$ 不变而使 $\{B_{u,1}^z,B_{u,1}^x\}$ 变号，另一项用绕 $x$ 轴的旋转。因此只剩
-\else
-Trace out site $0$ in the product of $j=(\sigma_0^x\sigma_1^y-\sigma_0^y\sigma_1^x)/4$ with $Y$. Both anticommutator contributions vanish under the remaining trace. For example, a rotation through $\pi/2$ about the $y$ axis fixes $\sigma_1^y$ and negates $\{B_{u,1}^z,B_{u,1}^x\}$. Use the $x$ axis for the other term. This leaves
-\fi
 \begin{equation*}
     \langle j,Y\rangle
        =\frac{\lambda}{4D}\tau\bigl(\sigma_1^y B_{u,1}^y+
                                       \sigma_1^x B_{u,1}^x\bigr)
        =\frac{\lambda\chi_a}{D^2}.
 \end{equation*}
-\ifChinese
 这就证明了 \eqref{car:covariance}。由于 $0\le r<1$，对两个几何级数求和即得 \eqref{car:overlap}。
-\else
-This proves \eqref{car:covariance}. Summing the two geometric series, with $0\le r<1$, gives \eqref{car:overlap}.
-\fi
 \end{proof}
 
-\ifChinese
 零快度时 \eqref{car:overlap} 给出 $\sup_k\|B_{(a,0),0}\|_k\le C a^2$。取实快度 $\lambda=A$ 且 $a=A$，则 $D=2A^2$，$1-r=1/(2A^2)$。在 $|k|\le A^{-2}$ 上，$|1-re^{ik}|\le 1-r+|k|$，故有绝对常数 $C,c>0$ 使
-\else
-At zero rapidity \eqref{car:overlap} gives $\sup_k\|B_{(a,0),0}\|_k\le C a^2$. For real rapidity $\lambda=A$ and $a=A$, we have $D=2A^2$ and $1-r=1/(2A^2)$. On $|k|\le A^{-2}$ use $|1-re^{ik}|\le 1-r+|k|$ to obtain, with absolute $C,c>0$,
-\fi
 \begin{equation}\label{car:probe}
     \sup_k\|B_{(A,A),0}\|_k\le C A^2,
     \qquad
     \inf_{|k|\le A^{-2}} |(j,B_{(A,A),0})_k|\ge cA .
 \end{equation}
 
-\subsection{\lang{An ordered list at one cut}{同一切口的有序列}}
+\subsection{同一切口的有序列}
 
-\ifChinese
 取有限有序列 $\mathcal{I}=(u_1,\ldots,u_m)$，其中 $u_i=(a_i,\lambda_i)$。即使标签相同，也为每个位置配置独立的辅助因子。记
-\else
-Take a finite ordered list $\mathcal{I}=(u_1,\ldots,u_m)$ with $u_i=(a_i,\lambda_i)$. Assign a distinct auxiliary factor to each position even when labels coincide. Write
-\fi
 \begin{equation*}
     \mathcal{A}_{\mathcal{I}}=\bigotimes_{i=1}^m\mathcal{A}_{a_i},\qquad
     \tr_{\mathcal{I}}=\bigotimes_{i=1}^m\tr_{a_i},\qquad
     \theta_{\mathcal{I}}=\theta_{u_1}\cdots\theta_{u_m}.
 \end{equation*}
-\ifChinese
 空列对应标量代数和恒等变换。设 $U_{i,p}$ 为第 $i$ 个辅助因子和物理格点 $p$ 的门。在单站乘积中，首个标签位于最右端。记
-\else
-The empty list gives the scalar algebra and the identity transformation. Let $U_{i,p}$ couple auxiliary factor $i$ to physical site $p$. In the product at one site the first label stands furthest to the right. Write
-\fi
 \begin{equation}\label{car:order}
     V_{\mathcal{I},p}=U_{m,p}\cdots U_{1,p},\qquad
     V_{\mathcal{I},[x,y]}=V_{\mathcal{I},x}\cdots V_{\mathcal{I},y}.
 \end{equation}
-\ifChinese
 站点明确时简写 $V_{\mathcal{I}}$。
-\else
-We write $V_{\mathcal{I}}$ when the site is understood.
-\fi
 
 \begin{lemma}\label{car:list}
-\ifChinese
 存在保迹嵌入 $\iota_{\mathcal{I},x}$，从 $\mathcal{A}_{\mathcal{I}}$ 映入 $\mathcal{M}_{\ge x}$。其像与 $\theta_{\mathcal{I}}(\mathcal{M}_{\ge x})$ 对易，二者的联合迹为乘积迹。对 $Z_i\in\mathcal{A}_{a_i}$，
-\else
-There is a trace-preserving embedding $\iota_{\mathcal{I},x}$ of $\mathcal{A}_{\mathcal{I}}$ into $\mathcal{M}_{\ge x}$. Its image commutes with $\theta_{\mathcal{I}}(\mathcal{M}_{\ge x})$, and the two have product trace. For $Z_i\in\mathcal{A}_{a_i}$,
-\fi
 \begin{equation}\label{car:word}
     \iota_{\mathcal{I},x}\!\left(\bigotimes_{i=1}^m Z_i\right)
        =\prod_{i=1}^m
           \bigl(\theta_{u_1}\cdots\theta_{u_{i-1}}\bigr)
                     \bigl(\iota_{u_i,x}(Z_i)\bigr).
 \end{equation}
-\ifChinese
 嵌入保持旋转协变性，满足 $T\iota_{\mathcal{I},x}=\iota_{\mathcal{I},x+1}$，每个像向量都有指数 $L^2$ 尾。对格点 $x$ 的物理矩阵 $X$ 和 $Z\in\mathcal{A}_{\mathcal{I}}$，有单站递推
-\else
-The embedding intertwines rotations, satisfies $T\iota_{\mathcal{I},x}=\iota_{\mathcal{I},x+1}$, and gives exponential $L^2$ tails for each image vector. For a physical matrix $X$ at site $x$ and $Z\in\mathcal{A}_{\mathcal{I}}$ the single-site recursion is
-\fi
 \begin{equation}\label{car:recursion}
     (\theta_{\mathcal{I}} X)\,\iota_{\mathcal{I},x}(Z)
        =(\id_x\otimes\iota_{\mathcal{I},x+1})
           \bigl[V_{\mathcal{I},x}^\dagger(X\otimes Z)V_{\mathcal{I},x}\bigr].
 \end{equation}
-\ifChinese
 对支撑在 $[x,y]$ 上的 $X$，将右侧的 $\id_x$、$\iota_{\mathcal{I},x+1}$ 和 $V_{\mathcal{I},x}$ 分别换成 $\id_{[x,y]}$、$\iota_{\mathcal{I},y+1}$ 和 $V_{\mathcal{I},[x,y]}$，等式仍成立。
-\else
-For $X$ supported in $[x,y]$, the formula holds with $\id_x$, $\iota_{\mathcal{I},x+1}$ and $V_{\mathcal{I},x}$ on the right replaced by $\id_{[x,y]}$, $\iota_{\mathcal{I},y+1}$ and $V_{\mathcal{I},[x,y]}$, respectively.
-\fi
 \end{lemma}
 
 \begin{proof}
-\ifChinese
 逐次应用 \eqref{car:independence}。第一因子的像与其余各因子及物理输入经 $\theta_{u_1}$ 所得的像对易，且迹因子化。对余下的列归纳，即得 \eqref{car:word} 定义的保迹嵌入以及与 $\theta_{\mathcal{I}}(\mathcal{M}_{\ge x})$ 的乘积迹。平移和旋转性质逐因子成立。各因子的像都有指数尾，且是有界算子。用保持算子范数上界的条件期望作截断，再对有限乘积逐项相减，得到整个像的指数尾。
-\else
-Iterate \eqref{car:independence}. The image of the first factor commutes with the images under $\theta_{u_1}$ of the remaining factors and the physical input, with factorization of the trace. Induction on the remaining list proves that \eqref{car:word} defines the stated embedding with product trace against $\theta_{\mathcal{I}}(\mathcal{M}_{\ge x})$. Translation and rotation covariance hold factor by factor. The individual images are bounded with exponential tails. Truncating by conditional expectations, which preserve the operator norm bound, and telescoping differences of finite products gives exponential tails for the entire image.
-\fi
 
-\ifChinese
 为核对递推的次序，令 $W^{(i)}_{x,N}=U_{i,x}\cdots U_{i,N}$。辅助因子和物理站点都不同的门对易，故
-\else
-To check the order in the recursion, set $W^{(i)}_{x,N}=U_{i,x}\cdots U_{i,N}$. Gates with distinct auxiliary factors and distinct physical sites commute, so
-\fi
 \begin{equation*}
     V_{\mathcal{I},[x,N]}=W^{(m)}_{x,N}\cdots W^{(1)}_{x,N}.
 \end{equation*}
-\ifChinese
 两侧对 $X\otimes Z$ 的共轭有同一极限。用右侧时，从最内层即第 $m$ 个辅助因子开始，依次取各层的极限。每步把内层结果换成其固定极限，外层有限共轭的等距性使误差不变。下一层在固定的半链 $L^2$ 输入上收敛，这由局域稠密性及引理~\ref{car:absorption} 得到，尚未处理的辅助因子均为旁观因子。因此用共同右端点 $N$ 取极限得到 $(\theta_{\mathcal{I}}X)\,\iota_{\mathcal{I},x}(Z)$。用左侧时，分出 $[x,y]$ 上的乘积，余下部分只需在辅助矩阵上取刚证明的极限，即得区间公式，取 $y=x$ 即为 \eqref{car:recursion}。
-\else
-The two sides give the same limit upon conjugating $X\otimes Z$. On the right, start with the innermost conjugation, that of factor $m$, and successively replace the inner result by its fixed limit. Outer finite conjugations are isometries and leave the error unchanged. The next conjugation converges on the resulting fixed half-chain $L^2$ input by local density and Lemma~\ref{car:absorption}, with the unused auxiliary factors as spectators. Thus the limit with a common right endpoint $N$ is $(\theta_{\mathcal{I}}X)\,\iota_{\mathcal{I},x}(Z)$. On the left, separate the product over $[x,y]$. For the remaining product apply the limit just proved to its auxiliary inputs. This gives the interval formula, and $y=x$ gives \eqref{car:recursion}.
-\fi
 \end{proof}
 
-\ifChinese
 特别地，在列尾添加标签不改变已有因子的像。若在列首添加固定列 $\mathcal{J}$，则原来每个因子的像都变为其经 $\theta_{\mathcal{J}}$ 的像。一般地，对两列的拼接，\eqref{car:word} 给出
-\else
-In particular, appending labels leaves the earlier factors unchanged. Prepending a fixed list $\mathcal{J}$ applies $\theta_{\mathcal{J}}$ to the image of every original factor. More generally, for the concatenation of two lists, \eqref{car:word} gives
-\fi
 \begin{equation}\label{car:prefix}
     \iota_{(\mathcal{J},\mathcal{I}),x}(Z'\otimes Z)
        =\iota_{\mathcal{J},x}(Z')\,
            \theta_{\mathcal{J}}\bigl(\iota_{\mathcal{I},x}(Z)\bigr).
 \end{equation}
 
-\subsection{\lang{Change of order at arbitrary real rapidity}{任意实快度的换序}}
+\subsection{任意实快度的换序}
 
-\ifChinese
 重排时，辅助张量因子始终以原来的槽位为标识，改变的是各门的作用次序。设相邻两槽在交换前的次序为 $u=(a,\lambda)$、$v=(b,\mu)$。以 $\boldsymbol{A},\boldsymbol{B}$ 表示它们的自旋矩阵，以 $P_F$ 表示总自旋 $\boldsymbol{J}=\boldsymbol{A}+\boldsymbol{B}$ 的自旋 $F$ 投影。置 $\zeta=\lambda-\mu$，定义
-\else
-When reordering, we keep the auxiliary tensor factors identified by their original slots and change the order in which the gates act. Suppose two adjacent slots occur in the order $u=(a,\lambda)$, $v=(b,\mu)$ before an interchange. Write $\boldsymbol{A},\boldsymbol{B}$ for their spins and $P_F$ for the spin-$F$ projection of the total spin $\boldsymbol{J}=\boldsymbol{A}+\boldsymbol{B}$. Put $\zeta=\lambda-\mu$ and define
-\fi
 \begin{equation}\label{car:phase}
     \mathbb{R}_{u,v}
        =\sum_{F=|a-b|}^{a+b-1} r_F(\zeta)P_F,\qquad
     r_F(\zeta)=\prod_{l=F+1}^{a+b-1}\frac{\zeta+il}{\zeta-il}.
 \end{equation}
-\ifChinese
 求和与乘积均以一为步长。该矩阵是旋转不变的酉矩阵，在同一对槽位上 $\mathbb{R}_{v,u}=\mathbb{R}_{u,v}^\dagger$。
-\else
-The sum and product proceed in unit steps. This is a rotation-invariant unitary and, on the same pair of slots, $\mathbb{R}_{v,u}=\mathbb{R}_{u,v}^\dagger$.
-\fi
 
 \begin{lemma}\label{car:interchange}
-\ifChinese
 令 $U_u,U_v$ 为两槽与同一物理格点的门，$R=\mathbb{R}_{u,v}$。则
-\else
-Let $U_u,U_v$ be the gates of the two slots at the same physical site and let $R=\mathbb{R}_{u,v}$. Then
-\fi
 \begin{equation}\label{car:two}
     R U_u U_v=U_v U_u R,\qquad
     V_{(v,u)}=R^\dagger V_{(u,v)}R .
 \end{equation}
-\ifChinese
 给定 $\mathcal{I}$ 的重排 $\pi$，选取将 $\mathcal{I}$ 变为 $\pi$ 的一串相邻交换。每步按交换前的次序取 \eqref{car:phase} 的矩阵，依次记为 $R_1,\ldots,R_h$。置 $\mathscr{R}_\pi=(R_1\cdots R_h)^\dagger$。则
-\else
-For a reordering $\pi$ of $\mathcal{I}$ choose a sequence of adjacent interchanges taking $\mathcal{I}$ to $\pi$. At each step use \eqref{car:phase} in the order before that interchange, obtaining $R_1,\ldots,R_h$ in succession. Put $\mathscr{R}_\pi=(R_1\cdots R_h)^\dagger$. Then
-\fi
 \begin{equation}\label{car:reorder}
     V_\pi=\mathscr{R}_\pi V_{\mathcal{I}}\mathscr{R}_\pi^\dagger,\qquad
     \theta_\pi=\theta_{\mathcal{I}},\qquad
     \iota_{\pi,x}(Z)=
       \iota_{\mathcal{I},x}(\mathscr{R}_\pi^\dagger Z\mathscr{R}_\pi).
 \end{equation}
-\ifChinese
 特别地，所有 $\theta_u$ 两两对易，且 $\iota_{\mathcal{I},x}$ 的像代数与次序无关。
-\else
-In particular, all $\theta_u$ commute pairwise and the image algebra of $\iota_{\mathcal{I},x}$ is independent of the order.
-\fi
 \end{lemma}
 
 \begin{proof}
-\ifChinese
 置 $z_u=1/2+i\lambda$，$z_v=1/2+i\mu$。略去共同分母，$U_u U_v$ 与 $U_v U_u$ 在物理格点的标量部分均为 $z_u z_v I+\boldsymbol{A}\cdot\boldsymbol{B}$，Pauli 系数依次为
-\else
-Set $z_u=1/2+i\lambda$, $z_v=1/2+i\mu$. Omitting the common denominator, the physical scalar part of both $U_u U_v$ and $U_v U_u$ is $z_u z_v I+\boldsymbol{A}\cdot\boldsymbol{B}$. Their Pauli coefficients are, respectively,
-\fi
 \begin{equation*}
     \frac{z_u+z_v}{2}\boldsymbol{J}
       -\frac{i\zeta}{2}(\boldsymbol{A}-\boldsymbol{B})
       \ \pm\ i\boldsymbol{A}\times\boldsymbol{B}.
 \end{equation*}
-\ifChinese
 标量部分和总自旋都与 $R$ 对易。对余下两项，用
-\else
-The scalar part and total spin commute with $R$. For the other terms use
-\fi
 \begin{equation*}
     [\boldsymbol{J}^2,\boldsymbol{A}-\boldsymbol{B}]
         =4i\boldsymbol{A}\times\boldsymbol{B}.
 \end{equation*}
-\ifChinese
 向量算子 $\boldsymbol{A}-\boldsymbol{B}$ 从自旋 $F$ 到 $F'$ 的矩阵块若非零，则 $V_{F'}$ 必须出现在 $V_1\otimes V_F$ 中，因为该块的三个分量在共同旋转下构成自旋一的张量。由 \eqref{car:addition}，$|F-F'|\le1$。在对角块上叉积为零。对从 $F$ 到 $F+1$ 的块，记 $l=F+1$，则 $i\boldsymbol{A}\times\boldsymbol{B}$ 等于 $\boldsymbol{A}-\boldsymbol{B}$ 的对应块乘以 $l/2$。故 \eqref{car:two} 所需的关系为
-\else
-A nonzero block of the vector operator $\boldsymbol{A}-\boldsymbol{B}$ from spin $F$ to $F'$ requires $V_{F'}$ to occur in $V_1\otimes V_F$, since the three components transform as a spin-one tensor under simultaneous rotations. By \eqref{car:addition}, $|F-F'|\le1$. The cross product vanishes on diagonal blocks. On the block from $F$ to $F+1$, put $l=F+1$. The block of $i\boldsymbol{A}\times\boldsymbol{B}$ is $l/2$ times that of $\boldsymbol{A}-\boldsymbol{B}$. Thus the required relation for \eqref{car:two} is
-\fi
 \begin{equation*}
     r_{F+1}(\zeta)(-i\zeta+l)=r_F(\zeta)(-i\zeta-l),
     \qquad \frac{r_{F+1}(\zeta)}{r_F(\zeta)}
        =\frac{\zeta-il}{\zeta+il}.
 \end{equation*}
-\ifChinese
 此式正是 \eqref{car:phase}，反向块给出同一等式。再用 $V_{(u,v)}=U_v U_u$ 便得到 \eqref{car:two} 的第二式。
-\else
-This is precisely \eqref{car:phase}, and the reverse block gives the same equation. Using $V_{(u,v)}=U_v U_u$ gives the second identity in \eqref{car:two}.
-\fi
 
-\ifChinese
 两体矩阵与其余槽位的门对易，故逐次交换得到 \eqref{car:reorder} 的第一式。每个物理站点所用的辅助酉矩阵相同，沿任意有限区间相乘时内部的 $\mathscr{R}_\pi^\dagger\mathscr{R}_\pi$ 相消。记 $V=V_{\mathcal{I},[x,N]}$，则
-\else
-The two-body matrix commutes with gates in all other slots, so successive interchanges give the first identity of \eqref{car:reorder}. The auxiliary unitary is the same at every physical site. In the product over a finite interval all interior pairs $\mathscr{R}_\pi^\dagger\mathscr{R}_\pi$ cancel. With $V=V_{\mathcal{I},[x,N]}$ we get
-\fi
 \begin{equation*}
     V_{\pi,[x,N]}^\dagger (X\otimes Z)V_{\pi,[x,N]}
       =\mathscr{R}_\pi V^\dagger
          (X\otimes \mathscr{R}_\pi^\dagger Z\mathscr{R}_\pi)
             V\mathscr{R}_\pi^\dagger .
 \end{equation*}
-\ifChinese
 令 $N\to\infty$，由引理~\ref{car:list} 证明中的共同极限，外层共轭作用于辅助标量而消失。分别取 $Z=I$ 和 $X=I$ 得到余下两式。特别地，新次序中的算子写回原坐标时，左乘的矩阵依次相乘为 $R_1\cdots R_h$。由于原嵌入单射，此共轭作用只依赖最后的槽位次序。
-\else
-Let $N\to\infty$. By the common limit in the proof of Lemma~\ref{car:list}, the outer conjugation acts trivially on the auxiliary scalar that remains. Taking $Z=I$ and $X=I$ in turn gives the other two identities. In particular, when an operator in the new order is written in the original coordinates, the matrix on its left is $R_1\cdots R_h$. Injectivity of the original embedding makes this conjugation depend only on the final order of the slots.
-\fi
 \end{proof}
 
-\ifChinese
 若将两个列表同时反序，并按原先的步骤在镜像位置交换，那么每次交换前两个槽的次序相反，故 $R_j$ 换成 $R_j^\dagger$。当 $\lambda=\mu$ 时，两体矩阵的相位只有实符号，简记为
-\else
-If both lists are reversed and the interchanges are performed at the reflected positions in the same sequence, each pair starts in the opposite order. Thus $R_j$ is replaced by $R_j^\dagger$. When $\lambda=\mu$ the two-body phases reduce to real signs, and we abbreviate the matrix to
-\fi
 \begin{equation}\label{car:R}
     \mathbb{R}_{a,b}
        =\sum_{F=|a-b|}^{a+b-1}(-1)^{a+b-1-F}P_F
        =\mathbb{R}_{a,b}^\dagger .
 \end{equation}
-\ifChinese
 所以当整列快度相同时，\eqref{car:reorder} 中同一个 $\mathscr{R}_\pi$ 也适用于两列的反序，尽管乘积 $\mathscr{R}_\pi$ 未必自伴。快度全为零时，简写 $(a,0)$ 为 $a$，每个物理门也自伴，因而
-\else
-Consequently, for a list with a common rapidity, the same $\mathscr{R}_\pi$ in \eqref{car:reorder} also works for the reversed lists, even though the product $\mathscr{R}_\pi$ need not be self-adjoint. At zero rapidity we abbreviate $(a,0)$ to $a$. In this case each physical gate is also self-adjoint, giving
-\fi
 \begin{equation}\label{car:reverse}
     V_{\operatorname{rev}\mathcal{I}}=V_{\mathcal{I}}^\dagger,\qquad
     V_{\operatorname{rev}\pi}
        =\mathscr{R}_\pi V_{\mathcal{I}}^\dagger\mathscr{R}_\pi^\dagger .
 \end{equation}
-\ifChinese
 对相同的两个标签，$\mathbb{R}_{a,a}$ 恰为两槽的交换矩阵。事实上，交换矩阵也实现 \eqref{car:two}，从而由 \eqref{car:reorder} 和嵌入的单射性，二者在全矩阵代数上的共轭相同。它们只差一个相位，而两者都固定两个最高权向量的张量积。
-\else
-For two identical labels, $\mathbb{R}_{a,a}$ is exactly the flip of the two slots. Indeed the flip also implements \eqref{car:two}, so \eqref{car:reorder} and injectivity of the embedding give the same conjugation on the full matrix algebra. The two unitaries differ at most by a phase, and both fix the tensor product of the two highest weight vectors.
-\fi
 
-\subsection{\lang{Action on a spin and projection onto the half-chain}{自旋的变换与半链投影}}
+\subsection{自旋的变换与半链投影}
 
-\ifChinese
 先在任意实快度下计算一次换序对自旋矩阵的作用。仍取 \eqref{car:phase} 的两槽次序，令 $\mathcal{M}_J X=(\boldsymbol{J}^2 X+X\boldsymbol{J}^2)/2$，逐分量作用于向量算子。由于 $R=\mathbb{R}_{u,v}$ 固定 $\boldsymbol{J}$，只需计算第一个自旋。
-\else
-We first compute the effect of one interchange on spin matrices at arbitrary real rapidities. Use the ordered pair of \eqref{car:phase} and set $\mathcal{M}_J X=(\boldsymbol{J}^2 X+X\boldsymbol{J}^2)/2$, acting componentwise on vector operators. Since $R=\mathbb{R}_{u,v}$ fixes $\boldsymbol{J}$, it suffices to compute the first spin.
-\fi
 
 \begin{lemma}\label{car:vector}
-\ifChinese
 将换序后的坐标写回原次序，有
-\else
-In the original coordinates the spin after interchange satisfies
-\fi
 \begin{equation}\label{car:action}
     \begin{aligned}
     (\zeta^2+\mathcal{M}_J)(R\boldsymbol{A}R^\dagger)
@@ -727,50 +419,26 @@ In the original coordinates the spin after interchange satisfies
 \end{lemma}
 
 \begin{proof}
-\ifChinese
 由 \eqref{car:addition}，$\boldsymbol{A}$ 只连接相等或相邻的总自旋。在从 $F$ 到 $F+1$ 的块上，$\mathcal{M}_J$ 乘以 $l^2$，其中 $l=F+1$。又由 $[\boldsymbol{J}^2,\boldsymbol{A}]=2i\boldsymbol{A}\times\boldsymbol{B}$，右侧为 $\boldsymbol{A}$ 的对应块乘以 $(\zeta-il)^2$。左侧由 \eqref{car:phase} 得到同一系数 $(\zeta^2+l^2)r_{F+1}(\zeta)/r_F(\zeta)$。反向块取伴随。
-\else
-By \eqref{car:addition}, $\boldsymbol{A}$ connects only equal or adjacent total spins. On the block from $F$ to $F+1$, $\mathcal{M}_J$ multiplies by $l^2$, where $l=F+1$. By $[\boldsymbol{J}^2,\boldsymbol{A}]=2i\boldsymbol{A}\times\boldsymbol{B}$ the right side is the corresponding block of $\boldsymbol{A}$ times $(\zeta-il)^2$. On the left, \eqref{car:phase} gives the same coefficient $(\zeta^2+l^2)r_{F+1}(\zeta)/r_F(\zeta)$. The reverse block follows by taking adjoints.
-\fi
 
-\ifChinese
 在 $F>0$ 的对角块中，$\operatorname{End}(V_F)$ 恰含一份自旋一，因此 $P_F\boldsymbol{A}P_F$ 是 $P_F\boldsymbol{J}$ 的常数倍。与 $\boldsymbol{J}$ 作点积并用 $2\boldsymbol{J}\cdot\boldsymbol{A}=\boldsymbol{J}^2+(c_a-c_b)I$ 得
-\else
-For a diagonal block with $F>0$, $\operatorname{End}(V_F)$ contains spin one exactly once, so $P_F\boldsymbol{A}P_F$ is proportional to $P_F\boldsymbol{J}$. Taking the dot product with $\boldsymbol{J}$ and using $2\boldsymbol{J}\cdot\boldsymbol{A}=\boldsymbol{J}^2+(c_a-c_b)I$ gives
-\fi
 \begin{equation*}
     2F(F+1)P_F\boldsymbol{A}P_F
        =\bigl(F(F+1)+c_a-c_b\bigr)P_F\boldsymbol{J}.
 \end{equation*}
-\ifChinese
 叉积在对角块上为零，故此式给出 \eqref{car:action} 的对角块。若有 $F=0$，则向量算子在这一对角块上的投影为零。
-\else
-The cross product has zero diagonal blocks, so this gives the diagonal part of \eqref{car:action}. If the spin-zero sector occurs, every vector operator vanishes upon compression to that sector.
-\fi
 \end{proof}
 
-\ifChinese
 现在取 $\mathsf{F}_x$ 为关于切口的格点反射 $p\mapsto 2x-1-p$，并以 $\mathcal{I}^-$ 表示将 $\mathcal{I}$ 中所有快度变号所得的列。反序时仍以原槽位标识辅助矩阵。记 $\mathcal{M}_{<x}$ 为左半链 $(-\infty,x-1]$ 的代数。
-\else
-Let $\mathsf{F}_x$ be reflection across the cut, acting on sites by $p\mapsto 2x-1-p$, and let $\mathcal{I}^-$ denote the list obtained by negating all rapidities in $\mathcal{I}$. Auxiliary matrices remain indexed by their original slots under reversal. Write $\mathcal{M}_{<x}$ for the algebra of the left half-chain $(-\infty,x-1]$.
-\fi
 
 \begin{lemma}\label{car:projection}
-\ifChinese
 对 $Z'\in\mathcal{A}_{\mathcal{I}}$ 有
-\else
-For $Z'\in\mathcal{A}_{\mathcal{I}}$,
-\fi
 \begin{equation}\label{car:left}
     \theta_{\mathcal{I}}^{-1}\bigl(\iota_{\mathcal{I},x}(Z')\bigr)
        =\mathsf{F}_x\bigl(\iota_{\operatorname{rev}(\mathcal{I}^-),x}(Z')\bigr)
        \in\mathcal{M}_{<x}.
 \end{equation}
-\ifChinese
 更一般地，若 $Y\in\mathcal{M}$ 与 $\theta_{\mathcal{I}}(\mathcal{M}_{\ge x})$ 对易，则 $\theta_{\mathcal{I}}^{-1}Y\in\mathcal{M}_{<x}$。另取标签 $u=(a,\lambda)$ 和 $Z\in\mathcal{A}_a$，令 $V=\mathbb{R}_{u,u_1}\cdots\mathbb{R}_{u,u_m}$，则
-\else
-More generally, if $Y\in\mathcal{M}$ commutes with $\theta_{\mathcal{I}}(\mathcal{M}_{\ge x})$, then $\theta_{\mathcal{I}}^{-1}Y\in\mathcal{M}_{<x}$. For a further label $u=(a,\lambda)$ and $Z\in\mathcal{A}_a$, put $V=\mathbb{R}_{u,u_1}\cdots\mathbb{R}_{u,u_m}$. Then
-\fi
 \begin{equation}\label{car:column}
     \mathbb{E}_{\ge x}\theta_{\mathcal{I}}\theta_u^{-1}
             \bigl(\iota_{u,x}(Z)\bigr)
@@ -780,35 +448,19 @@ More generally, if $Y\in\mathcal{M}$ commutes with $\theta_{\mathcal{I}}(\mathca
 \end{lemma}
 
 \begin{proof}
-\ifChinese
 取 $l<x\le N$。在 $[x,N]$ 上共轭 $Z'$，再在 $[l,N]$ 上作逆共轭，得到精确抵消
-\else
-Take $l<x\le N$. Conjugate $Z'$ on $[x,N]$ and apply the inverse conjugation on $[l,N]$. Exact cancellation gives
-\fi
 \begin{equation*}
     V_{\mathcal{I},[l,N]}
        \bigl(V_{\mathcal{I},[x,N]}^\dagger Z' V_{\mathcal{I},[x,N]}\bigr)
        V_{\mathcal{I},[l,N]}^\dagger
        =V_{\mathcal{I},[l,x-1]}Z' V_{\mathcal{I},[l,x-1]}^\dagger .
 \end{equation*}
-\ifChinese
 令两端分别趋于负、正无穷。左侧先用等距性将括号内换成固定的物理极限，再逐层使用逆变换的收敛。右侧用 $V_{\operatorname{rev}(\mathcal{I}^-),p}=V_{\mathcal{I},p}^\dagger$，反射各站点后恰是 \eqref{car:left} 中的嵌入。一般的对易断言来自 $\mathcal{M}_{\ge x}'\cap\mathcal{M}=\mathcal{M}_{<x}$。事实上，与右半链对易的算子投影到 $[l,N]$ 后仍与 $[x,N]$ 上的全矩阵代数对易，故只作用在 $[l,x-1]$ 上。取 $L^2$ 极限即可。
-\else
-Let the endpoints tend to minus and plus infinity, respectively. On the left, use isometry to replace the parenthesized term by its fixed physical limit, then use convergence of the inverse maps one at a time. On the right, $V_{\operatorname{rev}(\mathcal{I}^-),p}=V_{\mathcal{I},p}^\dagger$, so reflection of the sites gives exactly the embedding in \eqref{car:left}. The general commutation assertion follows from $\mathcal{M}_{\ge x}'\cap\mathcal{M}=\mathcal{M}_{<x}$. Indeed, projecting an operator commuting with the right half-chain onto $[l,N]$ leaves it commuting with the full matrix algebra on $[x,N]$, so it acts only on $[l,x-1]$. Now take the $L^2$ limit.
-\fi
 
-\ifChinese
 从有序列 $(u,\mathcal{I})$ 开始，把首槽 $u$ 逐次右移至末端。由 \eqref{car:prefix} 和 \eqref{car:reorder}，
-\else
-Start with the list $(u,\mathcal{I})$ and move the first slot $u$ to the end by successive interchanges. By \eqref{car:prefix} and \eqref{car:reorder},
-\fi
 \begin{equation*}
     \theta_{\mathcal{I}}\bigl(\iota_{u,x}(Z)\bigr)
       =\iota_{(u,\mathcal{I}),x}\bigl(V(Z\otimes I)V^\dagger\bigr).
 \end{equation*}
-\ifChinese
 两侧施以 $\theta_u^{-1}$，它与 $\theta_{\mathcal{I}}$ 对易。右侧的 $u$ 因子由 \eqref{car:left} 落在左半链，其余因子由 \eqref{car:prefix} 落在右半链的 $\iota_{\mathcal{I},x}$ 像中。故取 $\mathbb{E}_{\ge x}$ 恰对 $u$ 因子取归一迹，得到 \eqref{car:column}。
-\else
-Apply $\theta_u^{-1}$ to both sides. It commutes with $\theta_{\mathcal{I}}$. On the right, the $u$ factor moves to the left half-chain by \eqref{car:left}, and the remaining factors lie in the image of $\iota_{\mathcal{I},x}$ on the right half-chain by \eqref{car:prefix}. Thus $\mathbb{E}_{\ge x}$ takes exactly the normalized trace over the $u$ factor, proving \eqref{car:column}.
-\fi
 \end{proof}

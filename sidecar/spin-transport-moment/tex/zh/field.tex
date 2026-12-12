@@ -1,0 +1,35 @@
+\subsection{多个时刻的涨落场}\label{sec:field}
+
+长为 $N$ 的区间上的自旋总和，其涨落量级为 $\sqrt{N}$。定理 \ref{main:limit} 的空间尺度为它配上了 $N^{3/2}$ 的时间尺度。
+在这一尺度上，能否仅由初始场恢复后来时刻的整个场？
+以 $a=1,2,3$ 表示 Pauli 矩阵的三个分量。取热力学极限后，置
+\begin{equation}\label{field:definition}
+ f_{j,N}=N\int_{j/N}^{(j+1)/N}f(r)\,\dd r,\qquad
+ X_N^a(f,t)=\frac{1}{\sqrt{N}}\sum_{j\in\mathbb{Z}}
+              f_{j,N}\,\alpha_{N^{3/2}t}(\sigma_j^a).
+\end{equation}
+对复值 $f\in L^2(\mathbb{R})$，级数在每个有限阶迹 $L^q$ 中都收敛，$q\ge1$，证明见 \eqref{flow:subgaussian}。
+归一化 $\sigma^a=2S^a$ 给出单位强度。
+记 $W$ 为 $\mathbb{R}$ 上三个相互独立的实空间白噪声，对这些测试按复线性延拓。
+
+\begin{theorem}[有序混合矩与可逆涨落流]\label{main:flow}
+在 $W$ 生成的概率空间上，存在模零的保测自同构群 $(\mathcal{T}_t)_{t\in\mathbb{R}}$，在概率 $L^2$ 上强连续。
+对每个固定有限的 $m\ge1$ 和任意分量 $a_j$、时刻 $t_j\in\mathbb{R}$、测试 $f_j\in L^2(\mathbb{R})$，有
+\begin{equation}\label{field:mixed}
+ \boxed{\displaystyle
+ \lim_{N\to\infty}\tau\!\left(\prod_{j=1}^{m}X_N^{a_j}(f_j,t_j)\right)
+      =\mathbb{E}\prod_{j=1}^{m}\mathcal{T}_{t_j} W^{a_j}(f_j).}
+\end{equation}
+左侧按写出的次序相乘，时刻无需排序。允许取伴随，只须将相应的测试共轭。
+协方差由下式给出，
+\begin{equation}\label{field:cov}
+ \mathbb{E}\!\left[\overline{W^a(f)}\,\mathcal{T}_t W^b(g)\right]
+ =\delta_{ab}\int_{\mathbb{R}}\overline{\widehat{f}(p)}\,\widehat{g}(p)
+     \mathcal{F}(p|t|^{2/3})\,\frac{\dd p}{2\pi}.
+\end{equation}
+每个固定时刻的场都是白噪声。任意两个不同时刻的完整场不联合高斯。
+\end{theorem}
+
+这里的可逆性指初始噪声确定每个时刻的场，逆变换为 $\mathcal{T}_{-t}$。最后一句针对完整场，并不要求任意一对标量测试都能检出非高斯性。
+\eqref{field:mixed} 没有给出微观路径紧性。
+由涨落流另可推出 \eqref{main:distribution} 在 $a=1$ 时的空间极限有连续且绝对可积的密度，见定理 \ref{density:theorem}。密度的全局非负性与剖面等式 \eqref{lim:target} 仍待判定。

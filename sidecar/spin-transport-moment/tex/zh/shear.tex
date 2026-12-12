@@ -1,0 +1,132 @@
+\section{旋转不变量上的谱剪切}\label{sec:shear}
+
+以 $\mathscr{L}$ 表示概率 $L^2$ 中在 $SO(3)$ 全部共同旋转下不变的闭子空间。
+它是各位移、载体变换与物理时间的约化子空间。
+在该子空间上，标签的分式线性变换给时间演化附加一个空间平移。
+下面将利用由此得到的谱分离来估计两点函数。
+
+\subsection{半线上的标签变换}
+
+\begin{lemma}\label{shear:half}
+在整个半线代数 $\mathcal{A}_+$ 上，$B_u^+ n_z=n_{g_u(z)}$ 定义一个强连续的保测拉回群。
+对旋转不变的观测量 $H\in L^2(\mathcal{A}_+)$ 和 $z'=g_u(z)$，有
+\begin{equation}\label{shear:carrier}
+ B_u^+\mathcal{D}_z H=\mathcal{D}_{z'}B_u^+ H.
+\end{equation}
+对旋转等变的向量观测量，相应恒等式为
+\begin{equation}\label{shear:vector}
+ B_u^+\mathcal{D}_z H=\operatorname{Ad}(A)\mathcal{D}_{z'} B_u^+ H,\qquad
+ A=G_{z'}(g_u(\infty)).
+\end{equation}
+这里 $\operatorname{Ad}(A)$ 表示用酉矩阵 $A$ 共轭 $v\cdot\boldsymbol{\sigma}$ 在向量坐标中的作用。当 $u\ne0$ 时 $g_u(\infty)=1/u$，当 $u=0$ 时取 $\infty$。
+\end{lemma}
+
+\begin{proof}
+对相异标签列表，记 $[s_j]=[\mathcal{D}_{(z_1,\ldots,z_{j-1})}v_{z_j}]$。
+由 \eqref{joint:kernel}，这些独立均匀的射影线可由切口的射影线按 $[s_j]=[G_{<j}(z_j)^\dagger v_{z_j}]$ 得到，其中 $G_{<j}$ 使用先前各顺次方向。
+这是一条可逆的三角递推。固定各切口线，用变换后的标签构造相应乘积 $G'_{<j}$。则
+\begin{equation}\label{shear:mobius}
+ G_{<j}(w)=G'_{<j}(g_u(w))\,G'_{<j}(g_u(\infty))^{-1}.
+\end{equation}
+单个方向 $n$ 的恒等式由 \eqref{joint:G} 的两个本征值 $1,(w-z)/(w-\bar{z})$ 直接得到。
+归纳地令 $A_{<j}=G'_{<j}(g_u(\infty))$。
+由于 $A_{<j}$ 酉，已有前缀的恒等式给出 $[s_j]=[A_{<j}s'_j]$。
+用 $A_{<j}$ 共轭单因子恒等式，再左乘前缀，得到加长后前缀的 \eqref{shear:mobius}。
+因此顺次射影线的三角变换对每一项只施加依赖于先前各线的酉转动。
+它保持乘积律，故切口线的分布在重标记下不变。
+由此得到 $B_u^+$ 以及在 $-u$ 处的逆。强连续性由引理 \ref{joint:lines} 得到。此作用与共同旋转对易。
+
+对 $w\ne z$，把单因子恒等式用于 $[\mathcal{D}_z v_w]=[G_z(w)^\dagger v_w]$，得到
+$[B_u^+\mathcal{D}_z v_w]=[A\,\mathcal{D}_{z'}v_{g_u(w)}]$。
+每条线上的额外转动均相同，再由连续性补回 $w=z$。
+对有限个方向的连续不变或等变函数，逐点作用于其自变量便得到 \eqref{shear:carrier} 或 \eqref{shear:vector}。
+把柱函数近似在旋转群上平均，等变情形再对输出作逆旋转，就得到此类函数在相应子空间的稠密性。
+利用额外转动的正交性，在 $L^2$ 中取极限即可。这一步避免了在依赖样本的随机转动处套用仅对每个固定转动几乎处处成立的等式。
+\end{proof}
+
+\begin{theorem}\label{shear:time}
+在 $\mathscr{L}$ 上存在与 $\mathsf{S}_s$ 对易的强连续酉群 $B_u$，在半线旋转不变量上与 $B_u^+$ 一致，且满足
+\begin{equation}\label{shear:law}
+ B_u D_x(s)B_{-u}=D_{g_u(x)}\!\left(\frac{s}{(1+ux)^4}\right)
+       \quad(1+ux\ne0),\qquad
+ B_u\mathcal{T}_t B_{-u}=\mathsf{S}_{2ut}\mathcal{T}_t .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+在半线旋转不变量上，对 $z=x+i\xi$、$m=m_\xi(s)$、$s\ge0$ 迭代 \eqref{shear:carrier}。
+由于 $\operatorname{Im}g_u(z)=\xi/|1+uz|^2$，引理 \ref{noise:translation} 给出这些输入上的第一式。
+特别地，$B_u^+$ 在此与正向空间平移对易。
+在 $[-L,\infty)$ 的代数中取旋转不变的部分，$L\ge0$，置 $B_u=\mathsf{S}_{-L} B_u^+\mathsf{S}_L$。
+由正向对易性，各定义在重叠处相同。
+用有界区间上的噪声坐标逼近，再作旋转平均，便知这些定义域的并在 $\mathscr{L}$ 中稠密。
+故其延拓是与所有空间平移对易的强连续酉群。
+第一式通过平移再取逆推广到所述范围。
+在 $\mathscr{L}$ 上用 $B_u$ 共轭 \eqref{rap:boost} 在 $u=0$ 时的式子。
+变换后的乘积恰为 \eqref{rap:boost} 在一般 $u$ 时的乘积。
+后一个极限已经在全空间证明，限制到这里便得第二式。
+\end{proof}
+
+在 $\mathscr{L}$ 上写 $B_u=e^{iuK}$、$\mathsf{S}_s=e^{isP}$。$K,P$ 的谱投影对易。
+由 \eqref{shear:law} 和联合谱测度的唯一性，对有界 Borel 函数 $h$，
+\begin{equation}\label{shear:spectrum}
+ \mathcal{T}_t^{-1}h(K,P)\mathcal{T}_t=h(K+2tP,P)
+\end{equation}
+以 $E_k$ 表示下列矩形的联合谱投影，
+\begin{equation}\label{shear:rectangle}
+ \{(\lambda,p):|\lambda|\le k/3,\ |p-k|\le k/3\},\qquad k>0 ,
+\end{equation}
+则 $E_k\mathcal{T}_1 E_k=0$，因为在该矩形中 $2p\ge4k/3$。
+这个结论适用于标量不变量。向量场本身还带有 \eqref{shear:vector} 的额外转动。
+
+\subsection{变换线性观测量的代价}
+
+取旋转不变量之前，我们需要控制固定半线上噪声观测量变换后的导数。
+下面用有限列表计算导数的 $L^2$ 大小。
+
+\begin{lemma}\label{shear:matrix}
+对 $f,g\in L^2(0,\infty)$，
+\begin{equation}\label{shear:covariance}
+ \mathbb{E}\!\left[\overline{W^a(g)}\, B_u^+ W^b(f)\right]
+    =\delta_{ab}\int_0^\infty \overline{g(s)} f(s)e^{-u^2s}\,\dd s .
+\end{equation}
+若 $\|f\|_2\le1$、$\operatorname{supp} f\subset[0,4R^2]$、$R\ge1$，则 $u\mapsto B_u^+ W^a(f)$ 在每个有限阶 $L^q$，$q\ge1$，中有任意阶连续导数，且
+\begin{equation}\label{shear:bound}
+ \|\partial_u^l B_u^+ W^a(f)\|_{L^q}\le C_{l,q} R^l .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+令 $z=i\xi$、$z'=g_u(z)$、$\eta=\operatorname{Im}z'=\xi/(1+u^2\xi^2)$。
+取 $n_j=\mathcal{D}_{z'}^{j-1}n_{z'}$，它们是独立的均匀方向。
+在 \eqref{shear:vector} 中 $A$ 等于 $(I_2-iu\xi n_1\cdot\boldsymbol{\sigma})/(1+iu\xi)$。
+对等变观测量 $\mathcal{D}_z^{j-1}n_z$ 迭代该式，得到
+\begin{equation}\label{shear:step}
+ B_u^+\mathcal{D}_z^{j-1}n_z
+    =\operatorname{Ad}(A_1\cdots A_{j-1})n_j,\qquad
+ A_j=\frac{I_2-iu\xi n_j\cdot\boldsymbol{\sigma}}{\sqrt{1+u^2\xi^2}} .
+\end{equation}
+标量相位不影响共轭。由 Pauli 矩阵乘法和 $\mathbb{E}n_j n_j^{\mathsf{T}}=I_3/3$，
+\begin{equation*}
+ \mathbb{E}\operatorname{Ad}(A_j)
+   =\left(1-\frac{u^2\delta_\xi}{1+u^2\xi^2}\right) I_3 .
+\end{equation*}
+对区间测试，两边的和使用同样的前缀长度 $m_\xi(s)$。
+由引理 \ref{noise:translation}，因 $z'\to0$ 且 $m_\xi(s)\delta_\eta\to s$，未经变换的噪声可用步长向量 $2\eta n_j$ 逼近。
+变换后的和用 $2\xi$ 乘以 \eqref{shear:step}。
+对最后出现的方向先取均值，不同步的交叉项就都为零。
+共同的第 $j$ 步给出的协方差矩阵是 $4\xi\eta/3$ 乘以上式的平均旋转矩阵的 $j-1$ 次幂。
+由于 $\eta/\xi\to1$，Riemann 和给出 \eqref{shear:covariance}，再由阶梯函数逼近推至一般测试。
+
+因此 $H(v)=B_{v/R}^+ W^a(f)$ 对参数 $v$ 的谱测度，是以 $|f(s)|^2\,\dd s$ 为权、方差为 $2s/R^2\le8$ 的中心正态律的混合。
+由谱定理，每个 $L^2$ 导数一致有界。
+又由于高斯边缘分布保持，$\|H(v)\|_{L^{2q}}\le C_q$ 对各 $q$ 成立。
+为把导数提升到 $L^q$，取 $q>2$ 及整数 $d>\max(l,l(q-1))$。
+在 $v$ 处对 $d-1$ 次插值多项式求导，得到有限差分 $h^{-l}\sum_{j=0}^{d-1}c_j H(v+jh)$。
+由 Taylor 公式，其 $L^2$ 误差为 $O_{d,l}(h^{d-l})$，自身的 $L^{2q}$ 范数为 $O_{d,l,q}(h^{-l})$。
+对步长 $h$ 与 $h/2$ 的差作插值，得到 $L^q$ 界 $O(h^{d/(q-1)-l})$。
+该界沿从一开始逐次折半的步长可和。
+由插值，有限差分在 $L^q$ 中连续，故上述 $L^2$ 导数都是关于 $v$ 连续且一致有界的 $L^q$ 函数。
+在 $L^q$ 中对相邻阶导数积分可恢复 $L^2$ 中的积分恒等式，因而有 $L^q$ 可微性。
+最后作缩放 $v=Ru$，得到 \eqref{shear:bound}。
+\end{proof}

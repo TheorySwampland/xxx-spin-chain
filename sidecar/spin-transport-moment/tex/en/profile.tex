@@ -1,10 +1,6 @@
-\section{\lang{The remaining profile identity}{尚待判定的剖面等式}}\label{sec:profile}
+\section{The remaining profile identity}\label{sec:profile}
 
-\ifChinese
-为明确比较对象，按 Prähofer 与 Spohn \cite[式 (1.8)、(3.27)--(3.42)]{ps} 的第二版，令
-\else
 To specify the comparison, use version 2 of Prähofer and Spohn \cite[eqs.~(1.8), (3.27)--(3.42)]{ps} and put
-\fi
 \begin{equation}\label{lim:ps}
  \begin{aligned}
  F_y(s)&=\partial_s\!\left[G(s+y^2,y)F_{\mathrm{GUE}}(s+y^2)\right],
@@ -15,70 +11,55 @@ To specify the comparison, use version 2 of Prähofer and Spohn \cite[eqs.~(1.8)
  f_{\mathrm{PS}}\big(\sqrt{v_{\mathrm{PS}}}\,u\big).
  \end{aligned}
 \end{equation}
-\ifChinese
-式 \eqref{lim:ps} 中的 $G$ 和 $F_{\mathrm{GUE}}$ 由该文的 Painlevé 与 Lax 边界数据指定。$f_{\mathrm{KPZ}}$ 是题定质量一、方差一的平稳两点密度 \cite{atlas}。这些对象只用于叙述余下的问题。
-问题是，是否存在一个与时间及测试函数无关的常数 $a>0$，使每个复值 $\varphi\in\mathcal{S}(\mathbb{R})$ 都满足
-\else
 Here $G$ and $F_{\mathrm{GUE}}$ in \eqref{lim:ps} are specified by the Painlevé and Lax boundary data in that paper.
 The function $f_{\mathrm{KPZ}}$ is the prescribed stationary two-point density of mass and variance one \cite{atlas}.
 These objects enter only in stating the remaining problem.
 The question is whether one constant $a>0$, independent of time and test function, gives the following identity for every complex-valued $\varphi\in\mathcal{S}(\mathbb{R})$,
-\fi
 \begin{equation*}
  \lim_{t\to\infty}4\sum_{x\in\mathbb{Z}}C(x,t)\varphi\!\left(\frac{x}{a t^{2/3}}\right)
  \ \stackrel{?}{=}\ \int_{\mathbb{R}} f_{\mathrm{KPZ}}(u)\varphi(u)\,\dd u .
 \end{equation*}
-\ifChinese
-由 \eqref{lim:weak}、Schwartz 空间上 Fourier 变换的可逆性及两个乘子的连续性，这一猜想等价于
-\else
 By \eqref{lim:weak}, invertibility of the Fourier transform on Schwartz space and continuity of both multipliers, the conjecture is equivalent to
-\fi
 \begin{equation}\label{lim:open}
  \exists\,a>0\quad\forall\,u\in\mathbb{R},\qquad
  \int\cos(uv)\,\dd\mathcal{L}_*(v)
        =\widehat{f}_{\mathrm{KPZ}}(a |u|^{2/3}).
 \end{equation}
-\ifChinese
-题定 $\widehat{f}_{\mathrm{KPZ}}(p)=1-p^2/2+o(p^2)$。若有共同尺度，则 $\mathcal{F}(p/a)=\widehat{f}_{\mathrm{KPZ}}(p)$。由 \eqref{lim:variance} 比较零点处的二阶系数得到 $a=\sqrt{D_*}$。因此 \eqref{lim:open} 等价于唯一一个尚待判定的等式
-\else
 The prescribed normalization gives $\widehat{f}_{\mathrm{KPZ}}(p)=1-p^2/2+o(p^2)$.
 A common scale would give $\mathcal{F}(p/a)=\widehat{f}_{\mathrm{KPZ}}(p)$.
 Comparing quadratic coefficients at zero by \eqref{lim:variance} forces $a=\sqrt{D_*}$.
 Thus \eqref{lim:open} is equivalent to the single unresolved identity
-\fi
 \begin{equation}\label{lim:target}
  \boxed{\displaystyle
  \mathcal{F}(p)=\widehat{f}_{\mathrm{KPZ}}(\sqrt{D_*}\,p)
- \quad\text{\lang{for every}{对每个}}\quad p\in\mathbb{R} .}
+ \qquad \forall\, p\in\mathbb{R} .}
 \end{equation}
-\ifChinese
-还可作一项必要的标量检验。若 \eqref{lim:target} 成立，由 \eqref{lim:constant} 及下式的第一个等号，
-\else
+By Theorem~\ref{density:theorem}, the equivalent question in space is whether the densities agree almost everywhere,
+\begin{equation*}
+ f_*(x)\ \stackrel{?}{=}\ D_*^{-1/2} f_{\mathrm{KPZ}}(x/\sqrt{D_*}) .
+\end{equation*}
+For continuous representatives the equality would then hold at every point.
+The density at general scale $a$ is $a f_*(a x)$, which fixes the direction of this rescaling.
+
 There is a further necessary scalar test. If \eqref{lim:target} holds, the first identity below and \eqref{lim:constant} imply the second,
-\fi
 \begin{equation}\label{lim:scale}
  \frac{1}{\pi}\int_{\mathbb{R}}\frac{1-\cos(px)}{p^2}\,\dd p=|x|,
  \qquad
  \frac{C_1}{\sqrt{D_*}}=\int_{\mathbb{R}}|x| f_{\mathrm{KPZ}}(x)\,\dd x .
 \end{equation}
-\ifChinese
-第一式在 $x\ne0$ 时换元并分部积分，化为 Dirichlet 积分。加上因子 $e^{-\varepsilon y}$ 后，$\int_0^\infty e^{-\varepsilon y}\sin(y)\,\dd y/y$ 等于 $\arctan(1/\varepsilon)$，令 $\varepsilon\downarrow0$ 得 $\pi/2$。第二式只对题定密度使用有限一阶绝对矩。即使这一标量检验相符，也仍须证明整个函数等式。
-\else
 For $x\ne0$, rescaling and integration by parts reduce the first identity to the Dirichlet integral.
 Its Abel regularization $\int_0^\infty e^{-\varepsilon y}\sin(y)\,\dd y/y$ equals $\arctan(1/\varepsilon)$ and tends to $\pi/2$ as $\varepsilon\downarrow0$.
 The second identity uses the finite first absolute moment of the prescribed density.
 Even agreement in this scalar test would leave the functional identity to be proved.
-\fi
 
-\ifChinese
-本文既未证明也未否定 \eqref{lim:target}。两个矩的常数取自微观积分流和零动量的连续延拓，没有将无界的 $|x|$ 或 $x^2$ 当作 Schwartz 测试。时间谱的正性本身也不能保证空间逆 Fourier 变换为正。例如，若只在 \eqref{lim:profile} 中代入对称等权两点律 $\{\pm1\}$，就得到 $\cos(|p|^{3/2})$。假若这是空间概率的特征函数，对 $(1-\cos(px))/p^2$ 用 Fatou 引理将迫使空间二阶矩为零，与函数非常数矛盾。这个例子只说明从时间谱正性作推论的边界，并不满足本文证明的所有约束。
-本文也没有从两点函数推断高阶涨落或随机过程的收敛。
-\else
 We neither prove nor disprove \eqref{lim:target}.
 The two moment constants come from the microscopic integrated current and continuous extension to zero momentum. We have not used the unbounded weights $|x|$ or $x^2$ as Schwartz tests.
 Positivity of the time spectrum alone cannot ensure positivity of the spatial inverse Fourier transform.
 For example, inserting the symmetric law with equal mass at $\pm1$ into \eqref{lim:profile} gives $\cos(|p|^{3/2})$.
 Were this a spatial characteristic function, Fatou's lemma applied to $(1-\cos(px))/p^2$ would force zero spatial second moment, contradicting nonconstancy.
 This example only illustrates the limitation of the positivity argument and does not satisfy all the constraints proved here.
-We also draw no conclusion on higher fluctuations or process convergence from a two-point function.
-\fi
+
+Theorem~\ref{main:flow} gives additional information through the joint cut construction.
+The two-point problem asks only for the compression of $\mathcal{T}_t$ to linear noise observables in \eqref{field:cov}.
+Neither invertibility on the full space nor failure of joint Gaussianity identifies this compression with a prescribed function.
+The fixed-time-tuple limits do not give a microscopic path-space limit or identify the flow with a specified stochastic equation.

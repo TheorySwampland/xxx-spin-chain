@@ -1,62 +1,34 @@
-\section{\lang{The translation induced by a carrier}{载体变换产生的平移}}\label{sec:translation}
+\section{The translation induced by a carrier}\label{sec:translation}
 
-\ifChinese
-记 $S=S_0^z$，故 $Q=2S$。对标签 $A=(a,\lambda)$，记
-\else
 Write $S=S_0^z$, so that $Q=2S$. For a label $A=(a,\lambda)$ put
-\fi
 \begin{equation*}
     U_A=\theta_A,\qquad Q_A=2B_{A,0},\qquad
     Q_A^-=U_A^{-1}Q_A,\qquad v_a=4\chi_a=\frac{4a^2-1}{3}.
 \end{equation*}
-\ifChinese
-在零快度下，反复施加 $\theta_b$ 对长波自旋的作用近似于平移，每步的位移为 $v_b$。我们直接在动量纤维上用相位表示这个位移，因而允许 $v_b$ 为非整数。记 $B_b=B_{(b,0),0}$，并定义
-\else
 At zero rapidity, repeated application of $\theta_b$ to a long-wavelength spin approximates a translation by $v_b$ per step. We represent the displacement by a phase on each momentum fiber, so $v_b$ need not be integral. Write $B_b=B_{(b,0),0}$ and define
-\fi
 \begin{equation}\label{trn:phase}
     W_b=e^{-ikv_b}\theta_b,\qquad
     g_b=e^{-ikv_b}B_b+\frac{e^{-ikv_b}-1}{e^{ik}-1}S .
 \end{equation}
-\ifChinese
-当 $k=0$ 时，商取连续值 $-v_b$。
-\else
 At $k=0$ the quotient takes its continuous value $-v_b$.
-\fi
 
 \begin{lemma}\label{trn:translation}
-\ifChinese
-对所有允许的 $b$、整数 $m\geq 1$ 和 $|k|\leq\pi$，有绝对常数 $C$ 使得
-\else
 There is an absolute constant $C$ such that for every allowed $b$, every integer $m\geq 1$ and all $|k|\leq\pi$,
-\fi
 \begin{align}
     \left\|\sum_{u=0}^{m-1} W_b^u g_b\right\|_k
     &\leq C b^2\bigl(m^{6/7}+mb^2|k|\bigr),\label{trn:sum}\\
     \bigl\|(\theta_b^m-e^{imkv_b}I)S\bigr\|_k
     &\leq C|k| b^2\bigl(m^{6/7}+mb^2|k|\bigr).\label{trn:shift}
 \end{align}
-\ifChinese
-特别地，取 $k=p/(mb^2)$ 且 $|p|\leq K$，则 \eqref{trn:shift} 对 $S$ 和 $Q$ 都给出 $O_K(m^{-1/7})$ 的误差，常数与 $b$ 无关。
-\else
 In particular, for $k=p/(mb^2)$ with $|p|\leq K$, estimate \eqref{trn:shift} gives an error $O_K(m^{-1/7})$ for both $S$ and $Q$, uniformly in $b$.
-\fi
 \end{lemma}
 
-\subsection{\lang{Absorption by tensor degree}{按张量阶计算吸收}}
+\subsection{Absorption by tensor degree}
 
-\ifChinese
-证明需要在 $b$ 增大时控制二阶张量的局域化。我们同时处理非零快度，以便估计左半链上的 $Q_A^-$。沿用 \eqref{ten:degree} 中的单因子空间 $\mathcal{T}_{a,r}$，记 $D=a^2+\lambda^2$。
-\else
 The proof requires control of the localization of degree-two tensors as $b$ grows. We include nonzero rapidities to obtain a bound on $Q_A^-$ on the left half-chain as well. Use the single-factor spaces $\mathcal{T}_{a,r}$ of \eqref{ten:degree} and put $D=a^2+\lambda^2$.
-\fi
 
 \begin{lemma}\label{trn:absorption}
-\ifChinese
-设 $Z\in\mathcal{T}_{a,r}$，$1\leq r\leq 2a-1$。对任意切口 $x$ 及整数 $\ell\geq 1$，
-\else
 Let $Z\in\mathcal{T}_{a,r}$ with $1\leq r\leq 2a-1$. For every cut $x$ and integer $\ell\geq 1$,
-\fi
 \begin{equation}\label{trn:tail}
     \begin{aligned}
     \bigl\|(I-\mathbb{E}_{[x,x+\ell-1]})\iota_{A,x}(Z)\bigr\|_2
@@ -65,11 +37,7 @@ Let $Z\in\mathcal{T}_{a,r}$ with $1\leq r\leq 2a-1$. For every cut $x$ and integ
     &\leq \sqrt{r}\,e^{-\ell a^2/(4D^2)}\|Z\|_2 .
     \end{aligned}
 \end{equation}
-\ifChinese
-特别地，当 $|\lambda|\leq a$ 时，
-\else
 In particular, for $|\lambda|\leq a$,
-\fi
 \begin{equation}\label{trn:left}
     \|Q_A^{-}-\mathbb{E}_{[-\ell,-1]}Q_A^-\|_2
     \leq \sqrt{v_a}\,e^{-\ell/(16a^2)} .
@@ -77,11 +45,7 @@ In particular, for $|\lambda|\leq a$,
 \end{lemma}
 
 \begin{proof}
-\ifChinese
-令 $L_\alpha Z=J^\alpha Z$、$R_\alpha Z=ZJ^\alpha$，并记 $\mathcal{J}=L-R$、$\mathcal{K}=L+R$。这些分量是辅助矩阵 Hilbert 空间上的自伴算子。记 $U$ 为 \eqref{car:gate} 的单站门，将单站等距映射展开为
-\else
 Let $L_\alpha Z=J^\alpha Z$, $R_\alpha Z=ZJ^\alpha$ and put $\mathcal{J}=L-R$, $\mathcal{K}=L+R$. Their components are self-adjoint operators on the Hilbert space of auxiliary matrices. With $U$ the gate in \eqref{car:gate}, expand the single-site isometry as
-\fi
 \begin{equation}\label{trn:coefficients}
     \begin{aligned}
     \Gamma Z&=U^\dagger(I\otimes Z)U
@@ -92,55 +56,31 @@ Let $L_\alpha Z=J^\alpha Z$, $R_\alpha Z=ZJ^\alpha$ and put $\mathcal{J}=L-R$, $
        +i\lambda\mathcal{J}_\alpha\right).
     \end{aligned}
 \end{equation}
-\ifChinese
-事实上，$\mathcal{J}^2=2c_a I-2L\cdot R$。由左右乘法的对易关系，$[R_\alpha,R_\beta]=-i\sum_\gamma\epsilon_{\alpha\beta\gamma}R_\gamma$，故 Pauli 乘法给出的交叉项满足
-\else
 Indeed $\mathcal{J}^2=2c_a I-2L\cdot R$. The right multiplication operators satisfy $[R_\alpha,R_\beta]=-i\sum_\gamma\epsilon_{\alpha\beta\gamma}R_\gamma$ and commute with left multiplication. Thus the cross term from Pauli multiplication is
-\fi
 \begin{equation*}
     i\sum_{\beta,\gamma}\epsilon_{\alpha\beta\gamma}L_\beta R_\gamma
     =-\tfrac{1}{4}[\mathcal{J}^2,\mathcal{K}_\alpha].
 \end{equation*}
 
-\ifChinese
-记 $\Pi_d$ 为到 $\mathcal{T}_{a,d}$ 的正交投影，$\kappa_d=d(d+1)$ 为 $\mathcal{J}^2$ 在其上的本征值。$\mathcal{K}$ 在 $\mathcal{J}$ 生成的旋转下为向量算子，故由 \eqref{car:addition} 只能连接相同或相邻的阶。对 $d\geq 1$，$\Pi_d\mathcal{K}\Pi_d$ 必为 $\Pi_d\mathcal{J}\Pi_d$ 的倍数，因为自旋 $d$ 到自身的向量算子只有一份。由 $\mathcal{J}\cdot\mathcal{K}=0$ 知此倍数为零。零阶内也没有向量算子。
-\else
 Let $\Pi_d$ project orthogonally onto $\mathcal{T}_{a,d}$, where $\mathcal{J}^2$ has eigenvalue $\kappa_d=d(d+1)$. The operator $\mathcal{K}$ transforms as a vector under the rotations generated by $\mathcal{J}$, so by \eqref{car:addition} it can connect only equal or adjacent degrees. For $d\geq 1$, the diagonal block $\Pi_d\mathcal{K}\Pi_d$ must be a multiple of $\Pi_d\mathcal{J}\Pi_d$ by multiplicity one of vector operators within spin $d$. Since $\mathcal{J}\cdot\mathcal{K}=0$, the multiple vanishes. There is no vector operator within degree zero.
-\fi
 
-\ifChinese
-由旋转不变性，对 $Z_d\in\mathcal{T}_{a,d}$ 存在常数 $s_d^\pm$ 使得
-\else
 By rotational invariance there are constants $s_d^\pm$ such that for $Z_d\in\mathcal{T}_{a,d}$,
-\fi
 \begin{equation*}
     \sum_\alpha\|\Pi_{d\pm1}\mathcal{K}_\alpha Z_d\|_2^2
     =s_d^\pm\|Z_d\|_2^2 ,
 \end{equation*}
-\ifChinese
-其中范围外的投影取零。由 $\mathcal{K}^2=4c_a I-\mathcal{J}^2$ 及相邻两块互为伴随，
-\else
 with projections outside the range taken as zero. Since $\mathcal{K}^2=4c_a I-\mathcal{J}^2$ and opposite off-diagonal blocks are adjoints,
-\fi
 \begin{equation*}
     s_d^++s_d^-=4c_a-\kappa_d,\qquad
     (2d+1)s_d^+=(2d+3)s_{d+1}^-\quad(d<2a-1).
 \end{equation*}
-\ifChinese
-第二式分别在相邻两阶的正交归一基上求和。递推从 $s_0^-=0$ 开始，代入验证可得
-\else
 The second identity sums squared norms over orthonormal bases in the two adjacent degrees. Starting with $s_0^-=0$, the recursion has the solution, verified by substitution,
-\fi
 \begin{equation*}
     s_d^+=\frac{(d+1)(4a^2-(d+1)^2)}{2d+1},\qquad
     s_d^-=\frac{d(4a^2-d^2)}{2d+1}.
 \end{equation*}
 
-\ifChinese
-由 \eqref{trn:coefficients}，$D C_\alpha$ 在上升和下降两块分别是 $\mathcal{K}_\alpha$ 相应块的 $-d/2$ 和 $(d+1)/2$ 倍。项 $i\lambda\mathcal{J}_\alpha$ 保持阶数。利用物理 Pauli 基的正交归一性，可知输入第 $d$ 阶的平方范数在上升、下降和留在原阶三部分所占的比例为
-\else
 By \eqref{trn:coefficients} the upward and downward blocks of $D C_\alpha$ are the corresponding blocks of $\mathcal{K}_\alpha$ multiplied by $-d/2$ and $(d+1)/2$, respectively. The term $i\lambda\mathcal{J}_\alpha$ preserves degree. Orthonormality of the physical Pauli basis gives the fractions of the squared norm from degree $d$ that move up, move down or stay at $d$,
-\fi
 \begin{equation}\label{trn:probability}
     \begin{aligned}
     p_d^+&=\frac{d^2(d+1)(4a^2-(d+1)^2)}{4D^2(2d+1)},\\
@@ -148,168 +88,96 @@ By \eqref{trn:coefficients} the upward and downward blocks of $D C_\alpha$ are t
     p_d^0&=\left(1-\frac{\kappa_d}{2D}\right)^2+\frac{\lambda^2\kappa_d}{D^2}.
     \end{aligned}
 \end{equation}
-\ifChinese
-三者之和为一，且零阶吸收。为处理任意叠加，注意 $\Gamma$ 与共同旋转相容。对每个输出阶 $h$，$\Gamma^\ast(\id\otimes\Pi_h)\Gamma$ 与输入旋转对易。由于每阶只出现一次，这个算子在各阶上为数乘，因而不同输入阶之间没有交叉项。张量上先前所有物理站的恒等映射后，仍有同一结论。
-\else
 The fractions sum to one and degree zero is absorbing. To handle an arbitrary superposition, observe that $\Gamma$ intertwines simultaneous rotations. For every output degree $h$, the operator $\Gamma^\ast(\id\otimes\Pi_h)\Gamma$ commutes with the input rotations. Each degree occurs once, so this operator is scalar on each degree and has no cross terms between distinct input degrees. The statement persists upon tensoring with the identity on all previous physical sites.
-\fi
 
-\ifChinese
-设 $w_h(n)$ 为经过 $n$ 个站点后辅助第 $h$ 阶分量的平方范数。于是 $w_h(0)=\delta_{hr}\|Z\|_2^2$，并且
-\else
 Let $w_h(n)$ be the squared norm of the component of auxiliary degree $h$ after $n$ sites. We have $w_h(0)=\delta_{hr}\|Z\|_2^2$ and
-\fi
 \begin{equation*}
     w_h(n+1)=p_{h-1}^+w_{h-1}(n)+p_h^0w_h(n)+p_{h+1}^-w_{h+1}(n),
 \end{equation*}
-\ifChinese
-略去范围外的项。由 \eqref{trn:probability}，
-\else
 omitting terms out of range. By \eqref{trn:probability},
-\fi
 \begin{equation}\label{trn:drift}
     p_d^{-}-p_d^{+}
     =\frac{\kappa_d(4a^2+\kappa_d)}{4D^2(2d+1)}
     \geq \frac{d a^2}{2D^2}.
 \end{equation}
-\ifChinese
-当 $|\lambda|\leq a$ 时，下降量至少为 $d/(8a^2)$。对任意快度，每步 $\sum_h h w_h(n)$ 至多乘以 $1-a^2/(2D^2)$。由 \eqref{car:recursion}，处理 $\ell$ 站后对剩余辅助因子作保迹嵌入。对 $[x,x+\ell-1]$ 的条件期望恰好保留其零阶部分，所以
-\else
 For $|\lambda|\leq a$ the mean decrease from degree $d$ is at least $d/(8a^2)$. At any rapidity each step multiplies $\sum_h h w_h(n)$ by at most $1-a^2/(2D^2)$. After $\ell$ sites, \eqref{car:recursion} embeds the remaining auxiliary factor by a trace-preserving map. Conditional expectation onto $[x,x+\ell-1]$ retains precisely its degree-zero part. Consequently
-\fi
 \begin{equation*}
     \bigl\|(I-\mathbb{E}_{[x,x+\ell-1]})\iota_{A,x}(Z)\bigr\|_2^2
     =\sum_{h\geq 1}w_h(\ell)
     \leq\sum_h h w_h(\ell)
     \leq r e^{-\ell a^2/(2D^2)}\|Z\|_2^2.
 \end{equation*}
-\ifChinese
-这证明 \eqref{trn:tail} 第一式。由 \eqref{car:left}，第二式对应空间反射并将 $\lambda$ 换成 $-\lambda$，转移比例不变。对 $Z=2J^z$ 用 $r=1$、$\|Z\|_2^2=v_a$ 及 $D\leq 2a^2$ 即得 \eqref{trn:left}。
-\else
 This proves the first bound in \eqref{trn:tail}. By \eqref{car:left} the second follows by spatial reflection and replacing $\lambda$ by $-\lambda$, which leaves all transition probabilities unchanged. Taking $Z=2J^z$ with $r=1$, $\|Z\|_2^2=v_a$ and $D\leq 2a^2$ gives \eqref{trn:left}.
-\fi
 \end{proof}
 
-\subsection{\lang{A degree-two tensor on the right half-chain}{右半链上的二阶张量}}
+\subsection{A degree-two tensor on the right half-chain}
 
-\ifChinese
-回到零快度，记 $r_b=1-b^{-2}$ 和 $Y^\alpha=B_{(b,0),1}^\alpha$。由 \eqref{car:expansion} 及 $v_b=4\chi_b$，有
-\else
 Return to zero rapidity and write $r_b=1-b^{-2}$ and $Y^\alpha=B_{(b,0),1}^\alpha$. By \eqref{car:expansion} and $v_b=4\chi_b$,
-\fi
 \begin{equation}\label{trn:tensor}
     \begin{aligned}
     A_b&=b^2(I-r_bT)B_b-v_b S=\sum_\alpha \sigma_0^\alpha X_\alpha,\\
     X_\alpha&=\chi_b\delta_{z\alpha}I-\tfrac{1}{2}\{Y^z,Y^\alpha\}.
     \end{aligned}
 \end{equation}
-\ifChinese
-由于 $\sum_\alpha(Y^\alpha)^2=3\chi_b I$，右侧系数是对称无迹二阶张量的分量。当 $b>1$ 时它们属于 $\iota_{(b,0),1}(\mathcal{T}_{b,2})$，当 $b=1$ 时全为零。由 $\|Y^\alpha\|_\infty\leq b$ 知 $\|X_\alpha\|_2,\|A_b\|_2\leq C b^2$。在 \eqref{trn:tail} 中取 $r=2$、$\lambda=0$，得到
-\else
 Since $\sum_\alpha(Y^\alpha)^2=3\chi_b I$, the coefficients on the right are components of a symmetric traceless tensor of degree two. They belong to $\iota_{(b,0),1}(\mathcal{T}_{b,2})$ when $b>1$ and vanish for $b=1$. From $\|Y^\alpha\|_\infty\leq b$ we get $\|X_\alpha\|_2,\|A_b\|_2\leq C b^2$. Taking $r=2$ and $\lambda=0$ in \eqref{trn:tail} gives
-\fi
 \begin{equation}\label{trn:right}
     \|X_\alpha-\mathbb{E}_{[1,\ell]}X_\alpha\|_2
     \leq \sqrt{2}\,e^{-\ell/(4b^2)}\|X_\alpha\|_2 .
 \end{equation}
 
-\ifChinese
-在每个纤维上，$A_b$ 近似于 $g_b$。由 $|e^{ik}-1|\geq 2|k|/\pi$ 和指数函数的一阶 Taylor 展开，对 $v\geq 1$ 有
-\else
 In each fiber $A_b$ approximates $g_b$. The inequality $|e^{ik}-1|\geq 2|k|/\pi$ and first-order Taylor expansion give, for $v\geq 1$,
-\fi
 \begin{equation*}
     \left|\frac{e^{-ikv}-1}{e^{ik}-1}\right|\leq C v,\qquad
     \left|\frac{e^{-ikv}-1}{e^{ik}-1}+v\right|\leq C v^2|k| .
 \end{equation*}
-\ifChinese
-又有 $|e^{-ikv_b}-b^2(1-r_b e^{ik})|\leq (v_b+b^2r_b)|k|$，因为 $b^2(1-r_b)=1$。由 \eqref{car:overlap} 的 $\|B_b\|_k\leq C b^2$ 及 $\|S\|_k=1/2$ 得
-\else
 Also $|e^{-ikv_b}-b^2(1-r_b e^{ik})|\leq (v_b+b^2r_b)|k|$ since $b^2(1-r_b)=1$. Using $\|B_b\|_k\leq C b^2$ from \eqref{car:overlap} and $\|S\|_k=1/2$ gives
-\fi
 \begin{equation}\label{trn:error}
     \|g_b-A_b\|_k\leq C |k| b^4,\qquad \|g_b\|_k\leq C b^2.
 \end{equation}
 
-\ifChinese
-另取零快度标签 $c\geq 2b$，令 $\Theta=\theta_c$。对整数 $u\geq 0$，记
-\else
 Take another zero-rapidity label $c\geq 2b$ and put $\Theta=\theta_c$. For integers $u\geq 0$ define
-\fi
 \begin{equation*}
     R_u^\alpha=\mathbb{E}_{\geq 1}\Theta^u\sigma_0^\alpha,\qquad
     Z_u=\mathbb{E}_{\geq 1}\Theta^u A_b
        =\sum_\alpha R_u^\alpha\,\Theta^u X_\alpha .
 \end{equation*}
-\ifChinese
-最后一个等式利用了 $\Theta^uX_\alpha\in\mathcal{M}_{\geq 1}$。由 \eqref{cut:gram} 后的首站递推，以 $X=\sigma_0^\alpha$ 为输入可得
-\else
 The last equality uses $\Theta^uX_\alpha\in\mathcal{M}_{\geq 1}$. The first-site recursion following \eqref{cut:gram}, applied to $X=\sigma_0^\alpha$, gives
-\fi
 \begin{equation*}
     \|R_u^\alpha\|_2^2
     =1-\left(1-\frac{4\chi_c}{c^4}\right)^u\leq \frac{C u}{c^2}.
 \end{equation*}
-\ifChinese
-$\Theta^u\sigma_0^\alpha$ 与 $\Theta^u(\mathcal{M}_{\geq 1})$ 对易。后者包含在 $\mathcal{M}_{\geq 1}$ 中，故取条件期望后 $R_u^\alpha$ 仍与之对易。由引理~\ref{car:projection}，
-\else
 The operator $\Theta^u\sigma_0^\alpha$ commutes with $\Theta^u(\mathcal{M}_{\geq 1})$. This algebra is contained in $\mathcal{M}_{\geq 1}$, so conditional expectation preserves the commutation relation for $R_u^\alpha$. By Lemma~\ref{car:projection},
-\fi
 \begin{equation*}
     M_u^\alpha=\Theta^{-u}R_u^\alpha\in\mathcal{M}_{<1},\qquad
     Z_u'=\Theta^{-u}Z_u=\sum_\alpha M_u^\alpha X_\alpha .
 \end{equation*}
 
-\ifChinese
-将 $Z_u'$ 中的 $X_\alpha$ 换成 $\mathbb{E}_{[1,\ell]}X_\alpha$，记所得向量为 $Z_{u,\ell}'$。由左右半链的乘积迹和 \eqref{trn:right}，
-\else
 Write $Z_{u,\ell}'$ for the vector obtained from $Z_u'$ by replacing $X_\alpha$ with $\mathbb{E}_{[1,\ell]}X_\alpha$. By the product trace across the two half-chains and \eqref{trn:right},
-\fi
 \begin{equation*}
     \|Z_u'\|_2\leq C b^2\frac{\sqrt{u}}{c},\qquad
     \|Z_u'-Z_{u,\ell}'\|_2\leq C b^2\frac{\sqrt{u}}{c}e^{-\ell/(4b^2)} .
 \end{equation*}
-\ifChinese
-当 $\ell\geq 1$ 时，$Z_{u,\ell}'$ 与每个 $T^\ell M_u^\alpha$ 都支撑于 $(-\infty,\ell]$，而 $T^\ell X_\alpha$ 支撑于 $[\ell+1,\infty)$ 且均值为零。故 $\langle Z_{u,\ell}',T^\ell Z_u'\rangle=0$。由 Cauchy--Schwarz 不等式及平移不变性，对所有整数 $\ell$ 都有
-\else
 For $\ell\geq 1$, both $Z_{u,\ell}'$ and each $T^\ell M_u^\alpha$ are supported on $(-\infty,\ell]$, while $T^\ell X_\alpha$ is centered and supported on $[\ell+1,\infty)$. Thus $\langle Z_{u,\ell}',T^\ell Z_u'\rangle=0$. By Cauchy--Schwarz and translation invariance, for all integers $\ell$,
-\fi
 \begin{equation*}
     |\langle Z_u',T^\ell Z_u'\rangle|
        \leq C b^4\frac{u}{c^2}e^{-|\ell|/(4b^2)} .
 \end{equation*}
-\ifChinese
-对 $\ell$ 求和并用 $\Theta$ 在每个纤维上的酉性，得到
-\else
 Summation over $\ell$ and unitarity of $\Theta$ on each fiber give
-\fi
 \begin{equation}\label{trn:half}
     \sup_k\|Z_u\|_k=\sup_k\|Z_u'\|_k\leq C b^3\frac{\sqrt{u}}{c} .
 \end{equation}
 
-\subsection{\lang{Averaging with a second carrier}{借助第二个载体作平均}}
+\subsection{Averaging with a second carrier}
 
-\begin{proof}[\lang{Proof of Lemma~\ref{trn:translation}}{引理~\ref{trn:translation} 的证明}]
-\ifChinese
-记 $\mathcal{P}_n=P_{c,n}$。在切口 $0$ 取保留表 $(1,b)$。由 \eqref{car:fundamental} 和 \eqref{car:word}，$\sigma_0^\alpha$ 属于第一个因子，$X_\alpha$ 属于第二个因子。由 \eqref{trn:tensor}，$A_b$ 的张量阶数之和至多为三，同时它是共同旋转下的自旋一分量，因为 $B_b,TB_b,S$ 都是向量算子的分量。
-\else
+\begin{proof}[Proof of Lemma~\ref{trn:translation}]
 Put $\mathcal{P}_n=P_{c,n}$. Retain the list $(1,b)$ at cut $0$. By \eqref{car:fundamental} and \eqref{car:word}, $\sigma_0^\alpha$ belongs to the first factor and $X_\alpha$ to the second. By \eqref{trn:tensor}, $A_b$ has degree sum at most three. It belongs to the spin-one subspace under simultaneous rotations since $B_b,TB_b,S$ are all components of vector operators.
-\fi
 
-\ifChinese
-记 $\Phi$ 为 $\Theta$ 在这两个因子上的压缩。它保持自旋一子空间，\eqref{ten:rotation} 中的 $\mathcal{R}$ 在该空间上等于 $-\id/3$。在 \eqref{ten:iterate} 中取 $d=3$、$p=2$、$\epsilon^2=(1+b^2)/c^2$，得到
-\else
 Let $\Phi$ be the compression of $\Theta$ to these two factors. It preserves the spin-one subspace, on which $\mathcal{R}$ in \eqref{ten:rotation} acts as $-\id/3$. Taking $d=3$, $p=2$ and $\epsilon^2=(1+b^2)/c^2$ in \eqref{ten:iterate} yields
-\fi
 \begin{equation*}
     \|(\Phi+\tfrac{1}{3}\id)^2 A_b\|_2
     \leq C (b/c)^2\|A_b\|_2 .
 \end{equation*}
-\ifChinese
-由 \eqref{ten:polynomial}，以 $-1/3$ 为中心展开 $\Phi^\ell$ 时，前两项的算子范数对 $\ell$ 可和，二次余项的系数一致有界。结合 \eqref{ten:powers}，
-\else
 In the expansion of $\Phi^\ell$ about $-1/3$ in \eqref{ten:polynomial}, the norms of the first two terms are summable in $\ell$ and the coefficient of the quadratic remainder is uniformly bounded. Together with \eqref{ten:powers} this gives
-\fi
 \begin{equation*}
     \begin{aligned}
     n^2\|\mathcal{P}_n A_b\|_2^2
@@ -318,53 +186,29 @@ In the expansion of $\Phi^\ell$ about $-1/3$ in \eqref{ten:polynomial}, the norm
     &\leq C\bigl(n+n^2(b/c)^2\bigr)\|A_b\|_2^2 .
     \end{aligned}
 \end{equation*}
-\ifChinese
-$\mathcal{P}_n A_b$ 在首站的无迹部分与自身的非零平移正交，因而它的纤维范数至多为 $\|\mathcal{P}_n A_b\|_2\leq C b^2(n^{-1/2}+b/c)$。剩余部分是 $Z_u$ 的平均。由 \eqref{trn:half}、\eqref{trn:error} 和 $\mathcal{P}_n$ 在纤维上的收缩性，
-\else
 The part of $\mathcal{P}_n A_b$ traceless at the first site is orthogonal to all its nonzero translates, so its fiber norm is at most $\|\mathcal{P}_n A_b\|_2\leq C b^2(n^{-1/2}+b/c)$. The remaining part is the average of the $Z_u$. By \eqref{trn:half}, \eqref{trn:error} and contractivity of $\mathcal{P}_n$ on each fiber,
-\fi
 \begin{equation}\label{trn:average}
     \|\mathcal{P}_n g_b\|_k
     \leq C b^2\left(n^{-1/2}+\frac{b\sqrt{n}}{c}+b^2|k|\right).
 \end{equation}
 
-\ifChinese
-由 \eqref{car:exchange} 和载体变换的对易性，
-\else
 The exchange identity \eqref{car:exchange} and commutativity of the carrier transformations give
-\fi
 \begin{equation}\label{trn:exchange}
     (e^{ik}-1)g_b=(W_b-I)S,\qquad
     (I-\Theta)g_b=(I-W_b)B_c .
 \end{equation}
-\ifChinese
-第一式直接由 \eqref{trn:phase} 得到。对它施以 $I-\Theta$ 并用 $(\Theta-I)S=(e^{ik}-1)B_c$，在 $k\ne 0$ 时约去 $e^{ik}-1$ 即得第二式。在 $k=0$ 处，第二式两边之差的纤维范数连续，因为固定标签时各向量的平移关联绝对可和，且 \eqref{trn:phase} 的系数连续。
-\else
 The first identity follows directly from \eqref{trn:phase}. Apply $I-\Theta$ to it and use $(\Theta-I)S=(e^{ik}-1)B_c$. For $k\ne 0$, canceling $e^{ik}-1$ gives the second identity. At $k=0$ the fiber norm of the difference of its two sides is continuous since the translation correlations for fixed labels are absolutely summable and the coefficients in \eqref{trn:phase} are continuous.
-\fi
 
-\ifChinese
-将第二式沿 $\Theta$ 求和再取平均，利用 \eqref{car:overlap} 得
-\else
 Summing the second identity along $\Theta$ and averaging, with \eqref{car:overlap} for the norm bound, gives
-\fi
 \begin{equation*}
     g_b=\mathcal{P}_n g_b+(I-W_b)D_n,\qquad
     D_n=\frac{1}{n}\sum_{u=0}^{n-2}(n-1-u)\Theta^u B_c,\qquad
     \|D_n\|_k\leq C n c^2 .
 \end{equation*}
-\ifChinese
-再沿 $W_b$ 求和，第二项相消到只剩 $(I-W_b^m)D_n$。因此
-\else
 On summing along $W_b$ the second term telescopes to $(I-W_b^m)D_n$. Thus
-\fi
 \begin{equation*}
     \left\|\sum_{u=0}^{m-1}W_b^u g_b\right\|_k
     \leq m\|\mathcal{P}_n g_b\|_k+2\|D_n\|_k .
 \end{equation*}
-\ifChinese
-取 $n=\lceil m^{2/7}\rceil$ 及 $c=2bn$，后者为允许的整数标签。此时 $b\sqrt{n}/c=1/(2\sqrt{n})$ 且 $nc^2=4b^2n^3\leq Cb^2m^{6/7}$。代入 \eqref{trn:average} 得 \eqref{trn:sum}。最后将 \eqref{trn:exchange} 第一式沿 $W_b$ 求和，用 $|e^{ik}-1|\leq |k|$ 和 $W_b^m=e^{-imkv_b}\theta_b^m$，即得 \eqref{trn:shift}。
-\else
 Choose $n=\lceil m^{2/7}\rceil$ and $c=2bn$, an allowed integer label. Then $b\sqrt{n}/c=1/(2\sqrt{n})$ and $nc^2=4b^2n^3\leq Cb^2m^{6/7}$. Substitution in \eqref{trn:average} gives \eqref{trn:sum}. Finally sum the first identity of \eqref{trn:exchange} along $W_b$ and use $|e^{ik}-1|\leq |k|$ and $W_b^m=e^{-imkv_b}\theta_b^m$ to obtain \eqref{trn:shift}.
-\fi
 \end{proof}

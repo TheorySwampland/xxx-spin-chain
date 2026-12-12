@@ -1,0 +1,62 @@
+\input{style}
+\begin{document}
+\openingtitle{无限温度 XXX 链中自旋输运矩的幂律\\重要性说明}
+
+\lead{物理问题}
+在一条无限长的封闭量子链中，穿过一条键的净自旋如何涨落？把许多相邻键的流相加，所得方差又如何随时间增长？
+这两个问题分别测量单键的输运和不同键上流的相关性。无限温度各向同性 Heisenberg 链是研究超扩散的典型模型。数值和流体理论早已预言了异常的输运指数。随文论文提出一个直接从量子动力学出发的证明，供独立审阅。
+
+\section*{测量对象}
+自旋为 $1/2$，$S_x^\alpha=\sigma_x^\alpha/2$。格距、交换系数、$\hbar$ 均取一，外场为零。在长度为 $L$ 的周期链上取 $H_L=\sum_x\boldsymbol{S}_x\cdot\boldsymbol{S}_{x+1}$。在每个固定位置和时刻，先对整个 Hilbert 空间取归一迹，再取热力学极限，
+\begin{equation*}
+ C(x,t)=\lim_{L\to\infty}2^{-L}
+       \operatorname{Tr}\big(e^{itH_L}S_x^z e^{-itH_L}S_0^z\big).
+\end{equation*}
+全迹包含所有磁化扇区。守恒律给 $\sum_x C(x,t)=1/4$。研究的两个空间矩是
+\begin{equation*}
+ M_1(t)=4\sum_x |x|C(x,t),\qquad M_2(t)=4\sum_x x^2 C(x,t).
+\end{equation*}
+绝对值只作用于位置，$C$ 保留符号。连续性方程把 $M_1/4$ 写成单键积分流的方差，把 $M_2/4$ 写成大区间上积分流总和的单位长度方差极限。这解释了两者的非负性。
+
+\section*{每个充分大时刻的输运律}
+论文先给出对数阶幂律
+\begin{equation*}
+ \boxed{M_1(t)=t^{2/3+o(1)},\qquad M_2(t)=t^{4/3+o(1)}.}
+\end{equation*}
+即对每个 $\eta>0$，若预测指数为 $\alpha$，相应矩在每个充分大的实数 $t$ 都介于 $c_\eta t^{\alpha-\eta}$ 与 $C_\eta t^{\alpha+\eta}$ 之间。二阶矩因此比扩散的线性增长快，又比弹道的二次增长慢。时间窗平均下界本身允许孤立时刻的回落，这里的下界排除了这种幂次量级的回落。
+
+随后更强的比较给出两个首项系数
+\begin{equation*}
+ \lim_{t\to\infty}\frac{M_1(t)}{t^{2/3}}=C_1\in(0,\infty),
+ \qquad
+ \lim_{t\to\infty}\frac{M_2(t)}{t^{4/3}}=D_*\in(0,\infty).
+\end{equation*}
+例如，$t^{4/3}\log t$ 与 $t^{4/3}$ 有相同的对数阶，只有后者能给出这里的二阶矩常数。两个极限排除了这种慢变首项修正。单键转移自旋的标准差因而渐近于 $\sqrt{C_1}\,t^{1/3}/2$。系数由收敛的表达式给出，未作数值拟合。
+
+\newpage
+\section*{微观论证的关键}
+
+\lead{从单键到所有动量}
+辅助自旋与每个物理自旋依次相互作用，产生与真实时间演化对易的变换。对这些变换取有限平均，把流分成一个较小的余项和一个精确的时间导数。控制代价的关键有两步。低张量阶上的正交计数只需旧自旋尺度的平方和。在同一切口把正向流与反序流配对，再把两次切分相减，恰好消去反序项。这样既能估计零动量，也能估计决定单键方差的一整段动量。
+
+\lead{从上界到下界}
+非零快度载体与自旋流有显式的重叠量。上界限制了高频部分能贡献的份额，于是低频必须承载足够的质量。时间积分的谱核在 $|\omega|\le 1/t$ 上始终有正下界乘以 $t^2$。这给出逐时下界。进一步的论证把物理时间演化与有限多个辅助变换比较，在除以动量平方后仍控制零点附近的误差。正是这一步使二阶矩系数可以从零点读取。
+
+\lead{低频预言}
+对 $j_x=(\boldsymbol{S}_x\times\boldsymbol{S}_{x+1})^z$ 的零动量流谱 $\mu_0$，取总质量 $1/8$。若 $I_*=\int_0^\infty(1-\cos x)x^{-7/3}\,\dd x$，则 $\mu_0([-w,w])\sim 3D_* w^{2/3}/(16I_*)$。这是窗口质量的渐近式，不要求频谱有密度。
+
+\section*{两点极限留下的问题}
+
+记 $F(k,t)=4\sum_x e^{-ikx}C(x,t)$。论文得到 $F(p/t^{2/3},t)$ 在有界 $p$ 区间上一致趋于连续偶函数 $\mathcal{F}(p)$，并由此对所有复 Schwartz 测试得到空间分布极限。空间极限的非负性尚未得到证明。要与单位方差的平稳 Prähofer--Spohn 密度 $f_{\mathrm{KPZ}}$ 相同，唯一可能的空间尺度为 $\sqrt{D_*}\,t^{2/3}$。尚须证明或否定
+\begin{equation*}
+ \mathcal{F}(p)=\widehat{f}_{\mathrm{KPZ}}(\sqrt{D_*}\,p)
+ \qquad \text{对每个} \quad p\in\mathbb{R} .
+\end{equation*}
+两个矩无法决定整个函数。结论也不涉及全计数统计或随机过程收敛。
+
+\section*{先行工作与审阅范围}
+\small
+\href{https://arxiv.org/abs/1903.01329v2}{Ljubotina 等}已数值比较两点剖面。\href{https://arxiv.org/abs/1812.02701v2}{Gopalakrishnan 与 Vasseur}以及\href{https://arxiv.org/abs/2009.08425v2}{Ilievski 等}已从动力学与流体理论预言输运指数。目标规范取自 \href{https://arxiv.org/abs/cond-mat/0212519v2}{Prähofer 与 Spohn}。近年来的\href{https://arxiv.org/abs/2603.02171v3}{孤子气体}和\href{https://arxiv.org/abs/2611.33274v1}{多物种气体}理论从有效模型解释异常输运。随文证明从指定的连续时间量子链出发，无需假定量子链与有效气体渐近等价。
+
+该证明仍待同行审阅。有限矩阵算例只检查归一化和消去的符号，未用 Lean 核验本文的定理。
+\end{document}

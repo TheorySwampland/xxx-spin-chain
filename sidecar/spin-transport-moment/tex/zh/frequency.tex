@@ -1,0 +1,68 @@
+\section{输运矩界所确定的尺度}\label{sec:frequency}
+
+\subsection{频率的一阶绝对矩}
+
+空间矩涉及可能变号的相关函数。这里改看正的时间谱概率 $\nu_k$。在严格的逐动量意义下，它的一阶绝对矩可以在靠近 $|k|^{3/2}$ 的频带内检出。
+
+\begin{theorem}\label{freq:band}
+写 $u=|k|$。当 $u\downarrow0$ 时，
+\begin{equation}\label{freq:moment}
+ \liminf_{k\to0}
+ \frac{\int|\omega|\,\dd\nu_k(\omega)}{|k|^{3/2}}
+ \ge \frac{2\,3^{1/4}}{9},\qquad
+ \int|\omega|\,\dd\nu_k(\omega)=u^{3/2+o(1)} .
+\end{equation}
+可取 $c=3^{1/4}/27$，使对每个 $0<\lambda<3/2$ 和充分小的 $u>0$，集合
+$E_{k,\lambda}=\{c u^{3/2}\le|\omega|\le u^{3/2-\lambda}\}$ 满足
+\begin{equation}\label{freq:mass}
+ \int_{E_{k,\lambda}}|\omega|\,\dd\nu_k\ge c u^{3/2},
+ \qquad \nu_k(E_{k,\lambda})\ge c u^\lambda .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+取辅助标签 $A=(a,\lambda')$，置 $X=2B_{A,0}$，$U=\theta_A$，$v_a=4\chi_a$，$D=a^2+(\lambda')^2$，$r=1-D^{-1}$。
+当 $l\ge1$ 时，先对 $\delta X$ 使用 \eqref{car:conditional} 在切口 $1$ 的条件期望，再用 \eqref{car:covariance}，得
+\begin{equation*}
+ \langle T^l X,\delta X\rangle=-v_a\lambda'D^{-2}r^{l-1}.
+\end{equation*}
+因 $X$ 和 $\delta X$ 均自伴，所有位移的迹配对都是实数。由 $\delta$ 的反自伴性，负位移的值变号，零位移为零。求几何和并用 $\mathcal{L}=-i\delta$ 得
+\begin{equation}\label{freq:drift}
+ (X,\mathcal{L} X)_k
+ =\frac{-2v_a\lambda'\sin k}{1+D(D-1)q(k)^2}.
+\end{equation}
+由 \eqref{car:exchange}，$(T-I)X=(U-I)Q$。又 $(Q,\mathcal{L} Q)_k=0$，故
+\begin{equation*}
+ q(k)^2(X,\mathcal{L} X)_k=-(Q,(U+U^\dagger)\mathcal{L} Q)_k .
+\end{equation*}
+$U+U^\dagger$ 与时间谱投影对易且范数至多为二。右端的模至多为 $2\int|\omega|\,\dd\nu_k$，例如可将 $|\mathcal{L}|^{1/2}$ 分配到内积的两侧。因此
+\begin{equation}\label{freq:witness}
+ \int|\omega|\,\dd\nu_k\ge
+ \frac{v_a|\lambda'\sin k|\,q(k)^2}{1+D(D-1)q(k)^2}.
+\end{equation}
+令 $D_{\mathrm{opt}}=\sqrt{3}/q(k)$，取 $\lambda'=\sqrt{D_{\mathrm{opt}}/3}$，$a$ 为距 $\sqrt{2D_{\mathrm{opt}}/3}$ 最近的允许标签。则 $D/D_{\mathrm{opt}}\to1$，$v_a/D_{\mathrm{opt}}\to8/9$，分母趋于四，直接得到 \eqref{freq:moment} 的下极限。
+
+对 $0<w\le1$，由 \eqref{space:continuity} 和 \eqref{trans:upper} 分二倍频带得到
+\begin{equation}\label{freq:tail}
+ \begin{aligned}
+ \nu_k\{|\omega|>w\}&\le C_\varepsilon u^2 w^{-4/3-\varepsilon},\\
+ \int_{|\omega|>w}|\omega|\,\dd\nu_k&\le C_\varepsilon u^2 w^{-1/3-\varepsilon}.
+ \end{aligned}
+\end{equation}
+两式在外带分别对 $\mu_k$ 积分 $4q(k)^2/\omega^2$ 和 $4q(k)^2/|\omega|$，一以上只用总质量。取 $w=u^{3/2-\lambda}$，再选 $0<\varepsilon<\lambda/[3(3/2-\lambda)]$，第二式为 $o(u^{3/2})$。内带的一阶绝对矩至多为 $w$，由 $\lambda$ 任意得 \eqref{freq:moment} 的上界。在 $|\omega|<cu^{3/2}$ 内至多损失 $cu^{3/2}$，结合下极限给出 \eqref{freq:mass} 的第一式。除以频带上端即为第二式。
+\end{proof}
+
+\subsection{空间测试}
+
+固定 Fourier 变换 $\widehat{\varphi}(p)=\int_{\mathbb{R}}e^{-ipu}\varphi(u)\,\dd u$。由 \eqref{space:tail} 和反射对称性，每个实数 $t$、每个 $\ell>0$ 及每个复 Schwartz 函数均满足
+\begin{equation}\label{freq:fourier}
+ 4\sum_x C(x,t)\varphi(x/\ell)
+ =\int_{\mathbb{R}}\widehat{\varphi}(p)\,F(p/\ell,t)\frac{\dd p}{2\pi}.
+\end{equation}
+若对固定 $\eta>0$ 有 $\ell(t)\ge t^{2/3+\eta}$，则由 \eqref{space:continuity}、\eqref{trans:upper} 和 $q(k)\le|k|$，固定 $p$ 时 $1-F(p/\ell(t),t)=O_\varepsilon(p^2 t^{\varepsilon-2\eta})$。取 $\varepsilon<2\eta$ 并用 $|F|\le1$ 作支配收敛，左端趋于 $\varphi(0)$。
+
+在恰好 $t^{2/3}$ 的尺度上，前述估计本身给出如下较弱信息。对任意固定 $a>0$ 和非负 Schwartz 权 $\psi$，若 $\psi(0)>0$，则
+\begin{equation}\label{freq:test}
+ \int_{\mathbb{R}}\psi(p)\big[1-F(p/(a t^{2/3}),t)\big]\,\dd p=t^{o(1)} .
+\end{equation}
+事实上，被积函数非负。取 $p\in[a/8,a/4]t^{-\eta}$，由 \eqref{trans:time} 可知方括号至少为 $c_\eta t^{-3\eta}$。积分区间再给出一个 $t^{-\eta}$ 因子。另一方向用 $1-F\le2$ 即可。这一推理仍允许积分比任意负幂更慢地趋零。要决定常数尺度上的行为，还须控制频率随动量同时缩放后的分布。

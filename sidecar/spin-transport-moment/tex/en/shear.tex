@@ -1,0 +1,143 @@
+\section{A shear on rotation-invariant observables}\label{sec:shear}
+
+Let $\mathscr{L}$ be the closed subspace of probability $L^2$ fixed by all simultaneous rotations in $SO(3)$.
+It reduces the displacements, the carrier transformations and physical time.
+On this subspace a fractional linear change of the labels adds a spatial translation to the time evolution.
+We shall use the resulting separation of spectra to bound the two-point function.
+
+\subsection{Changing the labels on a half-line}
+
+\begin{lemma}\label{shear:half}
+On the entire half-line algebra $\mathcal{A}_+$, the prescription $B_u^+ n_z=n_{g_u(z)}$ defines a strongly continuous group of measure-preserving pullbacks.
+For a rotation-invariant observable $H\in L^2(\mathcal{A}_+)$ and $z'=g_u(z)$,
+\begin{equation}\label{shear:carrier}
+ B_u^+\mathcal{D}_z H=\mathcal{D}_{z'}B_u^+ H.
+\end{equation}
+For an equivariant vector observable, the corresponding identity is
+\begin{equation}\label{shear:vector}
+ B_u^+\mathcal{D}_z H=\operatorname{Ad}(A)\mathcal{D}_{z'} B_u^+ H,\qquad
+ A=G_{z'}(g_u(\infty)).
+\end{equation}
+Here $\operatorname{Ad}(A)$ is conjugation by the unitary $A$ on $v\cdot\boldsymbol{\sigma}$ in vector coordinates, and $g_u(\infty)=1/u$ for $u\ne0$, $\infty$ for $u=0$.
+\end{lemma}
+
+\begin{proof}
+For a list of distinct labels put $[s_j]=[\mathcal{D}_{(z_1,\ldots,z_{j-1})}v_{z_j}]$.
+These independent uniform lines are obtained from the cut lines by
+$[s_j]=[G_{<j}(z_j)^\dagger v_{z_j}]$ by \eqref{joint:kernel}, where $G_{<j}$ uses the earlier successive directions.
+This rule is triangular and invertible.
+For fixed cut lines form the analogous product $G'_{<j}$ using the changed labels.
+Then
+\begin{equation}\label{shear:mobius}
+ G_{<j}(w)=G'_{<j}(g_u(w))\,G'_{<j}(g_u(\infty))^{-1}.
+\end{equation}
+To see this, for a single direction $n$ the identity follows from the two eigenvalues $1,(w-z)/(w-\bar{z})$ of \eqref{joint:G}.
+Inductively let $A_{<j}=G'_{<j}(g_u(\infty))$.
+The identity for the prefix gives $[s_j]=[A_{<j}s'_j]$, since $A_{<j}$ is unitary.
+Conjugate the single-factor identity by $A_{<j}$ and multiply by the prefix.
+This gives \eqref{shear:mobius} for the extended prefix.
+The triangular change of successive lines thus rotates each by a unitary depending only on earlier lines.
+It preserves their product law, proving invariance of the cut-line distribution under relabeling.
+This gives $B_u^+$, including its inverse at $-u$, with strong continuity by Lemma~\ref{joint:lines}.
+The action commutes with simultaneous rotations.
+
+For $w\ne z$, apply the one-factor identity to $[\mathcal{D}_z v_w]=[G_z(w)^\dagger v_w]$.
+It gives
+$[B_u^+\mathcal{D}_z v_w]=[A\,\mathcal{D}_{z'}v_{g_u(w)}]$.
+Every such line has the same extra rotation, and continuity fills in $w=z$.
+For continuous invariant or equivariant functions of finitely many directions this proves \eqref{shear:carrier} or \eqref{shear:vector} pointwise on their arguments.
+These functions are dense in the corresponding subspaces by averaging cylinder approximations over rotations, with the inverse rotation on the output in the equivariant case.
+Pass in $L^2$, using orthogonality of the extra rotation.
+This step avoids applying an almost sure identity for fixed rotations at a sample-dependent rotation.
+\end{proof}
+
+\begin{theorem}\label{shear:time}
+On $\mathscr{L}$ there is a strongly continuous unitary group $B_u$ commuting with $\mathsf{S}_s$, agreeing with $B_u^+$ on half-line invariants and satisfying
+\begin{equation}\label{shear:law}
+ B_u D_x(s)B_{-u}=D_{g_u(x)}\!\left(\frac{s}{(1+ux)^4}\right)
+       \quad(1+ux\ne0),\qquad
+ B_u\mathcal{T}_t B_{-u}=\mathsf{S}_{2ut}\mathcal{T}_t .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On half-line invariants iterate \eqref{shear:carrier} for $z=x+i\xi$, $m=m_\xi(s)$, $s\ge0$.
+Since $\operatorname{Im}g_u(z)=\xi/|1+uz|^2$, Lemma~\ref{noise:translation} gives the first relation for these inputs.
+In particular $B_u^+$ commutes with forward shifts there.
+On the invariant part of the algebra of $[-L,\infty)$, $L\ge0$, put $B_u=\mathsf{S}_{-L} B_u^+\mathsf{S}_L$.
+These definitions agree on overlaps by the forward commutation.
+Their union of domains is dense in $\mathscr{L}$ by approximation with bounded-interval noise coordinates and rotation averaging.
+Thus the extension is a strongly continuous unitary group commuting with all shifts.
+The first identity extends by translation and then by taking inverses.
+Conjugate \eqref{rap:boost} at $u=0$ by $B_u$ on $\mathscr{L}$.
+The transformed product is exactly the one in \eqref{rap:boost} for general $u$.
+The latter limit was proved on the full space, so its restriction gives the second identity here.
+\end{proof}
+
+Write $B_u=e^{iuK}$ and $\mathsf{S}_s=e^{isP}$ on $\mathscr{L}$.
+The spectral projections of $K,P$ commute.
+By \eqref{shear:law} and uniqueness of joint spectral measures,
+\begin{equation}\label{shear:spectrum}
+ \mathcal{T}_t^{-1}h(K,P)\mathcal{T}_t=h(K+2tP,P)
+\end{equation}
+for bounded Borel $h$.
+If $E_k$ is the joint spectral projection of the rectangle
+\begin{equation}\label{shear:rectangle}
+ \{(\lambda,p):|\lambda|\le k/3,\ |p-k|\le k/3\},\qquad k>0 ,
+\end{equation}
+then $E_k\mathcal{T}_1 E_k=0$, since $2p\ge4k/3$ there.
+This conclusion applies to scalar invariants. The vector field itself has the extra rotation of \eqref{shear:vector}.
+
+\subsection{The cost of changing a linear observable}
+
+We need derivatives of rotated noise observables on a fixed half-line, before taking invariants.
+The following calculation determines their $L^2$ size from finite lists.
+
+\begin{lemma}\label{shear:matrix}
+For $f,g\in L^2(0,\infty)$,
+\begin{equation}\label{shear:covariance}
+ \mathbb{E}\!\left[\overline{W^a(g)}\, B_u^+ W^b(f)\right]
+    =\delta_{ab}\int_0^\infty \overline{g(s)} f(s)e^{-u^2s}\,\dd s .
+\end{equation}
+If $\|f\|_2\le1$ and $\operatorname{supp} f\subset[0,4R^2]$, $R\ge1$, then $u\mapsto B_u^+ W^a(f)$ has continuous derivatives of every order in every finite $L^q$, $q\ge1$, with
+\begin{equation}\label{shear:bound}
+ \|\partial_u^l B_u^+ W^a(f)\|_{L^q}\le C_{l,q} R^l .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $z=i\xi$, $z'=g_u(z)$, $\eta=\operatorname{Im}z'=\xi/(1+u^2\xi^2)$.
+Let $n_j=\mathcal{D}_{z'}^{j-1}n_{z'}$, independent uniform directions.
+In \eqref{shear:vector}, $A$ equals $(I_2-iu\xi n_1\cdot\boldsymbol{\sigma})/(1+iu\xi)$.
+Iteration on the equivariant observables $\mathcal{D}_z^{j-1}n_z$ gives
+\begin{equation}\label{shear:step}
+ B_u^+\mathcal{D}_z^{j-1}n_z
+    =\operatorname{Ad}(A_1\cdots A_{j-1})n_j,\qquad
+ A_j=\frac{I_2-iu\xi n_j\cdot\boldsymbol{\sigma}}{\sqrt{1+u^2\xi^2}} .
+\end{equation}
+The scalar phase is irrelevant.
+Pauli multiplication and $\mathbb{E}n_j n_j^{\mathsf{T}}=I_3/3$ give
+\begin{equation*}
+ \mathbb{E}\operatorname{Ad}(A_j)
+   =\left(1-\frac{u^2\delta_\xi}{1+u^2\xi^2}\right) I_3 .
+\end{equation*}
+For interval tests use the same prefix lengths $m_\xi(s)$ for both sums.
+The untransformed noise is approximated by the steps $2\eta n_j$ since $z'\to0$ and $m_\xi(s)\delta_\eta\to s$ in Lemma~\ref{noise:translation}.
+For the transformed sum use $2\xi$ times \eqref{shear:step}.
+Contributions from different steps vanish by conditioning on the latest direction.
+At a common step the covariance matrix is $4\xi\eta/3$ times the $(j-1)$st power of the displayed mean rotation.
+Since $\eta/\xi\to1$, the Riemann sum gives \eqref{shear:covariance}.
+Step approximation proves it for general tests.
+
+For $H(v)=B_{v/R}^+ W^a(f)$ the spectral measure in $v$ is therefore a mixture, with weights $|f(s)|^2\,\dd s$, of centered normals of variances $2s/R^2\le8$.
+The spectral theorem bounds every $L^2$ derivative uniformly.
+Also $\|H(v)\|_{L^{2q}}\le C_q$ for each $q$ by preservation of the Gaussian marginal.
+To transfer derivatives to $L^q$ take $q>2$ and an integer $d>\max(l,l(q-1))$.
+Use the finite difference $h^{-l}\sum_{j=0}^{d-1}c_j H(v+jh)$ obtained by differentiating the degree $d-1$ interpolating polynomial at $v$.
+Its $L^2$ error is $O_{d,l}(h^{d-l})$ by Taylor's formula, and its $L^{2q}$ norm is $O_{d,l,q}(h^{-l})$.
+Interpolating the difference between steps $h$ and $h/2$ gives an $L^q$ bound $O(h^{d/(q-1)-l})$.
+This is summable on dyadic steps from one.
+Thus the $L^2$ derivatives are continuous $L^q$ functions of $v$, uniformly bounded, since the finite differences are continuous by interpolation.
+Integrating consecutive derivatives in $L^q$ recovers the $L^2$ integral identities, proving differentiability in $L^q$.
+Rescaling $v=Ru$ gives \eqref{shear:bound}.
+\end{proof}

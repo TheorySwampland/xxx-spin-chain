@@ -1,23 +1,12 @@
-\section{\lang{Comparison with the physical frequency}{与物理频率的比较}}\label{sec:bridge}
+\section{与物理频率的比较}\label{sec:bridge}
 
-\ifChinese
 我们的目标是用有限多个辅助变换逼近动量 $k=O(1/N)$、时间 $N^{3/2}t$ 上的酉演化。第 \ref{sec:uniform} 节将给出逐动量误差界 \eqref{un:comparison}。
 先用基本标签的快度导数表示物理流，再比较两组尺度相邻的差商。
 两组差商对同一多项式给出相同的外推值。这一消去使我们能在引入依赖动量的相位之前，先控制流在右半链上的投影。
-\else
-Our goal is to approximate the unitary evolution at momentum $k=O(1/N)$ and time $N^{3/2}t$ by a function of finitely many auxiliary transformations. Section~\ref{sec:uniform} gives the error bound \eqref{un:comparison} at each momentum.
-We first represent the physical current by a rapidity derivative at the fundamental label and then compare two sets of difference quotients at neighboring scales.
-The two sets extrapolate a common polynomial to the same value.
-This cancellation controls the projection of the current onto the right half-chain before we introduce momentum-dependent phases.
-\fi
 
-\subsection{\lang{A finite set of rapidities}{有限个快度}}
+\subsection{有限个快度}
 
-\ifChinese
 本节取插值次数 $D=1024$，节点编号为 $\mathcal{J}=\{2,3,\ldots,D+2\}$。对正整数 $b$，定义
-\else
-In this section take interpolation degree $D=1024$ and index the nodes by $\mathcal{J}=\{2,3,\ldots,D+2\}$. For positive integers $b$ define
-\fi
 \begin{equation}\label{br:node}
  \begin{aligned}
  a_j&=jb,\qquad h_a=\sqrt{a^2-1},&
@@ -28,66 +17,37 @@ In this section take interpolation degree $D=1024$ and index the nodes by $\math
  L_b&=\sum_{j\in\mathcal{J}}w_j(b)\Omega_{jb}.
  \end{aligned}
 \end{equation}
-\ifChinese
 这里 $h_a$ 表示所选快度。$L_b$ 是可能取复值的谱函数。
 权重是 $b^{-2}\in[0,1]$ 的固定多项式，故 $\sum_j|w_j(b)|$ 一致有界。由 Lagrange 插值，对次数至多为 $D$ 的任意向量值多项式 $F$ 有
-\else
-Here $h_a$ denotes the chosen rapidity. The spectral function $L_b$ may be complex.
-The weights are fixed polynomials in $b^{-2}\in[0,1]$, so $\sum_j|w_j(b)|$ is uniformly bounded.
-Lagrange interpolation gives, for any vector-valued polynomial $F$ of degree at most $D$,
-\fi
 \begin{equation}\label{br:interpolate}
  \sum_{j\in\mathcal{J}} w_j(b) F\bigl((jb)^2\bigr)=F(1).
 \end{equation}
 
-\subsection{\lang{The current at the left cut}{左切口的流}}
+\subsection{左切口的流}
 
-\ifChinese
 由 \eqref{car:exchange} 得 $(T-I)Q_A^-=(I-U_A^{-1})Q$。令
-\else
-Equation~\eqref{car:exchange} gives $(T-I)Q_A^-=(I-U_A^{-1})Q$. Put
-\fi
 \begin{equation*}
  J_a^\circ=\frac{Q_{(a,h_a)}^--Q_{(a,-h_a)}^-}{4h_a v_a}\quad(a\ge2),
  \qquad J[b]=\sum_{j\in\mathcal{J}}w_j(b)J_{jb}^\circ .
 \end{equation*}
-\ifChinese
 于是 $i L_b Q=(I-T)J[b]$。基本标签给出
-\else
-Then $iL_b Q=(I-T)J[b]$. The fundamental label gives
-\fi
 \begin{equation}\label{br:fundamental}
  J_1^\circ=\frac{1}{2}\left.\partial_\lambda Q_{(1,\lambda)}^-\right|_{\lambda=0}
        =2j_{-2},\qquad
  i\mathcal{L} T^{-1}Q=(I-T)J_1^\circ .
 \end{equation}
-\ifChinese
 为核对归一化与符号，记 $\boldsymbol{q}_\lambda=2U_{(1,\lambda)}^{-1}\boldsymbol{B}_{(1,\lambda),0}$，其 $z$ 分量为 $Q_{(1,\lambda)}^-$。
 由 \eqref{car:left}，逆向列从站点 $-1$ 向左，快度为 $-\lambda$。
 在 \eqref{car:expansion} 中用自旋 $1/2$ 的反对易关系，交换叉积中分属两处的因子，得到
-\else
-To verify the normalization and sign, write $\boldsymbol{q}_\lambda=2U_{(1,\lambda)}^{-1}\boldsymbol{B}_{(1,\lambda),0}$, with $z$ component $Q_{(1,\lambda)}^-$.
-By \eqref{car:left}, the inverse column runs to the left from site $-1$ with rapidity $-\lambda$.
-Use the spin-$1/2$ anticommutation relations in \eqref{car:expansion} and reverse the two commuting arguments of the cross product to get
-\fi
 \begin{equation*}
  (1+\lambda^2)\boldsymbol{q}_\lambda
    =2\boldsymbol{S}_{-1}+\lambda^2 T^{-1}\boldsymbol{q}_\lambda
       +\lambda(T^{-1}\boldsymbol{q}_\lambda)\times(2\boldsymbol{S}_{-1}).
 \end{equation*}
-\ifChinese
 各分量的算子范数至多为一，所以此式先给出 $\boldsymbol{q}_\lambda=2\boldsymbol{S}_{-1}+O(|\lambda|)$，再代回即得导数的 $z$ 分量为 $4j_{-2}$。
 将 $\delta Q=2(T^{-1}-I)j$ 左移一站得 \eqref{br:fundamental} 的第二式。
-\else
-Each component has operator norm at most one. Thus the equation first gives $\boldsymbol{q}_\lambda=2\boldsymbol{S}_{-1}+O(|\lambda|)$, and substitution gives $4j_{-2}$ for the $z$ component of its derivative at zero.
-Shifting $\delta Q=2(T^{-1}-I)j$ one site to the left gives the second identity in \eqref{br:fundamental}.
-\fi
 
-\ifChinese
 以下同时考虑两种流差 $Y$ 与相应的谱差 $\Delta$。两行都满足 $i\Delta Q=b^{-2}(I-T)Y$。
-\else
-We consider two current differences $Y$ and their corresponding spectral differences $\Delta$. Both rows satisfy $i\Delta Q=b^{-2}(I-T)Y$.
-\fi
 \begin{equation}\label{br:difference}
  \begin{array}{c|cc}
  &Y&\Delta\\ \hline
@@ -96,244 +56,121 @@ We consider two current differences $Y$ and their corresponding spectral differe
  \end{array}
 \end{equation}
 
-\begin{lemma}[\lang{Projection of the current difference}{流差的投影}]\label{br:projection}
-\ifChinese
+\begin{lemma}[流差的投影]\label{br:projection}
 对 \eqref{br:difference} 的任一行和整数 $l\ge2$，
-\else
-For either row of \eqref{br:difference} and integers $l\ge2$,
-\fi
 \begin{equation}\label{br:local}
  \|Y\|_2\le C,\qquad \sup_k\|Y\|_k\le Cb,\qquad
  \|Y-\mathbb{E}_{[-l,-1]}Y\|_2\le Ce^{-c l/b^2}.
 \end{equation}
-\ifChinese
 设 $U_{\mathcal{I}}$ 为 $n$ 个零快度变换的乘积，标签为 $d_1,\ldots,d_n$，允许重复。若 $\epsilon^2=\sum_{\ell=1}^n (b/d_\ell)^2$ 充分小，则
-\else
-Let $U_{\mathcal{I}}$ be a product of $n$ zero-rapidity transformations with labels $d_1,\ldots,d_n$, allowing repetitions.
-If $\epsilon^2=\sum_{\ell=1}^n (b/d_\ell)^2$ is sufficiently small, then
-\fi
 \begin{equation}\label{br:right}
  \|E_+ U_{\mathcal{I}} Y\|_2\le C(1+n)^2\epsilon^{D/2}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-\ifChinese
 两组节点都满足 $2b\le a\le2(D+2)b$，故 $b^3/(h_a v_a)\le C$。
 由 \eqref{car:covariance}、\eqref{car:overlap} 和酉性，
-\else
-The nodes in both sets satisfy $2b\le a\le2(D+2)b$, so $b^3/(h_a v_a)\le C$.
-Equations~\eqref{car:covariance} and \eqref{car:overlap} and unitarity give
-\fi
 \begin{equation*}
  \|Q_A^-\|_2^2=v_a,\qquad
  \|Q_A^-\|_k^2=\|Q_A\|_k^2\le v_a\bigl(2(a^2+\lambda^2)-1\bigr).
 \end{equation*}
-\ifChinese
 把 $b^2J_a^\circ$ 写成两个 $Q_A^-/b$ 的有界线性组合，即得前两个界。由于 $h_a\le a$，对 \eqref{car:left} 中的左向载体用 \eqref{trn:tail} 的一阶估计，得第三个界。$J_1^\circ$ 只占据站点 $-2,-1$。
-\else
-Writing $b^2J_a^\circ$ as a bounded linear combination of two vectors $Q_A^-/b$ gives the first two bounds.
-Since $h_a\le a$, the degree-one estimate of \eqref{trn:tail} applied to the leftward carrier of \eqref{car:left} gives the third.
-The support of $J_1^\circ$ is confined to sites $-2,-1$.
-\fi
 
-\ifChinese
 固定 $\mathcal{I},b$，取 $K_0=2(D+2)$。由 \eqref{car:column} 和 \eqref{col:approx}，可用同一个向量多项式 $L_{\mathcal{I}}(u_a,\lambda)$ 逼近 $E_+U_{\mathcal{I}} Q_A^-/b$，其中 $u_a=a^2-1/4$。
 因此下式在 $L^2$ 中逼近 $E_+U_{\mathcal{I}} b^2 J_a^\circ$，误差至多为 $C(1+n)\epsilon^D$。
-\else
-Fix $\mathcal{I},b$ and take $K_0=2(D+2)$.
-Equations~\eqref{car:column} and \eqref{col:approx} approximate $E_+U_{\mathcal{I}} Q_A^-/b$ by a single vector polynomial $L_{\mathcal{I}}(u_a,\lambda)$, where $u_a=a^2-1/4$.
-Thus the following expression approximates $E_+U_{\mathcal{I}} b^2J_a^\circ$ in $L^2$ with error at most $C(1+n)\epsilon^D$.
-\fi
 \begin{equation}\label{br:common}
  F(a^2)=\frac{b^3}{4v_a}\,
        \frac{L_{\mathcal{I}}(u_a,h_a)-L_{\mathcal{I}}(u_a,-h_a)}{h_a}.
 \end{equation}
-\ifChinese
 由 $L_{\mathcal{I}}(0,\lambda)=0$，每项均可除以 $u_a$，且 $v_a=4u_a/3$。
 差商只保留奇次幂 $\lambda^{2r+1}$，将它变为 $2(a^2-1)^r$。因此加权次数界给出 $F$ 是 $a^2$ 的次数至多为 $D$ 的多项式。
 在 \eqref{br:difference} 第一行，即使节点来自 $b'$，展开也始终用 $b$ 作单位，故 \eqref{br:interpolate} 对两组节点都给出 $F(1)$。
-\else
-Since $L_{\mathcal{I}}(0,\lambda)=0$, each term is divisible by $u_a$, and $v_a=4u_a/3$.
-The difference quotient retains only odd powers $\lambda^{2r+1}$, replacing each by $2(a^2-1)^r$.
-The weighted degree bound therefore makes $F$ a polynomial of degree at most $D$ in $a^2$.
-In the first row of \eqref{br:difference} we use $b$ as the unit of expansion even at the nodes for $b'$, so \eqref{br:interpolate} gives $F(1)$ for both sets.
-\fi
 
-\ifChinese
 在第二行 $b=1$，由 $v_1=1$ 得 $F(1)=\tfrac{1}{2}\partial_\lambda L_{\mathcal{I}}(3/4,0)$。
 将 \eqref{col:derivative} 用于 \eqref{br:fundamental}，可知 $E_+U_{\mathcal{I}} J_1^\circ$ 与该值的距离至多为 $C(1+n)^2\epsilon^{D/2}$。合并各节点的误差即得 \eqref{br:right}。
-\else
-In the second row $b=1$ and $v_1=1$, so $F(1)=\tfrac{1}{2}\partial_\lambda L_{\mathcal{I}}(3/4,0)$.
-By \eqref{col:derivative} applied to \eqref{br:fundamental}, the distance from $E_+U_{\mathcal{I}} J_1^\circ$ to this value is at most $C(1+n)^2\epsilon^{D/2}$.
-Adding the errors at the nodes proves \eqref{br:right}.
-\fi
 \end{proof}
 
-\subsection{\lang{Six layers of probes}{六层探针}}
+\subsection{六层探针}
 
-\ifChinese
 对充分大的实数 $R$，在第 $i$ 层选取一个零快度标签 $c_i$ 和平均长度 $m_i$。令
-\else
-For sufficiently large real $R$, choose a zero-rapidity label $c_i$ and an averaging length $m_i$ at each layer by setting
-\fi
 \begin{equation}\label{br:layer}
  r_i=2^{i-1},\qquad B_i=r_i+1+i/8,\qquad
  m_i=\lceil R^{r_i}\rceil,\qquad c_i=\lceil bR^{B_i/2}\rceil
  \quad(1\le i\le6).
 \end{equation}
-\ifChinese
 对六个模为一的复数 $z_i$，定义收缩
-\else
-For six complex numbers $z_i$ of modulus one define the contraction
-\fi
 \begin{equation}\label{br:average}
  P_R(z)=\prod_{i=1}^{6}\left(\frac{1}{m_i}
                   \sum_{\ell=0}^{m_i-1}z_i^\ell U_{(c_i,0)}^\ell\right).
 \end{equation}
 
 \begin{lemma}\label{br:probe}
-\ifChinese
 设 $Y$ 为 \eqref{br:difference} 中任一流差，$\rho=123/2$。
 对任意常数相位 $z$ 以及 \eqref{br:average} 中的每个词 $U_{\mathcal{I}}$，有
-\else
-Take either current difference $Y$ of \eqref{br:difference} and put $\rho=123/2$.
-For every constant choice of phases $z$ and each word $U_{\mathcal{I}}$ in \eqref{br:average},
-\fi
 \begin{align}
  \|P_R(z)Y\|_2&\le C R^{-63/2},\label{br:point}\\
  \|E_+U_{\mathcal{I}}Y\|_2&\le C R^{-224}.\label{br:word}
 \end{align}
-\ifChinese
 而在各动量纤维上取 $z_i(k)=e^{-ikv_{c_i}}$ 时，
-\else
-With $z_i(k)=e^{-ikv_{c_i}}$ on each momentum fiber,
-\fi
 \begin{equation}\label{br:phase}
  \|(I-P_R(z(k)))Q\|_k\le C\min\{1,|k|b^2 R^\rho\}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-\ifChinese
 先证 \eqref{br:word}。每个词的长度 $n\le\sum_i m_i\le CR^{32}$，而
-\else
-For \eqref{br:word}, the length of each word is $n\le\sum_i m_i\le CR^{32}$ and
-\fi
 \begin{equation*}
  \epsilon^2\le\sum_i m_i(b/c_i)^2
        \le C\sum_i R^{r_i-B_i}\le C R^{-9/8}.
 \end{equation*}
-\ifChinese
 因此 \eqref{br:right} 的右端至多为 $CR^{64-288}=CR^{-224}$。
-\else
-Thus the right hand side of \eqref{br:right} is at most $CR^{64-288}=CR^{-224}$.
-\fi
 
-\lead{\lang{A carrier with nonzero rapidity}{非零快度的载体}}
-\ifChinese
+\lead{非零快度的载体}
 为证 \eqref{br:point}，用 $U_A^{-1}$ 和 $T^{-2}$ 与平均的交换性及酉性。由 \eqref{br:fundamental} 和 \eqref{br:local} 证明中的有界系数，只需对初值 $j$ 及 $Q_A/b$ 分别证明该点估计。
 前一初值可用引理~\ref{ten:point}。对后一初值，将引理中的两个基本因子换成单个标签 $A=(a,\lambda)$，其中 $a\le 2(D+2)b$ 且 $|\lambda|\le a$。
 对已取的任一子词 $W$，把它放在列表最前面，随后放 $A$。由 \eqref{car:word}，$WQ_A/b$ 在此坐标中是单个一阶张量，范数一致有界，且属于共同旋转下的自旋一分量。
-\else
-For \eqref{br:point} use the unitaries $U_A^{-1}$ and $T^{-2}$, which commute with the average.
-By \eqref{br:fundamental} and the bounded coefficients in the proof of \eqref{br:local}, it suffices to prove the estimate separately for the initial vectors $j$ and $Q_A/b$.
-Lemma~\ref{ten:point} applies to the first vector. For the second, replace the two fundamental factors of that lemma by the single label $A=(a,\lambda)$ with $a\le2(D+2)b$ and $|\lambda|\le a$.
-For each subword $W$ already chosen, put its factors first in the list and $A$ next.
-By \eqref{car:word}, in these coordinates $WQ_A/b$ is a single tensor of degree one with uniformly bounded norm and lies in the spin-one subspace for simultaneous rotations.
-\fi
 
-\ifChinese
 由 \eqref{car:reorder}，引理~\ref{ten:compression} 的偏迹论证仍给出 \eqref{ten:channel} 和 \eqref{ten:powers}，其中 $A$ 处用酉共轭 $Z\mapsto R_A Z R_A^\dagger$，$R_A=\mathbb{R}_{A,(c_i,0)}$。
 核对这一处的低阶估计。记 $\boldsymbol{x}=\boldsymbol{A}/a$，$\boldsymbol{y}=\boldsymbol{C}/c_i$，其中 $\boldsymbol{C}$ 是新自旋，$\eta=a/c_i$，$w=\lambda/a$，撇号表示经 $R_A$ 共轭后的像。由 \eqref{car:action} 或 \eqref{col:scaled-action} 取单位 $a$，有
-\else
-By \eqref{car:reorder}, the partial trace argument of Lemma~\ref{ten:compression} still gives \eqref{ten:channel} and \eqref{ten:powers}, using the unitary conjugation $Z\mapsto R_A Z R_A^\dagger$ with $R_A=\mathbb{R}_{A,(c_i,0)}$ at $A$.
-We check the low-degree estimates at this one position.
-Put $\boldsymbol{x}=\boldsymbol{A}/a$, $\boldsymbol{y}=\boldsymbol{C}/c_i$ for the new spin $\boldsymbol{C}$, $\eta=a/c_i$, and $w=\lambda/a$. Primes denote conjugation by $R_A$.
-Use \eqref{car:action}, equivalently \eqref{col:scaled-action} with unit $a$, to obtain
-\fi
 \begin{equation*}
  \boldsymbol{x}'=2(\boldsymbol{x}\cdot\boldsymbol{y})\boldsymbol{y}-\boldsymbol{x}+O(\eta),
  \qquad \boldsymbol{y}'=\boldsymbol{y}+\eta(\boldsymbol{x}-\boldsymbol{x}').
 \end{equation*}
-\ifChinese
 事实上，解出 $\boldsymbol{x}'$ 所需的逆映射为 $(\id+E)^{-1}$，其中
-\else
-Indeed, the inverse map needed to solve for $\boldsymbol{x}'$ is $(\id+E)^{-1}$ with
-\fi
 \begin{equation*}
  E Z=\eta\{\boldsymbol{x}\cdot\boldsymbol{y},Z\}
        +\eta^2\bigl(1-1/(2a^2)+w^2\bigr)Z,\qquad
  \|E\|_{\infty\to\infty}\le6\eta+2\eta^2 .
 \end{equation*}
-\ifChinese
 在 $\eta$ 充分小时，截取逆映射的几何级数前 $q$ 项，误差为 $O_q(\eta^q)$。右侧分子的次数至多为三，每用一次 $E$ 至多增加二次，故截断后各分量的次数至多为 $2q+1$。这与 \eqref{ten:leak} 需要的截断阶相同。
 零阶作用仍为 \eqref{ten:leading} 的半周旋转，误差由 \eqref{ten:gram} 和 \eqref{ten:product} 估计，只取实际存在的张量阶。
 若旧因子上的输入为标量，将 $\boldsymbol{y}'$ 直接代入原有序乘积。一次项恰含一个无迹分量 $x^\alpha$，取旧因子的迹后消失。因此 \eqref{ten:scalar} 的两个界均保持不变。
-\else
-For sufficiently small $\eta$, keeping the first $q$ terms in the geometric series for the inverse costs $O_q(\eta^q)$.
-The numerator has degree at most three and each application of $E$ increases the degree by at most two, giving degree at most $2q+1$ for each truncated component.
-This is the cutoff needed for \eqref{ten:leak}.
-The leading action is still the half-turn of \eqref{ten:leading}, with errors controlled by \eqref{ten:gram} and \eqref{ten:product} using only the tensor degrees present.
-For input scalar on the old factor, substitute $\boldsymbol{y}'$ directly into the original ordered word.
-Each first-order term contains exactly one traceless component $x^\alpha$ and vanishes on tracing out the old factor.
-Thus both bounds of \eqref{ten:scalar} hold.
-\fi
 
-\ifChinese
 引理~\ref{ten:split} 的支撑计数和 \eqref{ten:iterate} 的迭代只用上述分块、截断与等距性。
 因而对 $X$ 为前几层的平均，\eqref{ten:vector-bound} 仍成立，各词的系数绝对值之和为一。
 在第 $i$ 层将 $\langle X,\Phi^\ell X\rangle$ 乘以 $z_i^\ell$，其绝对值上界不变，故 \eqref{ten:polynomial} 同样给出 \eqref{ten:point-bound}。
-\else
-The support count of Lemma~\ref{ten:split} and the iteration in \eqref{ten:iterate} use only these block and truncation estimates and isometry.
-Thus \eqref{ten:vector-bound} still holds for the average $X$ from the preceding layers, since the absolute values of the word coefficients sum to one.
-At layer $i$, the factor $z_i^\ell$ multiplying $\langle X,\Phi^\ell X\rangle$ preserves its absolute value, so \eqref{ten:polynomial} again gives \eqref{ten:point-bound}.
-\fi
 
-\ifChinese
 对两类初值，第 $i$ 层在点估计中的小参数满足
-\else
-For either initial vector the small parameter in the point estimate at layer $i$ satisfies
-\fi
 \begin{equation*}
  \epsilon_i^2\le \frac{Cb^2+\sum_{j<i}m_j c_j^2}{c_i^2}
          \le C' R^{-1/8},
  \qquad B_{i-1}+r_{i-1}=B_i-1/8\quad(i\ge2).
 \end{equation*}
-\ifChinese
 取固定 $p=2048$。若 $X_i$ 为前 $i$ 层的平均，则
-\else
-Fix $p=2048$. Writing $X_i$ for the result after $i$ layers gives
-\fi
 \begin{equation*}
  \|X_i\|_2^2\le C m_i^{-1}\|X_{i-1}\|_2^2+C R^{-128}.
 \end{equation*}
-\ifChinese
 由于 $\sum_i r_i=63$，迭代六次得到 \eqref{br:point}。
-\else
-Since $\sum_i r_i=63$, six iterations give \eqref{br:point}.
-\fi
 
-\lead{\lang{Choice of phase}{相位的选取}}
-\ifChinese
+\lead{相位的选取}
 令 $z_i(k)=e^{-ikv_{c_i}}$，使第 $\ell$ 次幂的相位抵消 \eqref{trn:shift} 中的 $e^{i\ell k v_{c_i}}$。
 用 $Q=2S$，对 $\ell$ 取平均。将六个收缩的乘积与恒等映射之差作望远镜展开，得到
-\else
-With $z_i(k)=e^{-ikv_{c_i}}$, the phase in the $\ell$th power cancels $e^{i\ell k v_{c_i}}$ in \eqref{trn:shift}.
-Use $Q=2S$ and average over $\ell$.
-Telescoping the product of the six contractions against the identity gives
-\fi
 \begin{equation*}
  \|(I-P_R(z(k)))Q\|_k
  \le C\sum_{i=1}^6\left(|k|b^2R^{B_i+6r_i/7}
                         +|k|^2 b^4 R^{2B_i+r_i}\right).
 \end{equation*}
-\ifChinese
 两个指数都在 $i=6$ 取最大值，分别为 $135/4+192/7<\rho$ 和 $199/2<2\rho$。
 当 $|k|b^2R^\rho\le1$ 时即得 \eqref{br:phase}。其余情形用 $\|Q\|_k=1$ 和收缩性。
-\else
-Both exponents are largest at $i=6$, with values $135/4+192/7<\rho$ and $199/2<2\rho$.
-This gives \eqref{br:phase} when $|k|b^2 R^\rho\le1$.
-Otherwise use $\|Q\|_k=1$ and contractivity.
-\fi
 \end{proof}

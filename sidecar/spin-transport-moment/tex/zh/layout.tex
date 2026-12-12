@@ -1,0 +1,26 @@
+  \usepackage{xeCJK}
+  \setCJKmainfont{FandolSong-Regular.otf}[
+    BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,
+    BoldItalicFont=FandolHei-Bold.otf,Script=Default]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf,Script=Default]
+  \setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
+  \xeCJKsetup{PunctStyle=kaiming,CheckSingle=true}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\figurename}{图}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\contentsname}{目录}
+  \linespread{1.22}
+
+\newcommand{\PaperLocale}{zh-CN}
+\newcommand{\TextIndent}{2em}
+\newcommand{\ModelName}{自旋 $1/2$ XXX 链}
+\newcommand{\SummaryName}{摘要}
+\newcommand{\AtlasVersion}{2026 年 10 月 23 日题面，版本}
+\newcommand{\EndProofHeading}{。}
+\newcommand{\LocalizeTheorem}{%
+  \patchcmd{\theorem}{{Theorem}}{{定理}}{}{\PackageError{paper}{Cannot localize theorem}{}}%
+  \patchcmd{\lemma}{{Lemma}}{{引理}}{}{\PackageError{paper}{Cannot localize lemma}{}}%
+  \patchcmd{\definition}{{Definition}}{{定义}}{}{\PackageError{paper}{Cannot localize definition}{}}%
+  \patchcmd{\remark}{{Remark}}{{注}}{}{\PackageError{paper}{Cannot localize remark}{}}%
+  \renewcommand{\proofname}{证明}%
+}

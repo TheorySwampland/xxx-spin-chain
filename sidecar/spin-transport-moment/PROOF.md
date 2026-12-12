@@ -1,59 +1,93 @@
-# Proof map · 证明对照
+# Proof map and review boundary
 
-The English and Chinese manuscripts share the same numbered results and formulas. Every mathematical input specific to the chain is derived in the article. The file names in the source column refer to earlier unpublished derivations, fixed below for provenance. They are not required to read or build the article.
+The current [English article](tex/paper-en.tex) and [Chinese article](tex/paper-zh.tex) have the same numbering. The links below lead to the English text. The corresponding chapters have the same filenames in [the Chinese source](tex/zh/). This is one revision of the moment paper. The mathematical arguments can be read without obtaining the research notes listed below.
 
-中英文稿共用定理号和公式号。模型特有的数学输入均在文内推导。下表给出从先前未发表手稿到论文的对应，供核对来源。独立阅读和编译无需这些旧稿。
+## Field theorem
 
-## Result · 结论
+[Theorem 1.4](tex/en/field.tex) uses the normalized product trace at zero field. The thermodynamic limit precedes all large spatial windows and time rescalings. The normalization is $N^{-1/2}$ for a sum of Pauli matrices $\sigma_j^a=2S_j^a$ with cell averages of the tests. The statements are for each fixed finite number of factors. Times need not be distinct or sorted. The left product is the ordered quantum product, including adjoints if desired.
 
-| Article / 正文 | Claim and check / 结论与检查 | Earlier derivation / 先前手稿 |
+| Step | Input and test of the argument | Source of the derivation |
 | --- | --- | --- |
-| [§1](tex/introduction.tex), [§2](tex/space.tex) | Full periodic trace first, finite-time exponential tails, fiber at every $k$. The two variances are (2.9). 全迹热力学极限在先，零动量由连续延拓和直接构造取得，$M_1$ 对位置取绝对值。 | `light-cone.md` (6), `scaling.md` (4) |
-| [§3](tex/carrier.tex) | Absorption, inverse, domain, one-sided covariance, arbitrary real rapidity and the cut algebra. (3.11), (3.16)–(3.19), (3.24)–(3.31). 固定有限参数下先消去远端，再作换序。 | `one-sided-test.md` (2)–(4), (15)–(16), `rapidity-process.md` (8), `column.md` (1) |
-| [§4](tex/tensor.tex) | Lemma 4.1 uses compression of powers (4.4), the scalar block (4.12), support counting (4.18)–(4.21) and (4.24). 只在有界张量阶上迭代，误差按旧自旋尺度的平方和计。 | `low-rank.md` (1)–(11), `rate.md` (5) |
-| [§5](tex/cut.tex) | Lemma 5.1 uses variable first lengths, the same reversed source and the same phase in (5.8)–(5.13). 后缀首边可变，前置相同标签串后反序源逐项消去。 | `split-current.md` (2)–(6), (22)–(23), (25)–(29) |
-| [§6](tex/transport.tex) | Theorems 1.1 and 1.2. Choose fixed $d,p$ before the scale. (6.12) holds for every sufficiently large real time on a whole momentum window. 宽度与下界的幂损失分别计入 $M_1$，另有二倍时间差的复算。 | `scaling.md` (5)–(11) |
-| [§7](tex/frequency.tex) | Theorem 7.1 uses the drift (7.3). The spectral tail estimate (7.5) is stated for $0<w\le1$. 对每个非零小动量求下界，不从几乎处处的分解抽取单点。 | `cayley.md` (1), `scaling.md` (12)–(13) |
-| [§8](tex/translation.tex), [§9](tex/packet.tex) | (8.3)–(8.5) control translation and absorption. (9.6)–(9.9) recover the physical momentum weight from finite spherical moments. 先固定整数幂取球面极限，随后缩小辅助半径。 | `comoving.md` (1)–(7), `rapidity-process.md` (3), (5)–(12) |
-| [§10](tex/column.tex), [§11](tex/bridge.tex) | Lemma 10.1 and (11.3)–(11.12) use a common expansion unit, a derivative at the fundamental label and six layers. 有序词在最终偏迹前保留，正反快度差商消去同一多项式。 | `column.md` (1)–(7), `bridge.md` (1), (3)–(9) |
-| [§12](tex/uniform.tex) | Lemmas 12.1–12.5. The growing list is split at its first nonscalar slot. The separate compactness argument allows constants depending on a fixed list. 长列估计与固定列表的角能量估计有不同的常数量词。 | `first-slot.md` (1)–(6), `finite-list.md` (1)–(5), `variance.md` (4)–(5) |
-| [§13](tex/limit.tex) | Theorem 1.3. The quotient (13.1) extends through zero. (13.6) and (13.12) give positive finite constants. 以单个非零快度载体证明 $D_*>0$，再对奇性受控的积分取极限求 $C_1$。 | `limit.md` (3)–(4), (9), `variance.md` (1)–(2) and zero-momentum positivity |
-| [§14](tex/spectrum.tex) | Theorem 14.1. Both spectral constants, simultaneous small $k,w$, and the moment threshold. (14.6) follows by integrating $M_2(t)=8\int_0^t(t-s)G(s)\,ds$. 窗口质量与极限谱尾均有相对常数，未断言谱密度存在。 | `variance.md` (3), (5a)–(5b), `scaling.md` (4) |
-| [§15](tex/profile.tex) | (15.2) and (15.3) are open equivalent formulations. The second equality of (15.4) is conditional. 原题仍须判定完整函数等式，唯一可能尺度与必要的常数检验不构成判定。 | `limit.md` (8), `variance.md` (6), Atlas 98 |
+| [§15](tex/en/joint.tex) | (3.21), (3.26) and Lemma 9.1. Apply one common automorphism to clear negative powers. Use a single list of numbered slots for every permutation in (15.3). Separate lists with fresh random samples for each observable would not give the mixed moments. | `flow.md` (4)–(5), `rapidity-process.md` (5)–(8), `projective.md` (4)–(5), `wiener.md` (1)–(3) |
+| [§16](tex/en/noise.tex) | (9.3), (9.7) and (15.8). The norm correspondence uses one component at a time. The step covariance is $4\xi^2 I_3/3$. The left kernel uses the inverse adjoint and the right kernel the inverse. Independence at the input to each matrix is essential for (16.8). | `cayley.md` (3)–(5), `rapidity-process.md` (9)–(11), `loop.md` on normalized products, `wiener.md` (4)–(13) |
+| [§17](tex/en/flow.tex) | (3.18), (12.10) and (13.3). The sign in (17.1) is fixed by taking the real part of (11.1). Integer powers preserve multiplication. For intervals the time word and the word for the left endpoint preserve all trace norms. Only the repeated spatial increment in (17.6) enters the moment estimate. | `flow.md` (1)–(10), with the direct time comparison detailed below |
+| [End of §17](tex/en/flow.tex) | Apply tracial Hölder to one difference in $L^2$ and the other $m-1$ factors in $L^{2(m-1)}$. For $m=1$ use $L^2$. Use (14.7) for (17.9), separately from the existence of the group. The exponential series keeps the given order. | `flow.md` (2)–(3), (9)–(10), `variance.md` (1)–(2) |
 
-## Limit order · 极限次序
+The following proof choices differ from the route in the notes.
 
-1. Take $L\to\infty$ at each fixed integer site and real time, using every spin configuration. Only afterwards form spatial sums and the late-time quantities. 先做固定位置、时间的全迹热力学极限。
-2. For each carrier identity fix all spins, rapidities and list lengths before sending endpoints to infinity. In §6 the exponent loss fixes the layer count and the tensor degree. 载体吸收率无需对所有标签一致。
-3. In Sections 9 and 12 keep the limiting radii positive and the lists finite. A repeated slot has exactly the same microscopic label. The other limiting parameters are separated. 第 9 节只用物理动量和有限个相位，无需同时构造不可数多个快度坐标。
-4. At fixed $0<\xi<1$ let $N\to\infty$ with $b=\lceil\xi\sqrt N\rceil$, then let $\xi\downarrow0$ using (13.4). The proof compares two values of $N$ to the same auxiliary radius. 不交换微分与弱极限，不假定固定列表的常数对 $\xi$ 一致。
-5. The real-time quotient converges locally uniformly even at zero. Its extension yields $M_2$, and the integral for $M_1$ uses a uniform bound near zero and $O(p^{-2})$ at infinity. Neither moment is inserted as a Schwartz test. 空间相关无须逐点非负。
+* **Probability space.** Signed word translates are included at the outset by their consistent compactly supported laws. The auxiliary coordinates are classical limits of ordered products. They are distinct from the spectral phases used for the linear norm comparison. The one-sided deletion has a proper image. Theorem 16.4 must still show that both forward and inverse words can be recovered from the same two-sided spatial noise. This precludes adding a hidden probability space to obtain invertibility.
+* **Recovery on the given sample.** In (16.9) the terms indexed by distinct subsets of steps are orthogonal by centering. The upper limit of the squared error for $b$ blocks is $O_{s,w}(1/b)$. Each fixed block product converges in $L^2$ to a function of the increments. The negative half moment of a one-step squared length multiplier is $1/\cosh(\ell/4)$. Its product gives the contraction in (16.8). There is no interchange of a marginal weak limit with a conditional reconstruction.
+* **Time by a word.** On a bounded rescaled momentum interval a principal angle applied to $Q$ has norm at most $C_j\xi^2|p|$. Rounding an exponent of size $O_t(\xi^{-3})$ and replacing the sine by its argument costs at most $C_t\xi^{1/2}|p|$. Together with (12.10) this gives (17.3). The global norm estimate (17.2) integrates the squared bound against (9.4). A third, distinct label in (15.9) avoids uniform inversion at coincident microscopic parameters. The resulting automorphisms give the main theorem before any rapidity differentiation.
+* **Order of limits.** For an error tolerance fix the time radius $\xi$, then the spatial radius $\eta$, hence every list and power. Take $N\to\infty$ at these choices. Only afterwards remove the approximations. The high moment bound for the interval word is uniform in the tolerances after taking the upper limit in $N$. No growing-list spherical limit is invoked.
+* **Gaussianity.** The initial noise generates the entire probability algebra. Joint Gaussianity of the full fields would make a later linear observable equal to its projection onto the initial linear span. The strictly positive $D_*$ makes that projection lose norm in a small band by (1.13). The argument concerns full fields, without claiming that every pair of scalar tests detects the dependence.
 
-The last passage uses the stronger comparison of unitary phases in (12.10) directly. The earlier route via an integrated $9/8$-moment bound, the growing-degree error estimate and the separate rapidity-path construction are unnecessary for this proof. No asserted formula for a stochastic process or effective gas enters.
+## Density argument
 
-最后一步直接使用式 (12.10) 的酉相位比较。先前只控制动量包的 $9/8$ 阶矩论证、随阶数增长的误差估计和快度轨道构造均不作为本文前提。本文没有把有效气体或随机过程的公式作为量子动力学等价性的依据。
+These steps are additional to the proof of Theorem 1.4.
 
-## Provenance · 来源版本
-
-The source version is pinned independently of later changes to the working manuscripts. The first two entries distinguish the official question from preliminary bounds. The remaining entries describe stages of a single argument. Short file names in the table above refer to the last proof snapshot unless indicated otherwise.
-
-固定版本用于核对来源，外部手稿后续变更不会自动改变本文。早期手稿只作沿革记录。上表短文件名默认对应最后一份证明快照。
-
-| Source / 来源 | Fixed identifier / 固定标识 | Scope / 范围 |
+| Step | Input and test of the argument | Source of the derivation |
 | --- | --- | --- |
-| Theoretical Physics Research Atlas, Problem 98 | `a722fedb9ed234a86b93970e30ffcc32a6a0c9f5` | Statement of 23 October 2026. The local question matches this version byte for byte. 题面文件的 SHA-256 为 `fde951b00335e811a01270925465392119bc8ef0c546d1c3165a3c4a741d0173`。 |
-| Earlier XXX research manuscript / 旧稿 | `ab41c25f91c1c3522ef7be2568fd4ddf98aee507` | The earlier assessment covered `ffb75ec87e9565b0686ca72854157f53cb4a99f7`. The manuscript at the version on the left includes the next revision. Its bounds for $M_2$ had exponents $5/7$ and $12/7$ up to logarithms, and $8/7$ on a time window. No inference here uses the earlier integral representation or its asymptotics. 旧稿中的时间平均下界没有用作逐时界。 |
-| Moment argument / 幂次稿 | `a5b919c543fc5fee5c9519ab4034b0121c69d95a` | Direct microscopic proof leading to Sections 1–7. 初始证明仅给出对数阶。 |
-| Frequency range / 频率域修订 | `b51635161a9f3b210ed880687c882b7c7ca0f72e` | The restriction $0<w\le1$ in the earlier spectral tail estimate is retained in (7.5). The all-$w$ bound (14.8) is derived separately. 另取精确的球谐 Gram 因子。 |
-| Translation and localization / 平移与局部化 | `bcec106ae8094b506bb846a2c8b2014f176b0f52` | The fixed-degree estimates apply for each finite list. 平移迭代次数与自旋允许同时增大。 |
-| Fixed spatial scale / 固定尺度稿 | `b53c4a7895888185c7a47e7baaedfa5ced888127` | Physical momentum intervals, the first moment and a limit on Schwartz tests. 本版的区间收敛本身不提供零动量二阶系数。 |
-| Extension through zero / 零点延拓 | `7937b08e3e4598ee7f4ae3d8a69b2b71ad5ffc94` | First-slot and fixed-list estimates. The correction concerning general weights on a singular measure is avoided by factoring the physical test weight explicitly in (9.9). 只使用有限坐标。 |
-| Proof snapshot / 采用的证明快照 | `de4ca5e2e56da87a172eaddd30cff91f703cf707` | Zero-momentum positivity and the joint tails in `variance.md`, including (5a)–(5b). The single-carrier argument yields (13.6) without a hypothesis on the tail of the limiting frequency law. 方差正性不依赖另行研究的轨道表示。 |
+| [§18](tex/en/rapidity.tex) | The two-slot Gram kernel and (11.3) give the microscopic derivative with sign $-2$. Use (14.8) for local integrability, then a sine cutoff and the shifted (17.2) to prove (18.6) in $L^1$. In (18.4) the upper limit in $N$ comes before the vanishing rapidity step. Equation (18.7) at $u=0$ recovers the symmetric formula for the same flow. | `path.md` (3)–(5), `flow.md` (1), `boost.md` (6) |
+| [§19](tex/en/shear.tex) | The fractional linear relabeling in (19.3) acts by a common extra rotation in (19.2). The conjugacy in (19.4) holds on rotation invariants. The triangular change of independent directions gives preservation of the cut law. The finite-list covariance (19.7) and finite differences give the derivative bounds without differentiating a stochastic integral. | `projective.md` on conformal covariance, `boost.md` (1)–(8) including the repeated-label clarification |
+| [§20](tex/en/density.tex) | In (20.6) a low-frequency matrix and its dual convert the vector pairing to invariant ones. Choose enough columns for the inverse moments before taking derivatives. The error uses (17.9) and single-time bounds. A symmetric envelope and (14.2) give (20.11), then absolute integrability follows from the fractional difference estimate. | `decay.md` (1)–(11) |
+| [§21](tex/en/profile.tex) | The former §15. The only possible scale is $a=\sqrt{D_*}$, and (21.3) is undecided. At general scale $a$ the spatial density is $a f_*(a x)$. The second equality of (21.4) requires the profile identity. | Problem 98, `limit.md` (8), `variance.md` (6) |
 
-## Verification · 核实范围
+The density of the limiting frequency law implies $|\mathcal{F}(p)|<1$ for every $p\ne0$. Equation (20.14) makes the resulting linear prediction error explicit. Its short-time coefficient for an $H^1$ test is $D_*\|f'\|_2^2$. This consequence uses the frequency density. The argument for two complete fields in §17 needs only the behavior near zero.
 
-* **Paper argument / 纸面论证**　The statements are submitted for mathematical review. The derivations have been checked on paper, including the low-degree truncation, the common-cut permutation and its reverse, the order of all limiting operations, and the passage through zero momentum. These checks do not constitute external certification. 本文提出可独立审阅的证明，不将审阅前的手稿列作已确证定理。
-* **Exact example / 精确例**　[The finite calculation](example.py) uses rational matrix entries in a polynomial spin basis with a weighted adjoint. It checks a swap at unequal spins, the three vector components, the one-site trace pairing and the phase coefficients in (5.8). Two physical sites and auxiliary dimensions $2,3,2,2$ give the same reversed source of squared norm $16/243$ before subtraction. The front source changes from zero to squared norm $1/8$. 例子不检验随长度一致的界、热力学极限或大时间极限。
-* **Independent reading / 独立复读**　The earlier review note (SHA-256 `04c5216fedf2adf81e9eae18e31eb602f4f3c3cf3f93b209a0799bbd244f562b`) covered the logarithmic bounds at `a5b919c` and the fixed-scale argument at `b53c4a7`. The quotient at zero, its positive limit and the spectral constants in Sections 12–14 use later derivations checked separately in preparing this version. 早期复读记录的范围止于固定尺度增补。本文另行核对了零点延拓、二阶矩正性与谱常数，不将这些后续推导归入早期复读结论。
-* **Formal statement / 形式化陈述**　The statement snapshot `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b` specifies the ring as `n + 3`, every bond as half the swap minus one quarter of the identity, and a full normalized trace. Its status is `Drafted`. The two recorded passes on 26 November 2026 concern the formulation only. In `Definition.lean`, `hamiltonian` and `finiteCorrelation` correspond to (1.1)–(1.2). In `Profile.lean`, `ProfileData.normalizedDensity` corresponds to (15.1). In `Challenge.lean`, `stationary_kpz_scaling` asks for profile data, the thermodynamic limit, summability and one scale for all complex Schwartz tests. The declaration ends with `sorry`. 题面审查通过只说明陈述已核对，不是解答通过。
-* **Proof status / 证明状态**　No Lean proof of the article is included. No Lean build, checker replay or Comparator acceptance is claimed for any of these theorems. The manuscript and its finite example require none of those tools. 矩与谱的定理均属纸面证明，未在此形式化。编译通过的对象是四份 TeX 稿件。未运行 Lean，未作 Comparator 重放，也没有本文证明获其接受的记录。未把外部库中的局域动力学或有限链公式记作本文定理的形式化。
+The spatial density is real, even, continuous and absolutely integrable, of mass one and positive at zero. The estimate on its weighted absolute integral is for orders less than $1/4$. It supplies neither global nonnegativity nor an interchange of the spatial moment limits. The moment constants were derived independently.
+
+## Earlier part of the paper
+
+The source for §§1–14 is the earlier anonymous article at `6d28d621db3b7c6708d60e748a9a72483a2c0af1`. Its chain-specific estimates remain in the paper. The former local optimization variable in §7 now has the subscript “opt” to reserve $D_*$ for the variance coefficient.
+
+| Article | Claim and limiting operation | Earlier derivation |
+| --- | --- | --- |
+| [§1](tex/en/introduction.tex), [§2](tex/en/space.tex) | Periodic full trace first. Exponential tails at fixed time, a fiber at each momentum and the two variances (2.9). The absolute value in $M_1$ applies only to position. | `light-cone.md` (6), `scaling.md` (4) |
+| [§3](tex/en/carrier.tex) | Absorption, inverse, generator domain and one-sided covariance in (3.11), (3.16)–(3.19). Fix every spin, rapidity and list length before removing endpoints in (3.21)–(3.31). | `one-sided-test.md` (2)–(4), (15)–(16), `rapidity-process.md` (8), `column.md` (1) |
+| [§4](tex/en/tensor.tex) | Lemma 4.1 uses (4.4), the scalar block in (4.12), orthogonal support counting (4.18)–(4.21) and (4.24). The iteration requires fixed degree only. | `low-rank.md` (1)–(11), `rate.md` (5) |
+| [§5](tex/en/cut.tex) | In (5.8)–(5.13) a prefix shifts the same reversed source with the same phase. The length of the first average in each suffix can vary. | `split-current.md` (2)–(6), (22)–(23), (25)–(29) |
+| [§6](tex/en/transport.tex) | For Theorems 1.1–1.2 fix the layer count and degree before the spatial scale. The window in (6.12) holds at every sufficiently large real time. | `scaling.md` (5)–(11) |
+| [§7](tex/en/frequency.tex) | Theorem 7.1 uses (7.3). The tail bound in (7.5) is restricted to $0<w\le1$. | `cayley.md` (1), `scaling.md` (12)–(13) |
+| [§8](tex/en/translation.tex), [§9](tex/en/packet.tex) | Translation and absorption in (8.3)–(8.5). Restore the physical momentum weight in (9.6)–(9.9) by finite spherical integrals before decreasing the auxiliary radius. | `comoving.md` (1)–(7), `rapidity-process.md` (3), (5)–(12) |
+| [§10](tex/en/column.tex), [§11](tex/en/bridge.tex) | Retain ordered words up to the last trace. Lemma 10.1 and (11.3)–(11.12) use a common expansion unit, a fundamental derivative, polynomial cancellation and six probe layers. | `column.md` (1)–(7), `bridge.md` (1), (3)–(9) |
+| [§12](tex/en/uniform.tex) | First nonscalar slot for growing lists. The separate angular energy bounds in Lemmas 12.4–12.5 may depend on a fixed list with separated limits or exactly identical repeated labels. | `first-slot.md` (1)–(6), `finite-list.md` (1)–(5), `variance.md` (4)–(5) |
+| [§13](tex/en/limit.tex) | For $b=\lceil\xi\sqrt N\rceil$ take $N\to\infty$ before $\xi\downarrow0$ in (13.4). The continuous quotient (13.1) gives the extension at zero. A nonzero-rapidity probe gives positivity in (13.6), and the integral in (13.12) has a bounded integrand near zero and an integrable tail. | `limit.md` (3)–(4), (9), `variance.md` (1)–(2) |
+| [§14](tex/en/spectrum.tex) | Theorem 14.1 gives spectral constants and the moment threshold. Equations (14.7)–(14.8) give the global bounds used by §§17–18. The low-frequency mass asymptotic does not require a density of the microscopic current spectrum. | `variance.md` (3), (5a)–(5b), `scaling.md` (4) |
+
+## Provenance
+
+The filenames above identify unpublished research notes, not files required by this copy. The sources for §§1–14 use the moment snapshot, and those for §§15–18 use the flow snapshot unless another revision is specified.
+
+| Record | Fixed identifier | Use |
+| --- | --- | --- |
+| Theoretical Physics Research Atlas, Problem 98 | `a722fedb9ed234a86b93970e30ffcc32a6a0c9f5` | Statement of 23 October 2026. SHA-256 of the local question is `fde951b00335e811a01270925465392119bc8ef0c546d1c3165a3c4a741d0173`. |
+| Earlier XXX research manuscript | `ab41c25f91c1c3522ef7be2568fd4ddf98aee507` | Earlier assessment through `ffb75ec87e9565b0686ca72854157f53cb4a99f7`. The earlier moment bounds and the single-carrier noise transform are antecedents. Neither the old time-window estimate nor an assumed continuum dynamics enters here. |
+| Exponents | `a5b919c543fc5fee5c9519ab4034b0121c69d95a` | Direct microscopic proof behind §§1–7. |
+| Frequency range | `b51635161a9f3b210ed880687c882b7c7ca0f72e` | Restricted frequency range for (7.5) and the spherical Gram factor. |
+| Translation and localization | `bcec106ae8094b506bb846a2c8b2014f176b0f52` | Fixed-degree estimates with both the spin and number of translation steps allowed to grow. |
+| Fixed spatial scale | `b53c4a7895888185c7a47e7baaedfa5ced888127` | Bounded momentum intervals, the first moment and Schwartz tests. |
+| Extension through zero | `7937b08e3e4598ee7f4ae3d8a69b2b71ad5ffc94` | First-slot and fixed-list estimates. Equation (9.9) factors the specific physical weight on a singular measure. |
+| Moment snapshot | `de4ca5e2e56da87a172eaddd30cff91f703cf707` | Zero-momentum positivity, the spectral tails and their constants in §§13–14. |
+| Field and flow snapshot | `1e66be3336f61f78646088ab919780218dd9f534` | `wiener.md` and `flow.md`, including the regularity and exponential moment addendum. |
+| Invariant shear and decay | `0e990cd0074dfa5f24c992179ac79cedeba5330b` | `boost.md` and `decay.md`. |
+| Clarification of repeated labels | `a43817e191b4717cdaf99aeb18dd55d772f7a1ea` | In §19 the action is extended to repeated directions by continuity and iteration. |
+
+A check of subsequent versions through `c9fb1ca6` found no further change to the adopted flow or density notes. Later work on a two-channel operator, a sharper weighted frequency integral, real-axis transport and marked observables is outside the argument of this revision. In particular no $C^{1,\beta}$ estimate or formula for the full profile from those separate notes is assumed here.
+
+## Review record
+
+* **Earlier reading.** The earlier review with SHA-256 `04c5216fedf2adf81e9eae18e31eb602f4f3c3cf3f93b209a0799bbd244f562b` covered the logarithmic bounds at `a5b919c` and the fixed-scale argument at `b53c4a7`. The prior manuscript separately checked the later zero-momentum and spectral calculations.
+* **Field reading.** The independent section “Physical Time Flow” of the review dated 12 December 2026 covers `1e66be33` and direct inputs including the estimates at zero. SHA-256 of that section from its heading to the end of the consulted copy is `02d1f743fb78b9324b991a1cdc93b561e81f59457c5fef82acb3aa1ff2eefe97`. The full consulted copy had SHA-256 `da156804641ec0120d1f3df35287135733b59c19803b394d631ddc1a7b519bb0`. Its finite algebra checks concern matrix order and normalization. It did not review the later density proof or the rewritten proofs in this edition.
+* **This revision.** The review traced the dependencies through (12.10), (13.1), (13.6), (14.7) and (14.8). Separate readings of the new sections checked the word comparison, measure algebra, inverse recovery, rapidity cutoff, common rotation, inverse moments and Fourier bounds. These are paper-and-pencil checks, not external certification. No new numerical computation or Lean build was used.
+* **Finite example.** The retained [exact calculation](example.py) checks a finite swap, the three vector components and the trace pairing for (5.8). Its recorded squared norms are $16/243$ for the reversed source before cancellation and $0,1/8$ for the two front sources. It was not rerun in this revision and cannot test asymptotic or uniform estimates.
+* **Formal statement.** Snapshot `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b` specifies a ring of length `n + 3`, each bond as half the swap minus one quarter of the identity and the full trace in (1.1)–(1.2). The prescribed density now appears at (21.1). The recorded status was `Drafted`. The two passes of 26 November 2026 concern the statement alone. The challenge declaration ended with `sorry`. No Lean proof, replay or Comparator acceptance of the article is claimed.
+
+## Literature specific to the field statement
+
+The [earlier literature comparison](PRIOR.md) is retained at the earlier manuscript version. Its §15 is now §21. The following context was added for the field theorem. The cited results are not hypotheses in the proof.
+
+* [Goderis, Verbeure and Vets](https://doi.org/10.1007/BF02096872) study the dynamics of normal fluctuations for short-range interactions and spatial clustering. [Matsui, version 1](https://arxiv.org/abs/math-ph/0202011v1) treats mixing spin chains and constructs the fluctuation dynamics for one-dimensional finite-range Gibbs states.
+* [Kuperberg, version 1](https://arxiv.org/abs/math-ph/0202035v1) treats tracial independent copies and polynomials of normalized sums. A fixed Pauli component in the unevolved product trace has a direct independent-sign estimate here.
+* In (1.12), distinct rescaled times have microscopic separations of order $N^{3/2}$. Neither the single-time central limit argument nor a measurement of net magnetization transfer identifies the ordered mixed moments at these separations. The [two-mode model](https://arxiv.org/abs/2212.03696v5) and [magnetization-transfer experiment](https://arxiv.org/abs/2306.09333v2) provide physical context for distinguishing the full field, a two-point profile and a single transfer statistic.
+
+The reference comparison is limited to the stated sources. It establishes no priority claim.

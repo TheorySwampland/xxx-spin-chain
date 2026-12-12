@@ -1,0 +1,208 @@
+\section{物理时间与有序混合矩}\label{sec:flow}
+
+在 \eqref{un:comparison} 的比较中出现了若干对易酉算子的函数。这样的函数未必保持观测量的乘积。
+本节用\emph{单个自同构词}逼近整个时间相位。这样既可得到噪声空间上的群，也能保持取微观极限所需的高阶矩界。
+
+\subsection{用整数幂比较物理时间}
+
+置 $\Omega_N=N^{3/2}\omega$。
+采用 \eqref{br:node} 的 $\mathcal{J}$ 和 \eqref{lim:sphere} 的 $w_j^\infty$。
+对 $0<\xi<1$ 定义
+\begin{equation}\label{flow:word}
+ \begin{aligned}
+ z_{j,\pm}&=\pm j\xi+i j\xi,&
+ c_j&=\frac{3t w_j^\infty}{16(j\xi)^3},&
+ m_j&=\operatorname{round}(c_j),\\
+ V_{\xi,N}(t)&=\prod_{j\in\mathcal{J}}
+   \big(Z_{z_{j,-},N} Z_{z_{j,+},N}^{-1}\big)^{m_j},&
+ \mathcal{V}_\xi(t)&=\prod_{j\in\mathcal{J}}
+   \big(\mathcal{D}_{z_{j,-}}\mathcal{D}_{z_{j,+}}^{-1}\big)^{m_j}.
+ \end{aligned}
+\end{equation}
+等距时按奇对称方式取整。词长可以依赖 $t,\xi$，但在 $N\to\infty$ 时固定。
+
+\begin{lemma}\label{flow:comparison}
+取 $\gamma=1/300$。对每个 $t\in\mathbb{R}$，
+\begin{equation}\label{flow:error}
+ \limsup_{N\to\infty}\|e^{it\Omega_N}-V_{\xi,N}(t)\|_{L^2(\rho_N)}
+       \le C_t \xi^\gamma .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+先用 \eqref{br:node} 中实际的标签 $A_{j,\pm}=(jb,\pm h_{jb})$，其中 $b=\lceil\xi\sqrt{N}\rceil$，记相应的谱辐角为 $\phi_{j,\pm}$。
+比较相位的实辐角表达式为
+\begin{equation*}
+ tN^{3/2}\operatorname{Re}L_b
+  =\sum_{j\in\mathcal{J}} c_{j,N}
+       (\sin\phi_{j,-}-\sin\phi_{j,+}),\qquad
+ c_{j,N}=\frac{tN^{3/2}w_j(b)}{4h_{jb}v_{jb}}\longrightarrow c_j .
+\end{equation*}
+这确定了 \eqref{flow:word} 中的符号。
+在每个动量纤维上按联合函数演算取主辐角。对固定的 $\xi$ 和充分大的 $N$，由 \eqref{car:exchange}、\eqref{car:overlap}，
+\begin{equation*}
+ \|\phi_{j,\pm} Q\|_k
+ \le \frac{\pi}{2}\|(U_{A_{j,\pm}}-I)Q\|_k
+ \le C_j |k|b^2\le C_j |p|\xi^2 .
+\end{equation*}
+这里用了 $\|Q_{A_{j,\pm}}\|_k\le C_j b^2$。
+对 $|\phi|\le\pi$、$c\in\mathbb{R}$ 和整数 $m$，有
+\begin{equation*}
+ |e^{ic\sin\phi}-e^{im\phi}|
+ \le \min(2,C|c|\phi^2)+|c-m|\,|\phi|
+ \le (C'\sqrt{|c|}+|c-m|)|\phi| .
+\end{equation*}
+最终 $|c_{j,N}-m_j|\le 1$ 且 $|c_{j,N}|\le C_t\xi^{-3}$。
+因此在固定的各节点上逐一替换，纤维中的代价至多为 $C_t\xi^{1/2}|p|$。
+结合引理 \ref{un:time}，作用于 $Q$ 后的纤维总误差不超过
+\begin{equation}\label{flow:fiber}
+ \min\!\left(2,C_t\left(\xi^{2\gamma}|p|+p^2/\sqrt{N}\right)\right).
+\end{equation}
+将此界平方后按 \eqref{pkt:marginal} 积分。
+对每组固定的有限个标签，给定 $k$ 后的 $Q$ 的联合条件谱律几乎处处等于纤维上的谱律。
+与 \eqref{pkt:physical} 一样，对该组标签的所有单项式及可数稠密的时间参数作测试即可。零测例外集可以依赖这组标签。
+以 $\dd p/p^2$ 为权，对 $\min(1,\xi^{4\gamma}p^2)$ 和 $\min(1,p^4/N)$ 的积分分别为 $O(\xi^{2\gamma})$ 和 $O(N^{-1/4})$。
+最后，由于此时各整数幂均固定，可以由 \eqref{joint:round} 把实际标签换回 \eqref{flow:word} 所取的标签。
+\end{proof}
+
+\begin{lemma}\label{flow:group}
+在概率 $L^2$ 上，强极限
+\begin{equation}\label{flow:time}
+ \mathcal{T}_t=\mathrm{s}\!-\!\lim_{\xi\downarrow0}\mathcal{V}_\xi(t)
+\end{equation}
+构成强连续保测自同构群，与各 $\mathcal{D}_z$、$D_x(s)$ 及共同旋转对易。
+在 \eqref{noise:dictionary} 的范数对应中可加入 $\mathcal{T}_t\longleftrightarrow e^{it\Omega_N}$。
+\end{lemma}
+
+\begin{proof}
+对 $\mathcal{D}(V)q_z^a$，由 \eqref{joint:isometry} 和 \eqref{flow:error}，半径 $\xi,\eta$ 对应的两项之差的范数不超过 $2C_t(\xi^\gamma+\eta^\gamma)$。
+用引理 \ref{noise:translation} 中由生成元推至有界乘积的论证。它也适用于 $-t$ 处的逆词，故得到保测自同构。
+由于 \eqref{noise:dictionary} 中各谱向量有界，\eqref{flow:error} 给出范数对应的延拓。
+特别地，将时间相位相乘，便知 $\mathcal{T}_t\mathcal{T}_s$ 与 $\mathcal{T}_{t+s}$ 在各生成元上一致，因而在整个代数上一致。
+为证零时刻的强连续性，由 \eqref{space:continuity}、\eqref{space:two} 和 \eqref{main:C1}，
+\begin{equation*}
+ \|e^{it\Omega_N}-1\|_{L^2(\rho_N)}^2
+   =\frac{M_1(N^{3/2}t)}{N}\longrightarrow C_1|t|^{2/3}
+\end{equation*}
+因此在每个生成元上连续，进而在整个 $L^2$ 上连续。每个逼近词都满足所述对易关系。
+定理 \ref{noise:complete} 把这个作用实现在初始白噪声的概率空间上。
+\end{proof}
+
+\subsection{从线性比较到有序乘积}
+
+给定区间 $I=[l,r]$，写 $l_N=\lfloor Nl\rfloor$、$d_N=\lfloor Nr\rfloor-l_N$。
+将 $\mathbf{1}_I$ 的格点单元均值换成从 $l_N$ 开始的 $d_N$ 个格点的指示函数，所得场在每个迹 $L^q$ 中的误差至多为 $2/\sqrt{N}$。
+这样得到的 $t$ 时刻的场与候选极限具有如下谱表示，
+\begin{equation}\label{flow:interval}
+ \begin{aligned}
+ P_N &= e^{it\Omega_N}T^{l_N}(1-T^{d_N}),\\
+ \mathcal{T}_t W^a(I)&\ \longleftrightarrow\
+        e^{it\Omega_N}e^{ilp}(1-e^{i(r-l)p}) .
+ \end{aligned}
+\end{equation}
+其中 $W^a(I)=W^a(\mathbf{1}_I)$。
+第一行是在 \eqref{joint:isometry} 之前的等距映射下对 $\sigma_0^a$ 的平移求和得到的。
+由边缘界，两个标量表达式在 $L^2(\rho_N)$ 中相差 $O(N^{-1/2})$。
+
+\begin{lemma}\label{flow:approximation}
+对任意给定的误差容限和任意固定有限组区间场，可为微观场和相应的候选极限分别取如下形式的近似，
+\begin{equation}\label{flow:approximant}
+ V_N q_{J,N}^a,\qquad \mathcal{D}(V)q_J^a,\qquad
+ J=(i\eta)^{m_\eta(r-l)} .
+\end{equation}
+当 $N$ 充分大时，两侧的 $L^2$ 误差都小于给定容限。
+对每个有限的 $q\ge 1$，近似项的 $L^q$ 范数均不超过 $C\sqrt{q}\sqrt{r-l+1}$，此处第一项先对 $N$ 取上极限。该界与容限无关。
+\end{lemma}
+
+\begin{proof}
+先为时间比较 \eqref{flow:error} 选定 $\xi$，再为 $l$ 和 $r-l$ 处的空间幂次 \eqref{noise:approx} 选定 $0<\eta<1$。
+取 $V_N=V_{\xi,N}(t)Z_{i\eta,N}^{m_\eta(l)}$。
+各相位模为一，增量因子的模至多为二。由范数对应，\eqref{flow:interval} 中的替换在两个空间里的极限误差都可任意小。
+有限多项可以同时选择。没有列表随 $N$ 增长。
+
+对 $q\ge1$，原场满足
+\begin{equation}\label{flow:subgaussian}
+ \|X_N^a(f,t)\|_{L^q(\tau)}\le C\sqrt{q}\,\|f\|_2 .
+\end{equation}
+先去掉该时刻的保迹自同构，再看同一分量。
+对实测试，有限和是独立对称正负号的加权和，方差上界为 $N^{-1}\sum_j |f_{j,N}|^2\le\|f\|_2^2$。
+由 $\cosh v\le e^{v^2/2}$ 控制指数矩，得到高斯尾界，积分即得 \eqref{flow:subgaussian}。
+对级数尾用同一界，就在所有这些空间中定义了无穷和。实部和虚部分开处理。经典线性噪声也有同一估计。
+
+对 \eqref{flow:approximant}，先去掉最外层的自同构。
+在同一分量上，$m=m_\eta(r-l)$ 个槽彼此对易，在迹下独立且谱分布对称，绝对值至多为 $2\lceil\eta\sqrt{N}\rceil/\sqrt{N}$。
+同样的指数估计给出
+\begin{equation*}
+ \|V_N q_{J,N}^a\|_{L^q(\tau)}
+       \le C\sqrt{qm}\,(\eta+N^{-1/2}).
+\end{equation*}
+此时 $m\eta^2\le C(r-l+1)$。经典侧使用半径为 $2\eta$ 的独立球面向量。
+时间词即使长得多，也保持每个迹范数。
+\end{proof}
+
+\begin{proof}[定理~\ref{main:flow} 的证明]
+先考虑区间，在给定次序下逐个替换乘积中的因子。
+当 $m\ge 2$ 时，迹 Hölder 不等式把每一步的误差控制在该因子差的 $L^2$ 范数乘以其他 $m-1$ 项的 $L^{2(m-1)}$ 范数之内。
+$m=1$ 时仅用 $L^2$。这些不等式先用于有界观测量，再由完备化延拓。
+由引理 \ref{flow:approximation}，总误差的上极限至多为常数乘以容限。经典侧相同。
+固定近似后展开求和，按 \eqref{joint:trace} 令 $N\to\infty$。
+再令容限趋零，即得区间上的 \eqref{field:mixed}。
+由多重线性推广到阶梯函数，再用 \eqref{flow:subgaussian} 和同一 Hölder 不等式作 $L^2$ 逼近。
+取伴随对应于共轭测试。对 Schwartz 测试也可直接取样 $f(j/N)$，因为
+\begin{equation*}
+ \frac{1}{N}\sum_{j\in\mathbb{Z}}|f(j/N)-f_{j,N}|^2\le N^{-2}\|f'\|_2^2 .
+\end{equation*}
+
+计算协方差时，由旋转不变性，不同分量的配对为零。
+同一分量下，对 \eqref{flow:interval} 的两个区间因子用范数对应的极化式。
+其空间部分为 $-ip\int_l^r e^{ipx}\,\dd x$。
+\eqref{pkt:marginal} 中的边缘趋于 $\dd p/(2\pi p^2)$，时间相位的条件均值为 $F(p/N,N^{3/2}t)$。
+被积函数由 $C\min(1,p^2)/p^2$ 控制。
+用 \eqref{lim:quotient}，消去 $p^2$，由偶性将 $p$ 变号，再用 Plancherel 等距延拓，得到 \eqref{field:cov}。
+
+最后假设零时刻与某个固定 $t\ne0$ 时刻的两个完整场联合高斯。
+将 $t$ 时刻的一个实线性观测量正交投影到初始线性场的闭实线性张成空间，即一次高斯空间。
+余项就与任意有限组初始坐标联合高斯且正交，从而独立于它们生成的整个代数。
+由定理 \ref{noise:complete} 和引理 \ref{flow:group}，它又关于该代数可测。满足这两点的中心化余项只能为零。
+但 \eqref{field:cov} 表明，每个分量的这个投影是 Fourier 乘子 $\mathcal{F}(p|t|^{2/3})$。
+由 \eqref{main:C2}，当非零的 $p$ 充分小时，其模严格小于一。
+取 Fourier 支撑落在这样的对称频带内的非零实测试，投影将严格缩小范数，而 $\mathcal{T}_t$ 保持范数，矛盾。
+这就证明了零与 $t$ 两时刻的断言，再由平稳性推至任意两个不同时刻。
+\end{proof}
+
+\subsection{一致性与有序指数矩}
+
+\begin{theorem}\label{flow:regular}
+固定 $m$ 时，\eqref{field:mixed} 的收敛对时刻的紧集和 $L^2$ 测试的紧集一致。
+对实测试，还有关于 $(u_1,\ldots,u_m)\in\mathbb{C}^m$ 的紧集一致的收敛
+\begin{equation}\label{flow:exponential}
+ \lim_{N\to\infty}\tau\!\left(\prod_{j=1}^m e^{iu_j X_N^{a_j}(f_j,t_j)}\right)
+    =\mathbb{E}\exp\!\left(i\sum_{j=1}^m u_j\mathcal{T}_{t_j}W^{a_j}(f_j)\right).
+\end{equation}
+对每个固定的 $f\in H^1(\mathbb{R})$，$t\mapsto\mathcal{T}_t W^a(f)$ 有局部 Hölder 连续的版本，阶数可任取小于 $1/6$ 的正数。
+\end{theorem}
+\begin{proof}
+由 \eqref{sp:global} 及离散 Plancherel 等式，对 $f\in H^1$，
+\begin{equation}\label{flow:increment}
+ \begin{aligned}
+ \|X_N^a(f,t)-X_N^a(f,s)\|_{L^2(\tau)}^2
+ &\le C |t-s|^{4/3} N\sum_j |f_{j+1,N}-f_{j,N}|^2\\
+ &\le C |t-s|^{4/3}\|f'\|_2^2 .
+ \end{aligned}
+\end{equation}
+平方范数中的谱乘子为 $2(1-F(k,N^{3/2}(t-s)))$。
+最后一步用各单元上的 Jensen 不等式和 $f$ 在 $L^2$ 中的平移差分界。
+由 \eqref{field:mixed}，估计传到极限。经典的 Kolmogorov 连续性判据给出所述版本。
+对有限多个 $H^1$ 测试，同前用 Hölder 不等式，便得关于时刻组的等度连续性。
+在 $L^2$ 度量下用 $H^1$ 中的有限网逼近测试紧集，对差用 \eqref{flow:subgaussian}，即得一致收敛。
+
+由 \eqref{flow:subgaussian}，每个指数都可在任意有限阶迹 $L^q$ 中按级数定义。
+有序展开中，对总次数为 $d\ge 1$ 的项中的每个因子取指数 $d$，由迹 Hölder 不等式，绝对值的上界之和至多为
+\begin{equation*}
+ \frac{1}{d!}\left(C\sqrt{d}\sum_j |u_j|\|f_j\|_2\right)^d
+\end{equation*}
+该界局部一致可和，因此可逐项取极限，得到 \eqref{flow:exponential}。
+\end{proof}
+
+Hölder 连续性针对经典极限的固定测试。本文未假定有限 $N$ 时的非交换场具有联合路径概率。
+\eqref{flow:exponential} 中的观测量经过空间平均。论证没有给出未平均的单点自旋的相应极限，也未确定单键的全计数统计。

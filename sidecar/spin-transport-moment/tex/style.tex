@@ -1,4 +1,4 @@
-% The two languages share every displayed formula and every reference label.
+% Common typography. Each article has its own source tree.
 \usepackage[a4paper,left=27mm,right=27mm,top=27mm,bottom=27mm,headheight=23pt,headsep=7mm,footskip=12mm]{geometry}
 \usepackage{fontspec}
 \defaultfontfeatures{Ligatures=TeX}
@@ -9,24 +9,7 @@
 \setsansfont{LibertinusSans-Regular.otf}[
   BoldFont=LibertinusSans-Bold.otf,
   ItalicFont=LibertinusSans-Italic.otf]
-\ifChinese
-  \usepackage{xeCJK}
-  \setCJKmainfont{FandolSong-Regular.otf}[
-    BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,
-    BoldItalicFont=FandolHei-Bold.otf,Script=Default]
-  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf,Script=Default]
-  \setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
-  \xeCJKsetup{PunctStyle=kaiming,CheckSingle=true}
-  \newcommand{\lang}[2]{#2}
-  \renewcommand{\refname}{参考文献}
-  \renewcommand{\figurename}{图}
-  \renewcommand{\tablename}{表}
-  \renewcommand{\contentsname}{目录}
-  \linespread{1.22}
-\else
-  \newcommand{\lang}[2]{#1}
-  \linespread{1.075}
-\fi
+\input{\LanguageDir/layout}
 \usepackage{amsmath,amssymb}
 \usepackage{unicode-math}
 \setmathfont{STIXTwoMath-Regular.otf}
@@ -41,7 +24,7 @@
 \definecolor{mist}{HTML}{B1C7C9}
 \usepackage[unicode,pdfdisplaydoctitle,bookmarksnumbered,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={\TitleText},pdfauthor={},pdfsubject={\SubjectText},pdfkeywords={},pdfcreator={XeLaTeX},pdflang={\lang{en}{zh-CN}}}
+\hypersetup{pdftitle={\TitleText},pdfauthor={},pdfsubject={\SubjectText},pdfkeywords={},pdfcreator={XeLaTeX},pdflang={\PaperLocale}}
 
 % A stock TeX Live installation can use amsthm directly.
 \IfFileExists{yurie-thm.sty}{\usepackage{yurie-thm}}{%
@@ -53,17 +36,11 @@
   \newtheorem*{remark}{Remark}
   \newtheorem*{fact}{Fact}
 }
-\ifChinese
-  \patchcmd{\theorem}{{Theorem}}{{定理}}{}{\PackageError{paper}{Cannot localize theorem}{}}
-  \patchcmd{\lemma}{{Lemma}}{{引理}}{}{\PackageError{paper}{Cannot localize lemma}{}}
-  \patchcmd{\definition}{{Definition}}{{定义}}{}{\PackageError{paper}{Cannot localize definition}{}}
-  \patchcmd{\remark}{{Remark}}{{注}}{}{\PackageError{paper}{Cannot localize remark}{}}
-  \renewcommand{\proofname}{证明}
-\fi
+\LocalizeTheorem
 \makeatletter
 \renewcommand{\proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
   \topsep=4pt plus 2pt\relax
-  \trivlist\item[\hskip\labelsep{\color{ink}\bfseries #1\ifChinese 。\else\@addpunct{.}\fi}]\ignorespaces}
+  \trivlist\item[\hskip\labelsep{\color{ink}\bfseries #1\EndProofHeading{}}]\ignorespaces}
 \makeatother
 \AddToHook{env/theorem/before}{\Needspace{5\baselineskip}}
 \AddToHook{env/lemma/before}{\Needspace{4\baselineskip}}
@@ -74,7 +51,7 @@
 \DeclareMathOperator{\id}{id}
 \DeclareMathOperator{\supp}{supp}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\setlength{\parindent}{\lang{1.3em}{2em}}
+\setlength{\parindent}{\TextIndent}
 \setlength{\parskip}{1.8pt plus 0.5pt minus 0.5pt}
 \setlength{\emergencystretch}{1.5em}
 \AtBeginDocument{%
@@ -98,7 +75,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{slate}\sffamily\RunningTitle}
-\fancyhead[R]{\small\color{sea}\sffamily\lang{Spin-$1/2$ XXX chain}{自旋 $1/2$ XXX 链}}
+\fancyhead[R]{\small\color{sea}\sffamily\ModelName}
 \fancyfoot[C]{\color{ink}\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{{\color{mist}\hrule width \headwidth height \headrulewidth}\vskip-\headrulewidth}
@@ -114,6 +91,6 @@
 \newenvironment{summarytext}{%
   \begin{list}{}{\setlength{\leftmargin}{1.4em}\setlength{\rightmargin}{1.4em}%
     \setlength{\parsep}{2pt}\setlength{\topsep}{0pt}}\item[]\small
-  \textbf{\textcolor{sea}{\lang{Abstract}{摘要}}}\enspace\ignorespaces
+  \textbf{\textcolor{sea}{\SummaryName}}\enspace\ignorespaces
 }{\end{list}\vspace{3pt}}
 \newcommand{\lead}[1]{\noindent\textbf{\color{ink}#1}\enspace\ignorespaces}

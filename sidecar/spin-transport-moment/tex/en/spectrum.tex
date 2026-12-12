@@ -1,0 +1,111 @@
+\section{Low-frequency mass and the tail of the limiting spectrum}\label{sec:spectrum}
+
+The coefficient $D_*$ controls two different frequency limits.
+One concerns the far tail of the rescaled spin spectrum and the other concerns frequencies near zero in the original current spectrum.
+Put
+\begin{equation}\label{sp:I}
+ I_*=\int_0^\infty (1-\cos x)x^{-7/3}\,\dd x\in(0,\infty).
+\end{equation}
+
+\begin{theorem}\label{sp:asymptotic}
+The following asymptotics hold.
+\begin{align}
+ \mathcal{L}_*\{|v|>R\}
+   &\sim \frac{3D_*}{8I_*} R^{-4/3}
+       &&(R\to\infty),\label{sp:tail}\\
+ \mu_k([-w,w])
+   &\sim \frac{3D_*}{16I_*} w^{2/3}
+       &&(w\downarrow0,\ |k|=o(w^{2/3})),\label{sp:low}\\
+ \nu_k\{|\omega|>w\}
+   &\sim \frac{3D_*}{8I_*}q(k)^2 w^{-4/3}
+       &&(w\downarrow0,\ 0<|k|=o(w^{2/3})).\label{sp:joint}
+\end{align}
+Equation~\eqref{sp:low} includes $k=0$. For $0\le r<4/3$,
+\begin{equation}\label{sp:moments}
+ \lim_{k\to0}\int\!\left|\frac{\omega}{|k|^{3/2}}\right|^r\,\dd\nu_k
+     =\int |v|^r\,\dd\mathcal{L}_*(v)<\infty .
+\end{equation}
+Every absolute moment of the limiting frequency law of order $r\ge4/3$ diverges.
+The Laplace transform of the zero-momentum current autocorrelation satisfies
+\begin{equation}\label{sp:laplace}
+ \int_0^\infty e^{-wt}G(t)\,\dd t
+    \sim \frac{\Gamma(7/3)}{8} D_*\,w^{-1/3}\qquad(w\downarrow0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first obtain the global bound
+\begin{equation}\label{sp:global}
+ 0\le 1-F(k,t)\le C q(k)^2 |t|^{4/3}
+ \qquad (|k|\le\pi,\ t\in\mathbb{R}).
+\end{equation}
+For large $|t|$ with $|k|\,|t|^{2/3}\le1$, take $N=|t|^{2/3}$ in \eqref{lim:quotient} at rescaled time one and bounded $p=Nk$.
+At other large times use $1-F\le2$ and $q(k)\ge2|k|/\pi$.
+For bounded times use \eqref{space:continuity} and $V(k,t)\le t^2/8$.
+Averaging \eqref{sp:global} over $0\le t\le1/w$ gives
+\begin{equation}\label{sp:all}
+ \nu_k\{|\omega|>w\}
+ \le C\min\{1,q(k)^2 w^{-4/3}\}\qquad(w>0),
+\end{equation}
+since the averaged kernel is $1-\operatorname{sinc}(\omega/w)$, where $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero.
+For real $x$, $1-\operatorname{sinc}(x)$ is comparable on both sides to $\min(1,x^2)$ by expansion at zero, compactness and the limit at infinity.
+The tail bound gives uniform integrability for moments of all orders $0\le r<4/3$ in \eqref{lim:char}, proving \eqref{sp:moments}.
+In particular, \eqref{freq:moment} gives
+\begin{equation}\label{lim:moments}
+ \int |v|\,\dd\mathcal{L}_*(v)\ge 2\cdot3^{1/4}/9 .
+\end{equation}
+
+To identify the constants, write $S_h(x)=hx$ and define three symmetric measures on $\mathbb{R}\setminus\{0\}$ by
+\begin{equation}\label{sp:measure}
+ \begin{aligned}
+ \sigma_R&=R^{4/3}(S_{1/R})_*\mathcal{L}_*,&
+ \dd\tau_t(x)&=4t^{2/3}x^{-2}\,\dd[(S_t)_*\mu_0](x),\\
+ \sigma_{k,w}&=\frac{w^{4/3}}{q(k)^2}(S_{1/w})_*\nu_k
+ &&(0<|k|\le\pi).
+ \end{aligned}
+\end{equation}
+For any such measure put $H_\sigma(u)=\int(1-\cos(ux))\,\dd\sigma(x)$.
+The three expressions are
+\begin{equation}\label{sp:cosine}
+ \begin{aligned}
+ H_{\sigma_R}(u)&=R^{4/3}\big[1-\mathcal{F}(|u/R|^{2/3})\big],\\
+ H_{\tau_t}(u)&=M_2(ut)/(2t^{4/3}),\\
+ H_{\sigma_{k,w}}(u)&=w^{4/3}q(k)^{-2}\big[1-F(k,u/w)\big].
+ \end{aligned}
+\end{equation}
+The second equality uses \eqref{space:kernel}, \eqref{space:two} and absence of a zero atom in the current spectrum.
+By \eqref{lim:variance} and \eqref{sp:global} all three are bounded by $C|u|^{4/3}$.
+As $R\to\infty$, $t\to+\infty$, or $w\downarrow0$ with $0<|k|=o(w^{2/3})$, respectively, each expression tends pointwise to $D_*|u|^{4/3}/2$.
+For the last limit take $N=w^{-2/3}$ and $p=Nk\to0$ in \eqref{lim:quotient}, using $k^2/q(k)^2\to1$.
+
+By \eqref{sp:I} a measure with this cosine difference integral is
+\begin{equation*}
+ \dd\sigma_*(x)=\frac{D_*}{4I_*}|x|^{-7/3}\,\dd x .
+\end{equation*}
+Take an even smooth function $f$ with compact support away from zero.
+Since $f(0)=0$, Fourier inversion gives
+\begin{equation*}
+ \int f\,\dd\sigma=-\int_{\mathbb{R}}\widehat{f}(u)\,H_\sigma(u)\frac{\dd u}{2\pi}.
+\end{equation*}
+Integrability of $|\widehat{f}(u)||u|^{4/3}$ justifies both the interchange and dominated convergence.
+Odd parts vanish by symmetry.
+Applying the argument also to nonnegative smooth majorants gives uniform mass bounds on compact sets away from zero, hence vague convergence there to $\sigma_*$.
+Averaging $H_\sigma(u)$ over $0\le u\le1/L$ and applying the same positive kernel comparison gives
+\begin{equation*}
+ \sigma\{|x|>L\}\le C L^{-4/3},\qquad
+ \int_{0<|x|\le L}x^2\,\dd\sigma(x)\le C L^{2/3}.
+\end{equation*}
+Thus we may test the first and third families against $\mathbf{1}_{\{|x|>1\}}$, and the second and third against $x^2\mathbf{1}_{\{0<|x|\le1\}}/4$, since $\sigma_*$ has no atoms at $\pm1$.
+For the third family the latter integral equals $w^{-2/3}\mu_k([-w,w])$ by \eqref{space:continuity}.
+The corresponding integrals against $\sigma_*$ are $3D_*/(8I_*)$ and $3D_*/(16I_*)$, proving \eqref{sp:tail}--\eqref{sp:joint}.
+The tail integral formula applied to \eqref{sp:tail} gives the stated divergence threshold.
+
+Finally \eqref{space:kernel}, or expansion of the squared norm of $J_t$, gives $M_2(t)=8\int_0^t(t-s)G(s)\,\dd s$.
+Hence
+\begin{equation*}
+ w^{1/3}\int_0^\infty e^{-wt}G(t)\,\dd t
+ =\frac{1}{8}\int_0^\infty e^{-u}w^{4/3}M_2(u/w)\,\dd u
+ \longrightarrow \frac{1}{8}\Gamma(7/3)D_*.
+\end{equation*}
+The interchange uses $|G|\le1/8$, and the limit follows from $M_2(t)\le C t^{4/3}$ and \eqref{lim:variance}.
+\end{proof}

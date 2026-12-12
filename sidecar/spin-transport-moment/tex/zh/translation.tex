@@ -1,0 +1,214 @@
+\section{载体变换产生的平移}\label{sec:translation}
+
+记 $S=S_0^z$，故 $Q=2S$。对标签 $A=(a,\lambda)$，记
+\begin{equation*}
+    U_A=\theta_A,\qquad Q_A=2B_{A,0},\qquad
+    Q_A^-=U_A^{-1}Q_A,\qquad v_a=4\chi_a=\frac{4a^2-1}{3}.
+\end{equation*}
+在零快度下，反复施加 $\theta_b$ 对长波自旋的作用近似于平移，每步的位移为 $v_b$。我们直接在动量纤维上用相位表示这个位移，因而允许 $v_b$ 为非整数。记 $B_b=B_{(b,0),0}$，并定义
+\begin{equation}\label{trn:phase}
+    W_b=e^{-ikv_b}\theta_b,\qquad
+    g_b=e^{-ikv_b}B_b+\frac{e^{-ikv_b}-1}{e^{ik}-1}S .
+\end{equation}
+当 $k=0$ 时，商取连续值 $-v_b$。
+
+\begin{lemma}\label{trn:translation}
+对所有允许的 $b$、整数 $m\geq 1$ 和 $|k|\leq\pi$，有绝对常数 $C$ 使得
+\begin{align}
+    \left\|\sum_{u=0}^{m-1} W_b^u g_b\right\|_k
+    &\leq C b^2\bigl(m^{6/7}+mb^2|k|\bigr),\label{trn:sum}\\
+    \bigl\|(\theta_b^m-e^{imkv_b}I)S\bigr\|_k
+    &\leq C|k| b^2\bigl(m^{6/7}+mb^2|k|\bigr).\label{trn:shift}
+\end{align}
+特别地，取 $k=p/(mb^2)$ 且 $|p|\leq K$，则 \eqref{trn:shift} 对 $S$ 和 $Q$ 都给出 $O_K(m^{-1/7})$ 的误差，常数与 $b$ 无关。
+\end{lemma}
+
+\subsection{按张量阶计算吸收}
+
+证明需要在 $b$ 增大时控制二阶张量的局域化。我们同时处理非零快度，以便估计左半链上的 $Q_A^-$。沿用 \eqref{ten:degree} 中的单因子空间 $\mathcal{T}_{a,r}$，记 $D=a^2+\lambda^2$。
+
+\begin{lemma}\label{trn:absorption}
+设 $Z\in\mathcal{T}_{a,r}$，$1\leq r\leq 2a-1$。对任意切口 $x$ 及整数 $\ell\geq 1$，
+\begin{equation}\label{trn:tail}
+    \begin{aligned}
+    \bigl\|(I-\mathbb{E}_{[x,x+\ell-1]})\iota_{A,x}(Z)\bigr\|_2
+    &\leq \sqrt{r}\,e^{-\ell a^2/(4D^2)}\|Z\|_2,\\
+    \bigl\|(I-\mathbb{E}_{[x-\ell,x-1]})U_A^{-1}\iota_{A,x}(Z)\bigr\|_2
+    &\leq \sqrt{r}\,e^{-\ell a^2/(4D^2)}\|Z\|_2 .
+    \end{aligned}
+\end{equation}
+特别地，当 $|\lambda|\leq a$ 时，
+\begin{equation}\label{trn:left}
+    \|Q_A^{-}-\mathbb{E}_{[-\ell,-1]}Q_A^-\|_2
+    \leq \sqrt{v_a}\,e^{-\ell/(16a^2)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+令 $L_\alpha Z=J^\alpha Z$、$R_\alpha Z=ZJ^\alpha$，并记 $\mathcal{J}=L-R$、$\mathcal{K}=L+R$。这些分量是辅助矩阵 Hilbert 空间上的自伴算子。记 $U$ 为 \eqref{car:gate} 的单站门，将单站等距映射展开为
+\begin{equation}\label{trn:coefficients}
+    \begin{aligned}
+    \Gamma Z&=U^\dagger(I\otimes Z)U
+       =I\otimes C_0 Z+\sum_\alpha \sigma^\alpha\otimes C_\alpha Z,\\
+    C_0&=I-\frac{\mathcal{J}^2}{2D},\\
+    C_\alpha&=\frac{1}{D}\left(\frac{\mathcal{K}_\alpha}{2}
+       -\frac{[\mathcal{J}^2,\mathcal{K}_\alpha]}{4}
+       +i\lambda\mathcal{J}_\alpha\right).
+    \end{aligned}
+\end{equation}
+事实上，$\mathcal{J}^2=2c_a I-2L\cdot R$。由左右乘法的对易关系，$[R_\alpha,R_\beta]=-i\sum_\gamma\epsilon_{\alpha\beta\gamma}R_\gamma$，故 Pauli 乘法给出的交叉项满足
+\begin{equation*}
+    i\sum_{\beta,\gamma}\epsilon_{\alpha\beta\gamma}L_\beta R_\gamma
+    =-\tfrac{1}{4}[\mathcal{J}^2,\mathcal{K}_\alpha].
+\end{equation*}
+
+记 $\Pi_d$ 为到 $\mathcal{T}_{a,d}$ 的正交投影，$\kappa_d=d(d+1)$ 为 $\mathcal{J}^2$ 在其上的本征值。$\mathcal{K}$ 在 $\mathcal{J}$ 生成的旋转下为向量算子，故由 \eqref{car:addition} 只能连接相同或相邻的阶。对 $d\geq 1$，$\Pi_d\mathcal{K}\Pi_d$ 必为 $\Pi_d\mathcal{J}\Pi_d$ 的倍数，因为自旋 $d$ 到自身的向量算子只有一份。由 $\mathcal{J}\cdot\mathcal{K}=0$ 知此倍数为零。零阶内也没有向量算子。
+
+由旋转不变性，对 $Z_d\in\mathcal{T}_{a,d}$ 存在常数 $s_d^\pm$ 使得
+\begin{equation*}
+    \sum_\alpha\|\Pi_{d\pm1}\mathcal{K}_\alpha Z_d\|_2^2
+    =s_d^\pm\|Z_d\|_2^2 ,
+\end{equation*}
+其中范围外的投影取零。由 $\mathcal{K}^2=4c_a I-\mathcal{J}^2$ 及相邻两块互为伴随，
+\begin{equation*}
+    s_d^++s_d^-=4c_a-\kappa_d,\qquad
+    (2d+1)s_d^+=(2d+3)s_{d+1}^-\quad(d<2a-1).
+\end{equation*}
+第二式分别在相邻两阶的正交归一基上求和。递推从 $s_0^-=0$ 开始，代入验证可得
+\begin{equation*}
+    s_d^+=\frac{(d+1)(4a^2-(d+1)^2)}{2d+1},\qquad
+    s_d^-=\frac{d(4a^2-d^2)}{2d+1}.
+\end{equation*}
+
+由 \eqref{trn:coefficients}，$D C_\alpha$ 在上升和下降两块分别是 $\mathcal{K}_\alpha$ 相应块的 $-d/2$ 和 $(d+1)/2$ 倍。项 $i\lambda\mathcal{J}_\alpha$ 保持阶数。利用物理 Pauli 基的正交归一性，可知输入第 $d$ 阶的平方范数在上升、下降和留在原阶三部分所占的比例为
+\begin{equation}\label{trn:probability}
+    \begin{aligned}
+    p_d^+&=\frac{d^2(d+1)(4a^2-(d+1)^2)}{4D^2(2d+1)},\\
+    p_d^-&=\frac{d(d+1)^2(4a^2-d^2)}{4D^2(2d+1)},\\
+    p_d^0&=\left(1-\frac{\kappa_d}{2D}\right)^2+\frac{\lambda^2\kappa_d}{D^2}.
+    \end{aligned}
+\end{equation}
+三者之和为一，且零阶吸收。为处理任意叠加，注意 $\Gamma$ 与共同旋转相容。对每个输出阶 $h$，$\Gamma^\ast(\id\otimes\Pi_h)\Gamma$ 与输入旋转对易。由于每阶只出现一次，这个算子在各阶上为数乘，因而不同输入阶之间没有交叉项。张量上先前所有物理站的恒等映射后，仍有同一结论。
+
+设 $w_h(n)$ 为经过 $n$ 个站点后辅助第 $h$ 阶分量的平方范数。于是 $w_h(0)=\delta_{hr}\|Z\|_2^2$，并且
+\begin{equation*}
+    w_h(n+1)=p_{h-1}^+w_{h-1}(n)+p_h^0w_h(n)+p_{h+1}^-w_{h+1}(n),
+\end{equation*}
+略去范围外的项。由 \eqref{trn:probability}，
+\begin{equation}\label{trn:drift}
+    p_d^{-}-p_d^{+}
+    =\frac{\kappa_d(4a^2+\kappa_d)}{4D^2(2d+1)}
+    \geq \frac{d a^2}{2D^2}.
+\end{equation}
+当 $|\lambda|\leq a$ 时，下降量至少为 $d/(8a^2)$。对任意快度，每步 $\sum_h h w_h(n)$ 至多乘以 $1-a^2/(2D^2)$。由 \eqref{car:recursion}，处理 $\ell$ 站后对剩余辅助因子作保迹嵌入。对 $[x,x+\ell-1]$ 的条件期望恰好保留其零阶部分，所以
+\begin{equation*}
+    \bigl\|(I-\mathbb{E}_{[x,x+\ell-1]})\iota_{A,x}(Z)\bigr\|_2^2
+    =\sum_{h\geq 1}w_h(\ell)
+    \leq\sum_h h w_h(\ell)
+    \leq r e^{-\ell a^2/(2D^2)}\|Z\|_2^2.
+\end{equation*}
+这证明 \eqref{trn:tail} 第一式。由 \eqref{car:left}，第二式对应空间反射并将 $\lambda$ 换成 $-\lambda$，转移比例不变。对 $Z=2J^z$ 用 $r=1$、$\|Z\|_2^2=v_a$ 及 $D\leq 2a^2$ 即得 \eqref{trn:left}。
+\end{proof}
+
+\subsection{右半链上的二阶张量}
+
+回到零快度，记 $r_b=1-b^{-2}$ 和 $Y^\alpha=B_{(b,0),1}^\alpha$。由 \eqref{car:expansion} 及 $v_b=4\chi_b$，有
+\begin{equation}\label{trn:tensor}
+    \begin{aligned}
+    A_b&=b^2(I-r_bT)B_b-v_b S=\sum_\alpha \sigma_0^\alpha X_\alpha,\\
+    X_\alpha&=\chi_b\delta_{z\alpha}I-\tfrac{1}{2}\{Y^z,Y^\alpha\}.
+    \end{aligned}
+\end{equation}
+由于 $\sum_\alpha(Y^\alpha)^2=3\chi_b I$，右侧系数是对称无迹二阶张量的分量。当 $b>1$ 时它们属于 $\iota_{(b,0),1}(\mathcal{T}_{b,2})$，当 $b=1$ 时全为零。由 $\|Y^\alpha\|_\infty\leq b$ 知 $\|X_\alpha\|_2,\|A_b\|_2\leq C b^2$。在 \eqref{trn:tail} 中取 $r=2$、$\lambda=0$，得到
+\begin{equation}\label{trn:right}
+    \|X_\alpha-\mathbb{E}_{[1,\ell]}X_\alpha\|_2
+    \leq \sqrt{2}\,e^{-\ell/(4b^2)}\|X_\alpha\|_2 .
+\end{equation}
+
+在每个纤维上，$A_b$ 近似于 $g_b$。由 $|e^{ik}-1|\geq 2|k|/\pi$ 和指数函数的一阶 Taylor 展开，对 $v\geq 1$ 有
+\begin{equation*}
+    \left|\frac{e^{-ikv}-1}{e^{ik}-1}\right|\leq C v,\qquad
+    \left|\frac{e^{-ikv}-1}{e^{ik}-1}+v\right|\leq C v^2|k| .
+\end{equation*}
+又有 $|e^{-ikv_b}-b^2(1-r_b e^{ik})|\leq (v_b+b^2r_b)|k|$，因为 $b^2(1-r_b)=1$。由 \eqref{car:overlap} 的 $\|B_b\|_k\leq C b^2$ 及 $\|S\|_k=1/2$ 得
+\begin{equation}\label{trn:error}
+    \|g_b-A_b\|_k\leq C |k| b^4,\qquad \|g_b\|_k\leq C b^2.
+\end{equation}
+
+另取零快度标签 $c\geq 2b$，令 $\Theta=\theta_c$。对整数 $u\geq 0$，记
+\begin{equation*}
+    R_u^\alpha=\mathbb{E}_{\geq 1}\Theta^u\sigma_0^\alpha,\qquad
+    Z_u=\mathbb{E}_{\geq 1}\Theta^u A_b
+       =\sum_\alpha R_u^\alpha\,\Theta^u X_\alpha .
+\end{equation*}
+最后一个等式利用了 $\Theta^uX_\alpha\in\mathcal{M}_{\geq 1}$。由 \eqref{cut:gram} 后的首站递推，以 $X=\sigma_0^\alpha$ 为输入可得
+\begin{equation*}
+    \|R_u^\alpha\|_2^2
+    =1-\left(1-\frac{4\chi_c}{c^4}\right)^u\leq \frac{C u}{c^2}.
+\end{equation*}
+$\Theta^u\sigma_0^\alpha$ 与 $\Theta^u(\mathcal{M}_{\geq 1})$ 对易。后者包含在 $\mathcal{M}_{\geq 1}$ 中，故取条件期望后 $R_u^\alpha$ 仍与之对易。由引理~\ref{car:projection}，
+\begin{equation*}
+    M_u^\alpha=\Theta^{-u}R_u^\alpha\in\mathcal{M}_{<1},\qquad
+    Z_u'=\Theta^{-u}Z_u=\sum_\alpha M_u^\alpha X_\alpha .
+\end{equation*}
+
+将 $Z_u'$ 中的 $X_\alpha$ 换成 $\mathbb{E}_{[1,\ell]}X_\alpha$，记所得向量为 $Z_{u,\ell}'$。由左右半链的乘积迹和 \eqref{trn:right}，
+\begin{equation*}
+    \|Z_u'\|_2\leq C b^2\frac{\sqrt{u}}{c},\qquad
+    \|Z_u'-Z_{u,\ell}'\|_2\leq C b^2\frac{\sqrt{u}}{c}e^{-\ell/(4b^2)} .
+\end{equation*}
+当 $\ell\geq 1$ 时，$Z_{u,\ell}'$ 与每个 $T^\ell M_u^\alpha$ 都支撑于 $(-\infty,\ell]$，而 $T^\ell X_\alpha$ 支撑于 $[\ell+1,\infty)$ 且均值为零。故 $\langle Z_{u,\ell}',T^\ell Z_u'\rangle=0$。由 Cauchy--Schwarz 不等式及平移不变性，对所有整数 $\ell$ 都有
+\begin{equation*}
+    |\langle Z_u',T^\ell Z_u'\rangle|
+       \leq C b^4\frac{u}{c^2}e^{-|\ell|/(4b^2)} .
+\end{equation*}
+对 $\ell$ 求和并用 $\Theta$ 在每个纤维上的酉性，得到
+\begin{equation}\label{trn:half}
+    \sup_k\|Z_u\|_k=\sup_k\|Z_u'\|_k\leq C b^3\frac{\sqrt{u}}{c} .
+\end{equation}
+
+\subsection{借助第二个载体作平均}
+
+\begin{proof}[引理~\ref{trn:translation} 的证明]
+记 $\mathcal{P}_n=P_{c,n}$。在切口 $0$ 取保留表 $(1,b)$。由 \eqref{car:fundamental} 和 \eqref{car:word}，$\sigma_0^\alpha$ 属于第一个因子，$X_\alpha$ 属于第二个因子。由 \eqref{trn:tensor}，$A_b$ 的张量阶数之和至多为三，同时它是共同旋转下的自旋一分量，因为 $B_b,TB_b,S$ 都是向量算子的分量。
+
+记 $\Phi$ 为 $\Theta$ 在这两个因子上的压缩。它保持自旋一子空间，\eqref{ten:rotation} 中的 $\mathcal{R}$ 在该空间上等于 $-\id/3$。在 \eqref{ten:iterate} 中取 $d=3$、$p=2$、$\epsilon^2=(1+b^2)/c^2$，得到
+\begin{equation*}
+    \|(\Phi+\tfrac{1}{3}\id)^2 A_b\|_2
+    \leq C (b/c)^2\|A_b\|_2 .
+\end{equation*}
+由 \eqref{ten:polynomial}，以 $-1/3$ 为中心展开 $\Phi^\ell$ 时，前两项的算子范数对 $\ell$ 可和，二次余项的系数一致有界。结合 \eqref{ten:powers}，
+\begin{equation*}
+    \begin{aligned}
+    n^2\|\mathcal{P}_n A_b\|_2^2
+    &=n\|A_b\|_2^2+2\operatorname{Re}\sum_{\ell=1}^{n-1}
+        (n-\ell)\langle A_b,\Phi^\ell A_b\rangle\\
+    &\leq C\bigl(n+n^2(b/c)^2\bigr)\|A_b\|_2^2 .
+    \end{aligned}
+\end{equation*}
+$\mathcal{P}_n A_b$ 在首站的无迹部分与自身的非零平移正交，因而它的纤维范数至多为 $\|\mathcal{P}_n A_b\|_2\leq C b^2(n^{-1/2}+b/c)$。剩余部分是 $Z_u$ 的平均。由 \eqref{trn:half}、\eqref{trn:error} 和 $\mathcal{P}_n$ 在纤维上的收缩性，
+\begin{equation}\label{trn:average}
+    \|\mathcal{P}_n g_b\|_k
+    \leq C b^2\left(n^{-1/2}+\frac{b\sqrt{n}}{c}+b^2|k|\right).
+\end{equation}
+
+由 \eqref{car:exchange} 和载体变换的对易性，
+\begin{equation}\label{trn:exchange}
+    (e^{ik}-1)g_b=(W_b-I)S,\qquad
+    (I-\Theta)g_b=(I-W_b)B_c .
+\end{equation}
+第一式直接由 \eqref{trn:phase} 得到。对它施以 $I-\Theta$ 并用 $(\Theta-I)S=(e^{ik}-1)B_c$，在 $k\ne 0$ 时约去 $e^{ik}-1$ 即得第二式。在 $k=0$ 处，第二式两边之差的纤维范数连续，因为固定标签时各向量的平移关联绝对可和，且 \eqref{trn:phase} 的系数连续。
+
+将第二式沿 $\Theta$ 求和再取平均，利用 \eqref{car:overlap} 得
+\begin{equation*}
+    g_b=\mathcal{P}_n g_b+(I-W_b)D_n,\qquad
+    D_n=\frac{1}{n}\sum_{u=0}^{n-2}(n-1-u)\Theta^u B_c,\qquad
+    \|D_n\|_k\leq C n c^2 .
+\end{equation*}
+再沿 $W_b$ 求和，第二项相消到只剩 $(I-W_b^m)D_n$。因此
+\begin{equation*}
+    \left\|\sum_{u=0}^{m-1}W_b^u g_b\right\|_k
+    \leq m\|\mathcal{P}_n g_b\|_k+2\|D_n\|_k .
+\end{equation*}
+取 $n=\lceil m^{2/7}\rceil$ 及 $c=2bn$，后者为允许的整数标签。此时 $b\sqrt{n}/c=1/(2\sqrt{n})$ 且 $nc^2=4b^2n^3\leq Cb^2m^{6/7}$。代入 \eqref{trn:average} 得 \eqref{trn:sum}。最后将 \eqref{trn:exchange} 第一式沿 $W_b$ 求和，用 $|e^{ik}-1|\leq |k|$ 和 $W_b^m=e^{-imkv_b}\theta_b^m$，即得 \eqref{trn:shift}。
+\end{proof}

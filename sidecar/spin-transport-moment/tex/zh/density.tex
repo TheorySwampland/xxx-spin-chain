@@ -1,0 +1,186 @@
+\section{空间两点极限的密度}\label{sec:density}
+
+现在回到定理 \ref{main:limit} 的乘子。
+由 \eqref{flow:increment}，缓变的自旋平均在一个宏观时间单位内变化很小。
+将振荡向量与若干这样的向量取内积，就可以用第 \ref{sec:shear} 节的谱分离来估计它的相关函数。
+
+\begin{theorem}\label{density:theorem}
+对每个 $\epsilon>0$，
+\begin{equation}\label{density:decay}
+ |\mathcal{F}(p)|\le C_\epsilon(1+|p|)^{-2+\epsilon}.
+\end{equation}
+极限频率律 $\mathcal{L}_*$ 有有界连续密度。
+当 $a=1$ 时，\eqref{main:distribution} 的空间极限是对下列实偶、有界连续的函数积分，
+\begin{equation}\label{density:inverse}
+ f_*(x)=\frac{1}{2\pi}\int_{\mathbb{R}} e^{ipx}\mathcal{F}(p)\,\dd p .
+\end{equation}
+它全局 Hölder 连续，阶数可任取 $(0,1)$ 中的实数，且
+\begin{equation}\label{density:mass}
+ \int_{\mathbb{R}}(1+|x|)^\gamma |f_*(x)|\,\dd x<\infty
+ \quad(0\le\gamma<1/4),\qquad
+ \int_{\mathbb{R}}f_*(x)\,\dd x=1,\qquad f_*(0)>0 .
+\end{equation}
+\end{theorem}
+
+\subsection{用标量不变量恢复向量相关}
+
+固定 $k>1$、$R\ge1$。
+取实值 $\psi\in C_c^\infty(1,2)$，其 $L^2$ 范数为一，再取实正交归一的 $\rho_1,\ldots,\rho_m\in C_c^\infty(3,4)$。
+整数 $m$ 将按所需的导数阶数选取。置
+\begin{equation}\label{density:packet}
+ \begin{aligned}
+ f(r)&=R^{-1}\psi(r/R^2)e^{-ikr},&
+ g_j(r)&=R^{-1}\rho_j(r/R^2),\\
+ A&=\boldsymbol{W}(f),&
+ M&=(\boldsymbol{W}(g_1),\ldots,\boldsymbol{W}(g_m)).
+ \end{aligned}
+\end{equation}
+$3\times m$ 实矩阵 $M$ 的元素是独立的标准正态变量。
+当 $m\ge3$ 时，下式几乎处处有定义，
+\begin{equation}\label{density:dual}
+ L=(MM^{\mathsf{T}})^{-1}M,\qquad
+ F_j=(L^{\mathsf{T}} A)_j,\qquad G_j=(M^{\mathsf{T}} A)_j .
+\end{equation}
+两个标量观测量都在旋转下不变。
+对任意指定的有限矩阶数，可取 $m$ 充分大使 $(MM^{\mathsf{T}})^{-1}$ 的该阶矩有限。
+事实上，行列式是把各行依次投影到前面各行的正交补后所得长度平方的乘积。
+给定前面各行，三个因子分别服从自由度为 $m,m-1,m-2$ 的卡方分布，条件律与给定的值无关。
+自由度为 $d$ 的卡方变量具有任意阶数 $q<d/2$ 的负矩。再对逆矩阵用余子式公式和 Hölder 不等式即可。
+
+下文先取 $m$ 足够大以使 $L$ 有有限六阶矩，求导时再按需要增大 $m$。
+记 $A'=\mathcal{T}_1 A$、$M'=\mathcal{T}_1 M$。
+由 $LM^{\mathsf{T}}=I_3$，
+\begin{equation}\label{density:scalar}
+ \sum_{j=1}^m\langle F_j,\mathcal{T}_1G_j\rangle
+    =\mathbb{E}[A^\dagger A']
+       +\mathbb{E}[A^\dagger L(M'-M)^{\mathsf{T}}A'] .
+\end{equation}
+由于 $\|\partial_r g_j\|_2=R^{-2}\|\rho_j'\|_2$，由 \eqref{flow:increment} 的极限形式，在 Frobenius 范数下有 $\|M'-M\|_{L^2}\le C_m R^{-2}$。
+取 $m$ 充分大，对 \eqref{density:scalar} 的误差项的四个因子依次取指数 $6,6,2,6$，由 Hölder 不等式得误差为 $O_m(R^{-2})$。
+这只用到单时刻矩界与增量估计，无需跨时刻独立。
+
+\begin{lemma}\label{density:static}
+给定整数 $n\ge1$，取 $m=m(n)$ 充分大。
+对 $F_j,G_j$ 中任一个 $H$，有
+\begin{equation}\label{density:domain}
+ \|H\|_2\le C_n,\qquad \|K^n H\|_2\le C_n R^n,\qquad
+ \|(P-k)H\|_2\le C_n R^{-2}.
+\end{equation}
+常数允许依赖已选的包络函数，与 $k,R$ 无关。
+\end{lemma}
+
+\begin{proof}
+在 \eqref{density:packet} 中，各测试的范数均为一，支撑都在 $[0,4R^2]$ 内。
+在这些标量观测量上，计算 $B_u$ 的作用可先对 $M,A$ 各元素应用 $B_u^+$。
+由 \eqref{shear:bound}，它们的 $l$ 阶导数在每个有限阶 $L^q$ 中的范数上界为 $C_{l,q}R^l$。
+对 $L$，先将 \eqref{density:dual} 中的逆矩阵换成 $(MM^{\mathsf{T}}+\delta I_3)^{-1}$，$\delta>0$。这保持旋转不变性。
+固定 $\delta$ 时，由各元素的高阶矩和正则化逆矩阵的有界性，应用 Hölder 不等式即知在 $L^2$ 中可以对乘积和逆矩阵求导。
+例如，两个逆矩阵之差就是原矩阵之差的相反数左右分别乘以这两个逆矩阵。
+在 $l\le n$ 阶导数的每一项中，逆矩阵因子至多有 $l+1$ 个，各元素上的求导阶数之和为 $l$。
+将 $m$ 一次取到足够大，使这些 Hölder 界及 \eqref{density:scalar} 所需的有限多个负矩均存在。
+在 $u=0$ 处，正则化逆矩阵的范数由原逆矩阵控制，故在每个所需的范数下收敛。
+于是观测量及其 $n$ 阶导数均在 $L^2$ 中收敛，导数界为 $C_n R^n$。
+由谱定理，对正则化向量在零点取 $n$ 阶强导数得到 $(iK)^n$ 的作用。利用闭性即得前两项。
+
+在空间平移 $\mathsf{S}_s$ 下，测试 $f$ 变为 $f(\cdot-s)$。
+从唯一的振荡列提出 $e^{iks}$ 后，在零处对剩余包络求导，$L^2$ 范数为 $R^{-2}\|\psi'\|_2$。
+其余各列导数同阶。由高斯性，所有有限阶概率 $L^q$ 范数也满足同阶的导数界。
+再对 $e^{-iks}\mathsf{S}_s H$ 在 $s=0$ 处应用相同的正则化与闭性论证，得到最后一项。
+\end{proof}
+
+在矩形 \eqref{shear:rectangle} 外，或者 $|\lambda|>k/3$，或者 $|p-k|>k/3$。
+因此引理 \ref{density:static} 给出
+\begin{equation*}
+ \|(1-E_k)H\|_2\le C_n\left((R/k)^n+(k R^2)^{-1}\right).
+\end{equation*}
+在 \eqref{density:scalar} 各矩阵元中，两侧都有投影 $E_k$ 的项为零。
+其余各项用上式和酉性估计，得到
+\begin{equation}\label{density:averaged}
+ |\mathbb{E}[A^\dagger A']|\le C_n\left(R^{-2}+(R/k)^n\right).
+\end{equation}
+
+\subsection{去掉包络}
+
+\begin{proof}[定理~\ref{density:theorem} 的证明]
+令 $\phi(u)=\int\cos(uv)\,\dd\mathcal{L}_*(v)$，故 $\mathcal{F}(p)=\phi(|p|^{3/2})$。
+由 \eqref{sp:tail}，
+\begin{equation}\label{density:smooth}
+ |\phi'(u)|\le C,\qquad |\phi'(u)-\phi'(v)|\le C|u-v|^{1/3}.
+\end{equation}
+第二项只需对 $|x|\min(2,|u-v|\,|x|)$ 按该律积分，在 $1/|u-v|$ 处分开。
+依次对 $\phi$ 和幂函数 $p^{3/2}$ 使用一阶展开余项，得到当 $|b|\le k/2$ 时，
+\begin{equation}\label{density:remainder}
+ |\mathcal{F}(k+b)-\mathcal{F}(k)-b\mathcal{F}'(k)|
+ \le C\left(k^{2/3}|b|^{4/3}+k^{-1/2}b^2\right).
+\end{equation}
+由 \eqref{field:cov} 和偶性，
+\begin{equation*}
+ \frac{1}{3}\mathbb{E}[A^\dagger A']
+    =\int_{\mathbb{R}}|\widehat{\psi}(v)|^2
+       \mathcal{F}(k+v/R^2)\frac{\dd v}{2\pi}.
+\end{equation*}
+权重为偶的概率密度。
+在 $|v|\le kR^2/2$ 上用 \eqref{density:remainder}，其中一次项积分为零。
+在区间外用权重的快速衰减和 $|\mathcal{F}|\le1$。与 \eqref{density:averaged} 合并得
+\begin{equation}\label{density:sum}
+ |\mathcal{F}(k)|
+ \le C_n\left(R^{-2}+(R/k)^n+k^{2/3}R^{-8/3}+k^{-1/2}R^{-4}\right).
+\end{equation}
+对 $0<\epsilon<1$，取 $R=k^{1-\epsilon/4}$、$n\ge 8/\epsilon$，即得 \eqref{density:decay}。
+特别地，取 $\epsilon<1/2$ 便知 $\phi(u)=\mathcal{F}(|u|^{2/3})$ 可积，由 Fourier 反演，频率律有有界连续密度。
+又对每个 $0\le\beta<1$，$|p|^\beta\mathcal{F}(p)$ 可积。这就得到 \eqref{density:inverse} 和所述 Hölder 界。
+
+\lead{空间绝对可积性}
+对每个 $\delta>0$，
+\begin{equation}\label{density:derivative}
+ |\mathcal{F}'(p)|\le C_\delta(1+|p|)^\delta .
+\end{equation}
+当 $p>1$ 时，在 \eqref{density:remainder} 中取 $k=p$、$b=p^{-2}/4$，再除以 $b$。
+所得余项有界，差商由 \eqref{density:decay} 控制。
+其余范围用偶性和 \eqref{density:smooth}。于是对 $0<s<3/4$，
+\begin{equation*}
+ \int_{\mathbb{R}}\int_{\mathbb{R}}
+   \frac{|\mathcal{F}(p+h)-\mathcal{F}(p)|^2}{|h|^{1+2s}}\,\dd h\,\dd p<\infty .
+\end{equation*}
+在 $|h|>1$ 上用 $\mathcal{F}\in L^2$。
+在 $|h|\le1$ 上，差的绝对值至多为
+$C_\delta(1+|p|)^\delta\min((1+|p|)^{-2},|h|)$。
+平方后按权重 $|h|^{-1-2s}$ 积分，得到上界 $C_{s,\delta}(1+|p|)^{-4+4s+2\delta}$，当 $\delta$ 足够小时可积。
+由 Plancherel 等式，对 $|e^{ihx}-1|^2|h|^{-1-2s}$ 关于 $h$ 积分，得到 $(1+|x|)^s f_*\in L^2$。
+取 $\gamma+1/2<s<3/4$ 用 Cauchy--Schwarz 不等式即得 \eqref{density:mass} 中的加权绝对可积性。
+特别地，$\int f_*=\mathcal{F}(0)=1$。
+
+\lead{原点处的值}
+取 $0<b<1$，在下式左侧加入因子 $e^{-\eta u}$，$\eta>0$，计算 Gamma 积分后令 $\eta\downarrow0$，得到
+\begin{equation*}
+ \int_0^\infty\phi(u)u^{b-1}\,\dd u
+    =\Gamma(b)\cos(\pi b/2)\int_{\mathbb{R}}|v|^{-b}\,\dd\mathcal{L}_*(v).
+\end{equation*}
+左侧用绝对可积性。右侧有 $|(\eta-iv)^{-b}|\le|v|^{-b}$，频率密度有界保证该控制函数可积。
+取 $b=2/3$ 并令 $p=u^{2/3}$，得到
+\begin{equation}\label{density:origin}
+ f_*(0)=\frac{\Gamma(2/3)}{3\pi}
+      \int_{\mathbb{R}}|v|^{-2/3}\,\dd\mathcal{L}_*(v)>0 .
+\end{equation}
+定理得证。
+\end{proof}
+
+\eqref{density:mass} 的界容许空间密度变号，不能据此在分布极限中代入 $|x|$ 或 $x^2$ 作为权重。
+第 \ref{sec:limit} 节已独立求出了相应的矩常数。
+
+\begin{remark}[线性预测的误差]
+频率一侧的密度还可加强定理 \ref{main:flow} 的最后一项结论。
+对实测试 $f$，在该定理的证明中所作的投影给出精确的均方误差
+\begin{equation}\label{density:prediction}
+ \inf_{g_1,g_2,g_3\in L^2(\mathbb{R};\mathbb{R})}
+ \mathbb{E}\left|\mathcal{T}_t W^a(f)-\sum_{b=1}^3 W^b(g_b)\right|^2
+ =\int_{\mathbb{R}}|\widehat{f}(p)|^2
+    \big(1-\mathcal{F}(p|t|^{2/3})^2\big)\frac{\dd p}{2\pi}.
+\end{equation}
+当 $q\ne0$ 时，$|\mathcal{F}(q)|<1$。
+事实上，若有等号，则 $e^{i|q|^{3/2}v}$ 在 $\mathcal{L}_*$ 下几乎处处为常数，这与该律有密度矛盾。
+因此，当 $t\ne0$ 时，尽管初始全场确定每个非零实测试观测量的值，仅用初始场的全部线性组合进行预测，误差仍严格为正。
+特别地，这一个观测量与整个初始场也不可能联合高斯。
+若 $f\in H^1$，则误差除以 $|t|^{4/3}$ 在 $t\to0$ 时趋于 $D_*\|f'\|_2^2$。
+用 \eqref{main:C2} 和 $1-\mathcal{F}(q)^2\le C q^2$ 即可取极限。
+\end{remark}

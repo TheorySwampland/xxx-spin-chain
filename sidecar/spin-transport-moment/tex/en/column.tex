@@ -1,16 +1,8 @@
-\section{\lang{A polynomial for a long column}{长列的多项式展开}}\label{sec:column}
+\section{A polynomial for a long column}\label{sec:column}
 
-\ifChinese
-本节在切口 $0$ 考虑一个带实快度的目标自旋和一列零快度探针。我们要用同一个向量值多项式逼近不同目标标签的右半链投影。目标自旋可以小至 $1/2$，因此我们在中间步骤保留自旋分量的有序词，最后才在目标自旋的实际表示中取迹。
-\else
 At the cut $0$ consider one target spin with real rapidity and a column of probes at zero rapidity. We seek a single vector-valued polynomial approximating the projection onto the right half-chain for different target labels. The target spin can be as small as $1/2$. We therefore keep ordered words in its spin components through the intermediate steps and take the trace in the actual target representation only at the end.
-\fi
 
-\ifChinese
-对 $A=(a,\lambda)$，$a\in\{1,3/2,2,\ldots\}$，$\lambda\in\mathbb{R}$，记
-\else
 For $A=(a,\lambda)$, with $a\in\{1,3/2,2,\ldots\}$ and $\lambda\in\mathbb{R}$, put
-\fi
 \begin{equation*}
 \begin{aligned}
     U_A&=\theta_{(a,\lambda)},&
@@ -21,20 +13,12 @@ For $A=(a,\lambda)$, with $a\in\{1,3/2,2,\ldots\}$ and $\lambda\in\mathbb{R}$, p
     Q_{(1,0)}&=Q=2S_0^z .
 \end{aligned}
 \end{equation*}
-\ifChinese
-这里 $U_A$ 作用于全链，$Q_A^-\in\mathcal{M}_{<0}$ 由 \eqref{car:left} 得到。设 $E_+=\mathbb{E}_{\ge0}$ 为到 $\mathcal{M}_{\ge0}$ 的保迹条件期望。对任意有限探针列表 $\mathcal{I}=(c_1,\ldots,c_n)$，各 $c_i\in\{1,3/2,2,\ldots\}$，允许重复，定义
-\else
 Here $U_A$ acts on the full chain, and $Q_A^-\in\mathcal{M}_{<0}$ by \eqref{car:left}. Let $E_+=\mathbb{E}_{\ge0}$ be the trace-preserving conditional expectation onto $\mathcal{M}_{\ge0}$. For any finite list of probes $\mathcal{I}=(c_1,\ldots,c_n)$, with $c_i\in\{1,3/2,2,\ldots\}$ and repetitions allowed, define
-\fi
 \begin{equation*}
     U_{\mathcal{I}}=\prod_{i=1}^n U_{(c_i,0)},\qquad
     r_{\mathcal{I}}(a,\lambda)=E_+U_{\mathcal{I}}Q_A^- .
 \end{equation*}
-\ifChinese
-以 $\boldsymbol{A}$ 表示目标自旋矩阵，令 $R_i=\mathbb{R}_{A,(c_i,0)}$，其中第二个槽为第 $i$ 个探针。由 \eqref{car:column}，
-\else
 Let $\boldsymbol{A}$ denote the target spin matrices and set $R_i=\mathbb{R}_{A,(c_i,0)}$, with the second slot at probe $i$. By \eqref{car:column},
-\fi
 \begin{equation}\label{col:projection}
 \begin{aligned}
     V&=R_1\cdots R_n,\\
@@ -43,27 +27,15 @@ Let $\boldsymbol{A}$ denote the target spin matrices and set $R_i=\mathbb{R}_{A,
           \tr_a\!\left[V(2A^z\otimes I)V^\dagger\right]\right).
 \end{aligned}
 \end{equation}
-\ifChinese
-具体地，在 $(A,\mathcal{I})$ 的坐标中，将首槽移到末尾表示 $U_{\mathcal{I}}Q_A$。施以 $U_A^{-1}$ 后，原目标槽的像在左半链，探针各槽恢复为 $\iota_{\mathcal{I},0}$ 的坐标。由变换的交换性和乘积迹，取 $E_+$ 恰好迹掉目标槽。故 \eqref{col:projection} 中的嵌入与 $A$ 无关，计算共轭时依次作用的探针为 $n,\ldots,1$。
-\else
 Indeed, in the coordinates of $(A,\mathcal{I})$, moving the first slot to the end represents $U_{\mathcal{I}}Q_A$. Applying $U_A^{-1}$ puts the original target factor on the left half-chain and returns the probes to the coordinates of $\iota_{\mathcal{I},0}$. Commutativity of the transformations and the product trace then give precisely the trace over the target upon applying $E_+$. Thus the embedding in \eqref{col:projection} is independent of $A$, and the probes act in the order $n,\ldots,1$ when evaluating the conjugation.
-\fi
 
-\begin{lemma}[\lang{Uniform polynomial approximation}{一致多项式逼近}]\label{col:polynomial}
-\ifChinese
-固定整数 $D\ge2$ 和实数 $K_0\ge2$。取实数 $b\ge1$，令
-\else
+\begin{lemma}[Uniform polynomial approximation]\label{col:polynomial}
 Fix an integer $D\ge2$ and a real number $K_0\ge2$. Given a real scale $b\ge1$, put
-\fi
 \begin{equation*}
     \eta_i=\frac{b}{c_i},\qquad
     \epsilon^2=\sum_{i=1}^n\eta_i^2 .
 \end{equation*}
-\ifChinese
-存在仅依赖于 $D,K_0$ 的常数 $\epsilon_0>0$ 和 $C$，使 $\epsilon\le\epsilon_0$ 时存在一个取值于 $L^2(\mathcal{M}_{\ge0})$ 的多项式 $L_{\mathcal{I}}(u,\lambda)$，满足
-\else
 There are constants $\epsilon_0>0$ and $C$ depending only on $D,K_0$ such that whenever $\epsilon\le\epsilon_0$ there is a polynomial $L_{\mathcal{I}}(u,\lambda)$ with values in $L^2(\mathcal{M}_{\ge0})$ satisfying
-\fi
 \begin{equation}\label{col:approx}
 \begin{aligned}
     \sup_{\substack{1\le a\le K_0 b\\|\lambda|\le K_0 b}}
@@ -74,11 +46,7 @@ There are constants $\epsilon_0>0$ and $C$ depending only on $D,K_0$ such that w
     \deg_{(2,1)} L_{\mathcal{I}}\le D .
 \end{aligned}
 \end{equation}
-\ifChinese
-上确界只取允许的 $a$。加权次数给 $u$ 权二，给 $\lambda$ 权一。系数可依赖于 $b,\mathcal{I},D$。同一个多项式在基本标签处还满足
-\else
 The supremum ranges over admissible $a$. The weighted degree assigns weight two to $u$ and one to $\lambda$. The coefficients may depend on $b,\mathcal{I},D$. At the fundamental label the same polynomial also satisfies
-\fi
 \begin{equation}\label{col:derivative}
     \left\|\left.\partial_\lambda
          \left(\frac{r_{\mathcal{I}}(1,\lambda)}{b}
@@ -88,29 +56,17 @@ The supremum ranges over admissible $a$. The weighted degree assigns weight two 
 \end{equation}
 \end{lemma}
 
-\ifChinese
-空列时 $r_{\mathcal{I}}=0$，可取零多项式。以下假定 $n\ge1$，因而 $\epsilon>0$。常数 $C$ 可逐行改变，仅依赖于 $D,K_0$。所有矩阵空间的 $L^2$ 范数均用归一迹。
-\else
 For the empty column $r_{\mathcal{I}}=0$, so we take the zero polynomial. From now on $n\ge1$ and hence $\epsilon>0$. Constants denoted by $C$ may change from line to line and depend only on $D,K_0$. All matrix $L^2$ norms use normalized traces.
-\fi
 
-\subsection{\lang{Expansion in ordered words}{有序词展开}}
+\subsection{Expansion in ordered words}
 
-\ifChinese
-取一个探针 $c$，记其自旋为 $\boldsymbol{C}$，令
-\else
 For a single probe $c$ write $\boldsymbol{C}$ for its spin and set
-\fi
 \begin{equation*}
     \boldsymbol{x}=\boldsymbol{A}/b,\qquad
     \boldsymbol{y}=\boldsymbol{C}/c,\qquad
     \eta=b/c,\qquad w=\lambda/b,\qquad \rho=u_a/b^2 .
 \end{equation*}
-\ifChinese
-本节的 $\boldsymbol{x}$ 以共同尺度 $b$ 归一化。令 $\mathcal{M}_c$ 为 $(\boldsymbol{A}+\boldsymbol{C})^2/c^2$ 的左乘和右乘的平均映射，按分量作用于向量。将 \eqref{car:action} 除以 $bc^2$，对 $R=\mathbb{R}_{A,(c,0)}$ 得
-\else
 Here $\boldsymbol{x}$ is normalized by the common scale $b$. Let $\mathcal{M}_c$ be the average of left and right multiplication by $(\boldsymbol{A}+\boldsymbol{C})^2/c^2$, acting componentwise on vectors. Dividing \eqref{car:action} by $bc^2$ gives, for $R=\mathbb{R}_{A,(c,0)}$,
-\fi
 \begin{equation}\label{col:scaled-action}
 \begin{aligned}
     \mathcal{M}_c X
@@ -123,65 +79,37 @@ Here $\boldsymbol{x}$ is normalized by the common scale $b$. Let $\mathcal{M}_c$
       &\quad +2\eta w\,\boldsymbol{x}\times\boldsymbol{y}.
 \end{aligned}
 \end{equation}
-\ifChinese
-这里 $\{Z,X\}=ZX+XZ$。第一式利用 $\boldsymbol{y}^2=1-\eta^2/(4b^2)$，第二式中的 $\eta\rho$ 来自 $\boldsymbol{A}^2/(bc)$。
-\else
 Here $\{Z,X\}=ZX+XZ$. The first line uses $\boldsymbol{y}^2=1-\eta^2/(4b^2)$, and $\eta\rho$ in the second line comes from $\boldsymbol{A}^2/(bc)$.
-\fi
 
-\ifChinese
-用词长至多为 $d$ 的空间
-\else
 Use the space of words of length at most $d$,
-\fi
 \begin{equation}\label{col:word}
     \mathcal{F}_d=\bigoplus_{\ell=0}^d(\mathbb{C}^3)^{\otimes\ell},
     \qquad
     \operatorname{ev}_a(e_{\alpha_1}\otimes\cdots\otimes e_{\alpha_\ell})
        =x^{\alpha_1}\cdots x^{\alpha_\ell}.
 \end{equation}
-\ifChinese
-词基正交归一，空词取值为 $I$。各 $\|x^\alpha\|_\infty\le K_0$，故由 Cauchy--Schwarz 不等式，
-\else
 The word basis is orthonormal and the empty word evaluates to $I$. As $\|x^\alpha\|_\infty\le K_0$, Cauchy--Schwarz gives
-\fi
 \begin{equation}\label{col:eval}
     \|\operatorname{ev}_a\|_{\mathcal{F}_d\to L^2(\mathcal{A}_a)}
     \le\left(\sum_{\ell=0}^d 3^\ell K_0^{2\ell}\right)^{1/2}.
 \end{equation}
-\ifChinese
-与任意其他 Hilbert 空间上的恒等映射作张量积保持这一界。不同词在小自旋表示中可能线性相关，后文仅使用求值映射的正向界。
-\else
 The bound is unchanged upon tensoring with an identity on any other Hilbert space. Distinct words may evaluate to linearly dependent matrices for small spins. We will use only the forward bound on evaluation.
-\fi
 
-\begin{lemma}[\lang{One probe}{单探针}]\label{col:single}
-\ifChinese
-给定探针 $i$，可取一族关于 $\rho,w$ 的多项式映射 $M_{i,h}$，定义
-\else
+\begin{lemma}[One probe]\label{col:single}
 For probe $i$ there are maps $M_{i,h}$ polynomial in $\rho,w$ defining
-\fi
 \begin{equation}\label{col:map}
     M_i(z)=\sum_{h=0}^{D-1}z^h\eta_i^h M_{i,h}
     \colon\mathcal{F}_D\longrightarrow
        \mathcal{F}_{2D}\otimes L^2(\mathcal{A}_{c_i}),
        \qquad z\in\mathbb{C}.
 \end{equation}
-\ifChinese
-在引理~\ref{col:polynomial} 的参数范围内，$\|M_{i,h}\|\le C$，并且对任意 $f\in\mathcal{F}_D$，
-\else
 In the parameter range of Lemma~\ref{col:polynomial}, $\|M_{i,h}\|\le C$ and for every $f\in\mathcal{F}_D$,
-\fi
 \begin{equation}\label{col:local}
     \left\|(\operatorname{ev}_a\otimes\id)M_i(1)f
          -R_i(\operatorname{ev}_a(f)\otimes I)R_i^\dagger\right\|_2
       \le C\eta_i^D\|f\| .
 \end{equation}
-\ifChinese
-给每个目标字母及 $w$ 权一，给 $\rho$ 权二。对长为 $\ell$ 的输入词，$M_{i,h}$ 的输出权至多为 $\ell+h$。当 $\ell>0$ 时，每项都含目标字母或因子 $\rho$。探针因子上只出现与 $h$ 同奇偶的张量阶。还有
-\else
 Assign weight one to each target letter and to $w$, and weight two to $\rho$. On a word of length $\ell$ the output of $M_{i,h}$ has weight at most $\ell+h$. If $\ell>0$, every term contains a target letter or a factor $\rho$. Only tensor degrees of the same parity as $h$ occur on the probe. Moreover,
-\fi
 \begin{equation}\label{col:quadratic}
     \|M_{i,0}\|\le1,\qquad
     \|M_i(z)\|^2\le1+C|z|^2\eta_i^2
@@ -190,26 +118,14 @@ Assign weight one to each target letter and to $w$, and weight two to $\rho$. On
 \end{lemma}
 
 \begin{proof}
-\ifChinese
-省略下标 $i$。在 \eqref{col:scaled-action} 中将左侧作用于共轭像的映射写成 $\id+H$，其中
-\else
 Suppress the subscript $i$. In \eqref{col:scaled-action} write the map on the conjugated vector as $\id+H$, with
-\fi
 \begin{equation*}
     HX=\eta\{\boldsymbol{x}\cdot\boldsymbol{y},X\}
            +\eta^2\left(w^2+\rho-\frac{1}{4b^2}\right)X .
 \end{equation*}
-\ifChinese
-由于 $\|y^\alpha\|_\infty\le1$、$|w|\le K_0$、$0\le\rho\le K_0^2$，有 $\|H\|_{\infty\to\infty}\le C\eta$。令 $\epsilon_0$ 足够小，使此界至多为 $1/2$。将逆换成 $\sum_{s=0}^{D-1}(-H)^s$，算子范数误差为 $O(\eta^D)$。把所得向量分量依原次序代入输入词，只保留 $\eta$ 的次数小于 $D$ 的项。词长至多为 $D$，因而逐因子相减和有限多项式的截断所付的总误差仍为 $O(\eta^D)$。整个过程中只将不同槽的字母互相交换。
-\else
 Since $\|y^\alpha\|_\infty\le1$, $|w|\le K_0$ and $0\le\rho\le K_0^2$, we have $\|H\|_{\infty\to\infty}\le C\eta$. Take $\epsilon_0$ small enough to make this bound at most $1/2$. Replacing the inverse by $\sum_{s=0}^{D-1}(-H)^s$ costs $O(\eta^D)$ in operator norm. Substitute the resulting components in the original order of the input word, retaining powers of $\eta$ below $D$. Since the word has length at most $D$, telescoping over its factors and truncating the finite polynomial still cost $O(\eta^D)$ in total. So far we have commuted letters only across distinct slots.
-\fi
 
-\ifChinese
-逐项检查次数与奇偶性。记 $Z=\boldsymbol{x}\cdot\boldsymbol{y}$。式 \eqref{col:scaled-action} 右端在 $\eta^0,\eta^1,\eta^2$ 的系数依次为
-\else
 We check the weights and parity term by term. With $Z=\boldsymbol{x}\cdot\boldsymbol{y}$, the coefficients of $\eta^0,\eta^1,\eta^2$ on the right of \eqref{col:scaled-action} are respectively
-\fi
 \begin{equation*}
 \begin{aligned}
     &-\boldsymbol{x}+2Z\boldsymbol{y},\\
@@ -218,147 +134,79 @@ We check the weights and parity term by term. With $Z=\boldsymbol{x}\cdot\boldsy
     &\left(w^2+\rho+\frac{1}{4b^2}\right)\boldsymbol{x}.
 \end{aligned}
 \end{equation*}
-\ifChinese
-对应的权至多为 $1,2,3$，每项均含目标字母或 $\rho$，且探针字母数加 $\eta$ 次数为偶数。$H$ 中的两项每增加一次 $\eta$ 至多增加一个单位的权，并保持后两个性质。故对长度为 $\ell$ 的非空词，取乘积后 $\eta^h$ 项的权至多为 $\ell+h$，探针字母数至多为 $2\ell+h$，且上述两性质仍成立。空词直接送到空词与探针恒等矩阵的张量积。
-\else
 The respective weights are at most $1,2,3$. Each term has a target letter or a factor $\rho$, and the number of probe letters plus the power of $\eta$ is even. Each term of $H$ adds at most one unit of weight per power of $\eta$ and preserves the target factor condition and parity. Thus on a nonempty word of length $\ell$ the coefficient of $\eta^h$ in the product has weight at most $\ell+h$, has at most $2\ell+h$ probe letters and retains both properties. Map the empty word directly to the empty word tensored with the probe identity.
-\fi
 
-\lead{\lang{Reduction on the probe}{探针上的约化}}
-\ifChinese
-只对探针字母作进一步约化，使用
-\else
+\lead{Reduction on the probe}
 We reduce only the probe letters, using
-\fi
 \begin{equation*}
     [y^\alpha,y^\beta]
       =\frac{i\eta}{b}\sum_\gamma\varepsilon_{\alpha\beta\gamma}y^\gamma,
     \qquad
     \sum_\alpha(y^\alpha)^2=\left(1-\frac{\eta^2}{4b^2}\right)I .
 \end{equation*}
-\ifChinese
-任一长度 $m\le3D$ 的探针词均可精确写为若干项之和，每项形如
-\else
 Any probe word of length $m\le3D$ can be written exactly as a sum of terms of the form
-\fi
 \begin{equation}\label{col:reduction}
     (\eta/b)^s\mathcal{Q}_c(Y_r),
     \qquad Y_r\in\mathcal{Y}_r,\qquad
     r+s\le m,\qquad r+s\equiv m\pmod{2}.
 \end{equation}
-\ifChinese
-这里 $\mathcal{Q}_c$ 和 $\mathcal{Y}_r$ 见引理~\ref{ten:coordinate}，$Y_r$ 的球面范数有只依赖于 $D$ 的界。可令 $\epsilon_0$ 足够小，使 $2c-1\ge3D$，因为 $c=b/\eta\ge1/\epsilon_0$。
-\else
 Here $\mathcal{Q}_c$ and $\mathcal{Y}_r$ are as in Lemma~\ref{ten:coordinate}, and the spherical norms of the $Y_r$ are bounded in terms of $D$ alone. We can take $\epsilon_0$ small enough that $2c-1\ge3D$, since $c=b/\eta\ge1/\epsilon_0$.
-\fi
 
-\ifChinese
-按词长归纳证明 \eqref{col:reduction}。将有序词换成完全对称词，两者之差可按相邻交换写为 $\eta/b$ 乘以长度 $m-1$ 的词的线性组合。对相应的交换变量单项式作调和分解，得到 $|t|^{2k}Y_{m-2k}(t)$ 之和，此处用齐次代表。对每项作对称代入后，把 $k$ 对收缩指标分别排到一起，余下的字母保持对称。重排误差同样为 $\eta/b$ 乘以较短的词，主项为
-\else
 To prove \eqref{col:reduction}, induct on the length. Replacing an ordered word by its full symmetrization gives a difference that adjacent interchanges express as $\eta/b$ times a linear combination of words of length $m-1$. Decompose the corresponding commutative monomial into terms $|t|^{2k}Y_{m-2k}(t)$, using homogeneous representatives. After symmetrized substitution in each term, bring the $k$ contracted pairs together, keeping the remaining letters symmetrized. The reordering errors again have a factor $\eta/b$ times shorter words. The main term is
-\fi
 \begin{equation*}
     \left(1-\frac{\eta^2}{4b^2}\right)^k
         \mathcal{Q}_c(Y_{m-2k}).
 \end{equation*}
-\ifChinese
-展开二项式，再对较短的词应用归纳假设，即得 \eqref{col:reduction}。长度零时结论直接成立。固定长度只涉及有限次线性运算，故系数有一致界。特别地，$s=0$ 的部分恰为将原单项式限制到单位球面后作 $\mathcal{Q}_c$ 代入的结果。
-\else
 The binomial expansion and induction on the shorter words give \eqref{col:reduction}, the case of length zero being immediate. Only finitely many fixed linear operations are involved at bounded length, giving uniform coefficient bounds. In particular the part with $s=0$ is exactly $\mathcal{Q}_c$ applied to the original monomial restricted to the unit sphere.
-\fi
 
-\ifChinese
-按新增的 $\eta$ 次数重新收集系数，舍去总次数至少为 $D$ 的项。由于 $b\ge1$，该步误差仍为 $O(\eta^D)$。将每个 $\eta^h$ 乘以 $z^h$ 记录次数，即得 \eqref{col:map}。系数中的 $\mathcal{Q}_c$ 始终在探针的实际维数上计算，不参与 $z$ 的展开。目标侧的权界仍成立，输出词长至多为 $2D-1$。由 \eqref{col:reduction}，重排前的探针长度 $m$ 与 $\eta$ 次数同奇偶，所以重排后的探针阶 $r$ 与增加 $s$ 后的次数同奇偶。因输入词基大小固定、归一迹 $L^2$ 范数不超过算子范数，逐词误差给出 \eqref{col:local}，逐词的有界系数给出 $\|M_{i,h}\|\le C$。
-\else
 Collect the coefficients again according to the increased power of $\eta$, dropping terms of total order at least $D$. Since $b\ge1$, this still costs $O(\eta^D)$. Inserting $z^h$ to record order $h$ gives \eqref{col:map}. The map $\mathcal{Q}_c$ in each coefficient is held fixed at the actual probe dimension throughout the expansion in $z$. The target weight bound persists, with output word length at most $2D-1$. The original probe length $m$ has the parity of the original power of $\eta$. By \eqref{col:reduction}, the resulting probe degree $r$ therefore has the parity of the power increased by $s$. The input word basis has bounded size, and normalized $L^2$ norm is bounded by operator norm. Thus the error per word proves \eqref{col:local}, and the coefficient bounds per word give $\|M_{i,h}\|\le C$.
-\fi
 
-\lead{\lang{The norm at order zero}{零次项的范数}}
-\ifChinese
-对单位向量 $t$，令 $O(t)=2tt^{\mathsf{T}}-I_3$。由零次项 $-\boldsymbol{x}+2Z\boldsymbol{y}$ 及 \eqref{col:reduction} 中 $s=0$ 的规则，在词长为 $\ell$ 的子空间中有
-\else
+\lead{The norm at order zero}
 For a unit vector $t$ let $O(t)=2tt^{\mathsf{T}}-I_3$. The term $-\boldsymbol{x}+2Z\boldsymbol{y}$ of order zero and the rule for $s=0$ in \eqref{col:reduction} give on words of length $\ell$
-\fi
 \begin{equation*}
     M_{i,0} f
        =(\id\otimes\mathcal{Q}_c)
           [t\mapsto O(t)^{\otimes\ell} f].
 \end{equation*}
-\ifChinese
-逐点的张量幂为酉矩阵，球面测度质量为一，不同词长仍正交。由 \eqref{ten:gram}，$\mathcal{Q}_c$ 为收缩。因此 $\|M_{i,0}\|\le1$。由探针阶的奇偶性，$M_{i,0}$ 与 $M_{i,1}$ 的像正交。展开 $\|M_i(z)f\|^2$，一次交叉项为零，其余正阶项在 $|z|\eta_i\le1$ 时总计至多为 $C|z|^2\eta_i^2\|f\|^2$。这证明了 \eqref{col:quadratic}。
-\else
 The tensor power is unitary pointwise, the spherical measure has mass one, and distinct lengths remain orthogonal. By \eqref{ten:gram}, $\mathcal{Q}_c$ is contractive. Hence $\|M_{i,0}\|\le1$. Parity of the probe degrees makes the ranges of $M_{i,0}$ and $M_{i,1}$ orthogonal. On expanding $\|M_i(z)f\|^2$ the linear cross term vanishes. All remaining positive-order terms together cost at most $C|z|^2\eta_i^2\|f\|^2$ for $|z|\eta_i\le1$. This proves \eqref{col:quadratic}.
-\fi
 \end{proof}
 
-\subsection{\lang{Control before projection}{投影前的估计}}
+\subsection{Control before projection}
 
-\ifChinese
-按 \eqref{col:projection} 中共轭作用的顺序，记 $i(j)=n+1-j$。令 $P_D$ 为 $\mathcal{F}_{2D}$ 到 $\mathcal{F}_D$ 的正交投影。以前 $j-1$ 步得到的探针空间为旁观因子，新探针插入其原有槽位。将第三个坐标记为自旋的 $z$ 分量，从长为一的词 $F_0(z)=2e_3$ 开始，定义
-\else
 Following the order of conjugations in \eqref{col:projection}, put $i(j)=n+1-j$. Let $P_D$ be the orthogonal projection from $\mathcal{F}_{2D}$ to $\mathcal{F}_D$. The probe spaces produced in the first $j-1$ steps are spectators, and the new probe is inserted in its original slot. Taking the third coordinate as the spin $z$ component, start with the word $F_0(z)=2e_3$ and define
-\fi
 \begin{equation}\label{col:prefix}
     \widetilde{F}_j(z)=M_{i(j)}(z)F_{j-1}(z),\qquad
     F_j(z)=(P_D\otimes\id)\widetilde{F}_j(z)\quad(1\le j\le n).
 \end{equation}
-\ifChinese
-以下把 $\mathcal{F}_D$ 等距地视为 $\mathcal{F}_{2D}$ 的子空间。对 $h<D$，总阶为 $h$ 的系数在投影前的目标权至多为 $1+h\le D$。这由引理~\ref{col:single} 归纳得到，每次乘以 $z^s$ 的项最多增加 $s$ 个单位的权。因此
-\else
 Identify $\mathcal{F}_D$ isometrically with its subspace in $\mathcal{F}_{2D}$. For $h<D$ the coefficient of total order $h$ has target weight at most $1+h\le D$ before projection. This follows by induction from Lemma~\ref{col:single}, since a term with $z^s$ adds at most $s$ units of weight. Consequently,
-\fi
 \begin{equation}\label{col:unchanged}
     [z^h]F_j=[z^h]\widetilde{F}_j\qquad(0\le h<D).
 \end{equation}
 
-\ifChinese
-固定允许的 $a,\lambda$，先在形式词空间中对 $z$ 作估计。取 $|z|=\epsilon^{-1}$，则每个 $|z|\eta_i\le1$。由 \eqref{col:quadratic}、投影的收缩性和 $\sum_i\eta_i^2=\epsilon^2$，
-\else
 For fixed admissible $a,\lambda$, first estimate the polynomials in $z$ in the formal word spaces. On $|z|=\epsilon^{-1}$ we have $|z|\eta_i\le1$ for every $i$. By \eqref{col:quadratic}, contractivity of the projections and $\sum_i\eta_i^2=\epsilon^2$,
-\fi
 \begin{equation*}
     \|F_j(z)\|^2\le\|\widetilde{F}_j(z)\|^2
     \le4\prod_{s=1}^j\left(1+C\frac{\eta_{i(s)}^2}{\epsilon^2}\right)
     \le4e^C .
 \end{equation*}
-\ifChinese
-这在每一步的投影前就给出了统一上界。对两个多项式分别使用向量值 Cauchy 积分公式可得
-\else
 This bounds every prefix uniformly even before its last projection. Applying the vector-valued Cauchy integral formula to both polynomials gives
-\fi
 \begin{equation}\label{col:cauchy}
     \|[z^h]\widetilde{F}_j\|+\|[z^h]F_j\|\le C\epsilon^h,\qquad h\ge0 .
 \end{equation}
-\ifChinese
-记 $F_{j,h}=[z^h]F_j$，$G_j=\sum_{h=0}^{D-1}F_{j,h}$，取 $\epsilon_0\le1/2$。则对 $1\le j\le n$ 有
-\else
 Write $F_{j,h}=[z^h]F_j$ and $G_j=\sum_{h=0}^{D-1}F_{j,h}$. Taking $\epsilon_0\le1/2$, we obtain for $1\le j\le n$
-\fi
 \begin{equation}\label{col:step}
     \|G_j\|\le C,\qquad
     \|M_{i(j)}(1)G_{j-1}-G_j\|\le C\epsilon^D .
 \end{equation}
-\ifChinese
-第二式在投影前的空间内成立。事实上，由 \eqref{col:unchanged}，取 $i=i(j)$ 有精确等式
-\else
 The second bound holds in the space before projection. Indeed, \eqref{col:unchanged} gives the exact identity for $i=i(j)$,
-\fi
 \begin{equation*}
     M_i(1)G_{j-1}-G_j
        =\sum_{\substack{0\le h,\ell<D\\h+\ell\ge D}}
            \eta_i^h M_{i,h} F_{j-1,\ell}.
 \end{equation*}
-\ifChinese
-每项由 \eqref{col:cauchy} 至多为 $C\eta_i^h\epsilon^\ell\le C\epsilon^D$，初始多项式 $F_0$ 也满足同一系数界。求和项数仅依赖于 $D$。
-\else
 Each term has norm at most $C\eta_i^h\epsilon^\ell\le C\epsilon^D$ by \eqref{col:cauchy}, with the same coefficient bound valid for the initial polynomial $F_0$. The number of terms depends only on $D$.
-\fi
 
-\ifChinese
-将 $\operatorname{ev}_a$ 与已有探针上的恒等映射作张量积，仍记为 $\operatorname{ev}_a$。令 $\mathcal{U}_i$ 表示添入探针 $i$ 上的恒等矩阵再作 $R_i(\cdot)R_i^\dagger$ 共轭的等距映射。由 \eqref{col:local} 和 \eqref{col:step}，
-\else
 Continue to write $\operatorname{ev}_a$ for its tensor product with the identity on existing probes. Let $\mathcal{U}_i$ be the isometry adjoining the identity on probe $i$ and conjugating by $R_i(\cdot)R_i^\dagger$. By \eqref{col:local} and \eqref{col:step},
-\fi
 \begin{equation*}
 \begin{aligned}
     \|\mathcal{U}_i\operatorname{ev}_a G_{j-1}
@@ -369,81 +217,45 @@ Continue to write $\operatorname{ev}_a$ for its tensor product with the identity
     &\le C\epsilon^D .
 \end{aligned}
 \end{equation*}
-\ifChinese
-这里第二项用的是 \eqref{col:eval} 在 $d=2D$ 时的界。由于 $\operatorname{ev}_a G_0=2A^z/b$，逐步相减并对后续精确共轭使用等距性，得到
-\else
 The second term uses \eqref{col:eval} with $d=2D$. We have $\operatorname{ev}_a G_0=2A^z/b$. Telescoping the differences and using that all subsequent exact conjugations are isometries gives
-\fi
 \begin{equation}\label{col:total}
     \left\|V\bigl((2A^z/b)\otimes I\bigr)V^\dagger
                    -\operatorname{ev}_a G_n\right\|_2
     \le C n\epsilon^D .
 \end{equation}
 
-\subsection{\lang{The target trace and the derivative}{目标自旋的迹与快度导数}}
+\subsection{The target trace and the derivative}
 
-\begin{proof}[\lang{Proof of Lemma~\ref{col:polynomial}}{引理~\ref{col:polynomial} 的证明}]
-\ifChinese
-先说明目标词取迹后对 $a$ 的依赖。任一长为 $\ell>0$ 的 $\boldsymbol{A}$ 有序词的归一迹都是 $u_a$ 的多项式，次数至多为 $\lfloor\ell/2\rfloor$，常数项为零。为证此点，用
-\else
+\begin{proof}[Proof of Lemma~\ref{col:polynomial}]
 We first determine the dependence on $a$ after tracing a target word. The normalized trace of any ordered word of positive length $\ell$ in $\boldsymbol{A}$ is a polynomial in $u_a$ of degree at most $\lfloor\ell/2\rfloor$ with zero constant term. To see this, use
-\fi
 \begin{equation*}
     [A^\alpha,A^\beta]=i\sum_\gamma\varepsilon_{\alpha\beta\gamma}A^\gamma
 \end{equation*}
-\ifChinese
-作相邻交换，逐次化为正长度、长度至多为 $\ell$ 的完全对称词的线性组合。旋转不变性和极化将长度 $m$ 的对称词的迹归结为 $\tr_a((A^z)^m)$。对磁量子数求和，在实变量 $t$ 的零点附近有
-\else
 to reduce by adjacent interchanges to a linear combination of fully symmetrized words of lengths between $1$ and $\ell$. Rotation invariance and polarization reduce their traces at length $m$ to $\tr_a((A^z)^m)$. Summing over the magnetic states gives, for real $t$ near zero,
-\fi
 \begin{equation}\label{col:character}
     \tr_a(e^{tA^z})=\frac{\sinh(at)}{2a\sinh(t/2)}
        =\frac{\sinh(at)}{at}\,\frac{t/2}{\sinh(t/2)} .
 \end{equation}
-\ifChinese
-右端为偶函数，$t^{2r}$ 系数为 $a^2$ 的次数至多为 $r$ 的多项式。取 $a=1/2$ 时右端恒为一，故所有正次系数在 $u_a=0$ 消失。由此得所述迹公式。对 $\boldsymbol{x}$ 的词只需另乘 $b^{-\ell}$。
-\else
 The right side is even and its $t^{2r}$ coefficient is a polynomial in $a^2$ of degree at most $r$. Substitution of $a=1/2$ gives the constant function one, so all positive-order coefficients vanish at $u_a=0$. This proves the trace assertion. A word in $\boldsymbol{x}$ has the additional factor $b^{-\ell}$.
-\fi
 
-\ifChinese
-对 $G_n$ 的每一项用该迹多项式，将其变量写为 $u$，并代入 $\rho=u/b^2$，$w=\lambda/b$。对余下的探针坐标施以固定嵌入 $\iota_{\mathcal{I},0}$，得到 $L_{\mathcal{I}}(u,\lambda)$。按构造，
-\else
 Apply the trace polynomial just obtained to each word in $G_n$, using $u$ for its variable and substituting $\rho=u/b^2$, $w=\lambda/b$. Applying the fixed embedding $\iota_{\mathcal{I},0}$ to the remaining probe coordinates gives $L_{\mathcal{I}}(u,\lambda)$. By construction,
-\fi
 \begin{equation}\label{col:evaluated}
     L_{\mathcal{I}}(u_a,\lambda)
       =\iota_{\mathcal{I},0}\bigl(\tr_a(\operatorname{ev}_a G_n)\bigr).
 \end{equation}
-\ifChinese
-由 \eqref{col:unchanged}，$G_n$ 的权至多为 $D$，取迹不会增加权。起始词非空。由引理~\ref{col:single} 逐步归纳，若某项不再含目标字母，它必已含有 $\rho$，此因子在后续线性运算中保留。仍含目标字母的项取迹后则可被 $u$ 整除。因此 $L_{\mathcal{I}}(0,\lambda)=0$。由 \eqref{col:projection}、\eqref{col:total} 和偏迹的收缩性即得 \eqref{col:approx}。
-\else
 By \eqref{col:unchanged} the weight in $G_n$ is at most $D$, and taking the trace cannot increase it. The initial word is nonempty. Inductively by Lemma~\ref{col:single}, a term that loses its last target letter acquires a factor $\rho$ if it does not already have one, and subsequent linear operations retain this factor. Terms still containing target letters become divisible by $u$ upon tracing. Hence $L_{\mathcal{I}}(0,\lambda)=0$. Equations \eqref{col:projection} and \eqref{col:total} and contractivity of the partial trace give \eqref{col:approx}.
-\fi
 
-\ifChinese
-最后取 $a=1$，$|\lambda|\le1$。由 \eqref{car:phase}，第 $i$ 个两体矩阵只有两个总自旋块，
-\else
 Finally take $a=1$ and $|\lambda|\le1$. By \eqref{car:phase} the $i$th interchange now has just two total spin blocks,
-\fi
 \begin{equation*}
     R_i=P_{c_i}+\frac{\lambda+\mathrm{i} c_i}{\lambda-\mathrm{i} c_i}P_{c_i-1}.
 \end{equation*}
-\ifChinese
-该相位的一、二阶实导数的模分别至多为 $2/c_i$ 和 $4/c_i^2$。对 \eqref{col:projection} 中的 $2n$ 个酉因子应用乘积求导法则，再用 $\|2A^z/b\|_2\le1$，得到
-\else
 The first and second real derivatives of the phase have moduli at most $2/c_i$ and $4/c_i^2$. Applying the product rule to the $2n$ unitary factors in \eqref{col:projection} and using $\|2A^z/b\|_2\le1$ gives
-\fi
 \begin{equation*}
     \sup_{|\lambda|\le1}
        \left\|\partial_\lambda^2\left(\frac{r_{\mathcal{I}}(1,\lambda)}{b}\right)\right\|_2
        \le C(1+n)^2 .
 \end{equation*}
-\ifChinese
-由 \eqref{col:eval}、\eqref{col:step} 和 \eqref{col:evaluated}，在此区间内 $\|L_{\mathcal{I}}(3/4,\lambda)\|_2\le C$。取 $[-1,1]$ 上 $D+1$ 个等距节点，用相应的 Lagrange 基多项式表示 $L_{\mathcal{I}}(3/4,\lambda)$。各基多项式的二阶导数在该区间内有只依赖于 $D$ 的界，故所求多项式的二阶导数范数至多为 $C$。记差为 $f(\lambda)=r_{\mathcal{I}}(1,\lambda)/b-L_{\mathcal{I}}(3/4,\lambda)$，取步长 $s=\epsilon^{D/2}\le1$，则
-\else
 By \eqref{col:eval}, \eqref{col:step} and \eqref{col:evaluated}, we have $\|L_{\mathcal{I}}(3/4,\lambda)\|_2\le C$ on this interval. Expand $L_{\mathcal{I}}(3/4,\lambda)$ in the Lagrange basis for $D+1$ equally spaced nodes on $[-1,1]$. Each basis polynomial has second derivative bounded on the interval in terms of $D$ alone, so the second derivative of our polynomial has norm at most $C$. Set $f(\lambda)=r_{\mathcal{I}}(1,\lambda)/b-L_{\mathcal{I}}(3/4,\lambda)$ and take $s=\epsilon^{D/2}\le1$. Then
-\fi
 \begin{equation*}
 \begin{aligned}
     \|f'(0)\|_2
@@ -452,9 +264,5 @@ By \eqref{col:eval}, \eqref{col:step} and \eqref{col:evaluated}, we have $\|L_{\
     &\le C(1+n)\epsilon^D/s+C(1+n)^2s .
 \end{aligned}
 \end{equation*}
-\ifChinese
-第二行用了 \eqref{col:approx}。代入 $s$ 得 \eqref{col:derivative}。
-\else
 The second line uses \eqref{col:approx}. Substitution of $s$ proves \eqref{col:derivative}.
-\fi
 \end{proof}

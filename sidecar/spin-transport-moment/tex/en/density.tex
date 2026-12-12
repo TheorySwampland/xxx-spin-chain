@@ -1,0 +1,197 @@
+\section{A density for the spatial two-point limit}\label{sec:density}
+
+We now return to the multiplier of Theorem~\ref{main:limit}.
+A slowly varying spin average changes little in a unit of macroscopic time by \eqref{flow:increment}.
+Taking scalar products with several such vectors lets us apply the spectral separation of Section~\ref{sec:shear} to an oscillatory vector.
+
+\begin{theorem}\label{density:theorem}
+For every $\epsilon>0$,
+\begin{equation}\label{density:decay}
+ |\mathcal{F}(p)|\le C_\epsilon(1+|p|)^{-2+\epsilon}.
+\end{equation}
+The limiting frequency law $\mathcal{L}_*$ has a bounded continuous density.
+For $a=1$ the spatial limit in \eqref{main:distribution} is integration against the real, even, bounded continuous function
+\begin{equation}\label{density:inverse}
+ f_*(x)=\frac{1}{2\pi}\int_{\mathbb{R}} e^{ipx}\mathcal{F}(p)\,\dd p .
+\end{equation}
+It is globally Hölder continuous of every order in $(0,1)$, and
+\begin{equation}\label{density:mass}
+ \int_{\mathbb{R}}(1+|x|)^\gamma |f_*(x)|\,\dd x<\infty
+ \quad(0\le\gamma<1/4),\qquad
+ \int_{\mathbb{R}}f_*(x)\,\dd x=1,\qquad f_*(0)>0 .
+\end{equation}
+\end{theorem}
+
+\subsection{Recovering a vector correlation from scalar invariants}
+
+Fix $k>1$, $R\ge1$.
+Choose a real $\psi\in C_c^\infty(1,2)$ of $L^2$ norm one and real orthonormal $\rho_1,\ldots,\rho_m\in C_c^\infty(3,4)$.
+The integer $m$ will depend on the number of derivatives used.
+Set
+\begin{equation}\label{density:packet}
+ \begin{aligned}
+ f(r)&=R^{-1}\psi(r/R^2)e^{-ikr},&
+ g_j(r)&=R^{-1}\rho_j(r/R^2),\\
+ A&=\boldsymbol{W}(f),&
+ M&=(\boldsymbol{W}(g_1),\ldots,\boldsymbol{W}(g_m)).
+ \end{aligned}
+\end{equation}
+The $3\times m$ real matrix $M$ has independent standard normal entries.
+For $m\ge3$ put, almost surely,
+\begin{equation}\label{density:dual}
+ L=(MM^{\mathsf{T}})^{-1}M,\qquad
+ F_j=(L^{\mathsf{T}} A)_j,\qquad G_j=(M^{\mathsf{T}} A)_j .
+\end{equation}
+Both scalar observables are rotation invariant.
+For any prescribed finite moment order we may choose $m$ large enough that $(MM^{\mathsf{T}})^{-1}$ has that moment.
+Indeed the determinant is the product of squared row lengths after orthogonal projection off the earlier rows.
+Conditionally on the earlier rows these have chi-square laws of degrees $m,m-1,m-2$, respectively, independent of the conditioning values.
+A chi-square variable of degree $d$ has finite negative moment of order $q<d/2$.
+Use the cofactor formula and Hölder's inequality for the inverse matrix.
+
+From now on take $m$ large enough that $L$ has a finite sixth moment, increasing $m$ again as needed for derivatives.
+Write $A'=\mathcal{T}_1 A$, $M'=\mathcal{T}_1 M$.
+The identity $LM^{\mathsf{T}}=I_3$ gives
+\begin{equation}\label{density:scalar}
+ \sum_{j=1}^m\langle F_j,\mathcal{T}_1G_j\rangle
+    =\mathbb{E}[A^\dagger A']
+       +\mathbb{E}[A^\dagger L(M'-M)^{\mathsf{T}}A'] .
+\end{equation}
+Since $\|\partial_r g_j\|_2=R^{-2}\|\rho_j'\|_2$, the limiting version of \eqref{flow:increment} gives $\|M'-M\|_{L^2}\le C_m R^{-2}$ in Frobenius norm.
+The error in \eqref{density:scalar} is $O_m(R^{-2})$ by Hölder with exponents $6,6,2,6$ for the four factors and sufficiently large $m$.
+This estimate uses only single-time moment bounds and the increment estimate. No independence across times is required.
+
+\begin{lemma}\label{density:static}
+Given an integer $n\ge1$, choose $m=m(n)$ sufficiently large.
+For each $H$ among $F_j,G_j$ one has
+\begin{equation}\label{density:domain}
+ \|H\|_2\le C_n,\qquad \|K^n H\|_2\le C_n R^n,\qquad
+ \|(P-k)H\|_2\le C_n R^{-2}.
+\end{equation}
+The constants may depend on the chosen envelopes, independently of $k,R$.
+\end{lemma}
+
+\begin{proof}
+All tests in \eqref{density:packet} have norm one and are supported in $[0,4R^2]$.
+On the scalar observables the action of $B_u$ is evaluated by applying $B_u^+$ to the entries of $M,A$.
+By \eqref{shear:bound} their $l$th derivatives in every finite $L^q$ cost at most $C_{l,q}R^l$.
+For $L$ first replace the inverse in \eqref{density:dual} by $(MM^{\mathsf{T}}+\delta I_3)^{-1}$, $\delta>0$.
+This preserves rotation invariance.
+For fixed $\delta$ the product and inverse rules hold in $L^2$ by Hölder, using higher moments of the entries and the bounded regularized inverse.
+For example the inverse difference is the negative of the matrix difference multiplied on either side by the two inverses.
+At order $l\le n$ there are at most $l+1$ inverse factors in each term, and the differentiation orders on the entries sum to $l$.
+Choose $m$ large enough for all the finitely many inverse moments in these Hölder bounds, including those needed for \eqref{density:scalar}.
+At $u=0$ the regularized inverse converges in each required norm by domination by the unregularized inverse.
+Thus the observables and their $n$th derivatives converge in $L^2$, with derivatives bounded by $C_n R^n$.
+By the spectral theorem the strong $n$th derivative at zero gives $(iK)^n$ on these regularized vectors.
+Closedness gives the first two assertions.
+
+Under the spatial shift $\mathsf{S}_s$ the test $f$ becomes $f(\cdot-s)$.
+Factoring out $e^{iks}$ from the single oscillatory column leaves an envelope derivative with $L^2$ norm $R^{-2}\|\psi'\|_2$ at zero.
+The other columns have derivatives of the same order.
+These derivative bounds hold in all finite probability $L^q$ by Gaussianity.
+Apply the same regularization and closedness argument to $e^{-iks}\mathsf{S}_s H$ at $s=0$.
+This proves the last assertion.
+\end{proof}
+
+Outside the rectangle \eqref{shear:rectangle}, either $|\lambda|>k/3$ or $|p-k|>k/3$.
+Lemma~\ref{density:static} therefore gives
+\begin{equation*}
+ \|(1-E_k)H\|_2\le C_n\left((R/k)^n+(k R^2)^{-1}\right).
+\end{equation*}
+In each matrix element of \eqref{density:scalar} the term with both projections $E_k$ vanishes.
+The remaining terms are bounded by this estimate and unitarity, so
+\begin{equation}\label{density:averaged}
+ |\mathbb{E}[A^\dagger A']|\le C_n\left(R^{-2}+(R/k)^n\right).
+\end{equation}
+
+\subsection{Removing the envelope}
+
+\begin{proof}[Proof of Theorem~\ref{density:theorem}]
+Let $\phi(u)=\int\cos(uv)\,\dd\mathcal{L}_*(v)$, so $\mathcal{F}(p)=\phi(|p|^{3/2})$.
+Equation~\eqref{sp:tail} gives
+\begin{equation}\label{density:smooth}
+ |\phi'(u)|\le C,\qquad |\phi'(u)-\phi'(v)|\le C|u-v|^{1/3}.
+\end{equation}
+For the second bound integrate $|x|\min(2,|u-v|\,|x|)$ against the law, splitting at $1/|u-v|$.
+Using the first-order remainder for $\phi$ and then for the power $p^{3/2}$ gives, for $|b|\le k/2$,
+\begin{equation}\label{density:remainder}
+ |\mathcal{F}(k+b)-\mathcal{F}(k)-b\mathcal{F}'(k)|
+ \le C\left(k^{2/3}|b|^{4/3}+k^{-1/2}b^2\right).
+\end{equation}
+By \eqref{field:cov} and evenness,
+\begin{equation*}
+ \frac{1}{3}\mathbb{E}[A^\dagger A']
+    =\int_{\mathbb{R}}|\widehat{\psi}(v)|^2
+       \mathcal{F}(k+v/R^2)\frac{\dd v}{2\pi}.
+\end{equation*}
+The weight is an even probability density.
+Use \eqref{density:remainder} on $|v|\le kR^2/2$, where the linear term integrates to zero.
+Outside, use the rapid decay of the weight and $|\mathcal{F}|\le1$.
+Together with \eqref{density:averaged} this gives
+\begin{equation}\label{density:sum}
+ |\mathcal{F}(k)|
+ \le C_n\left(R^{-2}+(R/k)^n+k^{2/3}R^{-8/3}+k^{-1/2}R^{-4}\right).
+\end{equation}
+For $0<\epsilon<1$ choose $R=k^{1-\epsilon/4}$ and $n\ge 8/\epsilon$.
+This proves \eqref{density:decay}.
+In particular $\phi(u)=\mathcal{F}(|u|^{2/3})$ is integrable, using $\epsilon<1/2$, and the frequency law has a bounded continuous density by Fourier inversion.
+Also $|p|^\beta\mathcal{F}(p)$ is integrable for every $0\le\beta<1$.
+This proves \eqref{density:inverse} and the stated Hölder bounds.
+
+\lead{Absolute integrability in space}
+For every $\delta>0$,
+\begin{equation}\label{density:derivative}
+ |\mathcal{F}'(p)|\le C_\delta(1+|p|)^\delta .
+\end{equation}
+For $p>1$ take $k=p$, $b=p^{-2}/4$ in \eqref{density:remainder} and divide by $b$.
+The resulting remainder is bounded and the difference quotient is controlled by \eqref{density:decay}.
+Use evenness and \eqref{density:smooth} for the rest.
+For $0<s<3/4$ we obtain
+\begin{equation*}
+ \int_{\mathbb{R}}\int_{\mathbb{R}}
+   \frac{|\mathcal{F}(p+h)-\mathcal{F}(p)|^2}{|h|^{1+2s}}\,\dd h\,\dd p<\infty .
+\end{equation*}
+For $|h|>1$ use $\mathcal{F}\in L^2$.
+For $|h|\le1$ the absolute difference is at most
+$C_\delta(1+|p|)^\delta\min((1+|p|)^{-2},|h|)$.
+Integrating the square against $|h|^{-1-2s}$ gives a bound $C_{s,\delta}(1+|p|)^{-4+4s+2\delta}$, integrable for small enough $\delta$.
+By Plancherel, integration of $|e^{ihx}-1|^2|h|^{-1-2s}$ in $h$ now gives $(1+|x|)^s f_*\in L^2$.
+Cauchy--Schwarz with $\gamma+1/2<s<3/4$ yields absolute integrability with the weight in \eqref{density:mass}.
+In particular $\int f_*=\mathcal{F}(0)=1$.
+
+\lead{Value at the origin}
+For $0<b<1$ insert $e^{-\eta u}$, $\eta>0$, in the following integral, evaluate the Gamma integral and take $\eta\downarrow0$ to get
+\begin{equation*}
+ \int_0^\infty\phi(u)u^{b-1}\,\dd u
+    =\Gamma(b)\cos(\pi b/2)\int_{\mathbb{R}}|v|^{-b}\,\dd\mathcal{L}_*(v).
+\end{equation*}
+On the left use absolute integrability. On the right $|(\eta-iv)^{-b}|\le|v|^{-b}$ is integrable because the frequency density is bounded.
+With $b=2/3$ and $p=u^{2/3}$ this gives
+\begin{equation}\label{density:origin}
+ f_*(0)=\frac{\Gamma(2/3)}{3\pi}
+      \int_{\mathbb{R}}|v|^{-2/3}\,\dd\mathcal{L}_*(v)>0 .
+\end{equation}
+This completes the proof.
+\end{proof}
+
+The bound \eqref{density:mass} permits a signed spatial density.
+It does not justify inserting the weights $|x|$ or $x^2$ into a distributional limit.
+Section~\ref{sec:limit} obtained the corresponding moment constants independently.
+
+\begin{remark}[What linear prediction misses]
+The density on the frequency side strengthens the last part of Theorem~\ref{main:flow}.
+For a real test $f$ the projection in its proof gives the exact mean square error
+\begin{equation}\label{density:prediction}
+ \inf_{g_1,g_2,g_3\in L^2(\mathbb{R};\mathbb{R})}
+ \mathbb{E}\left|\mathcal{T}_t W^a(f)-\sum_{b=1}^3 W^b(g_b)\right|^2
+ =\int_{\mathbb{R}}|\widehat{f}(p)|^2
+    \big(1-\mathcal{F}(p|t|^{2/3})^2\big)\frac{\dd p}{2\pi}.
+\end{equation}
+For $q\ne0$, $|\mathcal{F}(q)|<1$.
+Indeed equality would force $e^{i|q|^{3/2}v}$ to be constant almost surely under $\mathcal{L}_*$, impossible for a law with a density.
+Thus every nonzero real test at $t\ne0$ has strictly positive error for prediction from the entire initial linear span, even though the full initial field determines its value.
+In particular this one observable together with the entire initial field cannot be jointly Gaussian.
+For $f\in H^1$ the error divided by $|t|^{4/3}$ tends to $D_*\|f'\|_2^2$ as $t\to0$.
+Use \eqref{main:C2} and $1-\mathcal{F}(q)^2\le C q^2$ to pass to the limit.
+\end{remark}

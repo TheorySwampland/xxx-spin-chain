@@ -1,0 +1,51 @@
+\section{尚待判定的剖面等式}\label{sec:profile}
+
+为明确比较对象，按 Prähofer 与 Spohn \cite[式 (1.8)、(3.27)--(3.42)]{ps} 的第二版，令
+\begin{equation}\label{lim:ps}
+ \begin{aligned}
+ F_y(s)&=\partial_s\!\left[G(s+y^2,y)F_{\mathrm{GUE}}(s+y^2)\right],
+ &g(y)&=\int s^2\,\dd F_y(s),\\
+ f_{\mathrm{PS}}(y)&=\tfrac{1}{4} g''(y),&
+ v_{\mathrm{PS}}&=\int y^2 f_{\mathrm{PS}}(y)\,\dd y,\\
+ f_{\mathrm{KPZ}}(u)&=\sqrt{v_{\mathrm{PS}}}\,
+ f_{\mathrm{PS}}\big(\sqrt{v_{\mathrm{PS}}}\,u\big).
+ \end{aligned}
+\end{equation}
+式 \eqref{lim:ps} 中的 $G$ 和 $F_{\mathrm{GUE}}$ 由该文的 Painlevé 与 Lax 边界数据指定。$f_{\mathrm{KPZ}}$ 是题定质量一、方差一的平稳两点密度 \cite{atlas}。这些对象只用于叙述余下的问题。
+问题是，是否存在一个与时间及测试函数无关的常数 $a>0$，使每个复值 $\varphi\in\mathcal{S}(\mathbb{R})$ 都满足
+\begin{equation*}
+ \lim_{t\to\infty}4\sum_{x\in\mathbb{Z}}C(x,t)\varphi\!\left(\frac{x}{a t^{2/3}}\right)
+ \ \stackrel{?}{=}\ \int_{\mathbb{R}} f_{\mathrm{KPZ}}(u)\varphi(u)\,\dd u .
+\end{equation*}
+由 \eqref{lim:weak}、Schwartz 空间上 Fourier 变换的可逆性及两个乘子的连续性，这一猜想等价于
+\begin{equation}\label{lim:open}
+ \exists\,a>0\quad\forall\,u\in\mathbb{R},\qquad
+ \int\cos(uv)\,\dd\mathcal{L}_*(v)
+       =\widehat{f}_{\mathrm{KPZ}}(a |u|^{2/3}).
+\end{equation}
+题定 $\widehat{f}_{\mathrm{KPZ}}(p)=1-p^2/2+o(p^2)$。若有共同尺度，则 $\mathcal{F}(p/a)=\widehat{f}_{\mathrm{KPZ}}(p)$。由 \eqref{lim:variance} 比较零点处的二阶系数得到 $a=\sqrt{D_*}$。因此 \eqref{lim:open} 等价于唯一一个尚待判定的等式
+\begin{equation}\label{lim:target}
+ \boxed{\displaystyle
+ \mathcal{F}(p)=\widehat{f}_{\mathrm{KPZ}}(\sqrt{D_*}\,p)
+ \qquad \forall\, p\in\mathbb{R} .}
+\end{equation}
+由定理 \ref{density:theorem}，在空间一侧等价地要问下列密度等式是否几乎处处成立，
+\begin{equation*}
+ f_*(x)\ \stackrel{?}{=}\ D_*^{-1/2} f_{\mathrm{KPZ}}(x/\sqrt{D_*}) .
+\end{equation*}
+若取连续代表，几乎处处相等就意味着处处相等。一般尺度 $a$ 下的密度为 $a f_*(a x)$，由此确定上式的缩放方向。
+
+还可作一项必要的标量检验。若 \eqref{lim:target} 成立，由 \eqref{lim:constant} 及下式的第一个等号，
+\begin{equation}\label{lim:scale}
+ \frac{1}{\pi}\int_{\mathbb{R}}\frac{1-\cos(px)}{p^2}\,\dd p=|x|,
+ \qquad
+ \frac{C_1}{\sqrt{D_*}}=\int_{\mathbb{R}}|x| f_{\mathrm{KPZ}}(x)\,\dd x .
+\end{equation}
+第一式在 $x\ne0$ 时换元并分部积分，化为 Dirichlet 积分。加上因子 $e^{-\varepsilon y}$ 后，$\int_0^\infty e^{-\varepsilon y}\sin(y)\,\dd y/y$ 等于 $\arctan(1/\varepsilon)$，令 $\varepsilon\downarrow0$ 得 $\pi/2$。第二式只对题定密度使用有限一阶绝对矩。即使这一标量检验相符，也仍须证明整个函数等式。
+
+本文既未证明也未否定 \eqref{lim:target}。两个矩的常数取自微观积分流和零动量的连续延拓，没有将无界的 $|x|$ 或 $x^2$ 当作 Schwartz 测试。时间谱的正性本身也不能保证空间逆 Fourier 变换为正。例如，若只在 \eqref{lim:profile} 中代入对称等权两点律 $\{\pm1\}$，就得到 $\cos(|p|^{3/2})$。假若这是空间概率的特征函数，对 $(1-\cos(px))/p^2$ 用 Fatou 引理将迫使空间二阶矩为零，与函数非常数矛盾。这个例子只说明从时间谱正性作推论的边界，并不满足本文证明的所有约束。
+
+定理 \ref{main:flow} 通过同切口联合构造给出了更多信息。
+两点问题只问 \eqref{field:cov} 中 $\mathcal{T}_t$ 在线性噪声观测量上的压缩。
+全空间上的可逆性与两时刻不联合高斯都不足以把该压缩识别为题定函数。
+固定有限组时刻的极限没有给出微观路径空间极限，也没有将该流等同于某个指定的随机方程。

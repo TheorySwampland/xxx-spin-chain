@@ -1,0 +1,145 @@
+\input{style}
+\begin{document}
+\openingtitle{Spin transport and the fluctuation field\\in the infinite-temperature XXX chain}
+{\centering\sffamily\small\color{sea}Significance note\par}
+\medskip
+
+\lead{Physical question}
+How does the net spin crossing one bond fluctuate in an infinite, closed quantum chain?
+How does the variance grow if the currents through many neighboring bonds are added?
+These observables measure local transfer and correlations across bonds.
+The isotropic Heisenberg chain at infinite temperature is a central example of superdiffusion.
+Numerical work and hydrodynamics have long predicted anomalous exponents.
+The accompanying paper offers a proof from the quantum dynamics for independent review. It also asks how spatial spin fluctuations at different times are related.
+
+\section*{What is measured}
+Set $S_x^\alpha=\sigma_x^\alpha/2$ with spin $1/2$, zero field and unit spacing, exchange and $\hbar$.
+On a periodic chain of length $L$ take $H_L=\sum_x\boldsymbol{S}_x\cdot\boldsymbol{S}_{x+1}$.
+At each fixed site and time first take the normalized trace over the entire Hilbert space and then the thermodynamic limit,
+\begin{equation*}
+ C(x,t)=\lim_{L\to\infty}2^{-L}
+       \operatorname{Tr}\big(e^{itH_L}S_x^z e^{-itH_L}S_0^z\big).
+\end{equation*}
+This trace includes every magnetization sector. Conservation gives $\sum_x C(x,t)=1/4$.
+The two spatial moments are
+\begin{equation*}
+ M_1(t)=4\sum_x |x|C(x,t),\qquad M_2(t)=4\sum_x x^2 C(x,t).
+\end{equation*}
+The absolute value applies only to position. The sign of $C$ is retained.
+The continuity equation identifies $M_1/4$ with the variance of integrated current at one bond and $M_2/4$ with the limiting variance per bond of the summed integrated currents.
+This explains their nonnegativity.
+
+\section*{Growth at every sufficiently large time}
+The first result gives power laws on the logarithmic scale,
+\begin{equation*}
+ \boxed{M_1(t)=t^{2/3+o(1)},\qquad M_2(t)=t^{4/3+o(1)}.}
+\end{equation*}
+For each $\eta>0$, a moment of exponent $\alpha$ lies between $c_\eta t^{\alpha-\eta}$ and $C_\eta t^{\alpha+\eta}$ at every sufficiently large real $t$.
+The second moment grows faster than the linear law of diffusion and more slowly than the quadratic law of ballistic motion.
+A time-window lower bound could allow dips at isolated late times. The pointwise bound rules out dips by any fixed power.
+
+A stronger comparison then gives two leading coefficients,
+\begin{equation*}
+ \lim_{t\to\infty}\frac{M_1(t)}{t^{2/3}}=C_1\in(0,\infty),
+ \qquad
+ \lim_{t\to\infty}\frac{M_2(t)}{t^{4/3}}=D_*\in(0,\infty).
+\end{equation*}
+For example, $t^{4/3}\log t$ and $t^{4/3}$ have the same logarithmic exponent, but only the latter gives a finite second-moment coefficient.
+The standard deviation of spin transferred through one bond is consequently asymptotic to $\sqrt{C_1}\,t^{1/3}/2$.
+The constants are defined by convergent expressions, without fitting.
+
+\newpage
+\section*{What changes in the argument}
+
+\lead{From one bond to every momentum}
+An auxiliary spin interacts successively with physical spins, producing a transformation that commutes with time evolution.
+Finite averages split the current into a small remainder and an exact time derivative.
+Orthogonality at low tensor degree keeps the error controlled by a sum of squared spin scales.
+Pairing a forward current with a reversed one at a common cut and subtracting two such pairs cancels the reversed term.
+The resulting estimate covers zero momentum and the interval of momenta needed for one-bond fluctuations.
+
+\lead{From an upper to a lower bound}
+A carrier at nonzero rapidity has an explicit overlap with the current.
+The upper bound limits the high-frequency share of this overlap, forcing sufficient mass into the low-frequency band.
+The spectral kernel of time integration is bounded below by a positive multiple of $t^2$ on $|\omega|\le 1/t$, giving a bound at each time.
+A further comparison with finitely many auxiliary transformations controls the error even after division by momentum squared.
+This makes it possible to read off the second-moment coefficient at zero momentum.
+
+\lead{Spectral consequence}
+Normalize the zero-momentum spectrum $\mu_0$ of $j_x=(\boldsymbol{S}_x\times\boldsymbol{S}_{x+1})^z$ to mass $1/8$.
+With $I_*=\int_0^\infty(1-\cos x)x^{-7/3}\,\dd x$, the result gives $\mu_0([-w,w])\sim3D_* w^{2/3}/(16I_*)$.
+This concerns mass in a frequency window and requires no spectral density.
+
+\section*{What the two-point limit leaves open}
+
+Write $F(k,t)=4\sum_x e^{-ikx}C(x,t)$.
+The paper obtains convergence of $F(p/t^{2/3},t)$ to a continuous even function $\mathcal{F}(p)$ uniformly on bounded $p$ intervals, hence a spatial limit against all complex Schwartz tests.
+The spatial limit has a continuous, integrable density of mass one. Its global nonnegativity remains unproved.
+The only possible length scale for agreement with the unit-variance stationary Prähofer--Spohn density $f_{\mathrm{KPZ}}$ is $\sqrt{D_*}\,t^{2/3}$.
+The outstanding question is whether
+\begin{equation*}
+ \mathcal{F}(p)=\widehat{f}_{\mathrm{KPZ}}(\sqrt{D_*}\,p)
+ \qquad \text{for every} \quad p\in\mathbb{R} .
+\end{equation*}
+Neither the two moments nor the non-Gaussian dependence described on the next page decides this identity.
+
+\section*{Prior work and review status}
+\small
+\href{https://arxiv.org/abs/1903.01329v2}{Ljubotina et al.} compared two-point profiles numerically.
+\href{https://arxiv.org/abs/1812.02701v2}{Gopalakrishnan and Vasseur} and \href{https://arxiv.org/abs/2009.08425v2}{Ilievski et al.} predicted transport exponents by kinetic and hydrodynamic methods.
+The target uses the convention of \href{https://arxiv.org/abs/cond-mat/0212519v2}{Prähofer and Spohn}.
+Recent \href{https://arxiv.org/abs/2603.02171v3}{soliton gas} and \href{https://arxiv.org/abs/2611.33274v1}{multispecies gas} theories explain anomalous transport through effective models.
+The accompanying proof starts with the specified continuous-time quantum chain and requires no assumption of asymptotic equivalence to an effective gas.
+
+The proof awaits peer review. The finite matrix example checks normalization and cancellation signs. The theorems have not been verified in Lean.
+
+\clearpage
+\normalsize
+\section*{What the initial field determines}
+
+At infinite temperature a fixed Pauli component measured at different sites gives independent symmetric signs.
+On a long interval their sum divided by the square root of the length is nearly Gaussian.
+This argument tells us the law at \emph{one} time, because time evolution preserves the trace.
+It leaves open how much of a later fluctuation the initial field can predict.
+
+\lead{Keeping the order}
+Take a spatial window of length $N$ and observe it at times of order $N^{3/2}$, the time needed for the transport length to become comparable to the window.
+For a square-integrable test $f$ write
+\begin{equation*}
+ f_{j,N}=N\int_{j/N}^{(j+1)/N}f(r)\,\dd r,\qquad
+ X_N^a(f,t)=\frac{1}{\sqrt{N}}\sum_j f_{j,N}\,\alpha_{N^{3/2}t}(\sigma_j^a).
+\end{equation*}
+The factors at different times or in different components can fail to commute.
+Theorem~1.4 treats every fixed finite product in its written order, including adjoints.
+Its limit is an ordinary moment on the space of a single three-component spatial white noise $W$ on the whole line,
+\begin{equation*}
+ \lim_{N\to\infty}\tau\!\left(\prod_{j=1}^{m} X_N^{a_j}(f_j,t_j)\right)
+       = \mathbb{E}\prod_{j=1}^{m}\mathcal{T}_{t_j}W^{a_j}(f_j).
+\end{equation*}
+
+\lead{Recovery and reversibility}
+Each $\mathcal{T}_t$ preserves the noise law. The pullbacks form a strongly continuous group on probability $L^2$.
+For each time the entire initial noise determines the evolved field, and the inverse is $\mathcal{T}_{-t}$.
+The proof uses a common set of auxiliary spins for all factors.
+The two kernel lines of a matrix product recover the information at a cut from the noise and from the transformed noise, respectively.
+An approximation of physical time by integer powers of the carrier transformations then preserves the multiplication needed for higher moments.
+
+\lead{Why Gaussian marginals are insufficient}
+The best linear predictor of a future spin fluctuation multiplies each spatial Fourier mode by $\mathcal{F}(p|t|^{2/3})$.
+For $t\ne0$ this reduces the norm of a nonzero test whose Fourier transform is supported at small nonzero frequencies, since $D_*>0$.
+If the two full fields were jointly Gaussian, the prediction error would be independent of the whole initial field.
+Yet that field determines the error. It would have to vanish, contradicting the loss of norm.
+Thus nonlinear dependence survives at every nonzero time separation.
+For any nonzero real $f\in H^1(\mathbb{R})$, the least mean square error of a linear predictor at short times satisfies
+\begin{equation*}
+ \inf_{g_1,g_2,g_3\in L^2(\mathbb{R};\mathbb{R})}
+  \mathbb{E}\left|\mathcal{T}_t W^a(f)-\sum_{b=1}^3 W^b(g_b)\right|^2
+     \sim D_*\|f'\|_2^2 |t|^{4/3}\qquad(t\to0).
+\end{equation*}
+
+\lead{Scope}
+The theorem concerns finitely many times and spatially averaged spins.
+It establishes neither microscopic path tightness nor full counting statistics at a single bond.
+The stationary profile problem depends only on the linear predictor.
+The proof of a spatial density uses an additional symmetry on rotation-invariant observables and leaves the precise shape open.
+\end{document}

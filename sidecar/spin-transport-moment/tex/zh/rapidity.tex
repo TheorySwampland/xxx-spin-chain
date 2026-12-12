@@ -1,0 +1,107 @@
+\section{物理时间的快度差商表示}\label{sec:rapidity}
+
+下面给出涨落流的第二种表示。它使我们能借助切口的对称性研究空间两点极限。
+有序混合矩定理已在上节证明，不依赖本节的微分论证。
+
+\subsection{缩放前的微分}
+
+沿用 \eqref{noise:fund}，置
+\begin{equation}\label{rap:omega}
+ \Omega_{x,N}=-\frac{N}{2i}\overline{T_{x,N}}\,\partial_x T_{x,N},
+ \qquad \Omega_{0,N}=\Omega_N=N^{3/2}\omega .
+\end{equation}
+先核实导数的存在性和零点处的等式。
+固定 $N$ 时，$x\mapsto T_{x,N}-1$ 在 $L^2(\rho_N)$ 中连续可微。事实上，它的 Gram 核为
+\begin{equation}\label{rap:gram}
+ \langle T_{x,N}-1,T_{y,N}-1\rangle_{L^2(\rho_N)}
+        =\frac{1}{N(1+N(x-y)^2)} .
+\end{equation}
+由 \eqref{joint:isometry} 之前的等距映射，这就是两个基本切口自旋的内积除以 $N$。
+在两槽换序中，由引理 \ref{noise:shift} 的翻转公式，从第二槽传到第一槽的分量系数为 $1/(1+d^2)$，其中 $d=\sqrt{N}(x-y)$。
+计算这个光滑核的混合差商，得向量的差商构成 Cauchy 族，极限的 Gram 核连续。
+导数沿圆周的切向，故 $\Omega_{x,N}$ 为实数。
+由 $(U_{(1,\lambda)}^{-1}-I)Q=(I-T)Q_{(1,\lambda)}^-$，在零点对快度微分，按 \eqref{br:fundamental}，右侧给出 $2i\mathcal{L}T^{-1}Q$。
+因此 $\partial_x\overline{T_{x,N}}|_{x=0}=2i\sqrt{N}\,\omega\,\overline{T}$，得到 \eqref{rap:omega}。
+对固定 $N$，$\dd\mathbb{P}/\dd\rho_N=N|1-T|^2\le4N$，所以在 $L^2(\rho_N)$ 中收敛的差商在 $L^2(\mathbb{P})$ 中也收敛。两测度等价。
+导数可取为差商的子列几乎处处极限，因而仅关于载体相位可测。
+所以引理 \ref{noise:shift} 的结论也适用于 $\Omega_{x,N}$ 这一族变量，平移作用在其指标 $x$ 上。这里无需假设快度平移保持 $\omega$ 不变。
+
+对 $f\in C_c^\infty(\mathbb{R})$ 和充分大的 $N$，$f(N\operatorname{Arg}z)$ 在辐角分支切口附近为零，故在圆周上光滑。
+在 $L^2(\rho_N)$ 中微分 $f(p_{x,N})-f(0)$ 得
+\begin{equation}\label{rap:chain}
+ f(p_{y,N})-f(p_{0,N})=-2\int_0^y f'(p_{x,N})\Omega_{x,N}\,\dd x .
+\end{equation}
+为核实链式法则，将圆周函数光滑延拓至某个邻域。
+余项除以步长后由常数乘以 $T_{x,N}$ 的差商绝对值与 $|T_{x+h,N}-T_{x,N}|$ 的乘积控制。
+前一因子在 $L^2$ 中收敛，后一因子有界且依测度趋零。导数的连续性同理。
+
+\begin{lemma}\label{rap:tangent}
+对每个 $\varepsilon>0$，
+\begin{equation}\label{rap:measure}
+ \lim_{y\to0}\limsup_{N\to\infty}
+ \rho_N\!\left\{\left|\frac{p_{y,N}-p_{0,N}}{y}+2\Omega_N\right|>\varepsilon\right\}=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+对 $1\le q<4/3$，由共同快度平移及 \eqref{sp:all}，
+\begin{equation}\label{rap:integrable}
+ \int_{|p_{x,N}|\le R}|\Omega_{x,N}|^q\,\dd\rho_N
+       \le C_q R^{3q/2-1}.
+\end{equation}
+事实上，在 $x=0$ 处，给定 $p$ 后，阈值 $v>0$ 对应的条件尾概率不超过 $C\min(1,p^2 v^{-4/3})$。
+对尾积分得到条件矩上界 $C_q |p|^{3q/2}$，再用 \eqref{pkt:marginal} 即可。
+特别地，\eqref{rap:chain} 的右侧属于 $L^1$，范数为 $O_f(|y|)$。
+也可先将 $L^2$ 恒等式限制在有限测度子集上，再耗尽全空间。
+
+对 $H_{x,N}=f'(p_{x,N})\Omega_{x,N}$，我们断言
+\begin{equation}\label{rap:uniform}
+ \lim_{x\to0}\limsup_{N\to\infty}
+       \|H_{x,N}-H_{0,N}\|_{L^1(\rho_N)}=0 .
+\end{equation}
+先把 $f'$ 换成光滑截断 $\chi$，使它在 $[-2r,2r]$ 之外等于 $f'$，在 $[-r,r]$ 上为零，且模不超过 $\|f'\|_\infty$。
+由 \eqref{rap:integrable}，代价为 $O_f(\sqrt{r})$。
+固定 $1<q<4/3$，由 $|v-\sin v|\le C_q|v|^q$，用 $\sin(\theta\Omega_{x,N})/\theta$ 替换 $\Omega_{x,N}$ 的代价为 $O_f(\theta^{q-1})$，其中 $0<\theta<1$。
+现在固定 $\theta,r$。将词 $V_{\xi,N}(\theta)$ 的每个快度增加 $\sqrt{N}x$，用所得词的虚部替换正弦。
+由 \eqref{flow:error} 和引理 \ref{noise:shift}，$L^1$ 误差的上极限至多为 $C_{f,r,\theta}\xi^\gamma$。这里 $\chi(p_{x,N})$ 的支撑避开零点，故其 $L^2$ 范数一致有界。
+
+固定 $\xi$ 时，平移前后的词在 $L^2(\rho_N)$ 中的距离按 \eqref{rap:uniform} 的极限次序趋于零。
+事实上，逐项拆开固定的各次幂，用 \eqref{joint:isometry} 比较每对标签之差，再用引理 \ref{joint:lines} 的连续性。
+对 $\chi(p_{x,N})$ 的变化量，在 \eqref{rap:integrable} 后的 $L^1$ 界中取 $f=\chi$ 即可。
+这就通过依次选取 $r,\theta,\xi$ 证明了 \eqref{rap:uniform}。此论证无需假定极限轨道的可微性。
+
+将 \eqref{rap:chain} 除以 $y$ 再减去 $-2H_{0,N}$。
+由 \eqref{rap:uniform}，$L^1$ 误差在所述迭代极限下趋零。这里对任意趋于无穷的 $N$ 序列，利用一致的 $L^1$ 界在 $x/y\in[0,1]$ 上应用反向 Fatou 引理。
+取 $f$ 在 $[-R,R]$ 上为恒等函数。由 \eqref{pkt:marginal}，两个端点落到区间外的例外集的 $\rho_N$ 测度至多为 $C/R$。
+用 Markov 不等式后令 $R\to\infty$，即得 \eqref{rap:measure}。
+\end{proof}
+
+\subsection{快度的变换}
+
+对 $u\in\mathbb{R}$ 令 $g_u(z)=z/(1+uz)$。
+取充分小的 $h>0$，设 $y_\pm=\pm h/2$、$b_\pm=(1+u y_\pm)^{-4}$。
+
+\begin{lemma}\label{rap:formula}
+在整个白噪声空间上，
+\begin{equation}\label{rap:boost}
+ \mathrm{s}\!-\!\lim_{h\downarrow0}
+ D_{g_u(y_-)}\!\left(\frac{t b_-}{2h}\right)
+ D_{g_u(y_+)}\!\left(-\frac{t b_+}{2h}\right)
+       =\mathsf{S}_{2ut}\mathcal{T}_t .
+\end{equation}
+特别地，$u=0$ 时得到物理时间的对称快度差商表示。
+\end{lemma}
+
+\begin{proof}
+由 \eqref{noise:dictionary} 和引理 \ref{flow:group}，对生成元 $\mathcal{D}(V)q_z^a$ 的比较归结为两个相位之差乘以 $V_N(1-Z_{z,N})$。
+这两个相位的频率分别是
+\begin{equation*}
+ \frac{b_- p_{g_u(y_-),N}-b_+ p_{g_u(y_+),N}}{2h},
+ \qquad \Omega_N+2u p .
+\end{equation*}
+按 \eqref{rap:measure} 的意义，二者之差趋于零。
+事实上，$g_u(y)=y+O_u(y^2)$，$(1+uy)^{-4}=1-4uy+O_u(y^2)$。
+$p$ 和 $\Omega_N$ 的系数误差趋于零，而这两个量的大值集的 $\rho_N$ 测度均一致趋零。前者由 \eqref{pkt:marginal} 得出，后者先去掉 $|p|>R$ 再用 \eqref{rap:integrable}。
+在频率之差绝对值超过 $\varepsilon$ 的集合上，相位差与增量因子之积的模至多为四。
+在余下部分，相位差至多为 $|t|\varepsilon$，而 $\|1-Z_{z,N}\|_{L^2(\rho_N)}^2$ 由 \eqref{pkt:change} 保持有界。
+这就给出生成元上的收敛。再用有界乘积和稠密性，得到所述强极限。
+\end{proof}

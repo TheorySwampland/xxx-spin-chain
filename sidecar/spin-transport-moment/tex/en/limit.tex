@@ -1,219 +1,139 @@
-\section{\lang{The two moment constants}{两个输运矩的首项系数}}\label{sec:limit}
+\section{The two moment constants}\label{sec:limit}
 
-\subsection{\lang{A continuous quotient at zero}{零点处的连续商}}
+\subsection{A continuous quotient at zero}
 
 \begin{lemma}\label{lim:scaled}
-\ifChinese
-存在连续实偶函数 $\mathcal{F}$，满足 $|\mathcal{F}|\le1$，$\mathcal{F}(0)=1$。对每个固定的 $t\in\mathbb{R}$，
-\else
 There exists a continuous real even function $\mathcal{F}$ with $|\mathcal{F}|\le1$ and $\mathcal{F}(0)=1$.
 For each fixed $t\in\mathbb{R}$,
-\fi
 \begin{equation}\label{lim:quotient}
  \frac{2(1-F(p/N,N^{3/2}t))}{p^2}
  \ \longrightarrow\
  \frac{2(1-\mathcal{F}(p|t|^{2/3}))}{p^2}
  \qquad(N\to\infty)
 \end{equation}
-\ifChinese
-在 $p$ 的任一紧区间上一致成立，两侧均在零点连续延拓。
-\else
 uniformly on each compact interval of $p$, with both sides extended continuously to zero.
-\fi
 \end{lemma}
 
 \begin{proof}
-\ifChinese
-先取 $t=1$，并固定 $0<\xi<1$，$b=\lceil\xi\sqrt{N}\rceil$。令
-\else
 First take $t=1$. Fix $0<\xi<1$ and $b=\lceil\xi\sqrt{N}\rceil$. Put
-\fi
 \begin{equation}\label{lim:pair}
  A_N(p)=\frac{\|(e^{iN^{3/2}\mathcal{L}}-I)Q\|_{p/N}}{|p|},\qquad
  B_{N,\xi}(p)=\frac{\|(e^{iN^{3/2}\operatorname{Re}L_b}-I)Q\|_{p/N}}{|p|}.
 \end{equation}
-\ifChinese
-$A_N^2$ 是 \eqref{lim:quotient} 在 $t=1$ 时的左侧。由固定时间的空间指数尾及反射对称性，$A_N$ 有非负连续延拓，且 $A_N(0)^2=M_2(N^{3/2})/N^2$。
-\else
 The square of $A_N$ is the left side of \eqref{lim:quotient} for $t=1$.
 Exponential spatial decay at fixed time and reflection symmetry give the nonnegative continuous extension with $A_N(0)^2=M_2(N^{3/2})/N^2$.
-\fi
 
-\ifChinese
-在 \eqref{br:node} 中，实际使用的标签 $(jb,\pm h_{jb})$ 除以 $\sqrt{N}$ 后趋于 $(j\xi,\pm j\xi)$。不同节点或不同符号给出互异的极限参数。每次重复使用一个槽的标签时，其微观值也完全相同。对同一个固定 $\xi$ 只使用这一组取整，因而满足引理 \ref{un:fixed} 的分离要求。写
-\else
 The actual labels $(jb,\pm h_{jb})$ in \eqref{br:node} divided by $\sqrt{N}$ converge to $(j\xi,\pm j\xi)$.
 Different nodes or signs give distinct limiting parameters.
 Every repeated label has exactly the same microscopic value.
 For a given $\xi$ only this one rounding prescription is used, meeting the separation requirement in Lemma~\ref{un:fixed}.
 Write
-\fi
 \begin{equation}\label{lim:sphere}
  w_j^\infty=\prod_{\substack{l\in\mathcal{J}\\l\ne j}}\frac{-l^2}{j^2-l^2},
  \qquad
  L_\xi(z)=\sum_{j\in\mathcal{J}}\frac{3w_j^\infty}{16i(j\xi)^3}
              \big(\overline{z_{j,+}}-\overline{z_{j,-}}\big).
 \end{equation}
-\ifChinese
-由于 $w_j(b)\to w_j^\infty$ 及 $N^{3/2}/(4i h_{jb} v_{jb})\to3/[16i(j\xi)^3]$，将 $U_{(jb,\pm h_{jb})}$ 视为圆周变量 $z_{j,\pm}$ 时，函数
-$\exp(i N^{3/2}\operatorname{Re}L_b)-1$ 在全一处为零，且在 $C^1$ 中趋于 $\exp(i\operatorname{Re}L_\xi)-1$。
-由引理 \ref{un:fixed}，$B_{N,\xi}$ 连续延拓且局部一致收敛至某个 $B_\xi$。开平方在有界非负区间上一致连续。此处对 $C^1$ 范数和列表的估计都可以依赖 $\xi$。
-\else
 Since $w_j(b)\to w_j^\infty$ and $N^{3/2}/(4i h_{jb} v_{jb})\to3/[16i(j\xi)^3]$, the function
 $\exp(i N^{3/2}\operatorname{Re}L_b)-1$ of the circle variables $z_{j,\pm}=U_{(jb,\pm h_{jb})}$ vanishes at the all-ones point and converges in $C^1$ to $\exp(i\operatorname{Re}L_\xi)-1$.
 Lemma~\ref{un:fixed} gives a continuous extension of $B_{N,\xi}$ and locally uniform convergence to some $B_\xi$, using uniform continuity of the square root on bounded nonnegative intervals.
 The bounds for the list and the $C^1$ norms here may depend on $\xi$.
-\fi
 
-\ifChinese
-固定 $K>0$。对充分大的 $N$ 有 $b\le\sqrt{N}$。由 \eqref{un:comparison} 和反三角不等式，并以连续性补上 $p=0$，有
-\else
 Fix $K>0$.
 Eventually $b\le\sqrt{N}$.
 By \eqref{un:comparison} and the reverse triangle inequality, including $p=0$ by continuity,
-\fi
 \begin{equation}\label{lim:replace}
  \sup_{|p|\le K}|A_N(p)-B_{N,\xi}(p)|
  \le C\left[(b^2/N)^\gamma+K/\sqrt{N}\right].
 \end{equation}
-\ifChinese
-这里的 $C$ 与 $\xi$ 无关。用同一个 $\xi$ 比较任意 $N,N'$，先令 $N,N'\to\infty$，再取 $\xi\downarrow0$。于是 $A_N$ 局部一致为 Cauchy 族，连续极限 $A$ 满足
-\else
 Here $C$ is independent of $\xi$.
 Compare $N,N'$ using the same $\xi$, send $N,N'\to\infty$ first and then let $\xi\downarrow0$.
 The family $A_N$ is locally uniformly Cauchy. Its continuous limit $A$ satisfies
-\fi
 \begin{equation}\label{lim:algorithm}
  \sup_{|p|\le K}|A(p)-B_\xi(p)|\le C\xi^{2\gamma},
  \qquad
  \mathcal{F}(p):=1-\tfrac{1}{2} p^2 A(p)^2.
 \end{equation}
-\ifChinese
-由此 $\mathcal{F}$ 具有所述性质。$B_\xi^2$ 在非零点由 \eqref{pkt:local} 中取 $G=|\exp(i\operatorname{Re}L_\xi)-1|^2$ 所得的连续密度除以 $p^2$ 确定，密度相对于 $\dd p/(2\pi)$。零点再由连续性固定。这就给出了用有限球面积分和有序极限指定 $\mathcal{F}$ 的方式。
-\else
 This defines $\mathcal{F}$ with the stated properties.
 For $p\ne0$, $B_\xi^2$ is determined by dividing by $p^2$ the continuous density relative to $\dd p/(2\pi)$ obtained from \eqref{pkt:local} with $G=|\exp(i\operatorname{Re}L_\xi)-1|^2$.
 Continuity fixes the value at zero.
 This specifies $\mathcal{F}$ by finite spherical integrals and ordered limits.
-\fi
 
-\ifChinese
-对任意固定 $t\ne0$，令 $N'=N|t|^{2/3}$，$p'=p|t|^{2/3}$。由时间偶性，\eqref{lim:quotient} 左侧恰为 $|t|^{4/3} A_{N'}(p')^2$，包括延拓后的零点。$t=0$ 时两端均为零。
-\else
 For fixed $t\ne0$ set $N'=N|t|^{2/3}$ and $p'=p|t|^{2/3}$.
 By evenness in time the left side of \eqref{lim:quotient} equals $|t|^{4/3}A_{N'}(p')^2$, including at the extended origin.
 At $t=0$ both sides vanish.
-\fi
 \end{proof}
 
-\subsection{\lang{Strict positivity at zero momentum}{零动量处的严格正性}}
+\subsection{Strict positivity at zero momentum}
 
 \begin{lemma}\label{lim:positive}
-\ifChinese
-以下两个极限存在，且其共同值有限、严格为正。
-\else
 The following two limits exist and have the same finite, strictly positive value,
-\fi
 \begin{equation}\label{lim:variance}
  D_*=\lim_{p\to0}\frac{2(1-\mathcal{F}(p))}{p^2}
      =\lim_{t\to+\infty}\frac{M_2(t)}{t^{4/3}}\in(0,\infty).
 \end{equation}
 \end{lemma}
 \begin{proof}
-\ifChinese
-引理 \ref{lim:scaled} 在 $t=1$、$p=0$ 处给出两个极限的共同值 $A(0)^2<\infty$。此时仍有可能 $A(0)=0$。
-由有限极限和小时间界 $M_2(t)\le t^2/2$，得到 $V(0,t)\le C t^{4/3}$ 对所有 $t>0$ 成立。将 \eqref{trans:upper} 中内带的论证用于这一无指数损失的界，再按 \eqref{trans:high} 分二倍区间，便有
-\else
 Lemma~\ref{lim:scaled} at $t=1$ and $p=0$ gives the common value $A(0)^2<\infty$.
 At this stage $A(0)$ could still be zero.
 Finiteness of the limit and the small-time bound $M_2(t)\le t^2/2$ give $V(0,t)\le C t^{4/3}$ for every $t>0$.
 Repeat the inner-band argument of \eqref{trans:upper} with this lossless upper bound, then sum dyadically as in \eqref{trans:high}.
 This gives
-\fi
 \begin{equation}\label{lim:noloss}
  \mu_0([-w,w])\le Cw^{2/3},\qquad
  2\int_{|\omega|>w}|\omega|^{-1}\,\dd\mu_0(\omega)
  \le C'w^{-1/3} \qquad(0<w\le1).
 \end{equation}
-\ifChinese
-取 \eqref{trans:probe} 的标签整数为 $A_0=\lceil K_0 w^{-1/3}\rceil$，其中固定 $K_0$ 满足 $cK_0\ge2C'$。在零动量处，载体与流的重叠量至少为 $cA_0$，而外带至多贡献一半。因此
-\else
 Choose the integer label in \eqref{trans:probe} to be $A_0=\lceil K_0 w^{-1/3}\rceil$ with $cK_0\ge2C'$ fixed.
 At zero momentum the overlap of the carrier with the current is at least $cA_0$, and the outer band contributes at most half.
 Thus
-\fi
 \begin{equation*}
  cA_0/2\le C A_0^2\mu_0([-w,w])^{1/2},\qquad
  \mu_0([-w,w])\ge c_{K_0}w^{2/3}.
 \end{equation*}
-\ifChinese
-再在 $t=1/w$ 用 \eqref{space:kernel} 的内带下界，即得 $V(0,t)\ge c'_{K_0}t^{4/3}$，从而 $D_*>0$。无损失的上界来自商的一致收敛，不能在先前依赖 $\varepsilon$ 的常数中直接令 $\varepsilon=0$。
-\else
 The inner band of \eqref{space:kernel} at $t=1/w$ gives $V(0,t)\ge c'_{K_0}t^{4/3}$ and hence $D_*>0$.
 The lossless upper bound came from uniform convergence of the quotient. The earlier constants depending on $\varepsilon$ would not allow setting $\varepsilon=0$.
-\fi
 \end{proof}
 
-\subsection{\lang{The frequency law and the first moment}{频率律与一阶矩}}
+\subsection{The frequency law and the first moment}
 
-\begin{proof}[\lang{Proof of Theorem~\ref{main:limit}}{定理~\ref{main:limit} 的证明}]
-\ifChinese
-前两个引理给出了局部一致极限和 $D_*$。对 $k\ne0$ 令 $N=1/|k|$，$p=\operatorname{sgn} k$，则 \eqref{lim:quotient} 表明 $\nu_k$ 下 $\omega/|k|^{3/2}$ 的特征函数满足
-\else
+\begin{proof}[Proof of Theorem~\ref{main:limit}]
 The preceding lemmas give locally uniform convergence and $D_*$.
 For $k\ne0$ take $N=1/|k|$ and $p=\operatorname{sgn}k$.
 By \eqref{lim:quotient} the characteristic function of $\omega/|k|^{3/2}$ under $\nu_k$ satisfies
-\fi
 \begin{equation}\label{lim:char}
  \int e^{it\omega/|k|^{3/2}}\,\dd\nu_k(\omega)
    =F(k,t/|k|^{3/2})\longrightarrow \mathcal{F}(|t|^{2/3})
  \qquad(k\to0).
 \end{equation}
-\ifChinese
-右端在 $t=0$ 连续且等于一。由 Lévy 连续性定理，存在唯一的对称概率律 $\mathcal{L}_*$，是这些缩放谱的弱极限，并且
-\else
 The right side is continuous at $t=0$ with value one.
 By Lévy's continuity theorem, the rescaled spectra have a unique symmetric probability law $\mathcal{L}_*$ as their weak limit, and
-\fi
 \begin{equation}\label{lim:profile}
  \mathcal{F}(p)=\int_{\mathbb{R}}\cos(|p|^{3/2}v)\,\dd\mathcal{L}_*(v).
 \end{equation}
-\ifChinese
-由 $D_*>0$，$\mathcal{F}$ 非常数。
-取任意固定 $a>0$，在 \eqref{freq:fourier} 中令 $N=t^{2/3}$、$\ell=aN$。此时 $F(p/(aN),t)$ 在有界 $p$ 区间上一致趋于 $\mathcal{F}(p/a)$。用 $|\widehat{\varphi}|$ 作可积控制，得
-\else
 Since $D_*>0$, $\mathcal{F}$ is nonconstant.
 Fix $a>0$ and take $N=t^{2/3}$, $\ell=aN$ in \eqref{freq:fourier}.
 Then $F(p/(aN),t)$ tends to $\mathcal{F}(p/a)$ uniformly on bounded intervals of $p$.
 Domination by the integrable function $|\widehat{\varphi}|$ gives
-\fi
 \begin{equation}\label{lim:weak}
  \lim_{t\to\infty}4\sum_x C(x,t)\,
      \varphi\!\left(\frac{x}{a t^{2/3}}\right)
  =\int_{\mathbb{R}}\widehat{\varphi}(p)\,\mathcal{F}(p/a)\,\frac{\dd p}{2\pi}.
 \end{equation}
 
-\ifChinese
-仍取 $N=t^{2/3}$。权函数 $|x|$ 超出了上述测试类。由 \eqref{space:two} 与 \eqref{space:continuity}，在有限时间有
-\else
 Keep $N=t^{2/3}$.
 The weight $|x|$ lies outside this test class.
 Equations \eqref{space:two} and \eqref{space:continuity} give the finite-time identity
-\fi
 \begin{equation}\label{lim:finite}
  \frac{M_1(t)}{N}
  =\frac{1}{\pi}\int_{-\pi N}^{\pi N}
        \frac{1-F(p/N,t)}{N^2 |1-e^{ip/N}|^2}\,\dd p .
 \end{equation}
 
-\ifChinese
-在积分区间内分母与 $p^2$ 一致可比。由 \eqref{lim:quotient}，被积函数在每个紧区间上一致趋于 $(1-\mathcal{F}(p))/p^2$ 的连续延拓，包括零点。对 $|p|>1$ 用 $C/p^2$ 控制。故可取极限，再交换非负积分并在 $v\ne0$ 时缩放 $p$，得
-\else
 On the integration interval the denominator is uniformly comparable to $p^2$.
 By \eqref{lim:quotient} the integrand converges on compact intervals uniformly to the continuous extension of $(1-\mathcal{F}(p))/p^2$, including at zero.
 For $|p|>1$ use the bound $C/p^2$.
 We may pass to the limit, exchange the nonnegative integrals and rescale $p$ when $v\ne0$ to obtain
-\fi
 \begin{equation}\label{lim:constant}
  \begin{aligned}
  C_1=\lim_{t\to\infty}\frac{M_1(t)}{t^{2/3}}
@@ -222,19 +142,11 @@ We may pass to the limit, exchange the nonnegative integrals and rescale $p$ whe
      \int_{\mathbb{R}}\frac{1-\cos(|p|^{3/2})}{p^2}\,\dd p\in(0,\infty).
  \end{aligned}
 \end{equation}
-\ifChinese
-第一行的积分由上述控制有限，且因 $D_*>0$ 严格为正。第二行的最后一个积分在原点附近的被积函数为 $O(|p|)$，在无穷远为 $O(p^{-2})$，且在一段区间内严格为正。这也给出 $\mathcal{L}_*$ 的 $2/3$ 阶绝对矩有限且非零。
-\else
 The first integral is finite by the bounds just given and positive since $D_*>0$.
 The last integral has integrand $O(|p|)$ near zero and $O(p^{-2})$ at infinity and is positive on an interval.
 Thus the absolute moment of order $2/3$ of $\mathcal{L}_*$ is also finite and nonzero.
-\fi
 \end{proof}
 
-\ifChinese
-由 \eqref{lim:variance}，原点的某个去心邻域内 $\mathcal{F}(p)<1$。因此 \eqref{freq:test} 的积分实际趋于 $\int\psi(p)[1-\mathcal{F}(p/a)]\,\dd p>0$。这一步使用了常数尺度上的极限，单独的幂次估计尚不能保证正极限。
-\else
 By \eqref{lim:variance}, $\mathcal{F}(p)<1$ in a punctured neighborhood of zero.
 Consequently the integral in \eqref{freq:test} actually tends to $\int\psi(p)[1-\mathcal{F}(p/a)]\,\dd p>0$.
 This step uses the fixed-scale limit. The exponent estimates alone would still allow a zero limit.
-\fi

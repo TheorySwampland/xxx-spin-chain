@@ -1,0 +1,268 @@
+\section{长列的多项式展开}\label{sec:column}
+
+本节在切口 $0$ 考虑一个带实快度的目标自旋和一列零快度探针。我们要用同一个向量值多项式逼近不同目标标签的右半链投影。目标自旋可以小至 $1/2$，因此我们在中间步骤保留自旋分量的有序词，最后才在目标自旋的实际表示中取迹。
+
+对 $A=(a,\lambda)$，$a\in\{1,3/2,2,\ldots\}$，$\lambda\in\mathbb{R}$，记
+\begin{equation*}
+\begin{aligned}
+    U_A&=\theta_{(a,\lambda)},&
+    Q_A&=2B_{A,0},&
+    Q_A^-&=U_A^{-1}Q_A,\\
+    u_a&=a^2-\tfrac{1}{4},&
+    v_a&=4\chi_a=\tfrac{4}{3}u_a,&
+    Q_{(1,0)}&=Q=2S_0^z .
+\end{aligned}
+\end{equation*}
+这里 $U_A$ 作用于全链，$Q_A^-\in\mathcal{M}_{<0}$ 由 \eqref{car:left} 得到。设 $E_+=\mathbb{E}_{\ge0}$ 为到 $\mathcal{M}_{\ge0}$ 的保迹条件期望。对任意有限探针列表 $\mathcal{I}=(c_1,\ldots,c_n)$，各 $c_i\in\{1,3/2,2,\ldots\}$，允许重复，定义
+\begin{equation*}
+    U_{\mathcal{I}}=\prod_{i=1}^n U_{(c_i,0)},\qquad
+    r_{\mathcal{I}}(a,\lambda)=E_+U_{\mathcal{I}}Q_A^- .
+\end{equation*}
+以 $\boldsymbol{A}$ 表示目标自旋矩阵，令 $R_i=\mathbb{R}_{A,(c_i,0)}$，其中第二个槽为第 $i$ 个探针。由 \eqref{car:column}，
+\begin{equation}\label{col:projection}
+\begin{aligned}
+    V&=R_1\cdots R_n,\\
+    r_{\mathcal{I}}(a,\lambda)
+       &=\iota_{\mathcal{I},0}\!\left(
+          \tr_a\!\left[V(2A^z\otimes I)V^\dagger\right]\right).
+\end{aligned}
+\end{equation}
+具体地，在 $(A,\mathcal{I})$ 的坐标中，将首槽移到末尾表示 $U_{\mathcal{I}}Q_A$。施以 $U_A^{-1}$ 后，原目标槽的像在左半链，探针各槽恢复为 $\iota_{\mathcal{I},0}$ 的坐标。由变换的交换性和乘积迹，取 $E_+$ 恰好迹掉目标槽。故 \eqref{col:projection} 中的嵌入与 $A$ 无关，计算共轭时依次作用的探针为 $n,\ldots,1$。
+
+\begin{lemma}[一致多项式逼近]\label{col:polynomial}
+固定整数 $D\ge2$ 和实数 $K_0\ge2$。取实数 $b\ge1$，令
+\begin{equation*}
+    \eta_i=\frac{b}{c_i},\qquad
+    \epsilon^2=\sum_{i=1}^n\eta_i^2 .
+\end{equation*}
+存在仅依赖于 $D,K_0$ 的常数 $\epsilon_0>0$ 和 $C$，使 $\epsilon\le\epsilon_0$ 时存在一个取值于 $L^2(\mathcal{M}_{\ge0})$ 的多项式 $L_{\mathcal{I}}(u,\lambda)$，满足
+\begin{equation}\label{col:approx}
+\begin{aligned}
+    \sup_{\substack{1\le a\le K_0 b\\|\lambda|\le K_0 b}}
+    \left\|\frac{r_{\mathcal{I}}(a,\lambda)}{b}
+                     -L_{\mathcal{I}}(u_a,\lambda)\right\|_2
+       &\le C(1+n)\epsilon^D,\\
+    L_{\mathcal{I}}(0,\lambda)&=0,\qquad
+    \deg_{(2,1)} L_{\mathcal{I}}\le D .
+\end{aligned}
+\end{equation}
+上确界只取允许的 $a$。加权次数给 $u$ 权二，给 $\lambda$ 权一。系数可依赖于 $b,\mathcal{I},D$。同一个多项式在基本标签处还满足
+\begin{equation}\label{col:derivative}
+    \left\|\left.\partial_\lambda
+         \left(\frac{r_{\mathcal{I}}(1,\lambda)}{b}
+                    -L_{\mathcal{I}}(3/4,\lambda)\right)
+           \right|_{\lambda=0}\right\|_2
+       \le C(1+n)^2\epsilon^{D/2}.
+\end{equation}
+\end{lemma}
+
+空列时 $r_{\mathcal{I}}=0$，可取零多项式。以下假定 $n\ge1$，因而 $\epsilon>0$。常数 $C$ 可逐行改变，仅依赖于 $D,K_0$。所有矩阵空间的 $L^2$ 范数均用归一迹。
+
+\subsection{有序词展开}
+
+取一个探针 $c$，记其自旋为 $\boldsymbol{C}$，令
+\begin{equation*}
+    \boldsymbol{x}=\boldsymbol{A}/b,\qquad
+    \boldsymbol{y}=\boldsymbol{C}/c,\qquad
+    \eta=b/c,\qquad w=\lambda/b,\qquad \rho=u_a/b^2 .
+\end{equation*}
+本节的 $\boldsymbol{x}$ 以共同尺度 $b$ 归一化。令 $\mathcal{M}_c$ 为 $(\boldsymbol{A}+\boldsymbol{C})^2/c^2$ 的左乘和右乘的平均映射，按分量作用于向量。将 \eqref{car:action} 除以 $bc^2$，对 $R=\mathbb{R}_{A,(c,0)}$ 得
+\begin{equation}\label{col:scaled-action}
+\begin{aligned}
+    \mathcal{M}_c X
+      &=\left(1+\eta^2\left(\rho-\frac{1}{4b^2}\right)\right)X
+         +\eta\{\boldsymbol{x}\cdot\boldsymbol{y},X\},\\
+    (\eta^2 w^2+\mathcal{M}_c)(R\boldsymbol{x}R^\dagger)
+      &=(\eta^2 w^2-\mathcal{M}_c)\boldsymbol{x}
+        +2(\boldsymbol{x}\cdot\boldsymbol{y}+\eta\rho)
+             (\boldsymbol{y}+\eta\boldsymbol{x})\\
+      &\quad +2\eta w\,\boldsymbol{x}\times\boldsymbol{y}.
+\end{aligned}
+\end{equation}
+这里 $\{Z,X\}=ZX+XZ$。第一式利用 $\boldsymbol{y}^2=1-\eta^2/(4b^2)$，第二式中的 $\eta\rho$ 来自 $\boldsymbol{A}^2/(bc)$。
+
+用词长至多为 $d$ 的空间
+\begin{equation}\label{col:word}
+    \mathcal{F}_d=\bigoplus_{\ell=0}^d(\mathbb{C}^3)^{\otimes\ell},
+    \qquad
+    \operatorname{ev}_a(e_{\alpha_1}\otimes\cdots\otimes e_{\alpha_\ell})
+       =x^{\alpha_1}\cdots x^{\alpha_\ell}.
+\end{equation}
+词基正交归一，空词取值为 $I$。各 $\|x^\alpha\|_\infty\le K_0$，故由 Cauchy--Schwarz 不等式，
+\begin{equation}\label{col:eval}
+    \|\operatorname{ev}_a\|_{\mathcal{F}_d\to L^2(\mathcal{A}_a)}
+    \le\left(\sum_{\ell=0}^d 3^\ell K_0^{2\ell}\right)^{1/2}.
+\end{equation}
+与任意其他 Hilbert 空间上的恒等映射作张量积保持这一界。不同词在小自旋表示中可能线性相关，后文仅使用求值映射的正向界。
+
+\begin{lemma}[单探针]\label{col:single}
+给定探针 $i$，可取一族关于 $\rho,w$ 的多项式映射 $M_{i,h}$，定义
+\begin{equation}\label{col:map}
+    M_i(z)=\sum_{h=0}^{D-1}z^h\eta_i^h M_{i,h}
+    \colon\mathcal{F}_D\longrightarrow
+       \mathcal{F}_{2D}\otimes L^2(\mathcal{A}_{c_i}),
+       \qquad z\in\mathbb{C}.
+\end{equation}
+在引理~\ref{col:polynomial} 的参数范围内，$\|M_{i,h}\|\le C$，并且对任意 $f\in\mathcal{F}_D$，
+\begin{equation}\label{col:local}
+    \left\|(\operatorname{ev}_a\otimes\id)M_i(1)f
+         -R_i(\operatorname{ev}_a(f)\otimes I)R_i^\dagger\right\|_2
+      \le C\eta_i^D\|f\| .
+\end{equation}
+给每个目标字母及 $w$ 权一，给 $\rho$ 权二。对长为 $\ell$ 的输入词，$M_{i,h}$ 的输出权至多为 $\ell+h$。当 $\ell>0$ 时，每项都含目标字母或因子 $\rho$。探针因子上只出现与 $h$ 同奇偶的张量阶。还有
+\begin{equation}\label{col:quadratic}
+    \|M_{i,0}\|\le1,\qquad
+    \|M_i(z)\|^2\le1+C|z|^2\eta_i^2
+    \quad (|z|\eta_i\le1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+省略下标 $i$。在 \eqref{col:scaled-action} 中将左侧作用于共轭像的映射写成 $\id+H$，其中
+\begin{equation*}
+    HX=\eta\{\boldsymbol{x}\cdot\boldsymbol{y},X\}
+           +\eta^2\left(w^2+\rho-\frac{1}{4b^2}\right)X .
+\end{equation*}
+由于 $\|y^\alpha\|_\infty\le1$、$|w|\le K_0$、$0\le\rho\le K_0^2$，有 $\|H\|_{\infty\to\infty}\le C\eta$。令 $\epsilon_0$ 足够小，使此界至多为 $1/2$。将逆换成 $\sum_{s=0}^{D-1}(-H)^s$，算子范数误差为 $O(\eta^D)$。把所得向量分量依原次序代入输入词，只保留 $\eta$ 的次数小于 $D$ 的项。词长至多为 $D$，因而逐因子相减和有限多项式的截断所付的总误差仍为 $O(\eta^D)$。整个过程中只将不同槽的字母互相交换。
+
+逐项检查次数与奇偶性。记 $Z=\boldsymbol{x}\cdot\boldsymbol{y}$。式 \eqref{col:scaled-action} 右端在 $\eta^0,\eta^1,\eta^2$ 的系数依次为
+\begin{equation*}
+\begin{aligned}
+    &-\boldsymbol{x}+2Z\boldsymbol{y},\\
+    &-\{Z,\boldsymbol{x}\}+2Z\boldsymbol{x}
+          +2\rho\boldsymbol{y}+2w\,\boldsymbol{x}\times\boldsymbol{y},\\
+    &\left(w^2+\rho+\frac{1}{4b^2}\right)\boldsymbol{x}.
+\end{aligned}
+\end{equation*}
+对应的权至多为 $1,2,3$，每项均含目标字母或 $\rho$，且探针字母数加 $\eta$ 次数为偶数。$H$ 中的两项每增加一次 $\eta$ 至多增加一个单位的权，并保持后两个性质。故对长度为 $\ell$ 的非空词，取乘积后 $\eta^h$ 项的权至多为 $\ell+h$，探针字母数至多为 $2\ell+h$，且上述两性质仍成立。空词直接送到空词与探针恒等矩阵的张量积。
+
+\lead{探针上的约化}
+只对探针字母作进一步约化，使用
+\begin{equation*}
+    [y^\alpha,y^\beta]
+      =\frac{i\eta}{b}\sum_\gamma\varepsilon_{\alpha\beta\gamma}y^\gamma,
+    \qquad
+    \sum_\alpha(y^\alpha)^2=\left(1-\frac{\eta^2}{4b^2}\right)I .
+\end{equation*}
+任一长度 $m\le3D$ 的探针词均可精确写为若干项之和，每项形如
+\begin{equation}\label{col:reduction}
+    (\eta/b)^s\mathcal{Q}_c(Y_r),
+    \qquad Y_r\in\mathcal{Y}_r,\qquad
+    r+s\le m,\qquad r+s\equiv m\pmod{2}.
+\end{equation}
+这里 $\mathcal{Q}_c$ 和 $\mathcal{Y}_r$ 见引理~\ref{ten:coordinate}，$Y_r$ 的球面范数有只依赖于 $D$ 的界。可令 $\epsilon_0$ 足够小，使 $2c-1\ge3D$，因为 $c=b/\eta\ge1/\epsilon_0$。
+
+按词长归纳证明 \eqref{col:reduction}。将有序词换成完全对称词，两者之差可按相邻交换写为 $\eta/b$ 乘以长度 $m-1$ 的词的线性组合。对相应的交换变量单项式作调和分解，得到 $|t|^{2k}Y_{m-2k}(t)$ 之和，此处用齐次代表。对每项作对称代入后，把 $k$ 对收缩指标分别排到一起，余下的字母保持对称。重排误差同样为 $\eta/b$ 乘以较短的词，主项为
+\begin{equation*}
+    \left(1-\frac{\eta^2}{4b^2}\right)^k
+        \mathcal{Q}_c(Y_{m-2k}).
+\end{equation*}
+展开二项式，再对较短的词应用归纳假设，即得 \eqref{col:reduction}。长度零时结论直接成立。固定长度只涉及有限次线性运算，故系数有一致界。特别地，$s=0$ 的部分恰为将原单项式限制到单位球面后作 $\mathcal{Q}_c$ 代入的结果。
+
+按新增的 $\eta$ 次数重新收集系数，舍去总次数至少为 $D$ 的项。由于 $b\ge1$，该步误差仍为 $O(\eta^D)$。将每个 $\eta^h$ 乘以 $z^h$ 记录次数，即得 \eqref{col:map}。系数中的 $\mathcal{Q}_c$ 始终在探针的实际维数上计算，不参与 $z$ 的展开。目标侧的权界仍成立，输出词长至多为 $2D-1$。由 \eqref{col:reduction}，重排前的探针长度 $m$ 与 $\eta$ 次数同奇偶，所以重排后的探针阶 $r$ 与增加 $s$ 后的次数同奇偶。因输入词基大小固定、归一迹 $L^2$ 范数不超过算子范数，逐词误差给出 \eqref{col:local}，逐词的有界系数给出 $\|M_{i,h}\|\le C$。
+
+\lead{零次项的范数}
+对单位向量 $t$，令 $O(t)=2tt^{\mathsf{T}}-I_3$。由零次项 $-\boldsymbol{x}+2Z\boldsymbol{y}$ 及 \eqref{col:reduction} 中 $s=0$ 的规则，在词长为 $\ell$ 的子空间中有
+\begin{equation*}
+    M_{i,0} f
+       =(\id\otimes\mathcal{Q}_c)
+          [t\mapsto O(t)^{\otimes\ell} f].
+\end{equation*}
+逐点的张量幂为酉矩阵，球面测度质量为一，不同词长仍正交。由 \eqref{ten:gram}，$\mathcal{Q}_c$ 为收缩。因此 $\|M_{i,0}\|\le1$。由探针阶的奇偶性，$M_{i,0}$ 与 $M_{i,1}$ 的像正交。展开 $\|M_i(z)f\|^2$，一次交叉项为零，其余正阶项在 $|z|\eta_i\le1$ 时总计至多为 $C|z|^2\eta_i^2\|f\|^2$。这证明了 \eqref{col:quadratic}。
+\end{proof}
+
+\subsection{投影前的估计}
+
+按 \eqref{col:projection} 中共轭作用的顺序，记 $i(j)=n+1-j$。令 $P_D$ 为 $\mathcal{F}_{2D}$ 到 $\mathcal{F}_D$ 的正交投影。以前 $j-1$ 步得到的探针空间为旁观因子，新探针插入其原有槽位。将第三个坐标记为自旋的 $z$ 分量，从长为一的词 $F_0(z)=2e_3$ 开始，定义
+\begin{equation}\label{col:prefix}
+    \widetilde{F}_j(z)=M_{i(j)}(z)F_{j-1}(z),\qquad
+    F_j(z)=(P_D\otimes\id)\widetilde{F}_j(z)\quad(1\le j\le n).
+\end{equation}
+以下把 $\mathcal{F}_D$ 等距地视为 $\mathcal{F}_{2D}$ 的子空间。对 $h<D$，总阶为 $h$ 的系数在投影前的目标权至多为 $1+h\le D$。这由引理~\ref{col:single} 归纳得到，每次乘以 $z^s$ 的项最多增加 $s$ 个单位的权。因此
+\begin{equation}\label{col:unchanged}
+    [z^h]F_j=[z^h]\widetilde{F}_j\qquad(0\le h<D).
+\end{equation}
+
+固定允许的 $a,\lambda$，先在形式词空间中对 $z$ 作估计。取 $|z|=\epsilon^{-1}$，则每个 $|z|\eta_i\le1$。由 \eqref{col:quadratic}、投影的收缩性和 $\sum_i\eta_i^2=\epsilon^2$，
+\begin{equation*}
+    \|F_j(z)\|^2\le\|\widetilde{F}_j(z)\|^2
+    \le4\prod_{s=1}^j\left(1+C\frac{\eta_{i(s)}^2}{\epsilon^2}\right)
+    \le4e^C .
+\end{equation*}
+这在每一步的投影前就给出了统一上界。对两个多项式分别使用向量值 Cauchy 积分公式可得
+\begin{equation}\label{col:cauchy}
+    \|[z^h]\widetilde{F}_j\|+\|[z^h]F_j\|\le C\epsilon^h,\qquad h\ge0 .
+\end{equation}
+记 $F_{j,h}=[z^h]F_j$，$G_j=\sum_{h=0}^{D-1}F_{j,h}$，取 $\epsilon_0\le1/2$。则对 $1\le j\le n$ 有
+\begin{equation}\label{col:step}
+    \|G_j\|\le C,\qquad
+    \|M_{i(j)}(1)G_{j-1}-G_j\|\le C\epsilon^D .
+\end{equation}
+第二式在投影前的空间内成立。事实上，由 \eqref{col:unchanged}，取 $i=i(j)$ 有精确等式
+\begin{equation*}
+    M_i(1)G_{j-1}-G_j
+       =\sum_{\substack{0\le h,\ell<D\\h+\ell\ge D}}
+           \eta_i^h M_{i,h} F_{j-1,\ell}.
+\end{equation*}
+每项由 \eqref{col:cauchy} 至多为 $C\eta_i^h\epsilon^\ell\le C\epsilon^D$，初始多项式 $F_0$ 也满足同一系数界。求和项数仅依赖于 $D$。
+
+将 $\operatorname{ev}_a$ 与已有探针上的恒等映射作张量积，仍记为 $\operatorname{ev}_a$。令 $\mathcal{U}_i$ 表示添入探针 $i$ 上的恒等矩阵再作 $R_i(\cdot)R_i^\dagger$ 共轭的等距映射。由 \eqref{col:local} 和 \eqref{col:step}，
+\begin{equation*}
+\begin{aligned}
+    \|\mathcal{U}_i\operatorname{ev}_a G_{j-1}
+               -\operatorname{ev}_a G_j\|_2
+    &\le C\eta_i^D\|G_{j-1}\|
+       +\|\operatorname{ev}_a\|\,
+         \|M_i(1)G_{j-1}-G_j\|\\
+    &\le C\epsilon^D .
+\end{aligned}
+\end{equation*}
+这里第二项用的是 \eqref{col:eval} 在 $d=2D$ 时的界。由于 $\operatorname{ev}_a G_0=2A^z/b$，逐步相减并对后续精确共轭使用等距性，得到
+\begin{equation}\label{col:total}
+    \left\|V\bigl((2A^z/b)\otimes I\bigr)V^\dagger
+                   -\operatorname{ev}_a G_n\right\|_2
+    \le C n\epsilon^D .
+\end{equation}
+
+\subsection{目标自旋的迹与快度导数}
+
+\begin{proof}[引理~\ref{col:polynomial} 的证明]
+先说明目标词取迹后对 $a$ 的依赖。任一长为 $\ell>0$ 的 $\boldsymbol{A}$ 有序词的归一迹都是 $u_a$ 的多项式，次数至多为 $\lfloor\ell/2\rfloor$，常数项为零。为证此点，用
+\begin{equation*}
+    [A^\alpha,A^\beta]=i\sum_\gamma\varepsilon_{\alpha\beta\gamma}A^\gamma
+\end{equation*}
+作相邻交换，逐次化为正长度、长度至多为 $\ell$ 的完全对称词的线性组合。旋转不变性和极化将长度 $m$ 的对称词的迹归结为 $\tr_a((A^z)^m)$。对磁量子数求和，在实变量 $t$ 的零点附近有
+\begin{equation}\label{col:character}
+    \tr_a(e^{tA^z})=\frac{\sinh(at)}{2a\sinh(t/2)}
+       =\frac{\sinh(at)}{at}\,\frac{t/2}{\sinh(t/2)} .
+\end{equation}
+右端为偶函数，$t^{2r}$ 系数为 $a^2$ 的次数至多为 $r$ 的多项式。取 $a=1/2$ 时右端恒为一，故所有正次系数在 $u_a=0$ 消失。由此得所述迹公式。对 $\boldsymbol{x}$ 的词只需另乘 $b^{-\ell}$。
+
+对 $G_n$ 的每一项用该迹多项式，将其变量写为 $u$，并代入 $\rho=u/b^2$，$w=\lambda/b$。对余下的探针坐标施以固定嵌入 $\iota_{\mathcal{I},0}$，得到 $L_{\mathcal{I}}(u,\lambda)$。按构造，
+\begin{equation}\label{col:evaluated}
+    L_{\mathcal{I}}(u_a,\lambda)
+      =\iota_{\mathcal{I},0}\bigl(\tr_a(\operatorname{ev}_a G_n)\bigr).
+\end{equation}
+由 \eqref{col:unchanged}，$G_n$ 的权至多为 $D$，取迹不会增加权。起始词非空。由引理~\ref{col:single} 逐步归纳，若某项不再含目标字母，它必已含有 $\rho$，此因子在后续线性运算中保留。仍含目标字母的项取迹后则可被 $u$ 整除。因此 $L_{\mathcal{I}}(0,\lambda)=0$。由 \eqref{col:projection}、\eqref{col:total} 和偏迹的收缩性即得 \eqref{col:approx}。
+
+最后取 $a=1$，$|\lambda|\le1$。由 \eqref{car:phase}，第 $i$ 个两体矩阵只有两个总自旋块，
+\begin{equation*}
+    R_i=P_{c_i}+\frac{\lambda+\mathrm{i} c_i}{\lambda-\mathrm{i} c_i}P_{c_i-1}.
+\end{equation*}
+该相位的一、二阶实导数的模分别至多为 $2/c_i$ 和 $4/c_i^2$。对 \eqref{col:projection} 中的 $2n$ 个酉因子应用乘积求导法则，再用 $\|2A^z/b\|_2\le1$，得到
+\begin{equation*}
+    \sup_{|\lambda|\le1}
+       \left\|\partial_\lambda^2\left(\frac{r_{\mathcal{I}}(1,\lambda)}{b}\right)\right\|_2
+       \le C(1+n)^2 .
+\end{equation*}
+由 \eqref{col:eval}、\eqref{col:step} 和 \eqref{col:evaluated}，在此区间内 $\|L_{\mathcal{I}}(3/4,\lambda)\|_2\le C$。取 $[-1,1]$ 上 $D+1$ 个等距节点，用相应的 Lagrange 基多项式表示 $L_{\mathcal{I}}(3/4,\lambda)$。各基多项式的二阶导数在该区间内有只依赖于 $D$ 的界，故所求多项式的二阶导数范数至多为 $C$。记差为 $f(\lambda)=r_{\mathcal{I}}(1,\lambda)/b-L_{\mathcal{I}}(3/4,\lambda)$，取步长 $s=\epsilon^{D/2}\le1$，则
+\begin{equation*}
+\begin{aligned}
+    \|f'(0)\|_2
+    &\le\frac{\|f(s)\|_2+\|f(0)\|_2}{s}
+        +\frac{s}{2}\sup_{0\le t\le s}\|f''(t)\|_2\\
+    &\le C(1+n)\epsilon^D/s+C(1+n)^2s .
+\end{aligned}
+\end{equation*}
+第二行用了 \eqref{col:approx}。代入 $s$ 得 \eqref{col:derivative}。
+\end{proof}

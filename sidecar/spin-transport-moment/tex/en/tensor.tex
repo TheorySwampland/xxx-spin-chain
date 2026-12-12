@@ -1,181 +1,97 @@
-\section{\lang{Averaging at low tensor degree}{低张量阶上的平均}}\label{sec:tensor}
+\section{Averaging at low tensor degree}\label{sec:tensor}
 
-\ifChinese
-本节在物理链的归一迹 $L^2$ 范数 $\|\cdot\|_2$ 下估计加一层平均的效果。所有标签均取零快度。对 $a\in\{1,3/2,2,\ldots\}$ 及整数 $m\ge1$，记
-\else
 We estimate the effect of adding one layer of averaging in the normalized Hilbert--Schmidt norm $\|\cdot\|_2$ of the physical chain. All rapidities in this section are zero. For $a\in\{1,3/2,2,\ldots\}$ and an integer $m\ge1$, write
-\fi
 \begin{equation}\label{ten:average}
     \theta_a=\theta_{(a,0)},\qquad
     P_{a,m}=\frac{1}{m}\sum_{\ell=0}^{m-1}\theta_a^\ell .
 \end{equation}
 
-\begin{lemma}[\lang{Point estimate}{点估计}]\label{ten:point}
-\ifChinese
-给定任意有限标签表 $a_1,\ldots,a_M$，允许重复。用 $W$ 表示任一子列表的变换乘积，空积为 $\id$。给定新标签 $b$，令
-\else
+\begin{lemma}[Point estimate]\label{ten:point}
 Take any finite list of labels $a_1,\ldots,a_M$, allowing repetitions. Let $W$ denote the product of the transformations in a sublist, with empty product $\id$. Given a new label $b$, put
-\fi
 \begin{equation*}
     X=\sum_W x_W Wj,\qquad
     \sum_W|x_W|\le1,\qquad
     \epsilon^2=\frac{2+\sum_{i=1}^{M}a_i^2}{b^2}.
 \end{equation*}
-\ifChinese
-对每个正整数 $p$，存在仅依赖于 $p$ 的常数 $C_p$，使一切整数 $n\ge1$ 都满足
-\else
 For every positive integer $p$ there is a constant $C_p$ depending only on $p$ such that for every integer $n\ge1$,
-\fi
 \begin{equation}\label{ten:point-bound}
     \|P_{b,n}X\|_2^2
     \le C_p\left(\frac{\|X\|_2^2}{n}+\epsilon^p\right).
 \end{equation}
 \end{lemma}
 
-\ifChinese
-这里有两种求和。对子列表求和时，首项保留了整个和 $X$ 的平方范数，因而可以逐层迭代。对辅助因子的位置求和时，误差只涉及标签的平方和。下面先把所有 $Wj$ 放进同一个有限代数，再利用各因子上无迹矩阵与标量的正交性证明第二点。
-\else
 Two sums enter this estimate. The leading term retains the squared norm of the sum $X$ itself, which allows iteration from one layer to the next. In the error term, summing over positions in the list costs only the sum of the squared labels. We first place all the $Wj$ in one finite algebra and then prove the second assertion using orthogonality of the scalar and traceless parts on each factor.
-\fi
 
-\subsection{\lang{Compression at the cut}{切口上的压缩}}
+\subsection{Compression at the cut}
 
-\ifChinese
-补入 $a_{M+1}=a_{M+2}=1$，令 $N=M+2$。在任意给定次序下将增广表记为 $D=(a_1,\ldots,a_N)$，按此次序重新编号。取切口 $0$，记
-\else
 Adjoin $a_{M+1}=a_{M+2}=1$ and put $N=M+2$. Write $D=(a_1,\ldots,a_N)$ for the augmented list in any chosen order, renumbering it in that order. At the cut $0$ set
-\fi
 \begin{equation*}
     \mathcal{A}=\iota_{D,0}(\mathcal{A}_D),\qquad
     \mathcal{H}=L^2(\mathcal{A}),\qquad
     \eta_i=\frac{a_i}{b},\qquad
     \sum_{i=1}^{N}\eta_i^2=\epsilon^2 .
 \end{equation*}
-\ifChinese
-由 \eqref{car:word} 和 \eqref{car:reorder}，每个次序均给出 $\mathcal{A}$ 的乘积迹坐标，像代数相同。对每个 $W$，可把其子列表放到最前，随后放两个补入的标签。由 \eqref{car:fundamental}，这两个因子的自旋坐标是 $W\boldsymbol{S}_0$ 和 $W\boldsymbol{S}_1$。因此 $Wj\in\mathcal{A}$，在这组坐标中是仅含这两个因子的双线性式。
-\else
 By \eqref{car:word} and \eqref{car:reorder}, every order gives product trace coordinates on the same image algebra $\mathcal{A}$. For each $W$ we may put its sublist first, followed by the two adjoined labels. By \eqref{car:fundamental}, the spin coordinates on these two factors are $W\boldsymbol{S}_0$ and $W\boldsymbol{S}_1$. Thus $Wj\in\mathcal{A}$, and in these coordinates it is bilinear in just those two factors.
-\fi
 
-\ifChinese
-补入的两个标签仅用于表示电流。在回到引理~\ref{ten:point} 的证明之前，以下压缩与低阶估计均允许 $D$ 为任意非空有限保留列表，此时取 $\epsilon^2=\sum_{i=1}^{N}(a_i/b)^2$。
-\else
 The two adjoined labels serve only to represent the current. Until we return to the proof of Lemma~\ref{ten:point}, the compression and low-degree estimates below apply to every nonempty finite retained list $D$, with $\epsilon^2=\sum_{i=1}^{N}(a_i/b)^2$.
-\fi
 
-\begin{lemma}[\lang{Compression of every power}{各次幂的压缩}]\label{ten:compression}
-\ifChinese
-设 $E_{\mathcal{A}}$ 为到 $\mathcal{A}$ 的保迹条件期望。记 $\Phi=E_{\mathcal{A}}\theta_b|_{\mathcal{A}}$。在 $D$ 的坐标中，以 $R_i$ 表示作用于第 $i$ 个因子和一个新 $b$ 因子的换序矩阵 $\mathbb{R}_{a_i,b}$。则
-\else
+\begin{lemma}[Compression of every power]\label{ten:compression}
 Let $E_{\mathcal{A}}$ be the trace-preserving conditional expectation onto $\mathcal{A}$ and put $\Phi=E_{\mathcal{A}}\theta_b|_{\mathcal{A}}$. In the coordinates of $D$, let $R_i$ denote the interchange matrix $\mathbb{R}_{a_i,b}$ acting on factor $i$ and a new factor $b$. Then
-\fi
 \begin{align}
     V&=R_N\cdots R_1,\qquad
     \Phi Z=\tr_b\!\left[V(Z\otimes I)V^\dagger\right],\label{ten:channel}\\
     E_{\mathcal{A}}\theta_b^\ell|_{\mathcal{A}}&=\Phi^\ell
     \qquad(\ell\ge0).\label{ten:powers}
 \end{align}
-\ifChinese
-$\Phi$ 在 $\mathcal{H}$ 上为收缩，且与共同旋转对易。
-\else
 The map $\Phi$ is a contraction on $\mathcal{H}$ and commutes with simultaneous rotations.
-\fi
 \end{lemma}
 
 \begin{proof}
-\ifChinese
-在 $D$ 末尾添上 $b$，再让它依次越过位置 $N,\ldots,1$ 移到首端。每个 $R_i$ 在零快度下自伴。由 \eqref{car:reorder}，把新次序的坐标写回原坐标时，最先交换的矩阵在共轭的最外层，于是
-\else
 Append $b$ to $D$ and move it to the front by interchanges at positions $N,\ldots,1$ in succession. Each $R_i$ is self-adjoint at zero rapidity. By \eqref{car:reorder}, on writing the new coordinates in the original ones the first interchange gives the outermost conjugation. Hence
-\fi
 \begin{equation*}
     \theta_b\bigl(\iota_{D,0}(Z)\bigr)
     =\iota_{(D,b),0}\bigl(V(Z\otimes I)V^\dagger\bigr).
 \end{equation*}
-\ifChinese
-对新因子取归一迹即得 \eqref{ten:channel}。酉共轭和偏迹分别为等距与收缩，且各 $R_i$ 与共同旋转对易。
-\else
 Taking the normalized trace over the new factor gives \eqref{ten:channel}. Unitary conjugation is isometric, the partial trace is contractive, and each $R_i$ commutes with simultaneous rotations.
-\fi
 
-\ifChinese
-为追踪迭代，记 $\mathcal{B}_b=\iota_{(b),0}(\mathcal{A}_b)$，并依次引入
-\else
 To track the iterates, put $\mathcal{B}_b=\iota_{(b),0}(\mathcal{A}_b)$ and introduce the successive factors
-\fi
 \begin{equation*}
     \mathcal{C}_r=\theta_D\theta_b^{r-1}(\mathcal{B}_b),\qquad r\ge1 .
 \end{equation*}
-\ifChinese
-由 \eqref{car:word}，$\mathcal{A},\mathcal{C}_1,\ldots,\mathcal{C}_\ell$ 两两交换且联合迹为乘积迹。由变换的交换性，$\theta_b$ 把 $\mathcal{C}_r$ 的矩阵坐标原样移至 $\mathcal{C}_{r+1}$。它在 $\mathcal{A}$ 上只引入 $\mathcal{C}_1$。记 $V_r$ 为作用在保留因子与 $\mathcal{C}_r$ 上的 $V$。归纳可知 $\theta_b^\ell$ 作用于保留矩阵的结果为
-\else
 By \eqref{car:word}, $\mathcal{A},\mathcal{C}_1,\ldots,\mathcal{C}_\ell$ commute pairwise and have joint product trace. Commutativity of the transformations implies that $\theta_b$ shifts the matrix coordinates of $\mathcal{C}_r$ unchanged to $\mathcal{C}_{r+1}$. On $\mathcal{A}$ it introduces only $\mathcal{C}_1$. With $V_r$ acting on the retained factors and $\mathcal{C}_r$, induction gives the action of $\theta_b^\ell$ on a retained matrix as
-\fi
 \begin{equation*}
     V_1\cdots V_\ell (Z\otimes I^{\otimes\ell})V_\ell^\dagger\cdots V_1^\dagger .
 \end{equation*}
-\ifChinese
-从 $\mathcal{C}_\ell$ 到 $\mathcal{C}_1$ 依次取偏迹，每次将最内层保留矩阵换成它在 $\Phi$ 下的像。这就证明了 \eqref{ten:powers}。
-\else
 Tracing over $\mathcal{C}_\ell$ down to $\mathcal{C}_1$ replaces the innermost retained matrix by its image under $\Phi$ at each step. This proves \eqref{ten:powers}.
-\fi
 \end{proof}
 
-\ifChinese
-在标签 $a$ 的矩阵空间上，旋转共轭的自旋 $r$ 不可约子空间记为 $\mathcal{T}_{a,r}$，由 \eqref{car:addition}，$0\le r\le 2a-1$ 的各阶恰出现一次。称 $r$ 为该因子的张量阶。给定次序 $D$，定义
-\else
 In the matrix space of label $a$, denote by $\mathcal{T}_{a,r}$ the irreducible subspace of spin $r$ under conjugation by rotations. By \eqref{car:addition}, each $0\le r\le 2a-1$ occurs once. We call $r$ the tensor degree on that factor. In the order $D$ define
-\fi
 \begin{equation}\label{ten:degree}
     \mathcal{H}_{\le d}=
     \bigoplus_{r_1+\cdots+r_N\le d}
     \bigotimes_{i=1}^{N}\mathcal{T}_{a_i,r_i}.
 \end{equation}
-\ifChinese
-这里用的是各因子的阶数之和。共同旋转下的总自旋可以小得多。例如，在为 $W$ 选取的次序中，$Wj\in\mathcal{H}_{\le2}$，同时叉积的旋转协变性使它属于总自旋为一的等型分量。后一个性质与次序无关。
-\else
 This degree is the sum of the individual degrees. The spin under simultaneous rotations can be smaller. For example, in the order chosen for $W$, we have $Wj\in\mathcal{H}_{\le2}$, while covariance of the cross product places $Wj$ in the spin-one isotypic subspace for simultaneous rotations. This last property is independent of the order.
-\fi
 
-\ifChinese
-以 $\mathcal{O}_a(n)$ 表示绕单位向量 $n$ 旋转 $\pi$ 的共轭作用，$\sigma$ 为球面上的均匀概率测度。引入收缩
-\else
 Write $\mathcal{O}_a(n)$ for conjugation by the rotation through $\pi$ about a unit vector $n$, and let $\sigma$ denote uniform probability measure on the sphere. Introduce the contraction
-\fi
 \begin{equation}\label{ten:rotation}
     \mathcal{R}=\int_{S^2}\bigotimes_{i=1}^{N}\mathcal{O}_{a_i}(n)\,\dd\sigma(n).
 \end{equation}
-\ifChinese
-它保持每个因子的阶数。由于换序与共同旋转对易，$\mathcal{R}$ 在物理代数上的定义与次序无关。在共同旋转的每个自旋一副本上，它是三维矩阵 $2nn^{\mathsf{T}}-I$ 的平均，即 $c\,\id$，其中 $c=-1/3$。我们将估计 $(\Phi-\mathcal{R})^p$ 在 \eqref{ten:degree} 上的限制。
-\else
 It preserves each individual degree. Interchange commutes with simultaneous rotations, so $\mathcal{R}$ on the physical algebra is independent of the order. On each spin-one copy for simultaneous rotations it averages the three-dimensional matrix $2nn^{\mathsf{T}}-I$, giving $c\,\id$ with $c=-1/3$. We will estimate the restriction of $(\Phi-\mathcal{R})^p$ to \eqref{ten:degree}.
-\fi
 
-\subsection{\lang{Spherical polynomial coordinates}{球面多项式坐标}}
+\subsection{Spherical polynomial coordinates}
 
-\ifChinese
-记 $\mathcal{Y}_r$ 为 $S^2$ 上 $r$ 次齐次调和多项式的限制，取 $L^2(\sigma)$ 范数。对标签 $a$ 的自旋 $\boldsymbol{A}$，写 $\boldsymbol{x}=\boldsymbol{A}/a$。将每个齐次调和多项式中的坐标换成 $\boldsymbol{x}$，对每个单项式中因子的所有排列取平均，所得映射记为 $\mathcal{Q}_a$。在不同次数的直和上按线性延拓。
-\else
 Let $\mathcal{Y}_r$ be the restrictions of homogeneous harmonic polynomials of degree $r$ to $S^2$, with the $L^2(\sigma)$ norm. For the spin $\boldsymbol{A}$ of label $a$ put $\boldsymbol{x}=\boldsymbol{A}/a$. In each homogeneous harmonic polynomial substitute $\boldsymbol{x}$ for the coordinates and average over all orders of the factors in each monomial. Denote this map by $\mathcal{Q}_a$, extended linearly over the direct sum of the degrees.
-\fi
 
-\begin{lemma}[\lang{Gram factor and multiplication}{Gram 因子与乘法}]\label{ten:coordinate}
-\ifChinese
-写 $n_+=n^1+i n^2$，$x_+=x^1+i x^2$。当 $0\le r\le2a-1$ 时，$\mathcal{Q}_a$ 将 $\mathcal{Y}_r$ 等变地映到 $\mathcal{T}_{a,r}$，其内积缩放因子为 $\nu_{a,r}^2$，其中
-\else
+\begin{lemma}[Gram factor and multiplication]\label{ten:coordinate}
 Write $n_+=n^1+i n^2$ and $x_+=x^1+i x^2$. For $0\le r\le2a-1$, the map $\mathcal{Q}_a$ takes $\mathcal{Y}_r$ equivariantly onto $\mathcal{T}_{a,r}$ and scales inner products by $\nu_{a,r}^2$, where
-\fi
 \begin{equation}\label{ten:gram}
     \|x_+^r\|_2^2
     =\|n_+^r\|_{L^2(\sigma)}^2\nu_{a,r}^2
     =\frac{4^r(r!)^2}{(2r+1)!}\nu_{a,r}^2,\qquad
     \nu_{a,r}^2=\prod_{s=1}^{r}\left(1-\frac{s^2}{4a^2}\right).
 \end{equation}
-\ifChinese
-在 $r\le\min(h,2a-1)$ 的直和上，$\mathcal{Q}_a$ 及其逆的范数均有只依赖于 $h$ 的上界。归一迹 $\tr_a\mathcal{Q}_a(f)$ 等于球面平均。若 $f,g$ 的次数至多为 $h$ 且 $2b-1\ge2h$，则
-\else
 On the sum of the degrees $r\le\min(h,2a-1)$, the norms of $\mathcal{Q}_a$ and its inverse are bounded in terms of $h$ alone. The normalized trace $\tr_a\mathcal{Q}_a(f)$ equals the spherical average. If $f,g$ have degree at most $h$ and $2b-1\ge2h$, then
-\fi
 \begin{equation}\label{ten:product}
     \|\mathcal{Q}_b(f)\mathcal{Q}_b(g)-\mathcal{Q}_b(fg)\|_\infty
     \le\frac{C_h}{b}\|f\|_{L^2(\sigma)}\|g\|_{L^2(\sigma)} .
@@ -183,89 +99,49 @@ On the sum of the degrees $r\le\min(h,2a-1)$, the norms of $\mathcal{Q}_a$ and i
 \end{lemma}
 
 \begin{proof}
-\ifChinese
-先说明球面限制的含义。三维空间中对齐次调和多项式 $H_\ell$ 有
-\else
 To specify the restriction to the sphere, recall the identity in three dimensions for a homogeneous harmonic polynomial $H_\ell$ of degree $\ell$,
-\fi
 \begin{equation*}
     \Delta\bigl(|z|^{2k}H_\ell(z)\bigr)
     =2k(2k+2\ell+1)|z|^{2k-2}H_\ell(z),\qquad k\ge1 .
 \end{equation*}
-\ifChinese
-对齐次多项式 $P$ 按次数归纳，先分解 $\Delta P$，再由此式逐项取原像，余下的是调和项。故 $P$ 唯一分解为 $|z|^{2k}H_{r-2k}(z)$ 之和，其中 $r=\deg P$。唯一性可从最高次的 $\Delta$ 逐次推出。限制到球面即令 $|z|^2=1$。由维数相减，$\dim\mathcal{Y}_r=2r+1$，而 $n_+^r$ 是权为 $r$ 的最高权向量，所以 $\mathcal{Y}_r$ 是自旋 $r$ 的不可约表示。不同次数因旋转不变性正交。
-\else
 Induct on the degree $r$ of a homogeneous polynomial $P$. Decompose $\Delta P$, lift each term by the displayed identity, and take the harmonic remainder. This decomposes $P$ uniquely into a sum of $|z|^{2k}H_{r-2k}(z)$, with uniqueness following by applying the highest possible power of $\Delta$ successively. Restriction to the sphere sets $|z|^2=1$. Subtraction of dimensions gives $\dim\mathcal{Y}_r=2r+1$, and $n_+^r$ is a highest weight vector of weight $r$. Thus $\mathcal{Y}_r$ is irreducible of spin $r$. Distinct degrees are orthogonal by rotation invariance.
-\fi
 
-\ifChinese
-对称代入与旋转对易，将 $n_+^r$ 送至 $x_+^r$。从最低磁量子数起按 $u=0,\ldots,2a-1$ 编号，升一步的未归一化系数为 $\sqrt{(2a-1-u)(u+1)}\le a$。故 $\|x_+\|_\infty\le1$，且
-\else
 Symmetrized substitution intertwines rotations and maps $n_+^r$ to $x_+^r$. Number the magnetic states from the lowest by $u=0,\ldots,2a-1$. The raising coefficient before division by $a$ is $\sqrt{(2a-1-u)(u+1)}\le a$. Thus $\|x_+\|_\infty\le1$, and
-\fi
 \begin{align*}
     \|x_+^r\|_2^2
     &=\frac{(r!)^2}{2a\,a^{2r}}
       \sum_{u=0}^{2a-1-r}\binom{2a-1-u}{r}\binom{u+r}{r}\\
     &=\frac{(r!)^2}{2a\,a^{2r}}\binom{2a+r}{2r+1}.
 \end{align*}
-\ifChinese
-第二行从 $2a+r$ 个位置中选出 $2r+1$ 个，按所选位置的中位数 $u+r+1$ 计数。将二项式展开，并用
-\else
 The second line counts subsets of $2r+1$ out of $2a+r$ positions according to their middle element $u+r+1$. Expanding the binomial coefficient and using
-\fi
 \begin{equation*}
     \|n_+^r\|_{L^2(\sigma)}^2
     =\frac{1}{2}\int_{-1}^1(1-v^2)^r\,\dd v=\frac{4^r(r!)^2}{(2r+1)!}
 \end{equation*}
-\ifChinese
-即得 \eqref{ten:gram}。由不可约性，整个 $\mathcal{Y}_r$ 具有同一 Gram 因子。固定 $r$ 时，该因子在 $2a\ge r+1$ 上于 $2a=r+1$ 取得正的最小值，故有一致逆界。归一迹仅保留常数项。
-\else
 gives \eqref{ten:gram}. Irreducibility gives the same Gram factor on all of $\mathcal{Y}_r$. For fixed $r$ this factor has its positive minimum over $2a\ge r+1$ at $2a=r+1$, giving the uniform inverse bound. The normalized trace retains just the constant term.
-\fi
 
-\ifChinese
-对标签 $b$ 记 $\boldsymbol{y}=\boldsymbol{B}/b$。每个分量的算子范数至多为一，且
-\else
 For label $b$ put $\boldsymbol{y}=\boldsymbol{B}/b$. Each component has operator norm at most one, and
-\fi
 \begin{equation*}
     [y^\alpha,y^\beta]=\frac{i}{b}\sum_\gamma
       \varepsilon_{\alpha\beta\gamma}y^\gamma,\qquad
     \sum_\alpha(y^\alpha)^2=\left(1-\frac{1}{4b^2}\right)I .
 \end{equation*}
-\ifChinese
-在长度至多 $2h$ 的有序乘积中，交换相邻因子并完全对称化，算子范数误差为 $O_h(b^{-1})$。对称化后作上述调和分解，再用同样的交换把每个径向因子中的两个分量排到一起，按第二式以 $I$ 代替径向因子。因此任一这样的有序乘积都等于对应球面单项式的 $\mathcal{Q}_b$ 像加上 $O_h(b^{-1})$。次数固定，调和代表的系数范数受球面 $L^2$ 范数控制。逐项应用这一估计即得 \eqref{ten:product}。
-\else
 In an ordered word of length at most $2h$, adjacent interchanges permit full symmetrization at operator norm cost $O_h(b^{-1})$. Apply the harmonic decomposition to the symmetrized word, then use the same interchanges to bring together the two components of each radial factor and replace that factor by $I$ using the second identity. Thus any such word equals the $\mathcal{Q}_b$ image of the corresponding spherical monomial up to $O_h(b^{-1})$. At fixed degree the coefficient norm of the harmonic representative is bounded by a constant times its spherical $L^2$ norm. Applying the word estimate term by term proves \eqref{ten:product}.
-\fi
 \end{proof}
 
-\subsection{\lang{A single interchange}{单次换序}}
+\subsection{A single interchange}
 
-\ifChinese
-取一对标签 $a,b$，记 $\eta=a/b$，$c_a=a^2-1/4$，$c_b=b^2-1/4$。沿用 $\boldsymbol{A},\boldsymbol{B},\boldsymbol{x},\boldsymbol{y}$，令 $\boldsymbol{J}=\boldsymbol{A}+\boldsymbol{B}$。下文单门估计取 $\eta\le1/16$。由 \eqref{car:R}，换序门为
-\else
 For one pair $a,b$, put $\eta=a/b$, $c_a=a^2-1/4$ and $c_b=b^2-1/4$. Keep the notation $\boldsymbol{A},\boldsymbol{B},\boldsymbol{x},\boldsymbol{y}$ and put $\boldsymbol{J}=\boldsymbol{A}+\boldsymbol{B}$. For the single gate estimates below take $\eta\le1/16$. By \eqref{car:R}, the interchange gate is
-\fi
 \begin{equation*}
     R=\mathbb{R}_{a,b}=\sum_{F=b-a}^{a+b-1}(-1)^{a+b-1-F}P_F ,
 \end{equation*}
-\ifChinese
-其中 $P_F$ 为总自旋 $F$ 的投影。$\boldsymbol{A}$ 在共同旋转下为向量，故 $P_F\boldsymbol{A} P_G$ 只有在 $|F-G|\le1$ 时才能非零，这由 \eqref{car:addition} 中自旋 $G$ 与自旋一的张量积分解得到。由于 $F\ge b-a>0$，每个 $F$ 块的矩阵空间中只有一个自旋一副本，故 $P_F\boldsymbol{A} P_F$ 正比于 $P_F\boldsymbol{J}$。用 $2\boldsymbol{A}\cdot\boldsymbol{J}=\boldsymbol{J}^2+c_a-c_b$ 确定比例系数，再利用相邻块的符号相反，得到
-\else
 where $P_F$ projects onto total spin $F$. The operator $\boldsymbol{A}$ is a vector under simultaneous rotations. Decomposing the tensor product of spin $G$ with spin one by \eqref{car:addition} shows that $P_F\boldsymbol{A} P_G$ can be nonzero only for $|F-G|\le1$. As $F\ge b-a>0$, the matrix space of each $F$ block contains just one spin-one copy. Thus $P_F\boldsymbol{A} P_F$ is proportional to $P_F\boldsymbol{J}$. Determine the coefficient from $2\boldsymbol{A}\cdot\boldsymbol{J}=\boldsymbol{J}^2+c_a-c_b$ and use the opposite signs on adjacent blocks to obtain
-\fi
 \begin{equation}\label{ten:projection}
     R\boldsymbol{A} R
     =2\sum_F P_F\boldsymbol{A} P_F-\boldsymbol{A}
     =\bigl(I+(c_a-c_b)(\boldsymbol{J}^2)^{-1}\bigr)\boldsymbol{J}-\boldsymbol{A} .
 \end{equation}
-\ifChinese
-写 $\boldsymbol{J}^2=b^2(I+E)$。由 \eqref{ten:projection} 和 $R\boldsymbol{J} R=\boldsymbol{J}$，
-\else
 Writing $\boldsymbol{J}^2=b^2(I+E)$, we obtain from \eqref{ten:projection} and $R\boldsymbol{J} R=\boldsymbol{J}$ that
-\fi
 \begin{equation}\label{ten:vector}
 \begin{aligned}
     E&=\frac{a^2-1/2}{b^2}I+2\eta\,\boldsymbol{x}\cdot\boldsymbol{y},\\
@@ -276,58 +152,30 @@ Writing $\boldsymbol{J}^2=b^2(I+E)$, we obtain from \eqref{ten:projection} and $
 \end{aligned}
 \end{equation}
 
-\ifChinese
-令 $\mathcal{U}(Z)=RZR$。对 $a$ 因子上的矩阵 $Z$ 和球面多项式 $f$，在所用次数均不超过 $2b-1$ 时定义主部
-\else
 Set $\mathcal{U}(Z)=RZR$. For a matrix $Z$ on factor $a$ and a spherical polynomial $f$, define the leading term whenever all required spherical degrees are at most $2b-1$ by
-\fi
 \begin{equation}\label{ten:leading}
     L\bigl(Z\otimes\mathcal{Q}_b(f)\bigr)
     =(\id\otimes\mathcal{Q}_b)\bigl[n\mapsto f(n)\mathcal{O}_a(n)Z\bigr].
 \end{equation}
-\ifChinese
-若 $Z$ 的阶数为 $r$，则 $\mathcal{O}_a(n)Z$ 的阶数仍为 $r$，对 $n$ 的多项式次数至多为 $2r$。事实上可在 $\mathcal{Q}_a$ 的齐次代表中把 $\boldsymbol{x}$ 换成 $2(\boldsymbol{x}\cdot n)n-\boldsymbol{x}$。特别地，在 $a$ 因子为标量的子空间上，$L$ 为恒等。
-\else
 If $Z$ has degree $r$, then $\mathcal{O}_a(n)Z$ still has degree $r$ and is polynomial of degree at most $2r$ in $n$. Indeed, in its homogeneous representative under $\mathcal{Q}_a$ one replaces $\boldsymbol{x}$ by $2(\boldsymbol{x}\cdot n)n-\boldsymbol{x}$. In particular, $L$ is the identity when factor $a$ is scalar.
-\fi
 
-\begin{lemma}[\lang{Block and truncation estimates}{分块与截断估计}]\label{ten:single}
-\ifChinese
-记 $S_h$ 为两因子的阶数之和不超过 $h$ 的正交投影，$P_0$ 为 $a$ 因子上的标量投影，$\Delta=\mathcal{U}-L$。若 $h\ge1$，$2b-1\ge3h$ 且 $\eta\le1/16$，则
-\else
+\begin{lemma}[Block and truncation estimates]\label{ten:single}
 Let $S_h$ project orthogonally onto the subspace where the two degrees sum to at most $h$, and let $P_0$ project onto scalars on factor $a$. Write $\Delta=\mathcal{U}-L$. For $h\ge1$, $2b-1\ge3h$ and $\eta\le1/16$ we have
-\fi
 \begin{equation}\label{ten:scalar}
     \|\Delta S_h\|_{2\to2}\le C_h\eta,\qquad
     \|P_0\Delta P_0 S_h\|_{2\to2}\le C_h\eta^2 .
 \end{equation}
-\ifChinese
-对每个整数 $q\ge1$，还有
-\else
 For each integer $q\ge1$ we also have
-\fi
 \begin{equation}\label{ten:leak}
     \|(\id-S_{(2q+1)h})\Delta S_h\|_{2\to2}\le C_{h,q}\eta^q .
 \end{equation}
-\ifChinese
-将各映射与任意其他因子上的恒等映射作张量积，界保持不变。
-\else
 The bounds are unchanged on tensoring these maps with the identity on arbitrary other factors.
-\fi
 \end{lemma}
 
 \begin{proof}
-\ifChinese
-在 $S_h$ 的像中，选取两组球谐正交归一基的 $\mathcal{Q}_a,\mathcal{Q}_b$ 像之积作为基，仅取允许的阶数。由 \eqref{ten:gram}，基向量的个数及从单位向量恢复系数时的范数均受只依赖于 $h$ 的常数控制。各基向量是 $\boldsymbol{x},\boldsymbol{y}$ 的有序多项式，先写 $\boldsymbol{x}$，后写 $\boldsymbol{y}$，总次数至多为 $h$，系数有一致界。因此逐个基向量的算子范数误差界可给出所需的 $2\to2$ 界。在 Hilbert 空间上与恒等映射作张量积保持这一范数。
-\else
 Use products of $\mathcal{Q}_a,\mathcal{Q}_b$ images of orthonormal spherical harmonic bases in the allowed degrees as a basis of the range of $S_h$. By \eqref{ten:gram}, both the number of basis elements and the norm of coefficient extraction are bounded in terms of $h$ alone. Each element is an ordered polynomial of total degree at most $h$, with $\boldsymbol{x}$ before $\boldsymbol{y}$ and uniformly bounded coefficients. An operator norm error bound on each basis element thus gives the required $2\to2$ bound. The latter is unchanged by tensoring with an identity on a Hilbert space.
-\fi
 
-\ifChinese
-每个归一自旋分量的算子范数至多为一，故 $\|E\|_\infty\le\eta^2+6\eta<1/2$。由 \eqref{ten:vector}，在分量算子范数下有
-\else
 The normalized spin components have operator norm at most one, so $\|E\|_\infty\le\eta^2+6\eta<1/2$. In operator norm on each component, \eqref{ten:vector} gives
-\fi
 \begin{equation}\label{ten:linear}
 \begin{aligned}
     R\boldsymbol{x}R
@@ -337,33 +185,17 @@ The normalized spin components have operator norm at most one, so $\|E\|_\infty\
       +O(\eta^2).
 \end{aligned}
 \end{equation}
-\ifChinese
-先将两式的零次项代入基向量。每个 $\boldsymbol{y}$ 的有序乘积长度至多为 $2h$。用 \eqref{ten:product} 证明中的有序乘积估计将其换成球面单项式的 $\mathcal{Q}_b$ 像，误差为 $O_h(b^{-1})$。在球面变量中所得作用正是 \eqref{ten:leading}。由于 $b^{-1}\le\eta$，得到 \eqref{ten:scalar} 的第一式。
-\else
 First substitute the terms of order zero in both lines into a basis element. Each ordered word in $\boldsymbol{y}$ has length at most $2h$. The word estimate in the proof of \eqref{ten:product} replaces it by the $\mathcal{Q}_b$ image of its spherical monomial at cost $O_h(b^{-1})$. In the spherical variable the resulting action is exactly \eqref{ten:leading}. Since $b^{-1}\le\eta$, this proves the first bound in \eqref{ten:scalar}.
-\fi
 
-\ifChinese
-再取 $a$ 因子为标量的输入。对原有序乘积中的每个 $\boldsymbol{y}$ 直接代入 \eqref{ten:linear} 第二式。零次项等于原输入。一次项中恰有一个 $x^\alpha$，其余因子全在 $b$ 上，故取 $\tr_a$ 后一次项严格为零。剩余项为 $O_h(\eta^2)$。在此计算中始终保持 $\boldsymbol{y}$ 的乘法次序，因而没有 $O_h(b^{-1})$ 的交换误差。
-\else
 Now take input scalar on factor $a$. Substitute the second line of \eqref{ten:linear} directly into the original ordered word in $\boldsymbol{y}$. The term of order zero is the input itself. Every term of order one has exactly one $x^\alpha$, with all other factors on $b$, so its $\tr_a$ vanishes exactly. The remainder is $O_h(\eta^2)$. Keeping the original multiplication order in $\boldsymbol{y}$ throughout this calculation avoids any $O_h(b^{-1})$ commutation error.
-\fi
 
-\ifChinese
-最后，在 \eqref{ten:vector} 中将 $(I+E)^{-1}$ 换成 $\sum_{s=0}^{q-1}(-E)^s$，每个分量的误差至多为 $C_q\eta^q$。所得两个向量的分量都是总次数至多 $2q+1$ 的有序多项式，故代入基向量后总次数至多为 $(2q+1)h$，误差为 $O_{h,q}(\eta^q)$。每个自旋分量都在自旋一表示内，由 \eqref{car:addition}，乘积的张量阶数之和至多等于其多项式次数。主部输出的阶数之和至多为 $3h$，也在该截断内。对正交补作投影即得 \eqref{ten:leak}。
-\else
 Finally replace $(I+E)^{-1}$ in \eqref{ten:vector} by $\sum_{s=0}^{q-1}(-E)^s$, at error at most $C_q\eta^q$ per component. The two resulting vectors have components that are ordered polynomials of total degree at most $2q+1$. Substitution into a basis element gives total degree at most $(2q+1)h$ and error $O_{h,q}(\eta^q)$. Each spin component lies in a spin-one representation, so by \eqref{car:addition} the sum of the tensor degrees of a product is at most its polynomial degree. The leading term has output degree sum at most $3h$ and is also within the cutoff. Projection onto the orthogonal complement gives \eqref{ten:leak}.
-\fi
 \end{proof}
 
-\subsection{\lang{Summation over the retained factors}{保留因子上的求和}}
+\subsection{Summation over the retained factors}
 
-\begin{lemma}[\lang{One application of the channel difference}{通道差的一次作用}]\label{ten:split}
-\ifChinese
-对任意固定正整数 $d,P$，存在只依赖于 $d,P$ 的 $d'$ 和常数 $C_{d,P}$，使每个次序下都有分解
-\else
+\begin{lemma}[One application of the channel difference]\label{ten:split}
 For fixed positive integers $d,P$ there are $d'$ and $C_{d,P}$ depending only on $d,P$ such that in every order we have a decomposition
-\fi
 \begin{equation}\label{ten:one-step}
 \begin{aligned}
     (\Phi-\mathcal{R})|_{\mathcal{H}_{\le d}}&=B+E_*,
@@ -375,90 +207,46 @@ For fixed positive integers $d,P$ there are $d'$ and $C_{d,P}$ depending only on
 \end{lemma}
 
 \begin{proof}
-\ifChinese
-只需考虑 $\epsilon$ 小于某个依赖于 $d,P$ 的正常数的情形。其余情形可取 $B=0$，因为 $\|\Phi-\mathcal{R}\|_{2\to2}\le2$。对 $Z\in\mathcal{H}_{\le d}$，从 $Z\otimes I$ 开始，按 \eqref{ten:channel} 中共轭作用的顺序 $1,\ldots,N$ 逐个处理保留因子。在位置 $i$ 用引理~\ref{ten:single} 的记号 $\mathcal{U}_i,L_i,\Delta_i$，它们均只作用于因子 $i$ 和同一个新因子 $b$。
-\else
 It suffices to take $\epsilon$ smaller than a positive constant depending on $d,P$. Otherwise take $B=0$ and use $\|\Phi-\mathcal{R}\|_{2\to2}\le2$. For $Z\in\mathcal{H}_{\le d}$ start with $Z\otimes I$ and process the retained factors in the order $1,\ldots,N$ of the conjugations in \eqref{ten:channel}. At position $i$ use the notation $\mathcal{U}_i,L_i,\Delta_i$ of Lemma~\ref{ten:single}. Each acts only on factor $i$ and the same new factor $b$.
-\fi
 
-\lead{\lang{Choice of cutoff}{截断阶的选择}}
-\ifChinese
-取 $q=P+2$，预先定出
-\else
+\lead{Choice of cutoff}
 Put $q=P+2$ and fix the cutoffs in advance by
-\fi
 \begin{equation}\label{ten:cutoff}
     D_0=0,\qquad h_r=D_r+3d,\qquad
     D_{r+1}=(2q+1)h_r\quad(0\le r<P).
 \end{equation}
-\ifChinese
-令 $\epsilon$ 充分小，使 $\eta_i\le1/16$ 且 $2b-1\ge3(D_P+3d)$，这是因为 $\eta_i\le\epsilon$，$1/b\le\epsilon$。设某项中已有 $r<P$ 次选用并保留了截断后的余项。下一个位置 $i$ 的分解为
-\else
 Take $\epsilon$ small enough that $\eta_i\le1/16$ and $2b-1\ge3(D_P+3d)$. This is possible since $\eta_i\le\epsilon$ and $1/b\le\epsilon$. If a term has used $r<P$ truncated remainders so far, expand at the next position $i$ as
-\fi
 \begin{equation}\label{ten:branch}
     \mathcal{U}_i=L_i+S^{(i)}_{D_{r+1}}\Delta_i
        +(\id-S^{(i)}_{D_{r+1}})\Delta_i ,
 \end{equation}
-\ifChinese
-其中 $S^{(i)}$ 是该对因子上的投影。选第二项时把计数加一。选第三项时，或第二项已选满 $P$ 次时，停止展开，余下位置一律作精确酉共轭。该规则给出原乘积的精确有限展开。
-\else
 where $S^{(i)}$ is the projection on this pair. Choosing the second term increases the count by one. Upon choosing the third term or reaching $P$ choices of the second term, stop expanding and use exact unitary conjugations at all remaining positions. This gives an exact finite expansion of the original product.
-\fi
 
-\ifChinese
-验证 \eqref{ten:branch} 的输入阶数。尚未处理的保留因子的阶数之和始终至多为 $d$，因为此前的映射均不作用于这些因子。第 $r$ 次截断后新因子的阶数至多为 $D_r$，初始时为零。其后连续使用主部至多给新因子增加 $2d$ 阶，因为每一步由 \eqref{ten:leading} 至多增加该保留因子阶数的两倍。加上下一保留因子的阶数，得到输入上界 $h_r$。这里可先按尚未处理的因子的各阶正交分解，主部保持每个保留因子的阶数，故界适用于任意叠加。
-\else
 We check the input degrees in \eqref{ten:branch}. The unprocessed retained factors still have degree sum at most $d$, since the preceding maps have not acted on them. Just after the $r$th truncation the new factor has degree at most $D_r$, initially zero. A subsequent run of leading terms raises this degree by at most $2d$, since \eqref{ten:leading} adds at most twice the degree of each retained factor encountered. Including the next retained degree gives the input bound $h_r$. One may first decompose orthogonally by the individual degrees on the unprocessed factors. The leading maps preserve these degrees, so the bound applies to arbitrary superpositions.
-\fi
 
-\ifChinese
-整段主部的算子范数有一个与段长无关的界。在新因子上先用一次 $\mathcal{Q}_b^{-1}$，然后逐点绕同一轴 $n$ 旋转该段内的保留因子，最后用一次 $\mathcal{Q}_b$。中间各步的球面次数在允许范围内，故相邻的 $\mathcal{Q}_b$ 和 $\mathcal{Q}_b^{-1}$ 抵消。逐点旋转在矩阵值函数的 $L^2(\sigma)$ 范数下等距，由 \eqref{ten:gram} 得整段的界 $C_{d,P}$。若全程只选主部，则新因子初始对应常数函数 $1$，最终取 $\tr_b$ 恰为球面平均，所得正是 \eqref{ten:rotation}。
-\else
 A whole run of leading terms has operator norm bounded independently of its length. Apply $\mathcal{Q}_b^{-1}$ once on the new factor, rotate the retained factors of the run pointwise about the same axis $n$, then apply $\mathcal{Q}_b$ once. All intermediate spherical degrees are within range, so adjacent $\mathcal{Q}_b$ and $\mathcal{Q}_b^{-1}$ cancel. The pointwise rotation is isometric in the $L^2(\sigma)$ norm of matrix-valued functions. Thus \eqref{ten:gram} bounds the entire run by $C_{d,P}$. When only leading terms are used throughout, the new factor starts as the constant function $1$ and the final $\tr_b$ takes the spherical average, giving exactly \eqref{ten:rotation}.
-\fi
 
-\lead{\lang{Orthogonal decomposition by support}{按支撑正交分解}}
-\ifChinese
-先考虑未选 \eqref{ten:branch} 第三项的各项。以下估计也适用于只处理一个固定前缀、在取新因子偏迹前结束的乘积。在每个选第二项的位置，按保留因子的标量部分 $0$ 和无迹部分 $1$ 将输入输出分块。四类位置组成互不相交的集合
-\else
+\lead{Orthogonal decomposition by support}
 Consider first terms that never choose the third term in \eqref{ten:branch}. The estimates below also apply to a product over a fixed prefix, ending before the new factor is traced out. At each choice of the second term, split the input and output on the retained factor into the scalar part $0$ and the traceless part $1$. The four classes of positions give disjoint sets
-\fi
 \begin{equation*}
     \mathsf{C}\ (0\to1),\qquad \mathsf{A}\ (1\to0),\qquad
     \mathsf{B}\ (1\to1),\qquad \mathsf{S}\ (0\to0).
 \end{equation*}
-\ifChinese
-令 $\eta_I=\prod_{i\in I}\eta_i$，记 $\Pi_I$ 为要求 $I$ 内每个保留因子均无迹的正交投影，对其余位置不加限制。四个集合确定的项在取新因子偏迹之前记为 $Y_{\mathsf{C},\mathsf{A},\mathsf{B},\mathsf{S}}$。由 \eqref{ten:scalar}，
-\else
 Put $\eta_I=\prod_{i\in I}\eta_i$. Let $\Pi_I$ be the orthogonal projection requiring a traceless component at each retained position in $I$, with no restriction elsewhere. Denote the term determined by the four sets before tracing the new factor by $Y_{\mathsf{C},\mathsf{A},\mathsf{B},\mathsf{S}}$. By \eqref{ten:scalar},
-\fi
 \begin{equation}\label{ten:block}
     \|Y_{\mathsf{C},\mathsf{A},\mathsf{B},\mathsf{S}}\|_2
     \le C_{d,P}\eta_{\mathsf{C}}\eta_{\mathsf{A}}\eta_{\mathsf{B}}\eta_{\mathsf{S}}^{\,2}
        \|\Pi_{\mathsf{A}\cup\mathsf{B}}Z\|_2 .
 \end{equation}
-\ifChinese
-确实，每个位置的输入投影可与此前的门交换并移到 $Z$ 上。截断投影与该位置的标量投影对易，故 $\mathsf{S}$ 仍有二次界。主部至多分成 $P+1$ 段，停止展开后的精确乘积是等距映射。
-\else
 Indeed, each input projection commutes past all preceding gates to act on $Z$. The cutoff commutes with the scalar projection at its position, preserving the quadratic bound for $\mathsf{S}$. There are at most $P+1$ runs of leading terms, and the exact product after stopping is an isometry.
-\fi
 
-\ifChinese
-固定四个集合的大小。先对 $\mathsf{A},\mathsf{S}$ 求和，记结果为 $Y_{\mathsf{C},\mathsf{B}}$。对每个集合 $J$，记 $H_J$ 为在 $J$ 内各位置取无迹部分、在其余保留位置取标量部分的正交投影，它在新因子上为恒等。各 $H_J$ 两两正交且和为恒等。若 $H_JY_{\mathsf{C},\mathsf{B}}\ne0$，则 $\mathsf{C}\cup\mathsf{B}$ 一定包含在 $J$ 的前 $d+P$ 个位置中。事实上，每个非零输入分量 $H_I Z$ 至多有 $d$ 个无迹位置。在停止展开前，只有 $\mathsf{C}$ 能增加无迹位置，至多增加 $P$ 个。已处理的保留位置不再被后续门触及，即使精确尾部产生任意多的无迹位置，这些位置也都排在后面。因此每个 $J$ 至多容许 $3^{d+P}$ 对 $(\mathsf{C},\mathsf{B})$，每个候选位置可属于其中一组或两组都不属于。逐个 $J$ 使用 Cauchy--Schwarz 不等式，再求和得到
-\else
 Fix the four cardinalities and sum first over $\mathsf{A},\mathsf{S}$, writing the result as $Y_{\mathsf{C},\mathsf{B}}$. Let $H_J$ project onto traceless components at the positions in $J$ and scalar components at all other retained positions, acting trivially on the new factor. The $H_J$ are mutually orthogonal and sum to the identity. If $H_JY_{\mathsf{C},\mathsf{B}}\ne0$, then $\mathsf{C}\cup\mathsf{B}$ must lie among the first $d+P$ positions of $J$. Indeed, each nonzero input component $H_I Z$ has at most $d$ traceless positions. Before stopping only $\mathsf{C}$ can add such positions, at most $P$ of them. Subsequent gates leave processed positions untouched. Any further traceless positions produced by the exact tail come later in the order. Thus for each $J$ there are at most $3^{d+P}$ possible pairs $(\mathsf{C},\mathsf{B})$, with each candidate position in one of the two sets or neither. Applying Cauchy--Schwarz for each $J$ and summing gives
-\fi
 \begin{equation}\label{ten:overlap}
     \left\|\sum_{\mathsf{C},\mathsf{B}}Y_{\mathsf{C},\mathsf{B}}\right\|_2^2
     \le 3^{d+P}\sum_{\mathsf{C},\mathsf{B}}\|Y_{\mathsf{C},\mathsf{B}}\|_2^2 .
 \end{equation}
 
-\ifChinese
-对 $\mathsf{A},\mathsf{S}$ 用 \eqref{ten:block} 和三角不等式。设 $u=|\mathsf{A}|$，$v=|\mathsf{S}|$，则
-\else
 For $\mathsf{A},\mathsf{S}$ use \eqref{ten:block} and the triangle inequality. With $u=|\mathsf{A}|$ and $v=|\mathsf{S}|$, we have
-\fi
 \begin{equation}\label{ten:input-count}
 \begin{aligned}
     &\left(\sum_{\mathsf{A},\mathsf{S}}\eta_{\mathsf{A}}\eta_{\mathsf{S}}^{\,2}
@@ -470,68 +258,40 @@ For $\mathsf{A},\mathsf{S}$ use \eqref{ten:block} and the triangle inequality. W
     &\quad\le 2^d\epsilon^{2u+4v}\|Z\|_2^2 .
 \end{aligned}
 \end{equation}
-\ifChinese
-最后一步可去掉不交限制，分别用
-\else
 For the last line we may drop the disjointness restrictions and use
-\fi
 \begin{equation*}
     \sum_{|I|=s}\eta_I^2\le\epsilon^{2s},\qquad
     \sum_{|I|=s}\|\Pi_I Z\|_2^2
     =\sum_J\binom{|J|}{s}\|H_J Z\|_2^2\le2^d\|Z\|_2^2 .
 \end{equation*}
-\ifChinese
-第一式来自 $\bigl(\sum_i\eta_i^2\bigr)^s$ 的展开，第二式用到输入的每个非零分量满足 $|J|\le d$。把 \eqref{ten:input-count} 代回 \eqref{ten:block} 的求和，再以 \eqref{ten:overlap} 对 $\mathsf{C},\mathsf{B}$ 求平方和，得到四个大小固定时的总范数界
-\else
 The first bound follows by expanding $\bigl(\sum_i\eta_i^2\bigr)^s$. The second uses $|J|\le d$ on every nonzero input component. Using \eqref{ten:input-count} in the sum of \eqref{ten:block} and then \eqref{ten:overlap} to sum squares over $\mathsf{C},\mathsf{B}$ gives, at fixed cardinalities,
-\fi
 \begin{equation}\label{ten:count}
     \left\|\sum_{\mathsf{C},\mathsf{A},\mathsf{B},\mathsf{S}}
         Y_{\mathsf{C},\mathsf{A},\mathsf{B},\mathsf{S}}\right\|_2
     \le C_{d,P}\epsilon^{|\mathsf{C}|+|\mathsf{A}|+|\mathsf{B}|+2|\mathsf{S}|}\|Z\|_2 .
 \end{equation}
 
-\lead{\lang{The first discarded component}{首次超阶的分量}}
-\ifChinese
-现在考虑在位置 $i$ 首次选用 \eqref{ten:branch} 第三项，且此前已有 $r<P$ 次选用第二项的情形。先对截至 $i-1$ 的所有此类前缀求和，记为 $Z_{i,r}$。由前缀版的 \eqref{ten:count}，对四个大小之和为 $r$ 的有限种选择求和即得
-\else
+\lead{The first discarded component}
 Now consider the first choice of the third term in \eqref{ten:branch} at position $i$, preceded by $r<P$ choices of the second term. Sum all such prefixes through position $i-1$ first, denoting the result by $Z_{i,r}$. The prefix version of \eqref{ten:count}, summed over the finitely many choices of four cardinalities with sum $r$, gives
-\fi
 \begin{equation*}
     \|Z_{i,r}\|_2\le C_{d,P}\epsilon^r\|Z\|_2,\qquad
     S^{(i)}_{h_r}Z_{i,r}=Z_{i,r}.
 \end{equation*}
-\ifChinese
-第二式来自 \eqref{ten:cutoff} 的输入阶数界。位置 $i$ 上的超阶投影只取决于 $i,r$，因而可在前缀求和后使用一次 \eqref{ten:leak}。其后的精确乘积也是这些项所共有的等距映射。对 $i,r$ 用三角不等式，所有首次超阶项之和的范数至多为
-\else
 The second equality is the input degree bound for \eqref{ten:cutoff}. The projection onto the discarded degrees at $i$ depends only on $i,r$, so we can use \eqref{ten:leak} once on the sum of the prefixes. The exact product that follows is also a common isometry for these terms. By the triangle inequality over $i,r$, the sum of all terms with a discarded component has norm at most
-\fi
 \begin{equation*}
     C_{d,P}\sum_{r=0}^{P-1}\epsilon^r
       \sum_{i=1}^{N}\eta_i^{P+2}\|Z\|_2
     \le C'_{d,P}\epsilon^{P+2}\|Z\|_2 ,
 \end{equation*}
-\ifChinese
-因为 $\eta_i\le\epsilon$ 且 $\sum_i\eta_i^2=\epsilon^2$。
-\else
 since $\eta_i\le\epsilon$ and $\sum_i\eta_i^2=\epsilon^2$.
-\fi
 
-\ifChinese
-最后对新因子取偏迹，这是收缩。把上述超阶项和已选满 $P$ 次第二项的各项归入 $E_*$。由 \eqref{ten:count}，后一类项之和的范数至多为 $C_{d,P}\epsilon^P\|Z\|_2$。全主部项与 $\mathcal{R}$ 抵消。余下各项组成 $BZ$，其中第二项共选了 $1$ 到 $P-1$ 次，故总范数至多为 $C_{d,P}\epsilon\|Z\|_2$。这些项的保留因子中，只有经过截断余项的位置可能升阶，每处输出阶数至多为 $D_P$，故可取 $d'=d+P D_P$。这就证明了 \eqref{ten:one-step}。
-\else
 Finally take the partial trace over the new factor, a contraction. Assign the discarded terms and all terms reaching $P$ choices of the second term to $E_*$. By \eqref{ten:count}, the sum of the latter terms has norm at most $C_{d,P}\epsilon^P\|Z\|_2$. The term using only leading maps cancels $\mathcal{R}$. The remaining terms form $BZ$. They use the second term between $1$ and $P-1$ times, so their sum has norm at most $C_{d,P}\epsilon\|Z\|_2$. Among the retained factors only positions with a truncated remainder can increase in degree, each with output degree at most $D_P$. Thus one may take $d'=d+P D_P$, proving \eqref{ten:one-step}.
-\fi
 \end{proof}
 
-\subsection{\lang{Iteration and the point estimate}{迭代与点估计}}
+\subsection{Iteration and the point estimate}
 
 \begin{lemma}\label{ten:iteration}
-\ifChinese
-对任意固定正整数 $d,p$，在每个给定的保留次序下有
-\else
 For fixed positive integers $d,p$ and any given order of the retained factors,
-\fi
 \begin{equation}\label{ten:iterate}
     \bigl\|(\Phi-\mathcal{R})^p|_{\mathcal{H}_{\le d}}\bigr\|_{2\to2}
     \le C_{d,p}\epsilon^p .
@@ -539,41 +299,21 @@ For fixed positive integers $d,p$ and any given order of the retained factors,
 \end{lemma}
 
 \begin{proof}
-\ifChinese
-记 $K=\Phi-\mathcal{R}$，则 $\|K\|_{2\to2}\le2$，故只需考虑 $\epsilon\le1$。从 $d_0=d$ 出发，依次应用引理~\ref{ten:split}，每次取 $P=p$，并把本次输出上界 $d'$ 用作下一次的 $d_{s+1}$。记相应分解为 $B_s+E_s$。对 $Z\in\mathcal{H}_{\le d}$ 令 $Y_0=Z$，$Y_{s+1}=B_sY_s$。则 $Y_s\in\mathcal{H}_{\le d_s}$，$\|Y_s\|_2\le C_{d,p}\epsilon^s\|Z\|_2$，并且
-\else
 Write $K=\Phi-\mathcal{R}$. Since $\|K\|_{2\to2}\le2$, it suffices to consider $\epsilon\le1$. Starting from $d_0=d$, apply Lemma~\ref{ten:split} successively with $P=p$ throughout, using the resulting $d'$ as the next bound $d_{s+1}$. Denote the resulting decompositions by $B_s+E_s$. For $Z\in\mathcal{H}_{\le d}$ set $Y_0=Z$ and $Y_{s+1}=B_sY_s$. Then $Y_s\in\mathcal{H}_{\le d_s}$, $\|Y_s\|_2\le C_{d,p}\epsilon^s\|Z\|_2$, and
-\fi
 \begin{equation*}
     K^pZ=Y_p+\sum_{s=0}^{p-1}K^{p-1-s}E_sY_s .
 \end{equation*}
-\ifChinese
-每个 $E_s$ 都给出因子 $C_{d,p}\epsilon^p$，其后仅用 $K$ 的全空间界。所有 $d_s$ 都只由 $d,p$ 确定，故得 \eqref{ten:iterate}。
-\else
 Each $E_s$ contributes a factor $C_{d,p}\epsilon^p$, after which we use only the global bound on $K$. All $d_s$ depend only on $d,p$, proving \eqref{ten:iterate}.
-\fi
 \end{proof}
 
-\begin{proof}[\lang{Proof of Lemma~\ref{ten:point}}{引理~\ref{ten:point} 的证明}]
-\ifChinese
-在对每个 $W$ 分别选取的次序中，将 \eqref{ten:iterate} 以 $d=2$ 用于 $Wj$。由引理~\ref{ten:compression}，$\Phi$ 是同一个物理压缩并保持共同旋转下自旋为一的等型分量。在此分量上 $\mathcal{R}=c\,\id$，$c=-1/3$。将各项写回同一个物理空间，用 $\sum_W|x_W|\le1$ 和 $\|Wj\|_2=\|j\|_2$ 得
-\else
+\begin{proof}[Proof of Lemma~\ref{ten:point}]
 Apply \eqref{ten:iterate} with $d=2$ to each $Wj$ in its own choice of order. By Lemma~\ref{ten:compression}, $\Phi$ is the same physical compression in every order and preserves the spin-one subspace for simultaneous rotations. On this subspace $\mathcal{R}=c\,\id$ with $c=-1/3$. Returning all terms to the same physical space and using $\sum_W|x_W|\le1$ and $\|Wj\|_2=\|j\|_2$ gives
-\fi
 \begin{equation}\label{ten:vector-bound}
     \|(\Phi-c\,\id)^p X\|_2\le C_p\epsilon^p .
 \end{equation}
-\ifChinese
-这里各个低阶子空间可随 $W$ 改变。以下直接对整个 $X$ 展开 $\Phi^\ell X$，以保留 \eqref{ten:point-bound} 首项中的 $\|X\|_2^2$。
-\else
 The low-degree subspaces used here may vary with $W$. We now expand $\Phi^\ell X$ on the whole sum $X$ to retain $\|X\|_2^2$ in the first term of \eqref{ten:point-bound}.
-\fi
 
-\ifChinese
-记 $H=\Phi-c\,\id$。对 $\ell\ge0$，空和取零，有
-\else
 Put $H=\Phi-c\,\id$. For $\ell\ge0$, with empty sums equal to zero, we have
-\fi
 \begin{equation}\label{ten:polynomial}
 \begin{aligned}
     \Phi^\ell&=T_\ell+U_\ell H^p,\\
@@ -583,30 +323,18 @@ Put $H=\Phi-c\,\id$. For $\ell\ge0$, with empty sums equal to zero, we have
        \binom{s}{p-1}c^{s-p+1}\Phi^{\ell-1-s}.
 \end{aligned}
 \end{equation}
-\ifChinese
-确实，当 $\ell\ge p-1$ 时，$\Phi T_\ell-T_{\ell+1}=\binom{\ell}{p-1}c^{\ell-p+1}H^p$，此前该差为零，递推即得第一式。由 $\|\Phi\|_{2\to2}\le1$，$\|H\|_{2\to2}\le1+|c|$ 及二项级数，
-\else
 Indeed, $\Phi T_\ell-T_{\ell+1}=\binom{\ell}{p-1}c^{\ell-p+1}H^p$ for $\ell\ge p-1$, and the difference vanishes earlier. Iterating this relation gives the first line. Since $\|\Phi\|_{2\to2}\le1$ and $\|H\|_{2\to2}\le1+|c|$, the binomial series gives
-\fi
 \begin{equation*}
     \sum_{\ell\ge0}\|T_\ell\|_{2\to2}
     \le\sum_{r=0}^{p-1}\frac{(1+|c|)^r}{(1-|c|)^{r+1}},
     \qquad
     \sup_{\ell\ge0}\|U_\ell\|_{2\to2}\le(1-|c|)^{-p}.
 \end{equation*}
-\ifChinese
-特别地，余项系数的上界与 $\ell$ 无关。由 $\theta_b$ 的酉性及 \eqref{ten:powers}，
-\else
 In particular the remainder coefficient is bounded independently of $\ell$. Unitarity of $\theta_b$ and \eqref{ten:powers} yield
-\fi
 \begin{equation*}
     n^2\|P_{b,n}X\|_2^2
     =n\|X\|_2^2+2\operatorname{Re}
       \sum_{\ell=1}^{n-1}(n-\ell)\langle X,\Phi^\ell X\rangle .
 \end{equation*}
-\ifChinese
-代入 \eqref{ten:polynomial}。$T_\ell$ 的贡献至多为 $C_p n\|X\|_2^2$，由 \eqref{ten:vector-bound}，余项的贡献至多为 $C_p n^2\|X\|_2\epsilon^p$。用 $\|X\|_2\le\|j\|_2$ 并除以 $n^2$，即得 \eqref{ten:point-bound}。
-\else
 Insert \eqref{ten:polynomial}. The $T_\ell$ terms contribute at most $C_p n\|X\|_2^2$. By \eqref{ten:vector-bound} the remainder contributes at most $C_p n^2\|X\|_2\epsilon^p$. Using $\|X\|_2\le\|j\|_2$ and dividing by $n^2$ proves \eqref{ten:point-bound}.
-\fi
 \end{proof}

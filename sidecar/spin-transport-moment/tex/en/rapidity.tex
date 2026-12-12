@@ -1,0 +1,116 @@
+\section{A rapidity difference quotient for physical time}\label{sec:rapidity}
+
+We next give a second representation of the flow.
+It will let us use a symmetry of the cut to analyze the spatial two-point limit.
+The ordered moment theorem is already proved, independently of this differentiation argument.
+
+\subsection{Differentiation before scaling}
+
+With \eqref{noise:fund} define
+\begin{equation}\label{rap:omega}
+ \Omega_{x,N}=-\frac{N}{2i}\overline{T_{x,N}}\,\partial_x T_{x,N},
+ \qquad \Omega_{0,N}=\Omega_N=N^{3/2}\omega .
+\end{equation}
+We justify both the derivative and the equality at zero.
+For fixed $N$, the map $x\mapsto T_{x,N}-1$ is continuously differentiable in $L^2(\rho_N)$.
+Indeed its Gram kernel is
+\begin{equation}\label{rap:gram}
+ \langle T_{x,N}-1,T_{y,N}-1\rangle_{L^2(\rho_N)}
+        =\frac{1}{N(1+N(x-y)^2)} .
+\end{equation}
+The isometry before \eqref{joint:isometry} reduces this to the overlap of two fundamental cut spins divided by $N$.
+In the two-slot interchange, the component transferred from the second slot to the first has coefficient $1/(1+d^2)$ by the flip formula in Lemma~\ref{noise:shift}, with $d=\sqrt{N}(x-y)$.
+Mixed difference quotients of the smooth kernel give Cauchy difference quotients of the vectors, and their limits have continuous Gram kernel.
+The derivative is tangent to the circle, so $\Omega_{x,N}$ is real.
+Since $(U_{(1,\lambda)}^{-1}-I)Q=(I-T)Q_{(1,\lambda)}^-$, differentiation at zero using \eqref{br:fundamental} gives $2i\mathcal{L}T^{-1}Q$ on the right.
+Thus $\partial_x\overline{T_{x,N}}|_{x=0}=2i\sqrt{N}\,\omega\,\overline{T}$, proving \eqref{rap:omega}.
+For fixed $N$, $\dd\mathbb{P}/\dd\rho_N=N|1-T|^2\le4N$, so the $L^2(\rho_N)$ difference quotient also converges in $L^2(\mathbb{P})$.
+The two measures are equivalent.
+The derivative, as a subsequential almost sure limit of difference quotients, is measurable in the carrier phases alone.
+Thus Lemma~\ref{noise:shift} extends to the family $\Omega_{x,N}$ by shifting its index $x$. This does not require a rapidity shift that fixes $\omega$.
+
+For $f\in C_c^\infty(\mathbb{R})$ and large enough $N$, $f(N\operatorname{Arg}z)$ is smooth on the circle since it vanishes near the cut.
+Differentiating $f(p_{x,N})-f(0)$ in $L^2(\rho_N)$ gives
+\begin{equation}\label{rap:chain}
+ f(p_{y,N})-f(p_{0,N})=-2\int_0^y f'(p_{x,N})\Omega_{x,N}\,\dd x .
+\end{equation}
+For the chain rule extend the circle function smoothly to a neighborhood.
+The remainder divided by the step is bounded by a constant times the absolute difference quotient of $T_{x,N}$ times $|T_{x+h,N}-T_{x,N}|$.
+The first factor converges in $L^2$ and the second is bounded and tends to zero in measure.
+This also proves continuity of the derivative.
+
+\begin{lemma}\label{rap:tangent}
+For every $\varepsilon>0$,
+\begin{equation}\label{rap:measure}
+ \lim_{y\to0}\limsup_{N\to\infty}
+ \rho_N\!\left\{\left|\frac{p_{y,N}-p_{0,N}}{y}+2\Omega_N\right|>\varepsilon\right\}=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $1\le q<4/3$, common rapidity shift and \eqref{sp:all} imply
+\begin{equation}\label{rap:integrable}
+ \int_{|p_{x,N}|\le R}|\Omega_{x,N}|^q\,\dd\rho_N
+       \le C_q R^{3q/2-1}.
+\end{equation}
+Indeed at $x=0$ the conditional tail at $p$ is bounded by $C\min(1,p^2 v^{-4/3})$ at level $v>0$.
+Integrate it to obtain $C_q |p|^{3q/2}$ for the conditional moment and use \eqref{pkt:marginal}.
+In particular the right side of \eqref{rap:chain} is in $L^1$ with norm $O_f(|y|)$.
+This follows also by restricting the $L^2$ identity first to finite-measure subsets and then exhausting the space.
+
+For $H_{x,N}=f'(p_{x,N})\Omega_{x,N}$ we claim
+\begin{equation}\label{rap:uniform}
+ \lim_{x\to0}\limsup_{N\to\infty}
+       \|H_{x,N}-H_{0,N}\|_{L^1(\rho_N)}=0 .
+\end{equation}
+First replace $f'$ by a smooth cutoff $\chi$ equal to $f'$ outside $[-2r,2r]$, zero on $[-r,r]$ and bounded by $\|f'\|_\infty$.
+The cost is $O_f(\sqrt{r})$ by \eqref{rap:integrable}.
+For fixed $1<q<4/3$ replace $\Omega_{x,N}$ by $\sin(\theta\Omega_{x,N})/\theta$ at cost $O_f(\theta^{q-1})$ for $0<\theta<1$, using $|v-\sin v|\le C_q|v|^q$.
+Now fix $\theta,r$.
+Replace the sine by the imaginary part of the word $V_{\xi,N}(\theta)$ with every rapidity increased by $\sqrt{N}x$.
+By \eqref{flow:error} and Lemma~\ref{noise:shift} the upper limit of the $L^1$ error is at most $C_{f,r,\theta}\xi^\gamma$.
+Here $\chi(p_{x,N})$ has uniformly bounded $L^2$ norm because its support avoids zero.
+
+For fixed $\xi$ the $L^2(\rho_N)$ distance between the shifted and unshifted words tends to zero in the order of limits in \eqref{rap:uniform}.
+Indeed telescope the fixed powers and use \eqref{joint:isometry} for the difference of each pair of labels followed by continuity in Lemma~\ref{joint:lines}.
+For the change in $\chi(p_{x,N})$ use the $L^1$ bound following \eqref{rap:integrable} with $f=\chi$.
+This proves \eqref{rap:uniform} by choosing $r,\theta,\xi$ successively.
+The argument makes no assumption about differentiability of a limiting trajectory.
+
+Divide \eqref{rap:chain} by $y$ and subtract $-2H_{0,N}$.
+The $L^1$ error tends to zero in the indicated iterated limit by \eqref{rap:uniform}, by reverse Fatou on $x/y\in[0,1]$ along any sequence $N\to\infty$, using the uniform $L^1$ bound.
+Choose $f$ equal to the identity on $[-R,R]$.
+The two endpoints outside that interval cost at most $C/R$ in $\rho_N$ measure by \eqref{pkt:marginal}.
+Markov's inequality followed by $R\to\infty$ proves \eqref{rap:measure}.
+\end{proof}
+
+\subsection{A change of rapidity}
+
+For $u\in\mathbb{R}$ let $g_u(z)=z/(1+uz)$.
+Set $y_\pm=\pm h/2$ and $b_\pm=(1+u y_\pm)^{-4}$ for small $h>0$.
+
+\begin{lemma}\label{rap:formula}
+On the full white noise space,
+\begin{equation}\label{rap:boost}
+ \mathrm{s}\!-\!\lim_{h\downarrow0}
+ D_{g_u(y_-)}\!\left(\frac{t b_-}{2h}\right)
+ D_{g_u(y_+)}\!\left(-\frac{t b_+}{2h}\right)
+       =\mathsf{S}_{2ut}\mathcal{T}_t .
+\end{equation}
+In particular $u=0$ expresses physical time by a symmetric rapidity difference.
+\end{lemma}
+
+\begin{proof}
+By \eqref{noise:dictionary} and Lemma~\ref{flow:group} the comparison on a generator $\mathcal{D}(V)q_z^a$ is the difference of two phases times $V_N(1-Z_{z,N})$.
+Their frequencies are
+\begin{equation*}
+ \frac{b_- p_{g_u(y_-),N}-b_+ p_{g_u(y_+),N}}{2h},
+ \qquad \Omega_N+2u p .
+\end{equation*}
+In the sense of \eqref{rap:measure} the difference tends to zero.
+Indeed $g_u(y)=y+O_u(y^2)$, $(1+uy)^{-4}=1-4uy+O_u(y^2)$.
+The error coefficients of $p$ and $\Omega_N$ tend to zero.
+Their tails are uniformly small in $\rho_N$ measure, for $p$ by \eqref{pkt:marginal} and for $\Omega_N$ by first excluding $|p|>R$ and using \eqref{rap:integrable}.
+On the set where the frequency difference exceeds $\varepsilon$ in absolute value use the bound four for the product of phase and increment differences.
+Elsewhere the phase difference is at most $|t|\varepsilon$ and $\|1-Z_{z,N}\|_{L^2(\rho_N)}^2$ stays bounded by \eqref{pkt:change}.
+This proves convergence on the generators. Bounded products and density prove the strong limit.
+\end{proof}

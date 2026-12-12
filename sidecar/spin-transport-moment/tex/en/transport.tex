@@ -1,22 +1,14 @@
-\section{\lang{The transport exponents}{输运指数}}\label{sec:transport}
+\section{The transport exponents}\label{sec:transport}
 
-\subsection{\lang{Choosing a finite number of scales}{选取有限多个尺度}}
+\subsection{Choosing a finite number of scales}
 
-\ifChinese
-现在合用引理 \ref{ten:point} 与引理 \ref{cut:uniform}。前者把一个新自旋的代价与旧标签的平方和联系起来，后者使这种节省在零动量和所有非零动量处同时保留。
-\else
 We now combine Lemmas~\ref{ten:point} and~\ref{cut:uniform}.
 The former measures the cost of a new spin through the sum of squares of the old labels.
 The latter preserves this gain simultaneously at zero and at nonzero momentum.
-\fi
 
 \begin{lemma}\label{trans:approx}
-\ifChinese
-给定 $0<\beta<1$。对每个充分大的实数 $R$，存在与时间演化对易的有限平均 $P$ 和有指数 $L^2$ 尾的中心化密度 $D_R$，满足
-\else
 Fix $0<\beta<1$.
 For every sufficiently large real $R$ there are a finite average $P$ commuting with the dynamics and a centered density $D_R$ with exponential $L^2$ tails such that
-\fi
 \begin{equation}\label{trans:split}
  j=Pj+\delta D_R,\qquad
  \sup_k\|Pj\|_k\le C_\beta R^{-\beta/2},\qquad
@@ -25,46 +17,28 @@ For every sufficiently large real $R$ there are a finite average $P$ commuting w
 \end{lemma}
 
 \begin{proof}
-\ifChinese
-先选整数 $d\ge1$，再选足够小的 $\lambda>0$，使 $d/[1+d(1+\lambda)]>\beta$。本节的 $\lambda$ 是尺度分离参数，各层快度均为零。
-固定正整数 $p$ 使 $p\lambda/2>d+1$。
-对大整数 $m$ 取
-\else
 Choose an integer $d\ge1$ and then a sufficiently small $\lambda>0$ so that $d/[1+d(1+\lambda)]>\beta$.
 Here $\lambda$ specifies the separation of scales. All rapidities in this construction are zero.
 Fix an integer $p\ge1$ with $p\lambda/2>d+1$.
 For a large integer $m$ take
-\fi
 \begin{equation}\label{trans:scale}
  a_i=\left\lceil m^{i(1+\lambda)/2}\right\rceil,\qquad
  P_i=P_{a_i,m},\qquad P=\prod_{i=1}^{d}P_i .
 \end{equation}
-\ifChinese
-对任意 $1\le \ell_r\le m$，向前 $i-1$ 层的平均中添加第 $i$ 层时，先前的向量是由至多 $m-1$ 个各类旧标签组成的子列表作用于 $j$ 的凸组合。引理 \ref{ten:point} 中的参数满足
-\else
 For arbitrary $1\le\ell_r\le m$, when layer $i$ is added to the preceding averages, the input is a convex combination of images of $j$ indexed by sublists with at most $m-1$ copies of each earlier label.
 The parameter of Lemma~\ref{ten:point} satisfies
-\fi
 \begin{equation*}
  \epsilon_i^2\le\frac{2+\sum_{r<i}(m-1)a_r^2}{a_i^2}
  \le C_d\,m^{-\lambda}.
 \end{equation*}
-\ifChinese
-于是每一步都将平方范数界乘以 $C_p/\ell_i$，再加上 $O_{d,p}(m^{-d-1})$。因 $\prod_{r\le i}\ell_r\le m^d$，乘上这个乘积后作有限次归纳得到
-\else
 Each step multiplies the bound on the squared norm by $C_p/\ell_i$ and adds $O_{d,p}(m^{-d-1})$.
 Multiplying by $\prod_{r\le i}\ell_r\le m^d$ and inducting for finitely many steps gives
-\fi
 \begin{equation}\label{trans:point}
  \left\|\prod_{i=1}^d P_{a_i,\ell_i} j\right\|_2^2
  \le \frac{C_{d,\lambda}}{\prod_{i=1}^d\ell_i}.
 \end{equation}
-\ifChinese
-令不用的边长为一即可得到 \eqref{cut:point} 中的每一条后缀估计，特别允许改变首边长度。由 \eqref{cut:bound}，
-\else
 Putting unused lengths equal to one supplies every suffix estimate in \eqref{cut:point}, including all choices of the first length.
 By \eqref{cut:bound},
-\fi
 \begin{equation}\label{trans:small}
  \sup_k\|Pj\|_k
  \le C_{d,\lambda} m^{-d/2}
@@ -72,14 +46,9 @@ By \eqref{cut:bound},
  \le C'_{d,\lambda}m^{-d/2}.
 \end{equation}
 
-\ifChinese
-记 $B_i=B_{(a_i,0),1}$。由 \eqref{car:generator} 和 \eqref{car:overlap}，
-$\delta B_i=(I-\theta_{a_i})j$，且 $\sup_k\|B_i\|_k^2\le\chi_{a_i}(2a_i^2-1)$。先对层内的幂次再对各层作望远镜求和，得到
-\else
 Write $B_i=B_{(a_i,0),1}$.
 Equations \eqref{car:generator} and \eqref{car:overlap} give $\delta B_i=(I-\theta_{a_i})j$ and $\sup_k\|B_i\|_k^2\le\chi_{a_i}(2a_i^2-1)$.
 Telescoping first over powers within a layer and then over layers gives
-\fi
 \begin{align}
  D_R&=\sum_{i=1}^{d}\left(\prod_{r<i}P_r\right)
  \frac{1}{m}\sum_{\ell=0}^{m-2}(m-1-\ell)\theta_{a_i}^{\ell} B_i ,
@@ -87,75 +56,46 @@ Telescoping first over powers within a layer and then over layers gives
  \delta D_R&=\sum_{i=1}^{d}\left(\prod_{r<i}P_r\right)(I-P_i)j
             =(I-P)j . \notag
 \end{align}
-\ifChinese
-各变换在每个纤维上均酉，故 $\sup_k\|D_R\|_k\le C\sum_i m a_i^2\le C_d m^{1+d(1+\lambda)}$。取 $m=\lfloor R^{1/[1+d(1+\lambda)]}\rfloor$，结合 \eqref{trans:small} 即得结论。整数 $d,p$ 在取整之前已经固定，证明不要求关于它们的一致常数。
-\else
 Unitarity in each fiber gives $\sup_k\|D_R\|_k\le C\sum_i m a_i^2\le C_d m^{1+d(1+\lambda)}$.
 Take $m=\lfloor R^{1/[1+d(1+\lambda)]}\rfloor$ and apply \eqref{trans:small}.
 The integers $d,p$ were fixed before rounding. This proof requires no uniform constants in those integers.
-\fi
 \end{proof}
 
-\subsection{\lang{Uniform upper bounds}{一致上界}}
+\subsection{Uniform upper bounds}
 
-\ifChinese
-积分 \eqref{trans:split}。由于 $\int_0^t\alpha_s\delta D_R\,\dd s=\alpha_tD_R-D_R$，有
-\else
 Integrate \eqref{trans:split}. Since $\int_0^t\alpha_s\delta D_R\,\dd s=\alpha_tD_R-D_R$,
-\fi
 \begin{equation}\label{trans:balance}
  \sqrt{V(k,t)}\le 2\|D_R\|_k+t\|Pj\|_k
  \le C_\beta(R+tR^{-\beta/2}) .
 \end{equation}
-\ifChinese
-取 $R=t^{2/(2+\beta)}$，则平方界为 $C_\beta t^{4/(2+\beta)}$。给定 $\varepsilon>0$，选定充分接近一的 $\beta<1$。由 $V(k,t)\le t^2/8$ 可补上有界时间段。
-对 $0<w\le1$，当 $t=1/w$ 且 $|\omega|\le w$ 时，\eqref{space:kernel} 的积分核至少为 $4t^2/\pi^2$。由此
-\else
 Taking $R=t^{2/(2+\beta)}$ gives the squared bound $C_\beta t^{4/(2+\beta)}$.
 For a prescribed $\varepsilon>0$, fix $\beta<1$ sufficiently close to one. The trivial bound $V(k,t)\le t^2/8$ covers the remaining bounded interval.
 For $0<w\le1$, take $t=1/w$. The kernel in \eqref{space:kernel} is at least $4t^2/\pi^2$ when $|\omega|\le w$.
 Thus
-\fi
 \begin{equation}\label{trans:upper}
  \sup_k V(k,t)\le C_\varepsilon t^{4/3+\varepsilon}\quad(t\ge1),
  \qquad
  \sup_k\mu_k([-w,w])\le C_\varepsilon w^{2/3-\varepsilon}
  \quad(0<w\le1).
 \end{equation}
-\ifChinese
-尤其每个动量的流谱在零频都没有原子。由 $|F|\le1$ 和 \eqref{space:continuity}，对非零 $k$ 还有 $V(k,t)\le q(k)^{-2}$。在 $[-\pi,\pi]$ 上 $q(k)\ge 2|k|/\pi$，因而对 $H\ge1$，
-\else
 In particular the current spectrum has no atom at zero frequency at any momentum.
 By $|F|\le1$ and \eqref{space:continuity}, also $V(k,t)\le q(k)^{-2}$ for $k\ne0$.
 Since $q(k)\ge2|k|/\pi$ on $[-\pi,\pi]$, for $H\ge1$ we have
-\fi
 \begin{equation}\label{trans:integral}
  \int_{-\pi}^{\pi}\min\{H,q(k)^{-2}\}\frac{\dd k}{2\pi}
  \le C\left(H\int_0^{H^{-1/2}}\dd k+
        \int_{H^{-1/2}}^\pi k^{-2}\,\dd k\right)\le C'\sqrt{H} .
 \end{equation}
-\ifChinese
-代 $H=\max\{1,C_\varepsilon t^{4/3+\varepsilon}\}$，利用 \eqref{space:two}，两个矩的上界分别为 $C'_\varepsilon t^{2/3+\varepsilon/2}$ 和 $C'_\varepsilon t^{4/3+\varepsilon}$。
-\else
 With $H=\max\{1,C_\varepsilon t^{4/3+\varepsilon}\}$, \eqref{space:two} now gives the respective upper bounds $C'_\varepsilon t^{2/3+\varepsilon/2}$ and $C'_\varepsilon t^{4/3+\varepsilon}$.
-\fi
 
-\subsection{\lang{A lower bound on a shrinking interval of momenta}{收缩动量区间上的下界}}
+\subsection{A lower bound on a shrinking interval of momenta}
 
-\ifChinese
-上界构造使用零快度。要从同一个流中测出低频质量，现在选一个非零快度载体。关键是 \eqref{trans:upper} 已经把该载体在高频区可以贡献的重叠量限制住了。
-\else
 The upper bound used zero rapidity.
 We now test the same current against a carrier at nonzero rapidity.
 The key is that \eqref{trans:upper} already limits how much of the overlap with this carrier can come from high frequencies.
-\fi
 
 \begin{lemma}\label{trans:window}
-\ifChinese
-对每个 $\eta>0$，存在 $c_\eta>0$ 和 $w_\eta>0$，使得
-\else
 For each $\eta>0$ there exist $c_\eta>0$ and $w_\eta>0$ such that
-\fi
 \begin{equation}\label{trans:lower}
  \mu_k([-w,w])\ge c_\eta w^{2/3+\eta}
  \qquad\left(0<w\le w_\eta,\quad
@@ -163,128 +103,80 @@ For each $\eta>0$ there exist $c_\eta>0$ and $w_\eta>0$ such that
 \end{equation}
 \end{lemma}
 \begin{proof}
-\ifChinese
-固定正整数 $A$，记 $Y=B_{(A,A),0}$，$U=\theta_{(A,A)}$。由 \eqref{car:generator} 和 \eqref{car:probe}，
-\else
 For an integer $A\ge1$ put $Y=B_{(A,A),0}$ and $U=\theta_{(A,A)}$.
 By \eqref{car:generator} and \eqref{car:probe},
-\fi
 \begin{equation}\label{trans:probe}
  \delta Y=(I-U)T^{-1}j,\qquad
  \|Y\|_k\le C A^2,\qquad |(j,Y)_k|\ge c A\quad (|k|\le A^{-2}).
 \end{equation}
-\ifChinese
-在纤维 $\mathcal{H}_k$ 记 $\Pi_E$ 为 $\mathcal{L}$ 对 Borel 集 $E$ 的谱投影。由于 $U,T$ 与 $\Pi_E$ 对易且均为酉算子，复测度 $\gamma(E)=(j,\Pi_E(I-U)T^{-1}j)_k$ 满足
-\else
 In $\mathcal{H}_k$ let $\Pi_E$ be the spectral projection of $\mathcal{L}$ on a Borel set $E$.
 Since $U,T$ are unitary and commute with $\Pi_E$, the complex measure $\gamma(E)=(j,\Pi_E(I-U)T^{-1}j)_k$ satisfies
-\fi
 \begin{equation*}
  |\gamma(E)|\le\|\Pi_E j\|_k\,\|(I-U)T^{-1}\Pi_E j\|_k
  \le2\mu_k(E).
 \end{equation*}
-\ifChinese
-对任意有限分割求和得到 $|\gamma|\le2\mu_k$。记 $\Pi_w=\Pi_{[-w,w]}$。仅在 $|\omega|>w$ 上使用有界乘子 $1/(i\omega)$。对 $0<w\le1$，由 \eqref{trans:upper} 得
-\else
 Summing over arbitrary finite partitions gives $|\gamma|\le2\mu_k$ for total variation.
 Put $\Pi_w=\Pi_{[-w,w]}$.
 Use the bounded multiplier $1/(i\omega)$ only on $|\omega|>w$.
 For $0<w\le1$, \eqref{trans:upper} gives
-\fi
 \begin{equation}\label{trans:high}
  \big|(j,(I-\Pi_w)Y)_k\big|
  \le 2\int_{|\omega|>w}\frac{\dd\mu_k(\omega)}{|\omega|}
  \le C_\varepsilon w^{-1/3-\varepsilon}.
 \end{equation}
-\ifChinese
-具体地，频带 $s<|\omega|\le\min(2s,1)$ 的贡献至多为 $C_\varepsilon s^{-1/3-\varepsilon}$，取 $s=2^l w<1$ 求和。一以上只需总质量 $1/8$。上界与标签 $A$ 无关。
-\else
 Indeed each band $s<|\omega|\le\min(2s,1)$ contributes at most $C_\varepsilon s^{-1/3-\varepsilon}$.
 Sum over $s=2^l w<1$ and use the mass $1/8$ above one.
 The bound is independent of $A$.
-\fi
 
-\ifChinese
-取 $0<\varepsilon<\min(\eta/4,1/3)$，再取 $A=\lceil w^{-1/3-\eta/2}\rceil$。则 $A^{-2}\ge w^{2/3+\eta}/4$，且 \eqref{trans:high} 的右端为 $o(A)$。在所述动量区间上一致有
-\else
 Take $0<\varepsilon<\min(\eta/4,1/3)$ and then $A=\lceil w^{-1/3-\eta/2}\rceil$.
 Thus $A^{-2}\ge w^{2/3+\eta}/4$ and the right side of \eqref{trans:high} is $o(A)$.
 Uniformly throughout the stated momentum interval,
-\fi
 \begin{equation*}
  c A/2\le |(j,\Pi_wY)_k|
  \le \mu_k([-w,w])^{1/2} C A^2 .
 \end{equation*}
-\ifChinese
-移项并平方即得 \eqref{trans:lower}。
-\else
 Rearranging and squaring proves \eqref{trans:lower}.
-\fi
 \end{proof}
 
-\begin{proof}[\lang{Proof of Theorem~\ref{main:moment}}{定理~\ref{main:moment} 的证明}]
-\ifChinese
-对任意充分大的实数 $t$，在引理 \ref{trans:window} 中取 $w=1/t$。再用一次 \eqref{space:kernel} 在内带上的下界，得到
-\else
+\begin{proof}[Proof of Theorem~\ref{main:moment}]
 For any sufficiently large real $t$ put $w=1/t$ in Lemma~\ref{trans:window}.
 Using the lower bound for the kernel in \eqref{space:kernel} once more on the inner band gives
-\fi
 \begin{equation}\label{trans:time}
  V(k,t)\ge c_\eta t^{4/3-\eta}
  \qquad \left(|k|\le\tfrac{1}{4} t^{-2/3-\eta}\right).
 \end{equation}
-\ifChinese
-在 $k=0$ 处求值给出 $M_2(t)\ge c'_\eta t^{4/3-\eta}$。对整个窗口积分则由 \eqref{space:two} 得 $M_1(t)\ge c''_\eta t^{2/3-2\eta}$。可先把 $\eta$ 取为容许损失的一半。这与 \eqref{trans:upper}、\eqref{trans:integral} 所得上界合起来即为所求。每个 $t$ 使用自己的正核下界，无须对 $t$ 再作平均。
-\else
 Evaluation at $k=0$ gives $M_2(t)\ge c'_\eta t^{4/3-\eta}$.
 Integration over the entire interval in \eqref{space:two} gives $M_1(t)\ge c''_\eta t^{2/3-2\eta}$.
 One may take $\eta$ to be half the prescribed loss.
 Together with the upper bounds from \eqref{trans:upper} and \eqref{trans:integral}, this proves the assertion.
 At every $t$ we used a positive kernel bound for that very time, with no further time averaging.
-\fi
 \end{proof}
 
-\begin{proof}[\lang{Proof of Theorem~\ref{main:current}}{定理~\ref{main:current} 的证明}]
-\ifChinese
-低频质量的两侧界即 \eqref{trans:upper} 和 \eqref{trans:lower}。在 $k=0$，流的时间自相关为 $G(t)=(j,\alpha_t j)_0$，其绝对值至多为 $1/8$。对 $w>0$，利用谱测度的偶性并交换积分得
-\else
+\begin{proof}[Proof of Theorem~\ref{main:current}]
 The two bounds on low-frequency mass are \eqref{trans:upper} and \eqref{trans:lower}.
 At $k=0$ the current autocorrelation $G(t)=(j,\alpha_t j)_0$ has modulus at most $1/8$.
 For $w>0$, by evenness of the spectral measure and Fubini's theorem,
-\fi
 \begin{equation}\label{trans:laplace}
  \int_0^\infty e^{-wt}G(t)\,\dd t
  =\int_{\mathbb{R}}\frac{w}{w^2+\omega^2}\,\dd\mu_0(\omega).
 \end{equation}
-\ifChinese
-在 $[-w,w]$ 内，核介于 $1/(2w)$ 与 $1/w$ 之间。外侧只需 \eqref{trans:high} 对 $1/|\omega|$ 积分的上界。由此得到 $w^{-1/3+o(1)}$。
-\else
 On $[-w,w]$ the kernel lies between $1/(2w)$ and $1/w$.
 Outside, apply the integral bound for $1/|\omega|$ in \eqref{trans:high}.
 This gives $w^{-1/3+o(1)}$.
-\fi
 \end{proof}
 
-\begin{remark}[\lang{A time-domain check}{时域中的另一种检验}]
-\ifChinese
-还可直接从 \eqref{trans:upper} 的时间界与 \eqref{trans:probe} 推出 \eqref{trans:time}。置 $\bar{j}_s=J_s/s$。群律给 $\bar{j}_{2s}-\bar{j}_s=(\alpha_s-I)\bar{j}_s/2$。由 $(\alpha_s-I)Y=(I-U)T^{-1}J_s$ 和酉性，
-\else
+\begin{remark}[A time-domain check]
 One can also derive \eqref{trans:time} directly from the time bound in \eqref{trans:upper} and \eqref{trans:probe}.
 Write $\bar{j}_s=J_s/s$.
 The group law gives $\bar{j}_{2s}-\bar{j}_s=(\alpha_s-I)\bar{j}_s/2$.
 By $(\alpha_s-I)Y=(I-U)T^{-1}J_s$ and unitarity,
-\fi
 \begin{equation*}
  |(\bar{j}_{2s}-\bar{j}_s,Y)_k|
  \le\frac{\|J_s\|_k}{2s}\|(\alpha_{-s}-I)Y\|_k
  \le\frac{V(k,s)}{s} .
 \end{equation*}
-\ifChinese
-在 $s=t/2,t/4,\ldots$ 求和。对 $s\le1$ 用 $V(k,s)\le s^2/8$，并用强连续性令 $\bar{j}_s\to j$，得 $|(j-\bar{j}_t,Y)_k|\le C_\varepsilon t^{1/3+\varepsilon}$，与 $A$ 无关。取 $A=\lceil t^{1/3+\eta/2}\rceil$ 且 $\varepsilon<\eta/2$，由 \eqref{trans:probe} 与 Cauchy--Schwarz 不等式再得 $\|\bar{j}_t\|_k\ge c/A$，窗口与 \eqref{trans:time} 相同。
-\else
 Sum over $s=t/2,t/4,\ldots$, using $V(k,s)\le s^2/8$ for $s\le1$ and $\bar{j}_s\to j$ by strong continuity.
 This gives $|(j-\bar{j}_t,Y)_k|\le C_\varepsilon t^{1/3+\varepsilon}$ independently of $A$.
 Take $A=\lceil t^{1/3+\eta/2}\rceil$ and $\varepsilon<\eta/2$.
 Equation~\eqref{trans:probe} and Cauchy--Schwarz again give $\|\bar{j}_t\|_k\ge c/A$ on the window in \eqref{trans:time}.
-\fi
 \end{remark}

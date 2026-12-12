@@ -1,0 +1,213 @@
+\section{Reconstruction from two-sided white noise}\label{sec:noise}
+
+We first identify the spatial shift as a limit of short steps at the cut.
+A long product of the two-by-two matrices in \eqref{joint:G} then recovers each cut direction from these increments.
+Reading the product in the other direction will rule out hidden variables in inverse words.
+
+\subsection{Displacements at real rapidity}
+
+For $x\in\mathbb{R}$ put
+\begin{equation}\label{noise:fund}
+ T_{x,N}=U_{(1,\sqrt{N}x)},\qquad
+ p_{x,N}=N\operatorname{Arg}T_{x,N},\qquad p_{0,N}=p=Nk ,
+\end{equation}
+with arguments in $(-\pi,\pi]$.
+We use one joint spectral space for each $N$. One can take the consistent extensions of the finite joint probabilities in Section~\ref{sec:packet}, with the cylinder $\sigma$-algebra, and then use \eqref{pkt:change}.
+
+\begin{lemma}\label{noise:shift}
+The joint measure $\rho_N$ on the carrier phases is invariant under a common shift of the rapidities.
+Each $p_{x,N}$ has the marginal \eqref{pkt:marginal}.
+With $\delta_\xi=4\xi^2/3$ and $m_\xi(s)$ a nearest integer to $s/\delta_\xi$, for $0<\xi\le 1$, $|s|\le S$,
+\begin{equation}\label{noise:approx}
+ \limsup_{N\to\infty}
+ \|Z_{x+i\xi,N}^{m_\xi(s)}-e^{is p_{x,N}}\|_{L^2(\rho_N)}
+       \le C_S\xi^{1/7}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Under the spectral probability of $Q_A/\sqrt{v_a}$ the integer moments of all carrier phases are unchanged if $A$ and all the other labels are translated by the same rapidity.
+Indeed the finite inner product construction of Lemma~\ref{pkt:sphere} uses interchanges depending only on differences.
+To divide by $|1-T_{x,N}|^2$ we check that $T_{x,N}=1$ is a null event under the original probability of $Q$.
+At a crossing of two fundamental spins the gate \eqref{car:phase} is $(dI-iP)/\sqrt{1+d^2}$ up to a scalar phase, with $P$ the flip and $d$ the rapidity difference.
+Conjugating a traceless spin in the first slot and tracing the second multiplies it by $d^2/(1+d^2)$.
+The two cross terms cancel, and the swapped spin traces to zero.
+Moving the marked fundamental spin past $l$ fresh slots therefore gives
+\begin{equation*}
+ \mathbb{E}_{\mathbb{P}} T_{x,N}^{l}
+       =\left(\frac{Nx^2}{1+Nx^2}\right)^l\qquad(l\ge 1).
+\end{equation*}
+Cesàro averaging excludes an atom at the point $1$.
+Thus \eqref{pkt:change} also reads
+$\dd\rho_N=\dd\mathbb{P}_{(1,\sqrt{N}x)}/(N|1-T_{x,N}|^2)$.
+This proves invariance, including for the singular measure, and translates \eqref{pkt:marginal} and \eqref{pkt:phase} to $x$.
+\end{proof}
+
+\begin{lemma}\label{noise:translation}
+There are commuting strongly continuous groups $D_x(s)$, $s\in\mathbb{R}$, of measure-preserving automorphisms, commuting with the $\mathcal{D}_z$.
+For $s\ge0$ there are vector increments $\boldsymbol{W}_x(s)$ with
+\begin{equation}\label{noise:limit}
+ D_x(s)=\mathrm{s}\!-\!\lim_{\xi\downarrow0}\mathcal{D}_{x+i\xi}^{m_\xi(s)},
+ \qquad
+ \boldsymbol{W}_x(s)=\lim_{\xi\downarrow0}^{L^2}
+          \boldsymbol{q}_{(x+i\xi)^{m_\xi(s)}} .
+\end{equation}
+The superscript on a label denotes a repeated list.
+The first limit holds also for negative $s$.
+Both limits hold along $x'\to x$, $\xi\downarrow0$ and integers $m$ with $m\delta_\xi\to s$, using $m\ge0$ for the second.
+\end{lemma}
+
+\begin{proof}
+At fixed $x,s$, compare two radii by \eqref{joint:isometry}.
+For the sums the distance is the limit of the $L^2(\rho_N)$ distance of the two powers.
+For the pullbacks acting on a generator $\mathcal{D}(V)q_w^a$, the difference of powers is multiplied by $V_N(1-Z_{w,N})$ of modulus at most two.
+Both distances are bounded by $C_S(\xi^{1/7}+(\xi')^{1/7})$ by \eqref{noise:approx}.
+Convergence on the bounded generators extends to products and then to all of $L^2$.
+The limits preserve probability, conjugation and products of bounded variables by uniform boundedness in $L^\infty$ and continuity of multiplication on such balls.
+In particular indicators go to indicators.
+We can choose odd rounding in $s$, so both an operator and its inverse converge strongly, giving inverse limits.
+For the group law use \eqref{noise:approx} on the generators and multiply the limiting phases at the same $N$ before passing to the limit.
+All commutations are inherited.
+
+In more detail, \eqref{joint:isometry} now allows the replacements
+\begin{equation}\label{noise:dictionary}
+ \begin{aligned}
+ \mathcal{D}_z&\ \longleftrightarrow\ Z_{z,N},&
+ D_x(s)&\ \longleftrightarrow\ e^{is p_{x,N}},\\
+ q_I^a&\ \longleftrightarrow\ 1-Z_{I,N},&
+ W_x^a(s)&\ \longleftrightarrow\ 1-e^{is p_{x,N}}\quad(s\ge0).
+ \end{aligned}
+\end{equation}
+For a finite linear combination of translated vectors of one component $a$, the classical norm on the left equals the limit of the spectral norms on the right.
+For several components use orthogonal copies of the scalar spectral space, by simultaneous rotation invariance.
+To verify equality, replace new entries by fixed powers, use \eqref{joint:isometry}, then remove the replacements by \eqref{noise:approx}.
+All untranslated spectral vectors here have modulus at most two.
+Consequently
+\begin{equation}\label{noise:add}
+ \boldsymbol{W}_x(s+r)=\boldsymbol{W}_x(s)+D_x(s)\boldsymbol{W}_x(r)
+ \qquad (s,r\ge0).
+\end{equation}
+
+The marginal bound gives
+$\|e^{is p_{x,N}}-e^{ir p_{x,N}}\|_{L^2(\rho_N)}^2\le C|s-r|$.
+This gives continuity in $s$, uniformly in $x$ on each generator, and permits any rounding with $m\delta_\xi\to s$.
+For fixed $s$, \eqref{noise:approx} and the preceding Cauchy bounds approximate the limits uniformly in $x$.
+At fixed radius and power the approximants are continuous in $x$ by Lemma~\ref{joint:lines}.
+This proves joint continuity and the stated moving-parameter limits.
+\end{proof}
+
+Put $\mathsf{S}_s=D_0(s)$ and define, for $l<r$,
+\begin{equation}\label{noise:interval}
+ W^a([l,r])=\mathsf{S}_l W_0^a(r-l)
+       \quad\longleftrightarrow\quad e^{ilp}(1-e^{i(r-l)p}).
+\end{equation}
+Endpoints are immaterial.
+These are the increments of standard three-component white noise on the line.
+Indeed for nonnegative, ordered endpoints use nested prefixes of one repeated list with label $i\xi$.
+Its summands are independent $2\xi n$ with covariance $\delta_\xi I_3$.
+The central limit theorem for bounded infinitesimal summands gives independent Gaussian increments, and \eqref{noise:limit} identifies the joint law on the original space.
+Additivity follows from \eqref{noise:add}. Translation by $\mathsf{S}$ covers negative endpoints.
+Integration against step functions extends by isometry and complex linearity to $W^a(f)$ for $f\in L^2(\mathbb{R})$.
+By prefix independence and passage to the limit,
+$\mathsf{S}_s n_w$ is uniform and independent of all the increments in $[0,s]$.
+For this last assertion first use finitely many nested prefixes ending at $m_\xi(s)$, then the algebra they generate in the limit.
+
+\subsection{A matrix determined by the increments}
+
+Fix $s>0$, $w\in\mathbb{H}$. Let $I=(i\xi)^m$, $m=m_\xi(s)$, taking $\xi$ small enough that $i\xi\ne w$.
+Write $n_1,\ldots,n_m$ for the successive directions in this list.
+Up to a scalar, $G_I(w)$ equals the determinant-one matrix
+\begin{equation}\label{noise:matrix}
+ M_{\xi,s}(w)=c_\xi^m\prod_{j=1}^m(I_2+A_j),\qquad
+ A_j=-\frac{i\xi}{w}n_j\cdot\boldsymbol{\sigma},\qquad
+ c_\xi=(1+\xi^2/w^2)^{-1/2},
+\end{equation}
+where $c_\xi\to1$ and the first factor is on the left.
+
+\begin{lemma}\label{noise:recovery}
+The matrices \eqref{noise:matrix} converge in probability-space $L^2$ to a determinant-one matrix $M_s(w)$ measurable with respect to the increments on $[0,s]$.
+Let $B=M_s(w)^{-\dagger}$ or $M_s(w)^{-1}$, and let $[u]$ be an independent uniform line with unit representative.
+For a measurable choice $[u_*]$ of a leading left singular line of $B$, and $\kappa=\operatorname{Im}(w)/|w|^2$,
+\begin{equation}\label{noise:contract}
+ \mathbb{E}\,|n([Bu])-n([u_*])|\le 2e^{-3\kappa^2s/8},
+\end{equation}
+where $n([v])$ is the unit vector of the line $[v]$.
+\end{lemma}
+
+\begin{proof}
+Use the normalized Hilbert--Schmidt norm for the matrices.
+Expand the product by subsets of positions. Different subsets give orthogonal terms in $L^2$, by conditioning on a position in their symmetric difference.
+A term with $d$ positions has squared norm $r^d$, $r=\xi^2/|w|^2$, before the scalar factor.
+Split the positions into $b$ consecutive blocks with endpoints $m_\xi(js/b)$, $0\le j\le b$.
+Replace each block by $I_2+\sum_{j\in J}A_j$ for that block $J$.
+Every discarded term uses a pair in at least one block, so the squared error is at most
+\begin{equation}\label{noise:block}
+ E_{\xi,b}=|c_\xi|^{2m} r^2(1+r)^{m-2}\sum_J \binom{|J|}{2},
+ \qquad
+ \limsup_{\xi\downarrow0} E_{\xi,b}\le C_{s,w}/b .
+\end{equation}
+For fixed $b$, the block sums converge in $L^2$ by \eqref{noise:limit} and \eqref{noise:add} to $-i\boldsymbol{W}(J')\cdot\boldsymbol{\sigma}/(2w)$ on the corresponding spatial intervals $J'$.
+They have uniformly bounded moments of every fixed order by independence, centering and bounded step size.
+For instance, any real component has exponential moment at parameter $u$ bounded by $\exp(C_{s,w}u^2)$ using $\cosh v\le e^{v^2/2}$.
+Interpolation and Hölder's inequality therefore give $L^2$ convergence of the fixed block product.
+Also $c_\xi^m\to\exp(-3s/(8w^2))$.
+Now let $b\to\infty$ in \eqref{noise:block}. This proves convergence on the given space and measurability of the limit.
+Continuity of the determinant gives determinant one.
+
+For either inverse operation, each finite factor has squared singular values $e^{\pm\ell/2}$ with
+\begin{equation*}
+ \ell=\log\frac{|w+i\xi|^2}{|w-i\xi|^2}=4\kappa\xi+O_w(\xi^3).
+\end{equation*}
+Apply the factors in their order of action to a unit column, renormalizing after each step.
+The next axis is independent and uniform, so the multiplier of the squared length has law $\cosh(\ell/2)+U\sinh(\ell/2)$ with $U$ uniform on $[-1,1]$, independently of the incoming direction.
+Its negative half moment is
+\begin{equation*}
+ \frac{1}{2}\int_{-1}^{1}\frac{\dd v}{\sqrt{\cosh(\ell/2)+v\sinh(\ell/2)}}
+       =\frac{1}{\cosh(\ell/4)} .
+\end{equation*}
+The $m$th power tends to $e^{-3\kappa^2s/8}$.
+Pass to the limit with an independent input using Fatou's lemma along an almost surely converging subsequence.
+The smaller singular value of $B$ is $\|B\|_{\mathrm{op}}^{-1}\le1$, so the sine of the angle from $Bu$ to the leading left line is at most $1/\|Bu\|$.
+The distance of the two unit vectors on the sphere is twice this sine, proving \eqref{noise:contract}.
+\end{proof}
+
+\subsection{No extra randomness}
+
+\begin{theorem}[Two-sided reconstruction]\label{noise:complete}
+Modulo null sets, $\mathcal{A}_+$ is the algebra of the increments on $[0,\infty)$.
+The entire probability space of Lemma~\ref{joint:law} is generated by the increments on $\mathbb{R}$.
+Each $\mathcal{D}_z$ is therefore an invertible measure-preserving transformation of this white noise.
+\end{theorem}
+
+\begin{proof}
+In the first identity of \eqref{joint:kernel}, let $\xi\downarrow0$ in the preceding repeated list.
+By convergence in probability and continuity on invertible matrices,
+\begin{equation}\label{noise:forward}
+ [v_w]=[M_s(w)^{-\dagger}\mathsf{S}_s v_w].
+\end{equation}
+The input line is independent of the increments on $[0,s]$.
+By \eqref{noise:contract}, $n_w$ is an $L^1$ limit as $s\to\infty$ of directions computed from these increments alone.
+Conversely, \eqref{noise:limit} and \eqref{joint:cocycle} put the half-line increments in $\mathcal{A}_+$.
+
+Let $\mathcal{A}$ be the algebra of all spatial increments and write $n_z(l)=\mathsf{S}_l n_z$, with the same convention on lines.
+For $z=\beta+i\alpha$ put $\boldsymbol{Y}=\mathcal{D}_z\boldsymbol{W}$.
+Permuting the extra slot $z$ past a repeated list in \eqref{joint:cocycle}, then taking the limit and translating, gives
+\begin{equation}\label{noise:inverse}
+ \boldsymbol{Y}([l,r])=\boldsymbol{W}([l,r])+2\alpha(n_z(r)-n_z(l)),
+ \qquad
+ n_z(l)\ \perp\!\!\!\perp\ \sigma(\boldsymbol{Y}|_{[l,\infty)}).
+\end{equation}
+The independence follows from Lemma~\ref{joint:law} and the half-line identification.
+In particular $\mathcal{D}_z\mathcal{A}\subset\mathcal{A}$.
+The \emph{right} kernel in \eqref{joint:kernel} now gives
+\begin{equation}\label{noise:backward}
+ [v_z(r)]=[(M_{l,r}^{Y}(z))^{-1}v_z(l)],\qquad
+ M_{l,r}^{Y}(z)=\mathsf{S}_l\mathcal{D}_z M_{r-l}(z) .
+\end{equation}
+This matrix is the same measurable function of the output increments in $[l,r]$ as before.
+Use \eqref{noise:contract} for the inverse, with the independent line at $l$.
+Holding $r$ fixed and sending $l\to-\infty$ recovers $n_z(r)$ from $\boldsymbol{Y}$.
+Equation~\eqref{noise:inverse} now recovers $\boldsymbol{W}$, giving equality of the two algebras.
+Thus $\mathcal{A}$ contains the cut directions and is invariant under every signed word.
+By generation in Lemma~\ref{joint:law} it is the whole algebra.
+All recoveries can be made along countable sequences at fixed labels. Rational endpoints generate the noise algebra.
+\end{proof}

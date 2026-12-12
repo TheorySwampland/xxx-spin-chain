@@ -1,0 +1,194 @@
+\section{Comparison with the physical frequency}\label{sec:bridge}
+
+Our goal is to approximate the unitary evolution at momentum $k=O(1/N)$ and time $N^{3/2}t$ by a function of finitely many auxiliary transformations. Section~\ref{sec:uniform} gives the error bound \eqref{un:comparison} at each momentum.
+We first represent the physical current by a rapidity derivative at the fundamental label and then compare two sets of difference quotients at neighboring scales.
+The two sets extrapolate a common polynomial to the same value.
+This cancellation controls the projection of the current onto the right half-chain before we introduce momentum-dependent phases.
+
+\subsection{A finite set of rapidities}
+
+In this section take interpolation degree $D=1024$ and index the nodes by $\mathcal{J}=\{2,3,\ldots,D+2\}$. For positive integers $b$ define
+\begin{equation}\label{br:node}
+ \begin{aligned}
+ a_j&=jb,\qquad h_a=\sqrt{a^2-1},&
+ w_j(b)&=\prod_{\substack{l\in\mathcal{J}\\ l\ne j}}
+              \frac{b^{-2}-l^2}{j^2-l^2},\\
+ \Omega_a&=\frac{U_{(a,h_a)}^{-1}-U_{(a,-h_a)}^{-1}}{4i h_a v_a}
+       \quad(a\ge2),&
+ L_b&=\sum_{j\in\mathcal{J}}w_j(b)\Omega_{jb}.
+ \end{aligned}
+\end{equation}
+Here $h_a$ denotes the chosen rapidity. The spectral function $L_b$ may be complex.
+The weights are fixed polynomials in $b^{-2}\in[0,1]$, so $\sum_j|w_j(b)|$ is uniformly bounded.
+Lagrange interpolation gives, for any vector-valued polynomial $F$ of degree at most $D$,
+\begin{equation}\label{br:interpolate}
+ \sum_{j\in\mathcal{J}} w_j(b) F\bigl((jb)^2\bigr)=F(1).
+\end{equation}
+
+\subsection{The current at the left cut}
+
+Equation~\eqref{car:exchange} gives $(T-I)Q_A^-=(I-U_A^{-1})Q$. Put
+\begin{equation*}
+ J_a^\circ=\frac{Q_{(a,h_a)}^--Q_{(a,-h_a)}^-}{4h_a v_a}\quad(a\ge2),
+ \qquad J[b]=\sum_{j\in\mathcal{J}}w_j(b)J_{jb}^\circ .
+\end{equation*}
+Then $iL_b Q=(I-T)J[b]$. The fundamental label gives
+\begin{equation}\label{br:fundamental}
+ J_1^\circ=\frac{1}{2}\left.\partial_\lambda Q_{(1,\lambda)}^-\right|_{\lambda=0}
+       =2j_{-2},\qquad
+ i\mathcal{L} T^{-1}Q=(I-T)J_1^\circ .
+\end{equation}
+To verify the normalization and sign, write $\boldsymbol{q}_\lambda=2U_{(1,\lambda)}^{-1}\boldsymbol{B}_{(1,\lambda),0}$, with $z$ component $Q_{(1,\lambda)}^-$.
+By \eqref{car:left}, the inverse column runs to the left from site $-1$ with rapidity $-\lambda$.
+Use the spin-$1/2$ anticommutation relations in \eqref{car:expansion} and reverse the two commuting arguments of the cross product to get
+\begin{equation*}
+ (1+\lambda^2)\boldsymbol{q}_\lambda
+   =2\boldsymbol{S}_{-1}+\lambda^2 T^{-1}\boldsymbol{q}_\lambda
+      +\lambda(T^{-1}\boldsymbol{q}_\lambda)\times(2\boldsymbol{S}_{-1}).
+\end{equation*}
+Each component has operator norm at most one. Thus the equation first gives $\boldsymbol{q}_\lambda=2\boldsymbol{S}_{-1}+O(|\lambda|)$, and substitution gives $4j_{-2}$ for the $z$ component of its derivative at zero.
+Shifting $\delta Q=2(T^{-1}-I)j$ one site to the left gives the second identity in \eqref{br:fundamental}.
+
+We consider two current differences $Y$ and their corresponding spectral differences $\Delta$. Both rows satisfy $i\Delta Q=b^{-2}(I-T)Y$.
+\begin{equation}\label{br:difference}
+ \begin{array}{c|cc}
+ &Y&\Delta\\ \hline
+ b\le b'\le2b & b^2(J[b]-J[b']) & L_b-L_{b'}\\
+ b=1 & J_1^\circ-J[1] & \omega e^{-ik}-L_1
+ \end{array}
+\end{equation}
+
+\begin{lemma}[Projection of the current difference]\label{br:projection}
+For either row of \eqref{br:difference} and integers $l\ge2$,
+\begin{equation}\label{br:local}
+ \|Y\|_2\le C,\qquad \sup_k\|Y\|_k\le Cb,\qquad
+ \|Y-\mathbb{E}_{[-l,-1]}Y\|_2\le Ce^{-c l/b^2}.
+\end{equation}
+Let $U_{\mathcal{I}}$ be a product of $n$ zero-rapidity transformations with labels $d_1,\ldots,d_n$, allowing repetitions.
+If $\epsilon^2=\sum_{\ell=1}^n (b/d_\ell)^2$ is sufficiently small, then
+\begin{equation}\label{br:right}
+ \|E_+ U_{\mathcal{I}} Y\|_2\le C(1+n)^2\epsilon^{D/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The nodes in both sets satisfy $2b\le a\le2(D+2)b$, so $b^3/(h_a v_a)\le C$.
+Equations~\eqref{car:covariance} and \eqref{car:overlap} and unitarity give
+\begin{equation*}
+ \|Q_A^-\|_2^2=v_a,\qquad
+ \|Q_A^-\|_k^2=\|Q_A\|_k^2\le v_a\bigl(2(a^2+\lambda^2)-1\bigr).
+\end{equation*}
+Writing $b^2J_a^\circ$ as a bounded linear combination of two vectors $Q_A^-/b$ gives the first two bounds.
+Since $h_a\le a$, the degree-one estimate of \eqref{trn:tail} applied to the leftward carrier of \eqref{car:left} gives the third.
+The support of $J_1^\circ$ is confined to sites $-2,-1$.
+
+Fix $\mathcal{I},b$ and take $K_0=2(D+2)$.
+Equations~\eqref{car:column} and \eqref{col:approx} approximate $E_+U_{\mathcal{I}} Q_A^-/b$ by a single vector polynomial $L_{\mathcal{I}}(u_a,\lambda)$, where $u_a=a^2-1/4$.
+Thus the following expression approximates $E_+U_{\mathcal{I}} b^2J_a^\circ$ in $L^2$ with error at most $C(1+n)\epsilon^D$.
+\begin{equation}\label{br:common}
+ F(a^2)=\frac{b^3}{4v_a}\,
+       \frac{L_{\mathcal{I}}(u_a,h_a)-L_{\mathcal{I}}(u_a,-h_a)}{h_a}.
+\end{equation}
+Since $L_{\mathcal{I}}(0,\lambda)=0$, each term is divisible by $u_a$, and $v_a=4u_a/3$.
+The difference quotient retains only odd powers $\lambda^{2r+1}$, replacing each by $2(a^2-1)^r$.
+The weighted degree bound therefore makes $F$ a polynomial of degree at most $D$ in $a^2$.
+In the first row of \eqref{br:difference} we use $b$ as the unit of expansion even at the nodes for $b'$, so \eqref{br:interpolate} gives $F(1)$ for both sets.
+
+In the second row $b=1$ and $v_1=1$, so $F(1)=\tfrac{1}{2}\partial_\lambda L_{\mathcal{I}}(3/4,0)$.
+By \eqref{col:derivative} applied to \eqref{br:fundamental}, the distance from $E_+U_{\mathcal{I}} J_1^\circ$ to this value is at most $C(1+n)^2\epsilon^{D/2}$.
+Adding the errors at the nodes proves \eqref{br:right}.
+\end{proof}
+
+\subsection{Six layers of probes}
+
+For sufficiently large real $R$, choose a zero-rapidity label $c_i$ and an averaging length $m_i$ at each layer by setting
+\begin{equation}\label{br:layer}
+ r_i=2^{i-1},\qquad B_i=r_i+1+i/8,\qquad
+ m_i=\lceil R^{r_i}\rceil,\qquad c_i=\lceil bR^{B_i/2}\rceil
+ \quad(1\le i\le6).
+\end{equation}
+For six complex numbers $z_i$ of modulus one define the contraction
+\begin{equation}\label{br:average}
+ P_R(z)=\prod_{i=1}^{6}\left(\frac{1}{m_i}
+                  \sum_{\ell=0}^{m_i-1}z_i^\ell U_{(c_i,0)}^\ell\right).
+\end{equation}
+
+\begin{lemma}\label{br:probe}
+Take either current difference $Y$ of \eqref{br:difference} and put $\rho=123/2$.
+For every constant choice of phases $z$ and each word $U_{\mathcal{I}}$ in \eqref{br:average},
+\begin{align}
+ \|P_R(z)Y\|_2&\le C R^{-63/2},\label{br:point}\\
+ \|E_+U_{\mathcal{I}}Y\|_2&\le C R^{-224}.\label{br:word}
+\end{align}
+With $z_i(k)=e^{-ikv_{c_i}}$ on each momentum fiber,
+\begin{equation}\label{br:phase}
+ \|(I-P_R(z(k)))Q\|_k\le C\min\{1,|k|b^2 R^\rho\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \eqref{br:word}, the length of each word is $n\le\sum_i m_i\le CR^{32}$ and
+\begin{equation*}
+ \epsilon^2\le\sum_i m_i(b/c_i)^2
+       \le C\sum_i R^{r_i-B_i}\le C R^{-9/8}.
+\end{equation*}
+Thus the right hand side of \eqref{br:right} is at most $CR^{64-288}=CR^{-224}$.
+
+\lead{A carrier with nonzero rapidity}
+For \eqref{br:point} use the unitaries $U_A^{-1}$ and $T^{-2}$, which commute with the average.
+By \eqref{br:fundamental} and the bounded coefficients in the proof of \eqref{br:local}, it suffices to prove the estimate separately for the initial vectors $j$ and $Q_A/b$.
+Lemma~\ref{ten:point} applies to the first vector. For the second, replace the two fundamental factors of that lemma by the single label $A=(a,\lambda)$ with $a\le2(D+2)b$ and $|\lambda|\le a$.
+For each subword $W$ already chosen, put its factors first in the list and $A$ next.
+By \eqref{car:word}, in these coordinates $WQ_A/b$ is a single tensor of degree one with uniformly bounded norm and lies in the spin-one subspace for simultaneous rotations.
+
+By \eqref{car:reorder}, the partial trace argument of Lemma~\ref{ten:compression} still gives \eqref{ten:channel} and \eqref{ten:powers}, using the unitary conjugation $Z\mapsto R_A Z R_A^\dagger$ with $R_A=\mathbb{R}_{A,(c_i,0)}$ at $A$.
+We check the low-degree estimates at this one position.
+Put $\boldsymbol{x}=\boldsymbol{A}/a$, $\boldsymbol{y}=\boldsymbol{C}/c_i$ for the new spin $\boldsymbol{C}$, $\eta=a/c_i$, and $w=\lambda/a$. Primes denote conjugation by $R_A$.
+Use \eqref{car:action}, equivalently \eqref{col:scaled-action} with unit $a$, to obtain
+\begin{equation*}
+ \boldsymbol{x}'=2(\boldsymbol{x}\cdot\boldsymbol{y})\boldsymbol{y}-\boldsymbol{x}+O(\eta),
+ \qquad \boldsymbol{y}'=\boldsymbol{y}+\eta(\boldsymbol{x}-\boldsymbol{x}').
+\end{equation*}
+Indeed, the inverse map needed to solve for $\boldsymbol{x}'$ is $(\id+E)^{-1}$ with
+\begin{equation*}
+ E Z=\eta\{\boldsymbol{x}\cdot\boldsymbol{y},Z\}
+       +\eta^2\bigl(1-1/(2a^2)+w^2\bigr)Z,\qquad
+ \|E\|_{\infty\to\infty}\le6\eta+2\eta^2 .
+\end{equation*}
+For sufficiently small $\eta$, keeping the first $q$ terms in the geometric series for the inverse costs $O_q(\eta^q)$.
+The numerator has degree at most three and each application of $E$ increases the degree by at most two, giving degree at most $2q+1$ for each truncated component.
+This is the cutoff needed for \eqref{ten:leak}.
+The leading action is still the half-turn of \eqref{ten:leading}, with errors controlled by \eqref{ten:gram} and \eqref{ten:product} using only the tensor degrees present.
+For input scalar on the old factor, substitute $\boldsymbol{y}'$ directly into the original ordered word.
+Each first-order term contains exactly one traceless component $x^\alpha$ and vanishes on tracing out the old factor.
+Thus both bounds of \eqref{ten:scalar} hold.
+
+The support count of Lemma~\ref{ten:split} and the iteration in \eqref{ten:iterate} use only these block and truncation estimates and isometry.
+Thus \eqref{ten:vector-bound} still holds for the average $X$ from the preceding layers, since the absolute values of the word coefficients sum to one.
+At layer $i$, the factor $z_i^\ell$ multiplying $\langle X,\Phi^\ell X\rangle$ preserves its absolute value, so \eqref{ten:polynomial} again gives \eqref{ten:point-bound}.
+
+For either initial vector the small parameter in the point estimate at layer $i$ satisfies
+\begin{equation*}
+ \epsilon_i^2\le \frac{Cb^2+\sum_{j<i}m_j c_j^2}{c_i^2}
+         \le C' R^{-1/8},
+ \qquad B_{i-1}+r_{i-1}=B_i-1/8\quad(i\ge2).
+\end{equation*}
+Fix $p=2048$. Writing $X_i$ for the result after $i$ layers gives
+\begin{equation*}
+ \|X_i\|_2^2\le C m_i^{-1}\|X_{i-1}\|_2^2+C R^{-128}.
+\end{equation*}
+Since $\sum_i r_i=63$, six iterations give \eqref{br:point}.
+
+\lead{Choice of phase}
+With $z_i(k)=e^{-ikv_{c_i}}$, the phase in the $\ell$th power cancels $e^{i\ell k v_{c_i}}$ in \eqref{trn:shift}.
+Use $Q=2S$ and average over $\ell$.
+Telescoping the product of the six contractions against the identity gives
+\begin{equation*}
+ \|(I-P_R(z(k)))Q\|_k
+ \le C\sum_{i=1}^6\left(|k|b^2R^{B_i+6r_i/7}
+                        +|k|^2 b^4 R^{2B_i+r_i}\right).
+\end{equation*}
+Both exponents are largest at $i=6$, with values $135/4+192/7<\rho$ and $199/2<2\rho$.
+This gives \eqref{br:phase} when $|k|b^2 R^\rho\le1$.
+Otherwise use $\|Q\|_k=1$ and contractivity.
+\end{proof}

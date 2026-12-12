@@ -1,0 +1,109 @@
+\section{物理自旋流与动量纤维}\label{sec:space}
+
+\subsection{先取全迹的热力学极限}
+
+在无限链上以 $\tau$ 记乘积归一迹，$\mathcal{M}$ 为其迹表示中的 von Neumann 代数，$\langle X,Y\rangle=\tau(X^\dagger Y)$，$\|X\|_2^2=\langle X,X\rangle$。
+对格点集 $I$，$\mathbb{E}_I$ 表示保迹条件期望，即在 $I$ 外取归一迹。写 $\mathcal{M}_{\ge x}$ 和 $\mathbb{E}_{\ge x}$ 表示右半链代数和相应的条件期望。
+以 $T$ 表示右移一站，$\delta$ 在局域元上是 $i\sum_x[h_x,\cdot]$，该和仅有有限项非零。
+
+\begin{lemma}\label{space:limit}
+固定局域输入时，周期链与开链的演化在算子范数下有相同的无限体积极限 $\alpha_t$，在紧时间区间上一致。对每个 $t_0<\infty$，存在 $c>0$ 和 $K<\infty$ 使得
+\begin{equation}\label{space:tail}
+ C(x,t)=\tau(\alpha_t(S_x^z)S_0^z),\qquad
+ \sup_{|t|\le t_0}|C(x,t)|\le K e^{-c|x|}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+给出所用的有限程 Lieb--Robinson 界 \cite{lr} 的简短推导。设 $\gamma_t$ 是任一有限开链演化，$J_*=\|h_x\|_\infty=3/4$，$A,B$ 的支撑分别为区间 $I$ 和集合 $Y$。
+令 $c_B(I,t)$ 为 $\|[\gamma_t(A),B]\|_\infty/\|A\|_\infty$ 对 $I$ 上非零 $A$ 的上确界。取与 $I$ 相交的键之和 $H_I^\partial$。对交换子求导后，齐次项为与 $i\gamma_t(H_I^\partial)$ 的交换子，故其传播保持范数。Jacobi 恒等式给出的非齐次项逐键估计后，对 $t\ge0$ 有
+\begin{equation*}
+ c_B(I,t)\le 2\|B\|_\infty\mathbf{1}_{I\cap Y\ne\varnothing}
+ +2J_*\sum_{e\cap I\ne\varnothing}\int_0^t c_B(e,s)\,\dd s ,
+\end{equation*}
+其中 $e$ 遍历键。反向演化有相同的界。第一步至多有 $|I|+1$ 种选择，以后每步至多三种。从 $I$ 走到 $Y$ 至少需要 $\operatorname{dist}(I,Y)$ 步。迭代的余项由时间单纯形体积中的阶乘压至零。对第 $n$ 项乘上大于等于一的因子 $e^{n-\operatorname{dist}(I,Y)}$ 再求和，得
+\begin{equation}\label{space:lr}
+ c_B(I,t)\le 2(|I|+1)\|B\|_\infty
+ \exp\!\big(6eJ_*|t|-\operatorname{dist}(I,Y)\big).
+\end{equation}
+
+比较嵌套开区间时，先在较大区间断开较小区间的两条边界键。由 Duhamel 公式，两种演化之差的范数至多是断开演化下 $A$ 与边界键的交换子范数的时间积分之和。因此当边界距 $I$ 至少为 $r$ 时，误差至多为 $K_{t_0}(|I|+1)\|A\|_\infty e^{-r}$，常数可吸收一站的距离差。
+对环链，把闭合键写成三个两端自旋乘积之和，分别在两个端点使用 \eqref{space:lr}。将环在远离固定支撑处打开便得同一极限。
+
+局域逼近和等距性把群律、保迹性与平移协变传到极限。有限链上的积分公式给出 $\alpha_t A-A=\int_0^t\alpha_s\delta A\,\dd s$，从而在迹 $L^2$ 上得到强连续酉群。对 $x\ne0$，把 $\alpha_t(S_x^z)$ 用以 $x$ 为中心、半径 $\lfloor |x|/2\rfloor$ 的开链演化逼近。近似项与 $S_0^z$ 的相关由迹因子化为零，余项给出 \eqref{space:tail}。
+\end{proof}
+
+\subsection{每个动量上的 Hilbert 空间}
+
+以下只对已经取过热力学极限的密度作空间求和。称 $X$ 有指数 $L^2$ 尾，若存在固定有限区间 $I$ 和常数 $K,c>0$，使得 $\|X-\mathbb{E}_{I_r}X\|_2\le K e^{-cr}$，其中 $I_r$ 是 $I$ 向两边各扩大 $r$ 站所得的区间。
+对均值为零、有这种尾的 $X,Y$，置
+\begin{equation}\label{space:fiber}
+ (X,Y)_k=\sum_{\ell\in\mathbb{Z}}e^{ik\ell}\langle T^\ell X,Y\rangle ,
+ \qquad \|X\|_k^2=(X,X)_k,\qquad -\pi\le k\le\pi .
+\end{equation}
+这里 $\|\cdot\|_2$ 始终表示归一化 Hilbert--Schmidt 范数。两种内积均对第二变量线性。
+当 $|\ell|$ 充分大时，取半径为 $\lfloor|\ell|/3\rfloor$ 的局域逼近。两个区间不交，利用迹因子化可见各项绝对值有指数界。
+记 $X_{n,k}=n^{-1/2}\sum_{a=0}^{n-1}e^{-ika}T^aX$。则 $(X,Y)_k=\lim_{n\to\infty}\langle X_{n,k},Y_{n,k}\rangle$，因为有限和多出的权重是 $(1-|\ell|/n)_+$。
+因而该形式半正定。对局域零均值密度按零空间取商并完备化，得 $\mathcal{H}_k$。在这个空间上 $T=e^{ik}I$，包括 $k=0$ 在内的每个纤维都由此定义。
+
+令 $J_*=\|h_0\|_\infty=3/4$。若中心化的 $X$ 支撑于长度为 $l$ 的区间，则
+\begin{equation}\label{space:graph}
+ \|X\|_k\le\sqrt{2l-1}\,\|X\|_2,\qquad
+ \|\delta X\|_2\le 2J_*(l+1)\|X\|_2 .
+\end{equation}
+第一式计数可能重叠的平移，第二式计数相交的键，且 $\delta X$ 的支撑长度至多增加二。
+把有指数尾的密度按 $\mathbb{E}_{I_r}X-\mathbb{E}_{I_{r-1}}X$ 展开，加上起始项，便得到在每个纤维上一致收敛的向量级数和导数级数。这一表示给出的内积正是 \eqref{space:fiber}，因为逐对局域项的平移和至多多出支撑长度之和的因子。
+
+有界时间内，$\alpha_t$ 保持指数 $L^2$ 尾。事实上，先把输入截到 $I_{\lfloor r/4\rfloor}$，指数小的 $L^2$ 误差在演化下不变。对留下的项用 \eqref{space:lr} 导出的开区间逼近，区间取 $I_r$。从归一化 Hilbert--Schmidt 范数 $\|\cdot\|_2$ 换到算子范数的代价至多为 $2^{(|I|+r/2)/2}$，被距离带来的 $e^{-3r/4}$ 吸收。局域元上的时间连续性由同一局域逼近及 \eqref{space:graph} 传入纤维，保迹和平移协变给出等距性。对演化后的向量也作上述增量展开，或用指数尾较弱的界估计截断余项，便可传递群律和逆，得到 $\mathcal{H}_k$ 上的强连续酉群。
+
+具体地，局域输入的演化在紧时间区间上可用同一列条件期望在纤维范数下一致逼近，故积分公式在每个 $\mathcal{H}_k$ 中成立。先对局域项求导，再用生成元的闭性和 \eqref{space:graph}，可知任一有指数尾的中心化密度均在生成元域中。以下在迹空间和各纤维上均记 $\alpha_t=e^{it\mathcal{L}}$，$\delta=i\mathcal{L}$，$\mathcal{L}$ 自伴。所有尾界至此只对固定输入成立。
+
+\subsection{同一个流的两种方差}
+
+在键 $(x,x+1)$ 上记
+\begin{equation}\label{space:current}
+ j_x=(\boldsymbol{S}_x\times\boldsymbol{S}_{x+1})^z,\qquad
+ j=j_0,\quad Q=2S_0^z,\quad
+ J_t=\int_0^t\alpha_s j\,\dd s,\quad V(k,t)=\|J_t\|_k^2 .
+\end{equation}
+Pauli 矩阵的交换关系给 $\delta Q=2(T^{-1}-I)j$。在全迹中，不同位置的 Pauli 串正交，故 $\|Q\|_k^2=1$，$\|j\|_k^2=1/8$。取 $\mathcal{L}$ 在这两个向量上的谱测度，分别记作 $\nu_k$ 和 $\mu_k$。以 $q(k)=|1-e^{ik}|$ 记离散差分的模。
+
+\begin{lemma}\label{space:variance}
+两种谱测度均为非负偶测度，质量分别为 $1$ 和 $1/8$。对每个 $k,t$ 有
+\begin{align}
+ F(k,t)&=4\sum_{x\in\mathbb{Z}} e^{-ikx}C(x,t)
+       =(Q,\alpha_t Q)_k=\int_{\mathbb{R}}\cos(t\omega)\,\dd\nu_k(\omega),
+       \label{space:F}\\
+ V(k,t)&=\int_{\mathbb{R}} K_t(\omega)\,\dd\mu_k(\omega),
+ \qquad K_t(\omega)=\frac{4\sin^2(t\omega/2)}{\omega^2},\quad K_t(0)=t^2 ,
+       \label{space:kernel}\\
+ 1-F(k,t)&=2 q(k)^2 V(k,t),\qquad
+ \omega^2\,\dd\nu_k=4q(k)^2\,\dd\mu_k . \label{space:continuity}
+\end{align}
+两个空间矩具有如下表示。
+\begin{equation}\label{space:two}
+ \boxed{\displaystyle M_1(t)=4\|J_t\|_2^2
+   =4\int_{-\pi}^{\pi}V(k,t)\frac{\dd k}{2\pi},
+ \qquad M_2(t)=4V(0,t).}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+空间平移不变性给出 \eqref{space:F} 的第二个等号。自伴性与迹的循环性使各项空间相关为实数。过原点的反射将 $Q$ 固定，过键中点的反射把 $j_\ell$ 送到 $-j_{-\ell}$，故两种自相关皆关于空间变量为偶。其时间傅里叶表示因而为实数，两种谱测度均为偶测度。
+由谱定理对时间积分即得 \eqref{space:kernel}。在连续性方程中取任意谱投影后比较平方范数，得测度恒等式。将同一方程从 $0$ 积到 $t$，得
+\begin{equation*}
+ \alpha_t Q-Q=2(T^{-1}-I)J_t,\qquad
+ 2(1-F(k,t))=4q(k)^2 V(k,t).
+\end{equation*}
+
+由此 $F(0,t)=1$。固定 $t$ 时，\eqref{space:tail} 允许逐项展开，得 $1-F(k,t)=\tfrac{1}{2} k^2 M_2(t)+O_t(k^4)$。
+由局域近似，$V(k,t)$ 关于 $k$ 连续，所以比较二阶系数便得 $M_2$ 的表示。这里没有在 $k=0$ 处将测度恒等式除以 $q(k)^2$。
+对一阶矩，用有限几何级数的平方积分得到
+\begin{equation*}
+ 2\int_{-\pi}^{\pi}\frac{1-\cos(kx)}{q(k)^2}\frac{\dd k}{2\pi}
+ =\int_{-\pi}^{\pi}\left|\sum_{a=0}^{|x|-1}e^{ika}\right|^2\frac{\dd k}{2\pi}=|x|.
+\end{equation*}
+乘以 $4C(x,t)$ 再求和，由 \eqref{space:tail} 可以交换和与积分。\eqref{space:continuity} 给出 $4\int V\,\dd k/(2\pi)$。取 \eqref{space:fiber} 的常数傅里叶系数即得 $4\|J_t\|_2^2$。
+\end{proof}
+
+因此 $M_1/4$ 是穿过一条键的积分流方差，$M_2/4$ 是 $\sum_{x=0}^{n-1} T^x J_t$ 的方差除以 $n$ 后的极限。两者都非负，且在 $t\to0$ 时，$M_1$ 和 $M_2$ 都是 $t^2/2+o(t^2)$。一条键的方差需要一段动量上的信息，零动量单点估计只能直接给出第二个矩。

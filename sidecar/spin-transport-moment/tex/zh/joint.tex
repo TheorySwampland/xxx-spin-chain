@@ -1,0 +1,120 @@
+\section{同一切口上的联合观测量}\label{sec:joint}
+
+计算协方差，只需循环 Hilbert 空间中的一对向量。要计算高阶矩，则须在同一个概率空间里实现所有极限观测量。
+我们从同一切口上的乘积出发，在量子侧始终保留给定次序。随后证明单个时刻的整条空间白噪声就生成这个概率空间。
+
+\subsection{所有因子共用一张列表}
+
+对上半平面 $\mathbb{H}$ 中的 $z=\beta+i\alpha$，置
+\begin{equation}\label{joint:label}
+ A_N(z)=(\lceil\alpha\sqrt{N}\rceil,\sqrt{N}\beta),\qquad
+ Z_{z,N}=U_{A_N(z)},\qquad
+ \boldsymbol{q}_{z,N}=\frac{2}{\sqrt{N}}\boldsymbol{B}_{A_N(z),0}.
+\end{equation}
+一个词 $V$ 给有限多个标签各指定一个整数幂。以 $V_N=\prod_z Z_{z,N}^{m_z}$ 表示相应保迹自同构的复合。
+$V_N q_{z,N}^a$ 是将该复合作用于一个自旋分量得到的观测量。
+各幂均非负时称为正向词。对有序表 $I=(z_1,\ldots,z_d)$，用 $Z_{I,N}$ 表示相应的乘积，令
+\begin{equation}\label{joint:sum}
+ \boldsymbol{q}_{I,N}=\sum_{j=1}^{d} Z_{(z_1,\ldots,z_{j-1}),N}\boldsymbol{q}_{z_j,N}.
+\end{equation}
+空表的乘积为恒等算子，和为零。由 \eqref{car:word}，上式就是切口处各顺次自旋之和乘以 $2/\sqrt{N}$。
+
+\begin{lemma}[切口上的联合极限]\label{joint:law}
+存在一个概率空间，其上有相互交换的可逆保测拉回 $\mathcal{D}_z$ 和随机单位向量 $n_z$。
+写 $\boldsymbol{q}_z=2\alpha n_z$、$\mathcal{D}(V)=\prod_z\mathcal{D}_z^{m_z}$、$\mathcal{D}_I=\prod_{j=1}^{d}\mathcal{D}_{z_j}$。对任意固定有限组因子，按任意指定的次序均有
+\begin{equation}\label{joint:trace}
+ \lim_{N\to\infty}\tau\!\left(\prod_{j=1}^{m} V_{j,N}(q_{z_j,N}^{a_j})\right)
+    =\mathbb{E}\prod_{j=1}^{m}\mathcal{D}(V_j)(q_{z_j}^{a_j}).
+\end{equation}
+当词、标签和分量遍取允许的值时，右侧的变量生成整个空间。
+以 $\boldsymbol{q}_I$ 表示 \eqref{joint:sum} 的经典对应量，则
+\begin{equation}\label{joint:cocycle}
+ \boldsymbol{q}_{IJ}=\boldsymbol{q}_I+\mathcal{D}_I\boldsymbol{q}_J,\qquad
+ (\mathcal{D}_z-1)\boldsymbol{q}_w=(\mathcal{D}_w-1)\boldsymbol{q}_z .
+\end{equation}
+顺次方向 $\mathcal{D}_{(z_1,\ldots,z_{j-1})}n_{z_j}$ 是相互独立的均匀单位向量，且整体独立于 $\mathcal{D}_I\mathcal{A}_+$。这里 $\mathcal{A}_+=\sigma(n_w:w\in\mathbb{H})$ 取完备化。列表允许重复标签。
+\end{lemma}
+
+\begin{proof}
+给 \eqref{joint:trace} 左侧所有因子同时作用一个足以消去全部负幂的正向词。乘积的迹不变。
+正向像 $Z_{J,N}\boldsymbol{q}_{z,N}$ 正是列表 $(J,z)$ 的最后一槽。
+给每张这样的列表各自编号，重复出现的标签也另占一槽，再将各表连接成一张母列表。
+计算每个因子时，分别把它所需的列表移到最前，保持其余各槽的相对次序。
+由 \eqref{car:prefix} 和 \eqref{car:reorder}，所有因子就都在同一张量积中表示。不同排列作用于\emph{同一组}初始自旋矩阵。
+
+对固定列表，这些坐标下每个所需分量的算子范数一致有界。引理 \ref{pkt:sphere} 证明中的多项式逼近可以同时用于全部排列。相同标签用精确翻转。
+利用一致界逐个替换因子，固定乘积的误差趋零。初始联合迹矩趋于独立均匀球面矩。
+对同一组球面样本，按各自排列应用 \eqref{pkt:rotation}，所得极限为普通的可交换乘积。
+各变量的值域紧，而微观全迹的极限确定了每个多项式矩。因此极限律与怎样消去负幂和分配槽位无关。
+
+同样由矩可知各有限维律在限制下相容。按 $(V,z)$ 标记坐标，作概率扩张，再将生成的代数完备化。
+空词处坐标长度为 $2\alpha$，由此定义 $n_z$。把所有词坐标同时乘以同一标签或其逆，由微观迹恒等式可知概率律不变。此即所需的对易拉回。
+\eqref{joint:cocycle} 的第一式来自列表连接。换序门保持总自旋，因而两槽的和在换序时不变。这给出第二式，进而任一列表的和都与次序无关。
+证明独立性时，把给定前缀置于首部，只在余下槽位中作后续排列。这些槽位的初始球独立于前缀。对有限多个后续方向得证后，就可推广到它们所生成的代数。
+所有分布与变换都保持共同旋转的对称性。
+\end{proof}
+
+$\mathcal{D}_z$ 限制在 $\mathcal{A}_+$ 上将是一个非满射的自同态。引理中的可逆性针对包含有符号词的较大空间。
+全文按模零意义使用完备概率代数上的自同构。
+
+\subsection{左核与右核}
+
+对单位向量 $n$，以 $[v(n)]$ 表示 $(I+n\cdot\boldsymbol{\sigma})/2$ 在 $\mathbb{C}^2$ 中的像直线。
+记 $[v_z]=[v(n_z)]$。拉回作用在射影线上，无需为代表选定相位。考虑有理矩阵
+\begin{equation}\label{joint:G}
+ G_{z,n}(w)=I-\frac{2i\alpha}{w-\bar{z}}\frac{I+n\cdot\boldsymbol{\sigma}}{2}
+    =\frac{(w-\beta)I-i\alpha n\cdot\boldsymbol{\sigma}}{w-\bar{z}}.
+\end{equation}
+该矩阵在实轴上酉，行列式为 $(w-z)/(w-\bar{z})$。在 $w=z$ 处，左、右核对应的直线均为 $[v(n)]$。
+记 $G_z=G_{z,n_z}$，$G_I=G_{z_1}(\mathcal{D}_{z_1}G_{z_2})\cdots(\mathcal{D}_{(z_1,\ldots,z_{d-1})}G_{z_d})$。拉回只作用于随机系数。
+
+\begin{lemma}\label{joint:lines}
+乘积 $G_I$ 与次序无关。若 $w$ 未出现在 $I$ 中，则
+\begin{equation}\label{joint:factor}
+ G_I(\zeta)(\mathcal{D}_I G_w)(\zeta)=G_w(\zeta)(\mathcal{D}_w G_I)(\zeta),
+\end{equation}
+记 $B^{-\dagger}=(B^\dagger)^{-1}$，有
+\begin{equation}\label{joint:kernel}
+ [v_w]=[G_I(w)^{-\dagger}\mathcal{D}_I v_w],\qquad
+ [\mathcal{D}_I v_w]=[(\mathcal{D}_w G_I(w))^{-1}v_w].
+\end{equation}
+$z\mapsto n_z$ 在 $L^2$ 中连续，$z\mapsto\mathcal{D}_z$ 在 $L^2$ 的强算子拓扑中连续。特别地，$\mathcal{D}_z\mathcal{A}_+\subset\mathcal{A}_+$。
+\end{lemma}
+
+\begin{proof}
+对相邻标签 $z_i,z_j$，记其顺次单位方向乘以各自半径后为 $x_i,x_j$，设 $L=x_i+x_j$、$u=\beta_i-\beta_j$。
+由 Pauli 矩阵乘法，\eqref{joint:G} 中两种次序的乘积相等，当且仅当向量和保持且
+\begin{equation*}
+ u x_i+x_i\times L=u x_i'-x_i'\times L .
+\end{equation*}
+这些关系由 \eqref{pkt:rotation} 给出，相同标签的翻转约定也满足它们。上述联合构造正是用这条换序公式联系两种次序。
+这就得到 \eqref{joint:factor}，其中 $I$ 内部可以有重复点。
+取 $\zeta=w$，依次比较左核、右核即得 \eqref{joint:kernel}。第二式中逆矩阵从左侧作用于列向量。
+
+用同一对独立单位方向作 $\mathbb{E}|n_z-n_w|^2$ 的两槽计算。
+当 $w\to z$，除概率为零的输入对跖情形外，更新趋于翻转。因此换序后的首个方向趋于原来的首个方向。有界收敛给出连续性。
+由 \eqref{joint:cocycle}，
+$\|(\mathcal{D}_z-\mathcal{D}_w)q_v^a\|_2\le 2\|q_z^a-q_w^a\|_2$。
+利用对易性，同一界也适用于 $q_v^a$ 的任一词像。先取有限个有界坐标的多项式，再用稠密性，得到强连续性。
+对 $w\ne z$，\eqref{joint:kernel} 第一式给出 $[\mathcal{D}_z v_w]=[G_z(w)^\dagger v_w]$。
+由连续性补回删去的一点，得到所述包含关系。引理 \ref{joint:law} 中 $n_z$ 的独立性说明包含是严格的。
+\end{proof}
+
+\subsection{范数恒等式与取整}
+
+在 \eqref{pkt:change} 中用谱向量 $\sigma_0^a$ 替代 $Q$，旋转对称性保证每个分量给出同一测度。
+对标量函数 $P\in L^2(\rho_N)$，在 $\sigma_0^a$ 的联合循环空间中把 $P/(\sqrt{N}(1-T))$ 作用到 $\sigma_0^a$，得到与 $P$ 对应的迹空间向量。这个映射线性等距。特别地，
+\begin{equation}\label{joint:isometry}
+ V_N q_{I,N}^{a}\ \longleftrightarrow\ V_N(1-Z_{I,N}),\qquad
+ \left\|\sum_j c_j\mathcal{D}(V_j)q_{I_j}^{a}\right\|_2
+ =\lim_{N\to\infty}\left\|\sum_j c_j V_{j,N}(1-Z_{I_j,N})\right\|_{L^2(\rho_N)} .
+\end{equation}
+事实上，将 \eqref{car:exchange} 在 \eqref{joint:sum} 中逐项相消，再用 \eqref{joint:trace} 即得范数极限。
+右侧的谱函数只用于线性比较，不能视作 $n_z$ 所在空间上的随机相位。
+
+在相位比较中可改变任一固定标签的取整方式。若 $A/\sqrt{N}\to(\alpha,\beta)$，则
+\begin{equation}\label{joint:round}
+ \|U_A-Z_{z,N}\|_{L^2(\rho_N)}\longrightarrow0 .
+\end{equation}
+在两项之间插入固定的 $w\ne z$ 对应的 $Z_{w,N}$。由等距性和相异极限下的两槽论证，两段距离都趋于 $\|q_z^a-q_w^a\|_2$。然后才令 $w\to z$。
+这样就避免了在标签合流处套用一致的逆映射界。

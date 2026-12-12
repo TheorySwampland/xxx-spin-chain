@@ -1,0 +1,191 @@
+\section{从双侧白噪声重构}\label{sec:noise}
+
+先把空间平移表示为切口上一系列短步的极限。随后用 \eqref{joint:G} 的二阶矩阵长乘积从这些增量恢复每个切口方向。再反向读取乘积，即可排除逆向词中可能存在的额外随机变量。
+
+\subsection{实快度的位移}
+
+对 $x\in\mathbb{R}$ 置
+\begin{equation}\label{noise:fund}
+ T_{x,N}=U_{(1,\sqrt{N}x)},\qquad
+ p_{x,N}=N\operatorname{Arg}T_{x,N},\qquad p_{0,N}=p=Nk ,
+\end{equation}
+辐角取在 $(-\pi,\pi]$ 中。
+对每个 $N$ 使用同一个联合谱空间。具体可将第 \ref{sec:packet} 节相容的有限维联合概率扩张到柱集生成的 $\sigma$ 代数，再用 \eqref{pkt:change} 换权。
+
+\begin{lemma}\label{noise:shift}
+载体相位的联合测度 $\rho_N$ 在全部快度共同平移下不变。
+每个 $p_{x,N}$ 的边缘均为 \eqref{pkt:marginal}。记 $\delta_\xi=4\xi^2/3$，$m_\xi(s)$ 为距 $s/\delta_\xi$ 最近的整数。当 $0<\xi\le 1$、$|s|\le S$ 时，
+\begin{equation}\label{noise:approx}
+ \limsup_{N\to\infty}
+ \|Z_{x+i\xi,N}^{m_\xi(s)}-e^{is p_{x,N}}\|_{L^2(\rho_N)}
+       \le C_S\xi^{1/7}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+在 $Q_A/\sqrt{v_a}$ 的谱概率下，若把 $A$ 和所有其他标签的快度一起平移，则载体相位的整数矩不变。
+这是因为引理 \ref{pkt:sphere} 的有限内积构造中，换序只涉及快度差。
+为了能除以 $|1-T_{x,N}|^2$，须核对在 $Q$ 的原始概率下 $T_{x,N}=1$ 是零测事件。
+两个基本自旋相遇时，\eqref{car:phase} 的门除去标量相位后是 $(dI-iP)/\sqrt{1+d^2}$，$P$ 为翻转，$d$ 为快度差。
+将首槽的无迹自旋作门共轭后，对第二槽取迹，原自旋乘以 $d^2/(1+d^2)$。两个交叉项相消，翻到另一侧的自旋迹为零。
+因此，让带标记的基本自旋依次通过 $l$ 个新槽，就有
+\begin{equation*}
+ \mathbb{E}_{\mathbb{P}} T_{x,N}^{l}
+       =\left(\frac{Nx^2}{1+Nx^2}\right)^l\qquad(l\ge 1).
+\end{equation*}
+取 Cesàro 平均便排除了在 $1$ 处的原子。
+于是 \eqref{pkt:change} 也可写为
+$\dd\rho_N=\dd\mathbb{P}_{(1,\sqrt{N}x)}/(N|1-T_{x,N}|^2)$。
+这给出奇异测度本身的平移不变性，并把 \eqref{pkt:marginal}、\eqref{pkt:phase} 平移至 $x$。
+\end{proof}
+
+\begin{lemma}\label{noise:translation}
+存在相互交换的强连续保测自同构群 $D_x(s)$，$s\in\mathbb{R}$，它们也与各 $\mathcal{D}_z$ 交换。
+对 $s\ge0$，有向量增量 $\boldsymbol{W}_x(s)$ 使
+\begin{equation}\label{noise:limit}
+ D_x(s)=\mathrm{s}\!-\!\lim_{\xi\downarrow0}\mathcal{D}_{x+i\xi}^{m_\xi(s)},
+ \qquad
+ \boldsymbol{W}_x(s)=\lim_{\xi\downarrow0}^{L^2}
+          \boldsymbol{q}_{(x+i\xi)^{m_\xi(s)}} .
+\end{equation}
+标签的上标表示重复列表。第一式也适用于负的 $s$。
+沿着 $x'\to x$、$\xi\downarrow0$ 和满足 $m\delta_\xi\to s$ 的任意整数 $m$，将右侧的 $x$ 和 $m_\xi(s)$ 换成 $x'$ 和 $m$ 后两式仍成立，第二式要求 $m\ge0$。
+\end{lemma}
+
+\begin{proof}
+固定 $x,s$，用 \eqref{joint:isometry} 比较两个半径。
+对列表和，距离就是两个幂在 $L^2(\rho_N)$ 中距离的极限。
+对拉回作用于生成元 $\mathcal{D}(V)q_w^a$ 的情形，幂差上多乘一个模不超过二的 $V_N(1-Z_{w,N})$。
+由 \eqref{noise:approx}，两种距离均不超过 $C_S(\xi^{1/7}+(\xi')^{1/7})$。
+由有界生成元上的收敛推至乘积，再推至整个 $L^2$。
+由于各像在 $L^\infty$ 中一致有界，而乘法在这样的球上连续，极限保持概率、共轭和有界变量的乘积。特别地，指示函数的像仍为指示函数。
+可令 $m_\xi(s)$ 关于 $s$ 作奇对称取整，这样算子和逆算子都强收敛，极限互逆。
+群律则在生成元上用 \eqref{noise:approx}，先固定 $N$ 将对应相位相乘，再取极限。各对易关系均传至极限。
+
+具体说来，\eqref{joint:isometry} 中可作以下对应，
+\begin{equation}\label{noise:dictionary}
+ \begin{aligned}
+ \mathcal{D}_z&\ \longleftrightarrow\ Z_{z,N},&
+ D_x(s)&\ \longleftrightarrow\ e^{is p_{x,N}},\\
+ q_I^a&\ \longleftrightarrow\ 1-Z_{I,N},&
+ W_x^a(s)&\ \longleftrightarrow\ 1-e^{is p_{x,N}}\quad(s\ge0).
+ \end{aligned}
+\end{equation}
+对同一分量 $a$ 下有限个经变换的向量的线性组合，左侧的经典范数等于右侧谱范数的极限。
+涉及多个分量时，由共同旋转不变性，应使用标量谱空间的正交副本。
+验证二者相等时，先将新引入的各项换成固定整数幂，应用 \eqref{joint:isometry}，然后由 \eqref{noise:approx} 去掉替换。这里各个未经平移的谱向量的模均不超过二。
+因此
+\begin{equation}\label{noise:add}
+ \boldsymbol{W}_x(s+r)=\boldsymbol{W}_x(s)+D_x(s)\boldsymbol{W}_x(r)
+ \qquad (s,r\ge0).
+\end{equation}
+
+由边缘界，
+$\|e^{is p_{x,N}}-e^{ir p_{x,N}}\|_{L^2(\rho_N)}^2\le C|s-r|$。
+由此得到关于 $s$ 的连续性，对每个生成元都关于 $x$ 一致，故可取任意满足 $m\delta_\xi\to s$ 的整数。
+固定 $s$ 时，由 \eqref{noise:approx} 和前述 Cauchy 界可知，对极限的逼近关于 $x$ 一致。
+半径和幂次固定时，逼近项由引理 \ref{joint:lines} 关于 $x$ 连续。这就证明了联合连续性和所述变参数极限。
+\end{proof}
+
+置 $\mathsf{S}_s=D_0(s)$，对 $l<r$ 定义
+\begin{equation}\label{noise:interval}
+ W^a([l,r])=\mathsf{S}_l W_0^a(r-l)
+       \quad\longleftrightarrow\quad e^{ilp}(1-e^{i(r-l)p}).
+\end{equation}
+端点的开闭无关紧要。这些是整条实线上标准三分量白噪声的增量。
+事实上，对依次排列的非负端点，使用同一张标签为 $i\xi$ 的重复列表的嵌套前缀。
+各项 $2\xi n$ 相互独立，协方差为 $\delta_\xi I_3$。
+由无穷小独立有界项的中心极限定理得到独立高斯增量，\eqref{noise:limit} 在原空间上确定了这个联合律。
+可加性来自 \eqref{noise:add}。用 $\mathsf{S}$ 平移即可容许负端点。
+对阶梯函数定义的积分由等距性与复线性延至任意 $f\in L^2(\mathbb{R})$，记为 $W^a(f)$。
+由前缀独立性取极限，$\mathsf{S}_s n_w$ 均匀分布且独立于 $[0,s]$ 内全部增量。为此先取末端为 $m_\xi(s)$ 的有限组嵌套前缀，再取极限中它们生成的代数。
+
+\subsection{由增量确定的矩阵}
+
+固定 $s>0$、$w\in\mathbb{H}$。取 $I=(i\xi)^m$、$m=m_\xi(s)$，令 $\xi$ 充分小以使 $i\xi\ne w$。
+以 $n_1,\ldots,n_m$ 记列表中的顺次方向。$G_I(w)$ 除去标量后等于下列行列式为一的矩阵，
+\begin{equation}\label{noise:matrix}
+ M_{\xi,s}(w)=c_\xi^m\prod_{j=1}^m(I_2+A_j),\qquad
+ A_j=-\frac{i\xi}{w}n_j\cdot\boldsymbol{\sigma},\qquad
+ c_\xi=(1+\xi^2/w^2)^{-1/2},
+\end{equation}
+其中 $c_\xi\to1$，第一项在最左边。
+
+\begin{lemma}\label{noise:recovery}
+矩阵 \eqref{noise:matrix} 在概率空间的 $L^2$ 中趋于行列式为一的矩阵 $M_s(w)$，后者关于 $[0,s]$ 上的增量可测。
+取 $B=M_s(w)^{-\dagger}$ 或 $M_s(w)^{-1}$，令 $[u]$ 为独立的均匀射影线，代表 $u$ 为单位列。
+以可测方式选取 $B$ 最大奇异值对应的左奇异线 $[u_*]$，记 $\kappa=\operatorname{Im}(w)/|w|^2$，则
+\begin{equation}\label{noise:contract}
+ \mathbb{E}\,|n([Bu])-n([u_*])|\le 2e^{-3\kappa^2s/8},
+\end{equation}
+其中 $n([v])$ 表示该射影线所对应的单位向量。
+\end{lemma}
+
+\begin{proof}
+对矩阵用归一化 Hilbert--Schmidt 范数。按位置子集展开乘积。
+不同子集给出的项在 $L^2$ 中正交，只须先对其对称差中任一位置的方向积分。
+暂时去掉标量因子，含 $d$ 个位置的项的平方范数为 $r^d$，$r=\xi^2/|w|^2$。
+以 $m_\xi(js/b)$，$0\le j\le b$，为端点，把这些位置分成 $b$ 个连续块。
+对每个块 $J$ 仅保留 $I_2+\sum_{j\in J}A_j$。
+每个被舍去的项在某一块中至少含两个位置，因此平方误差不超过
+\begin{equation}\label{noise:block}
+ E_{\xi,b}=|c_\xi|^{2m} r^2(1+r)^{m-2}\sum_J \binom{|J|}{2},
+ \qquad
+ \limsup_{\xi\downarrow0} E_{\xi,b}\le C_{s,w}/b .
+\end{equation}
+固定 $b$，由 \eqref{noise:limit}、\eqref{noise:add}，块和在 $L^2$ 中趋于相应空间区间 $J'$ 上的 $-i\boldsymbol{W}(J')\cdot\boldsymbol{\sigma}/(2w)$。
+由独立性、中心化和步长界，每个固定阶的矩一致有界。例如由 $\cosh v\le e^{v^2/2}$，每个实分量在参数 $u$ 处的指数矩均不超过 $\exp(C_{s,w}u^2)$。
+因此插值和 Hölder 不等式给出固定块数下乘积的 $L^2$ 收敛。
+又有 $c_\xi^m\to\exp(-3s/(8w^2))$。随后在 \eqref{noise:block} 中令 $b\to\infty$，即得原空间上的收敛及极限的可测性。
+行列式由连续性保持为一。
+
+对两种取逆方式，每个有限因子的奇异值平方均为 $e^{\pm\ell/2}$，其中
+\begin{equation*}
+ \ell=\log\frac{|w+i\xi|^2}{|w-i\xi|^2}=4\kappa\xi+O_w(\xi^3).
+\end{equation*}
+按因子实际作用于单位列的次序相乘，每步后重新归一化。
+下一个轴独立均匀，因此平方长度的倍率服从 $\cosh(\ell/2)+U\sinh(\ell/2)$ 的分布，其中 $U$ 在 $[-1,1]$ 上均匀，分布与进入方向无关。其负半阶矩为
+\begin{equation*}
+ \frac{1}{2}\int_{-1}^{1}\frac{\dd v}{\sqrt{\cosh(\ell/2)+v\sinh(\ell/2)}}
+       =\frac{1}{\cosh(\ell/4)} .
+\end{equation*}
+将其取 $m$ 次幂后趋于 $e^{-3\kappa^2s/8}$。配以独立输入，沿几乎处处收敛的子列应用 Fatou 引理。
+$B$ 较小的奇异值为 $\|B\|_{\mathrm{op}}^{-1}\le1$，故 $Bu$ 与最大左奇异线夹角的正弦不超过 $1/\|Bu\|$。
+对应的两个球面单位向量的距离恰为该正弦的两倍，这就证明了 \eqref{noise:contract}。
+\end{proof}
+
+\subsection{排除额外随机性}
+
+\begin{theorem}[双侧重构]\label{noise:complete}
+模零意义下，$\mathcal{A}_+$ 等于 $[0,\infty)$ 上的增量代数。
+引理 \ref{joint:law} 的整个概率空间由 $\mathbb{R}$ 上的增量生成。
+因而每个 $\mathcal{D}_z$ 都是该白噪声空间上的可逆保测变换。
+\end{theorem}
+
+\begin{proof}
+在 \eqref{joint:kernel} 第一式中对前述重复列表令 $\xi\downarrow0$。由依概率收敛及可逆矩阵上取逆的连续性，
+\begin{equation}\label{noise:forward}
+ [v_w]=[M_s(w)^{-\dagger}\mathsf{S}_s v_w].
+\end{equation}
+输入射影线与 $[0,s]$ 上的增量独立。由 \eqref{noise:contract}，令 $s\to\infty$，$n_w$ 可写为仅由这些增量算出的方向在 $L^1$ 中的极限。
+反过来，\eqref{noise:limit} 和 \eqref{joint:cocycle} 表明半线增量都属于 $\mathcal{A}_+$。
+
+记全体空间增量的代数为 $\mathcal{A}$，写 $n_z(l)=\mathsf{S}_l n_z$，相应射影线也用同一约定。
+对 $z=\beta+i\alpha$ 置 $\boldsymbol{Y}=\mathcal{D}_z\boldsymbol{W}$。
+在 \eqref{joint:cocycle} 中把另加的槽 $z$ 移过重复列表，取极限再平移，得
+\begin{equation}\label{noise:inverse}
+ \boldsymbol{Y}([l,r])=\boldsymbol{W}([l,r])+2\alpha(n_z(r)-n_z(l)),
+ \qquad
+ n_z(l)\ \perp\!\!\!\perp\ \sigma(\boldsymbol{Y}|_{[l,\infty)}).
+\end{equation}
+其中独立性来自引理 \ref{joint:law} 及刚得到的半线代数等式。特别地，$\mathcal{D}_z\mathcal{A}\subset\mathcal{A}$。
+此时用 \eqref{joint:kernel} 的\emph{右核}公式，
+\begin{equation}\label{noise:backward}
+ [v_z(r)]=[(M_{l,r}^{Y}(z))^{-1}v_z(l)],\qquad
+ M_{l,r}^{Y}(z)=\mathsf{S}_l\mathcal{D}_z M_{r-l}(z) .
+\end{equation}
+该矩阵由 $[l,r]$ 上的输出增量经先前同一个可测函数得到。
+对逆矩阵用 \eqref{noise:contract}，输入为 $l$ 处的独立射影线。
+固定 $r$，令 $l\to-\infty$，便能从 $\boldsymbol{Y}$ 恢复 $n_z(r)$。再由 \eqref{noise:inverse} 恢复 $\boldsymbol{W}$，两个代数因而相等。
+于是 $\mathcal{A}$ 包含切口方向且在所有有符号词下不变。由引理 \ref{joint:law} 的生成性，它就是整个代数。
+所有重构对固定标签沿可数序列进行即可。有理端点的增量生成噪声代数。
+\end{proof}

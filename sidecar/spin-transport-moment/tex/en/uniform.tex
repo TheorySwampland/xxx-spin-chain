@@ -1,191 +1,117 @@
-\section{\lang{Control down to zero momentum}{直至零动量的一致控制}}\label{sec:uniform}
+\section{Control down to zero momentum}\label{sec:uniform}
 
-\ifChinese
-引理 \ref{pkt:limit} 给出在动量区间上积分的极限。要计算 $M_2$，还需在除以动量平方之后保持零点处的连续性。这里有两种不同的一致性问题。对于随尺度增长的探针列，要把 \eqref{br:point} 提升为每个动量上的估计。对于固定数目的大自旋，要控制傅里叶级数随缩放动量的变化。
-\else
 Lemma~\ref{pkt:limit} gives a limit after integration over momentum.
 To compute $M_2$ we need continuity at the origin after division by momentum squared.
 There are two distinct uniformity issues.
 For a growing column of probes we must lift \eqref{br:point} to every momentum.
 For a fixed number of large spins we must control the variation of a Fourier series in the rescaled momentum.
-\fi
 
-\subsection{\lang{The first nonscalar slot}{首个非标量槽}}
+\subsection{The first nonscalar slot}
 
-\ifChinese
-对自旋矩阵三元组 $\boldsymbol{A}$，用
-\else
 For a triple of spin matrices $\boldsymbol{A}$ use the angular seminorm
-\fi
 \begin{equation}\label{un:energy}
  d_A(X)^2=\sum_{\gamma=1}^3\|[A^\gamma,X]\|_2^2
           =\sum_{r\ge1}r(r+1)\|X_r\|_2^2 ,
 \end{equation}
-\ifChinese
-度量角方向的变化。第二式是该槽共轭作用的 Casimir 分解，$X_r$ 为该槽上张量阶为 $r$ 的投影，允许有旁观因子。
-\else
 where the second expression is the Casimir decomposition for conjugation in this slot.
 Here $X_r$ is the projection onto tensor degree $r$ in this slot and spectator factors are allowed.
-\fi
 
 \begin{lemma}\label{un:fresh}
-\ifChinese
-设偏移标签为 $a,c$ 的两个自旋 $\boldsymbol{A},\boldsymbol{C}$ 分别具有快度 $\lambda,0$，且 $|\lambda|\le a$、$c\ge2a$。若 $X$ 在新槽 $\boldsymbol{C}$ 上为恒等因子，令 $X'=R X R^\dagger$，其中 $R=\mathbb{R}_{(a,\lambda),(c,0)}$。则有绝对常数 $C_0$ 使
-\else
 Let spins $\boldsymbol{A},\boldsymbol{C}$ of offset labels $a,c$ have rapidities $\lambda,0$, where $|\lambda|\le a$ and $c\ge2a$.
 Suppose $X$ acts as the identity on the new slot $\boldsymbol{C}$.
 Put $X'=R X R^\dagger$ for $R=\mathbb{R}_{(a,\lambda),(c,0)}$.
 There is an absolute $C_0$ such that
-\fi
 \begin{equation}\label{un:gate}
  d_A(X')+d_C(X')\le C_0 d_A(X).
 \end{equation}
 \end{lemma}
 \begin{proof}
-\ifChinese
-取 $\boldsymbol{J}=\boldsymbol{A}+\boldsymbol{C}$，$H=\boldsymbol{J}^2$，$\mathcal{M}_J Z=\{H,Z\}/2$。
-因 $[C^\gamma,X]=0$，有 $\|[H,X]\|_2\le C c\,d_A(X)$。用 \eqref{car:action} 的逆门版本，即将 $\lambda$ 变号，写出 $B^\gamma=R^\dagger A^\gamma R$ 的方程。与 $X$ 作交换子时用
-\else
 Put $\boldsymbol{J}=\boldsymbol{A}+\boldsymbol{C}$, $H=\boldsymbol{J}^2$ and $\mathcal{M}_J Z=\{H,Z\}/2$.
 Since $[C^\gamma,X]=0$, we have $\|[H,X]\|_2\le C c\,d_A(X)$.
 Write the equation for $B^\gamma=R^\dagger A^\gamma R$ using \eqref{car:action} for the inverse gate, which changes the sign of $\lambda$.
 Commute the equation with $X$ using
-\fi
 \begin{equation}\label{un:comm}
  [\mathcal{M}_J Z,X]=\mathcal{M}_J[Z,X]+\tfrac{1}{2}\{[H,X],Z\}.
 \end{equation}
-\ifChinese
-在右侧，$(\lambda^2-\mathcal{M}_J)A^\gamma$ 的交换子至多为 $C(c^2+ac)d_A(X)$。对 $(H+c_a-c_c)J^\gamma$ 用 $\|J^\gamma\|_\infty\le 2c$，对叉积项用 $|\lambda|\le a$，两者均至多为 $C c^2 d_A(X)$。左侧附加项由 $\|B^\gamma\|_\infty\le a$ 同样控制。矩阵 Hilbert 空间上 $\lambda^2+\mathcal{M}_J\ge (c-a)^2 I$，故 $\|[B^\gamma,X]\|_2\le C d_A(X)$。这给出 $d_A(X')$ 的界。由于 $R$ 保持总自旋，$d_J(X')=d_J(X)=d_A(X)$，再用三角不等式即得 $d_C(X')$ 的界。
-\else
 On the right, the commutator of $(\lambda^2-\mathcal{M}_J)A^\gamma$ has norm at most $C(c^2+ac)d_A(X)$.
 Using $\|J^\gamma\|_\infty\le2c$ in $(H+c_a-c_c)J^\gamma$ and $|\lambda|\le a$ in the cross product bounds the other two commutators by $C c^2 d_A(X)$ each.
 The extra term on the left has the same bound since $\|B^\gamma\|_\infty\le a$.
 On the matrix Hilbert space $\lambda^2+\mathcal{M}_J\ge(c-a)^2 I$, so $\|[B^\gamma,X]\|_2\le C d_A(X)$.
 This bounds $d_A(X')$.
 Conservation of total spin gives $d_J(X')=d_J(X)=d_A(X)$, and the triangle inequality bounds $d_C(X')$.
-\fi
 \end{proof}
 
 \begin{lemma}\label{un:long}
-\ifChinese
-取 \eqref{br:difference} 中任一流差 $Y$ 和 \eqref{br:layer}、\eqref{br:average} 中的六层参数。对所有充分大的 $R$，
-\else
 For either current difference $Y$ in \eqref{br:difference} use the six layers of \eqref{br:layer} and \eqref{br:average}.
 For all sufficiently large $R$,
-\fi
 \begin{equation}\label{un:uniform}
  \sup_{k,\,|z_i|=1}\|P_R(z)Y\|_k\le C b\sqrt{\log R}\,R^{-63/2}.
 \end{equation}
 \end{lemma}
 \begin{proof}
-\ifChinese
-记 $E_x=\mathbb{E}_{\ge x}$，$E_0=E_+$。对每个正向词 $U_{\mathcal{I}}$ 和正整数 $\ell$，分解
-\else
 Write $E_x=\mathbb{E}_{\ge x}$, $E_0=E_+$.
 For each forward word $U_{\mathcal{I}}$ and positive integer $\ell$, decompose
-\fi
 \begin{equation}\label{br:pieces}
  U_{\mathcal{I}}Y
  =\sum_{x=-\ell}^{-1}(E_x-E_{x+1})U_{\mathcal{I}}Y
      +E_+U_{\mathcal{I}}Y+(I-E_{-\ell})U_{\mathcal{I}}Y .
 \end{equation}
-\ifChinese
-先处理右半链投影。由 \eqref{car:column}，
-\else
 We treat the right half-chain projection first. By \eqref{car:column},
-\fi
 \begin{equation}\label{un:project}
  E_+U_{\mathcal{I}}Y=\iota_{\mathcal{I},0}(Z),\qquad
  \tr Z=0,\qquad \|Z\|_2\le C R^{-224},
 \end{equation}
-\ifChinese
-其中范数界是 \eqref{br:word}。基本差中的导数也在同一嵌入内，因为探针嵌入与目标快度无关。空词投影为零。其余情形记 $n$ 个槽的标签为 $c'_j$，自旋为 $\boldsymbol{C}_j$，$c_{\max}=\max_j c'_j$。由 \eqref{br:layer}，
-\else
 where the norm bound is \eqref{br:word}.
 The derivative in the fundamental difference also belongs to this embedding since the probe embedding is independent of the target rapidity.
 The empty word gives zero projection.
 Otherwise denote the $n$ slot labels by $c'_j$, their spins by $\boldsymbol{C}_j$, and their largest label by $c_{\max}$.
 By \eqref{br:layer},
-\fi
 \begin{equation*}
  n\le C R^{32},\qquad c_{\max}\le C b R^{135/8}.
 \end{equation*}
-\ifChinese
-我们先证明有绝对常数 $C_2>1$ 使 $d_{C_j}(Z)\le C_2^{n+1}$，关键是去掉对 $b$ 的依赖。对相邻尺度差，矩阵 $Z$ 是下列矩阵的线性组合，
-\else
 We claim $d_{C_j}(Z)\le C_2^{n+1}$ for an absolute $C_2>1$ independent of $b$.
 For neighboring scales $Z$ is a linear combination of the matrices
-\fi
 \begin{equation*}
  \tr_a\!\left[V(2A^z/b)V^\dagger\right],
  \qquad V=\mathbb{R}_{A,1}\cdots\mathbb{R}_{A,n}.
 \end{equation*}
-\ifChinese
-其中 $A=(a,\pm h_a)$，$2b\le a\le2(D+2)b$，且由 \eqref{br:node}，系数绝对值之和一致有界。初始 $d_A(2A^z/b)\le C$。对充分大的 $R$，每个 $c'_j\ge 2a$。从槽 $n$ 到槽 $1$ 依次应用 \eqref{un:gate}，每次新探针均处于标量状态。后续的门不再作用于该探针，保留其角半范数，最后的目标偏迹使之不增。
-若为基本差，则 $b=1$，用 $d_{C_j}(Z)\le C c'_j\|Z\|_2$ 和 \eqref{un:project} 即可。
-\else
 Here $A=(a,\pm h_a)$, $2b\le a\le2(D+2)b$, and \eqref{br:node} bounds the sum of absolute coefficients uniformly.
 Initially $d_A(2A^z/b)\le C$.
 For sufficiently large $R$, each $c'_j\ge2a$.
 Apply \eqref{un:gate} successively from slot $n$ to slot $1$, each time with the new probe in the scalar subspace.
 Subsequent gates no longer touch this probe and preserve its angular seminorm, which cannot increase under the final target trace.
 In the fundamental difference $b=1$, so it suffices to use $d_{C_j}(Z)\le C c'_j\|Z\|_2$ and \eqref{un:project}.
-\fi
 
-\ifChinese
-令 $\mathcal{E}_j$ 只保留槽 $j,\ldots,n$，$\mathcal{E}_{n+1}$ 为全迹。按首个非标量槽作正交分解，
-\else
 Let $\mathcal{E}_j$ retain just slots $j,\ldots,n$, with $\mathcal{E}_{n+1}$ the full trace.
 Decompose orthogonally by the first nonscalar slot,
-\fi
 \begin{equation*}
  Z=\sum_{j=1}^n Z_j,\qquad Z_j=(\mathcal{E}_j-\mathcal{E}_{j+1})Z,\qquad
  t_j=\|Z_j\|_2,\quad g_j=d_{C_j}(Z_j)\le C_2^{n+1}.
 \end{equation*}
-\ifChinese
-最后一界因为投影与各槽的旋转对易。对 $\iota_{\mathcal{I},0}(Z_j)$ 作前 $j$ 个变换乘积的逆，所得向量记作 $X_j$。
-由 \eqref{car:prefix}、\eqref{car:left}，第 $j$ 槽在左半链 $(-\infty,-1]$ 上，后续各槽在右半链 $[0,\infty)$ 上。第 $j$ 槽偏迹为零，故 $E_+ X_j=0$。这一变换保持平移协方差。
-\else
 The last bound holds since the projections commute with slot rotations.
 Apply the inverse of the product of the first $j$ transformations to $\iota_{\mathcal{I},0}(Z_j)$ and call the result $X_j$.
 By \eqref{car:prefix} and \eqref{car:left}, slot $j$ now lies in $(-\infty,-1]$ and all later slots lie in $[0,\infty)$.
 Its partial trace is zero, so $E_+X_j=0$.
 This transformation preserves all translation covariances.
-\fi
 
-\ifChinese
-设 $Z_{j,r}$ 是第 $j$ 槽上阶为 $r$ 的分量。
-由 \eqref{trn:tail} 在零快度下的反向估计，得
-\else
 Write $Z_{j,r}$ for the component of degree $r$ in slot $j$.
 The reverse estimate of \eqref{trn:tail} at zero rapidity gives
-\fi
 \begin{equation*}
  \|(I-E_{-\ell})X_j\|_2^2
  \le e^{-\ell/(2(c'_j)^2)}\sum_{r\ge1}r\|Z_{j,r}\|_2^2
  \le e^{-\ell/(2(c'_j)^2)} t_j g_j .
 \end{equation*}
-\ifChinese
-这里不同阶的误差平方可以相加，因为把未吸收部分的正交投影沿单槽等距嵌入拉回后，它与该槽旋转对易，在每阶上是标量。第二步用 \eqref{un:energy} 和 Cauchy--Schwarz 不等式。
-因 $T^\ell E_{-\ell}X_j$ 在右半链上，与 $X_j$ 正交，故对 $\ell\ge1$，
-\else
 The squared errors add over degrees because the pullback of the projection onto the unabsorbed part by the single-slot isometry commutes with rotations and is scalar on each degree.
 The second bound uses \eqref{un:energy} and Cauchy--Schwarz.
 Since $T^\ell E_{-\ell}X_j$ is supported on the right half-chain, it is orthogonal to $X_j$.
 Thus for $\ell\ge1$,
-\fi
 \begin{equation}\label{un:cov}
  |\langle X_j,T^\ell X_j\rangle|
  \le\min\{t_j^2,\ t_j^{3/2}g_j^{1/2} e^{-\ell/(4(c'_j)^2)}\}.
 \end{equation}
-\ifChinese
-在 $\ell_j=\lceil A_0(c'_j)^2(n+\log R)\rceil$ 处分割和式。由 $t_j\le C R^{-224}$、$g_j\le C_2^{n+1}$，可取足够大的绝对常数 $A_0$，使第二项在 $\ell_j$ 处至多为 $C R^{-448}$。
-对两侧几何尾求和，再对 $j$ 用 Cauchy--Schwarz，得
-\else
 Split the sum at $\ell_j=\lceil A_0(c'_j)^2(n+\log R)\rceil$.
 Since $t_j\le C R^{-224}$ and $g_j\le C_2^{n+1}$, a sufficiently large absolute $A_0$ makes the second term at $\ell_j$ at most $C R^{-448}$.
 Sum the two geometric tails and apply Cauchy--Schwarz over $j$ to obtain
-\fi
 \begin{align}
  \sup_k\|X_j\|_k^2
  &\le C(c'_j)^2\big[(n+\log R)t_j^2+R^{-448}\big],\notag\\
@@ -193,60 +119,38 @@ Sum the two geometric tails and apply Cauchy--Schwarz over $j$ to obtain
  &\le C c_{\max}\big[\sqrt{n(n+\log R)}\|Z\|_2+nR^{-224}\big]
  \le C b R^{-130}. \label{un:positive}
 \end{align}
-\ifChinese
-末步有余量，因为 $135/8+32-224=-1401/8$。
-\else
 There is room in the last estimate since $135/8+32-224=-1401/8$.
-\fi
 
-\ifChinese
-对左尾记 $D_x=E_x-E_{x+1}$。正向词保持每条右半链。先截断 $Y$ 并用 \eqref{br:local}，可得 $\|(I-E_{-m})U_{\mathcal{I}}Y\|_2\le C e^{-c m/b^2}$，$m\ge2$。
-$D_x$ 像空间中的向量与其非零平移正交。把 $x<-\ell$ 从右向左分成长度为 $b^2$ 的块，在块内用正交性和 Cauchy--Schwarz，得
-\else
 For the left tail write $D_x=E_x-E_{x+1}$.
 Forward words preserve every right half-chain.
 Truncating $Y$ first and applying \eqref{br:local} gives $\|(I-E_{-m})U_{\mathcal{I}}Y\|_2\le C e^{-c m/b^2}$ for $m\ge2$.
 Every vector in the range of $D_x$ is orthogonal to its nonzero translates.
 Group $x<-\ell$ from right to left in blocks of length $b^2$.
 By orthogonality and Cauchy--Schwarz within each block,
-\fi
 \begin{equation}\label{un:left}
  \sum_{x<-\ell}\|D_x U_{\mathcal{I}}Y\|_k
  \le b\sum_{r\ge0}\|(I-E_{-(\ell+r b^2)})U_{\mathcal{I}}Y\|_2
  \le C b e^{-c\ell/b^2}.
 \end{equation}
-\ifChinese
-该和在动量上一致收敛，按固定参数下的指数局域化，其向量和代表左尾。
-取 $\ell=2+\lceil C_* b^2\log R\rceil$，使 \eqref{un:left} 至多为 $CbR^{-130}$。固定 $z$ 后，平均中各词系数绝对值之和为一。由 \eqref{un:positive} 和 \eqref{un:left} 控制两端，中间部分满足
-\else
 The series converges uniformly in momentum. Exponential localization at fixed parameters identifies its vector sum with the left tail.
 Take $\ell=2+\lceil C_* b^2\log R\rceil$ so that \eqref{un:left} is at most $CbR^{-130}$.
 For fixed $z$ the absolute coefficients of the words in the average sum to one.
 Apply \eqref{un:positive} and \eqref{un:left} at the two ends.
 For the middle part,
-\fi
 \begin{equation*}
  \left\|\sum_{x=-\ell}^{-1}D_xP_R(z)Y\right\|_k
  \le \sqrt{\ell}\,\|P_R(z)Y\|_2\le C b\sqrt{\log R}\,R^{-63/2}
 \end{equation*}
-\ifChinese
-由 \eqref{br:point} 成立。所有估计对 $k,z$ 一致。先在各词上完成分解后才可代入 $z=z(k)$，得到 \eqref{un:uniform} 的逐动量用法。
-\else
 by \eqref{br:point}.
 All bounds are uniform in $k,z$.
 The substitution $z=z(k)$ in \eqref{un:uniform} is made only after the decomposition of each word.
-\fi
 \end{proof}
 
-\subsection{\lang{A comparison of unitary time evolutions}{酉时间演化的比较}}
+\subsection{A comparison of unitary time evolutions}
 
 \begin{lemma}\label{un:time}
-\ifChinese
-记 $\gamma=1/300$。对一切实数 $N\ge1$、$t\in\mathbb{R}$、整数 $1\le b\le\sqrt{N}$ 和 $k\in[-\pi,\pi]$，在 $\mathcal{H}_k$ 中有
-\else
 Put $\gamma=1/300$.
 For real $N\ge1$, $t\in\mathbb{R}$, integers $1\le b\le\sqrt{N}$ and $k\in[-\pi,\pi]$, in $\mathcal{H}_k$ we have
-\fi
 \begin{equation}\label{un:comparison}
  \left\|\left(e^{it N^{3/2}\mathcal{L}}
           -e^{it N^{3/2}\operatorname{Re} L_b}\right)Q\right\|_k
@@ -254,176 +158,105 @@ For real $N\ge1$, $t\in\mathbb{R}$, integers $1\le b\le\sqrt{N}$ and $k\in[-\pi,
 \end{equation}
 \end{lemma}
 \begin{proof}
-\ifChinese
-这里用每个纤维上对易酉变换的联合函数演算，$\operatorname{Re}$ 表示自伴实部。对 \eqref{br:difference} 的任一差，置 $H=N/b^2$，$P=P_R(z(k))$。向量关系 $i\Delta Q=b^{-2}(I-T)Y$ 来自有指数尾的密度，故在每个纤维都成立。由 \eqref{un:uniform}、\eqref{br:phase} 及 $R^{123/2}\le R^{62}$，
-\else
 Here we use the joint functional calculus of the commuting transformations on each fiber, with $\operatorname{Re}$ denoting the self-adjoint real part.
 For either difference in \eqref{br:difference} put $H=N/b^2$ and $P=P_R(z(k))$.
 The relation $i\Delta Q=b^{-2}(I-T)Y$ comes from densities with exponential tails and holds on each fiber.
 Using \eqref{un:uniform}, \eqref{br:phase} and $R^{123/2}\le R^{62}$ gives
-\fi
 \begin{align*}
  \|P N^{3/2}\Delta Q\|_k
  &\le C N q(k)\sqrt{H\log R}\,R^{-63/2},\\
  \|(I-P)Q\|_k&\le C N|k|R^{62}/H.
 \end{align*}
-\ifChinese
-将 $Q=PQ+(I-P)Q$ 代入，前一项用 $|e^{iu}-1|\le |u|$ 与 $|\operatorname{Re}\Delta|\le|\Delta|$，后一项用 $|e^{iu}-1|\le2$。所有指数都只使用实谱函数。于是
-\else
 In $Q=PQ+(I-P)Q$, use $|e^{iu}-1|\le |u|$ and $|\operatorname{Re}\Delta|\le|\Delta|$ on the first term and $|e^{iu}-1|\le2$ on the second.
 Only real spectral functions occur in the time phases.
 This gives
-\fi
 \begin{equation*}
  \|(e^{it N^{3/2}\operatorname{Re}\Delta}-I)Q\|_k
  \le C(1+|t|)N|k|
    \left(\sqrt{H\log R}\,R^{-63/2}+R^{62}/H\right).
 \end{equation*}
-\ifChinese
-若 $H$ 足够大，取 $R=H^{2/125}$。两个幂分别为 $-1/250$、$-1/125$，可将根号对数吸收到 $H^{-\gamma}$ 的界内。有界 $H$ 时取固定的大 $R$。
-依次比较 $1,2,4,\ldots,b$，最后比值可小于二。利用相位对易且酉，所有误差按几何级数相加，总代价至多为 $C(1+|t|)N|k|(b^2/N)^\gamma$，包括基本差。
-最后用 $\|\mathcal{L} Q\|_k=q(k)/\sqrt{2}$ 和 $|1-e^{-ik}|\le |k|$，即知将 $\operatorname{Re}(e^{-ik}\mathcal{L})$ 换成 $\mathcal{L}$ 的误差至多为 $C|t|N^{3/2}|k|^2$。
-\else
 For sufficiently large $H$ take $R=H^{2/125}$.
 The two powers of $H$ are $-1/250$ and $-1/125$, leaving room to absorb the square root of the logarithm in a bound by $CH^{-\gamma}$.
 For bounded $H$ take a fixed large $R$.
 Compare $1,2,4,\ldots,b$ successively, allowing the last ratio to be less than two.
 Since the phases are commuting unitaries, the errors sum geometrically to at most $C(1+|t|)N|k|(b^2/N)^\gamma$, including the fundamental difference.
 Finally $\|\mathcal{L} Q\|_k=q(k)/\sqrt{2}$ and $|1-e^{-ik}|\le|k|$ bound the cost of replacing $\operatorname{Re}(e^{-ik}\mathcal{L})$ by $\mathcal{L}$ by $C|t|N^{3/2}|k|^2$.
-\fi
 \end{proof}
 
-\subsection{\lang{Localization for a fixed list of large spins}{固定数目大自旋的局域化}}
+\subsection{Localization for a fixed list of large spins}
 
-\ifChinese
-以下只考虑固定的 $n$ 个槽，$A_i=(a_i,\lambda_i)$，满足 $(a_i,\lambda_i)/\sqrt{N}\to(\alpha_i,\beta_i)$、$\alpha_i>0$ 及引理 \ref{pkt:sphere} 中的两两条件。
-在切口 $0$ 用 $\iota$ 表示该列的嵌入，记 $B=\sqrt{N}$，并令
-\else
 We now use only a fixed number $n$ of slots, with $A_i=(a_i,\lambda_i)$ satisfying $(a_i,\lambda_i)/\sqrt{N}\to(\alpha_i,\beta_i)$, $\alpha_i>0$, and the pairwise condition of Lemma~\ref{pkt:sphere}.
 Write $\iota$ for the embedding at cut $0$, put $B=\sqrt{N}$ and let
-\fi
 \begin{equation*}
  \mathcal{E}(X)=\sum_{i=1}^n d_{A_i}(X)^2 .
 \end{equation*}
-\ifChinese
-本小节中常数可以依赖固定列表及其极限。允许 $X$ 带有旁观矩阵因子，$\mathcal{E}$ 只对辅助槽求和。
-\else
 In this subsection constants may depend on the fixed list and its limits.
 The matrix $X$ may have spectator factors. Only auxiliary slots enter $\mathcal{E}$.
-\fi
 
 \begin{lemma}\label{un:loc}
-\ifChinese
-对所有充分大的 $N$，若 $\|X\|_2^2+\mathcal{E}(X)\le C_*$，则
-\else
 For all sufficiently large $N$, if $\|X\|_2^2+\mathcal{E}(X)\le C_*$, then
-\fi
 \begin{equation}\label{un:tail}
  \|\iota X-\mathbb{E}_{[0,l-1]}\iota X\|_2\le C\sqrt{C_*}\,e^{-c l/N}
  \qquad(l\ge1)
 \end{equation}
-\ifChinese
-其中 $X$ 起初只含该列表的槽。对任一固定次序变换的共轭，角能量 $\mathcal{E}$ 至多乘上与 $N$ 无关的常数。
-\else
 when $X$ initially acts only on the listed slots.
 Conjugating by any fixed sequence of interchanges multiplies the angular energy $\mathcal{E}$ by at most a constant independent of $N$.
-\fi
 \end{lemma}
 \begin{proof}
-\ifChinese
-先把辅助矩阵送过一个新的物理站。用 $V_i$ 记单站门，$V=V_n\cdots V_1$，$\Phi X=V^\dagger(I\otimes X)V$。
-我们证明
-\else
 First pass the auxiliary matrix through a fresh physical site.
 Denote its single-site gates by $V_i$ and write $V=V_n\cdots V_1$, $\Phi X=V^\dagger(I\otimes X)V$.
 We claim
-\fi
 \begin{equation}\label{un:step}
  \mathcal{E}(\Phi X)\le(1+C/N)\mathcal{E}(X).
 \end{equation}
-\ifChinese
-把共同共轭移出交换子范数，需要计算 $V A_j^\gamma V^\dagger$。由总自旋守恒，
-\else
 Moving the common conjugation out of the commutator norm reduces the calculation to $V A_j^\gamma V^\dagger$.
 By total spin conservation,
-\fi
 \begin{equation*}
  V_j A_j^\gamma V_j^\dagger-A_j^\gamma
  =\sigma^\gamma/2-V_j(\sigma^\gamma/2)V_j^\dagger .
 \end{equation*}
-\ifChinese
-把右侧按物理 Pauli 基展开，三个非标量系数是 $\boldsymbol{A}_j/B$ 的有界系数二次以内多项式。标量系数还多出 $B^{-1}$，因为物理偏迹为
-$\tr_{\mathrm{phys}}(V_j\sigma^\gamma V_j^\dagger)=2A_j^\gamma/(a_j^2+\lambda_j^2)$。
-共轭中只剩槽 $j+1,\ldots,n$ 的门。它们作用于 Pauli 部分，每次引入的系数与先前各槽对易，标量项一旦产生便不变。因此
-\else
 In the physical Pauli basis the three nonscalar coefficients on the right are polynomials of degree at most two in $\boldsymbol{A}_j/B$ with bounded coefficients.
 The scalar coefficient has an extra $B^{-1}$ because
 $\tr_{\mathrm{phys}}(V_j\sigma^\gamma V_j^\dagger)=2A_j^\gamma/(a_j^2+\lambda_j^2)$.
 Only slots $j+1,\ldots,n$ remain to be applied in the conjugation.
 They act on the Pauli terms, adding coefficients that commute with all earlier slots. Scalar terms stay fixed once produced.
 Thus
-\fi
 \begin{equation*}
  V A_j^\gamma V^\dagger
  =I\otimes(A_j^\gamma+B^{-1}P_{j0})
         +\sum_{\delta=1}^3 \sigma^\delta\otimes P_{j\delta},
 \end{equation*}
-\ifChinese
-其中各 $P$ 都是归一自旋的固定次数、有界系数多项式。由乘法法则，每个 $\|[P,X]\|_2$ 至多为 $C B^{-1}\sqrt{\mathcal{E}(X)}$。非标量部分与主项正交，标量修正则因额外系数而为 $O(B^{-2}\sqrt{\mathcal{E}(X)})$。求范数平方之和即得 \eqref{un:step}。
-\else
 where each $P$ is a fixed-degree polynomial in the normalized spins with bounded coefficients.
 The product rule bounds each $\|[P,X]\|_2$ by $C B^{-1}\sqrt{\mathcal{E}(X)}$.
 The nonscalar terms are orthogonal to the main term.
 The extra factor in the scalar correction makes its commutator $O(B^{-2}\sqrt{\mathcal{E}(X)})$.
 Summing squared norms proves \eqref{un:step}.
-\fi
 
-\ifChinese
-每个新站在 $\Phi$ 中先接触槽 $n$，其余各门不再接触该槽。因此不论其余槽和已有物理站上的系数如何，该槽的阶分布都服从 \eqref{trn:drift} 的递推。由 $a_j\asymp B$ 和 $|\lambda_j|\le C B$，各槽的平均阶每步均至少按比例 $c_1/N$ 减少，前提是该槽第一个接触新站。初始平均阶由 $\mathcal{E}(X)$ 控制。
-\else
 Slot $n$ meets each fresh site first under $\Phi$. The remaining gates do not touch that slot.
 Irrespective of coefficients on other slots or previous physical sites, its degree distribution therefore obeys the recursion of \eqref{trn:drift}.
 Since $a_j\asymp B$ and $|\lambda_j|\le C B$, the mean degree decreases by a fraction at least $c_1/N$ at each step for any slot meeting the fresh site first.
 Its initial mean degree is bounded by $\mathcal{E}(X)$.
-\fi
 
-\ifChinese
-将 $l$ 站分成连续的 $n$ 段，长度为 $l_1,\ldots,l_n$。第一段后投影到槽 $n$ 的标量部分，误差平方至多为 $C_* e^{-c_1 l_1/N}$。此槽随后保持标量，故第二段以槽 $n-1$ 为第一个有效槽。去掉非标量部分不会增加 $\mathcal{E}$，其余槽在先前经过的站点上由 \eqref{un:step} 控制。所以第 $j$ 次投影的误差平方至多为
-\else
 Divide the $l$ sites into $n$ consecutive segments of lengths $l_1,\ldots,l_n$.
 After the first segment project onto the scalar part in slot $n$. The squared error is at most $C_* e^{-c_1 l_1/N}$.
 This slot stays scalar, so the next segment starts with slot $n-1$ as the first active slot.
 Discarding a nonscalar part cannot increase $\mathcal{E}$, and \eqref{un:step} controls growth on all preceding sites.
 Thus the squared error at the $j$th projection is at most
-\fi
 \begin{equation*}
  C_*\exp\!\left[\left(C\sum_{i<j}l_i-c_1 l_j\right)/N\right].
 \end{equation*}
-\ifChinese
-按 $1,L,\ldots,L^{n-1}$ 的比例分配长度，$L>1+2C/c_1$。取整只改动常数，故各项均为 $O(C_* e^{-c l/N})$。后续的等距映射与投影不放大误差。最终所有槽均为标量，所得物理近似支撑于前 $l$ 站。条件期望是最佳 $L^2$ 近似，得 \eqref{un:tail}。
-\else
 Use lengths proportional to $1,L,\ldots,L^{n-1}$ with $L>1+2C/c_1$.
 Rounding changes only constants, so each error squared is $O(C_*e^{-c l/N})$.
 Subsequent isometries and projections do not enlarge errors.
 At the end all slots are scalar, yielding a physical approximant supported on the first $l$ sites.
 Conditional expectation gives the best $L^2$ approximation, proving \eqref{un:tail}.
-\fi
 
-\ifChinese
-最后考虑一次换序。同标时它只是翻转。否则写 $d=(\lambda_i-\lambda_j)/B$、$\boldsymbol{J}=\boldsymbol{A}_i+\boldsymbol{A}_j$，用 \eqref{car:action} 写出 $Y=R^\dagger(A_i^\gamma/B)R$ 的方程
-\else
 Finally consider an interchange.
 For identical labels it is the flip. Otherwise write $d=(\lambda_i-\lambda_j)/B$, $\boldsymbol{J}=\boldsymbol{A}_i+\boldsymbol{A}_j$.
 By \eqref{car:action}, $Y=R^\dagger(A_i^\gamma/B)R$ solves
-\fi
 \begin{equation*}
  (d^2+\mathcal{M}_J/B^2)Y=P
 \end{equation*}
-\ifChinese
-其中 $P$ 是归一自旋的固定次数、有界系数多项式。左侧算子在矩阵 $L^2$ 上以下式为下界，
-$d^2+(a_i-a_j)^2/B^2\ge c>0$。
-与 $X$ 作交换子，按 \eqref{un:comm} 只需估计 $[P,X]$ 及 $[\boldsymbol{J}^2/B^2,X]$ 与 $Y$ 的反交换子。$\|Y\|_\infty$ 一致有界，故两项的范数都是 $O(B^{-1}\sqrt{\mathcal{E}(X)})$。取逆并乘回 $B$，就得到该槽的估计。另一槽同理，其余槽不受影响。有限次迭代完成证明。
-\else
 with $P$ a fixed-degree polynomial of bounded coefficients in the normalized spins.
 The operator on the left has a lower bound $d^2+(a_i-a_j)^2/B^2\ge c>0$ on matrix $L^2$.
 Commuting with $X$ as in \eqref{un:comm} leaves $[P,X]$ and an anticommutator of $[\boldsymbol{J}^2/B^2,X]$ with $Y$.
@@ -431,45 +264,29 @@ Since $\|Y\|_\infty$ is uniformly bounded, both have norm $O(B^{-1}\sqrt{\mathca
 Inverting and multiplying back by $B$ gives the estimate for this slot.
 The other slot is treated the same way and the rest are unaffected.
 Iterate a fixed number of times.
-\fi
 \end{proof}
 
-\subsection{\lang{Division by the squared momentum}{除以动量平方}}
+\subsection{Division by the squared momentum}
 
 \begin{lemma}\label{un:fixed}
-\ifChinese
-在上述固定列表假设下，设 $f_N$ 为 $n$ 维环面上的函数，$f_N\to f$ 于 $C^1$，且 $f_N(1,\ldots,1)=0$。记 $U=(U_{A_1},\ldots,U_{A_n})$。则
-\else
 Under the fixed-list assumptions above, let $f_N$ be functions on the $n$-torus with $f_N\to f$ in $C^1$ and $f_N(1,\ldots,1)=0$.
 Write $U=(U_{A_1},\ldots,U_{A_n})$.
 The functions
-\fi
 \begin{equation}\label{un:fixed-limit}
  G_N(p)=\frac{\|f_N(U)Q\|_{p/N}^2}{p^2},\qquad p\ne0,
 \end{equation}
-\ifChinese
-在 $p=0$ 处有连续延拓，并在每个有界 $p$ 区间上一致收敛至连续极限。
-\else
 extend continuously to $p=0$ and converge uniformly on every bounded $p$ interval to a continuous limit.
-\fi
 \end{lemma}
 \begin{proof}
-\ifChinese
-先取固定的 Laurent 多项式 $f$。乘以公共单项式可去掉负幂，不改变任何纤维上的范数。写 $f(U)$ 乘上该单项式后为 $\sum_W d_W W$，其中 $W$ 是正向词，$\sum_W d_W=0$。使用有足够多重复槽的同一有限列表。对 $W=(A_{i_1},\ldots,A_{i_m})$，令
-\else
 First take a fixed Laurent polynomial $f$.
 Multiplying by a common monomial removes negative powers and preserves every fiber norm.
 Write the resulting operator as $\sum_W d_W W$ with forward words $W$ and $\sum_W d_W=0$.
 Use one fixed list with enough repeated slots for all the words.
 For $W=(A_{i_1},\ldots,A_{i_m})$ set
-\fi
 \begin{equation*}
  Q_W=\sum_{\ell=1}^m U_{A_{i_1}}\cdots U_{A_{i_{\ell-1}}} Q_{A_{i_\ell}},
  \qquad Y_N=\sum_W d_W\,Q_W/B .
 \end{equation*}
-\ifChinese
-空词对应 $Q_W=0$。由 \eqref{car:exchange}，$(W-I)Q=(T-I)Q_W$。当 $W$ 排在前面时，$Q_W/B$ 正是这些槽的 $2A_{i_\ell}^z/B$ 之和，其矩阵的平方范数和角能量一致有界。由引理 \ref{un:loc} 的换序估计，它们在共同坐标中仍有界。因此 $Y_N$ 满足 \eqref{un:tail}，且均值为零。用长度为 $|l|$ 的局域逼近与不交支撑的迹因子化，得
-\else
 The empty word gives $Q_W=0$.
 By \eqref{car:exchange}, $(W-I)Q=(T-I)Q_W$.
 In the order placing $W$ first, $Q_W/B$ is the sum of $2A_{i_\ell}^z/B$ in those slots.
@@ -477,56 +294,33 @@ Its squared norm and angular energy are uniformly bounded.
 The interchange estimate of Lemma~\ref{un:loc} preserves such bounds in the common coordinates.
 Thus $Y_N$ satisfies \eqref{un:tail} and is centered.
 An approximation on the first $|l|$ sites and trace factorization on disjoint supports give
-\fi
 \begin{equation*}
  |\langle T^lY_N,Y_N\rangle|\le C e^{-c|l|/N}.
 \end{equation*}
-\ifChinese
-于是对 $f_N=f$，
-\else
 Consequently for $f_N=f$,
-\fi
 \begin{equation}\label{un:series}
  G_N(p)=\frac{2N^2(1-\cos(p/N))}{p^2}\,
          \frac{1}{N}\sum_{l\in\mathbb{Z}}e^{ipl/N}\langle T^lY_N,Y_N\rangle .
 \end{equation}
-\ifChinese
-首因子在零点取一。级数及其关于 $p$ 的一阶导数由 $N^{-1}\sum_l(1+|l|/N)e^{-c|l|/N}$ 一致控制，故 $G_N$ 局部一致有界且等度连续。
-任一紧支连续权 $\psi$ 满足
-\else
 The first factor takes value one at zero.
 The series and its first derivative in $p$ are bounded uniformly by a constant times $N^{-1}\sum_l(1+|l|/N)e^{-c|l|/N}$.
 Thus $G_N$ is locally uniformly bounded and equicontinuous.
 For each compactly supported continuous weight $\psi$,
-\fi
 \begin{equation*}
  \int \psi(p)p^2 G_N(p)\frac{\dd p}{2\pi}
  =\int N\psi(Nk)\,|f(U)|^2\,\dd\mathbb{P} .
 \end{equation*}
-\ifChinese
-此式对充分大的 $N$ 由平移谱的 Fourier 系数成立。右侧由引理 \ref{pkt:limit} 收敛，故按 Arzelà--Ascoli 定理抽出的任意两个局部一致极限在 $p\ne0$ 处相同。连续性再确定零点，得到全序列收敛。
-\else
 For sufficiently large $N$ this follows from the Fourier coefficients of the translation spectrum.
 The right side converges by Lemma~\ref{pkt:limit}.
 Thus any two locally uniform limits extracted by Arzelà--Ascoli agree at $p\ne0$.
 Continuity determines the value at zero, giving full convergence.
-\fi
 
-\ifChinese
-对一般情形，若 $g$ 在全一处为零，沿各坐标的最短圆弧积分可得
-\else
 In general, if $g$ vanishes at the all-ones point, integrating along shortest coordinate arcs gives
-\fi
 \begin{equation*}
  |g(z)|\le C\|g\|_{C^1}\sum_{i=1}^n|1-z_i| .
 \end{equation*}
-\ifChinese
-在每个纤维用谱定理并取 $g$ 为两个函数之差，结合一次单项式 $1-z_i$ 的已证情形，可知 $\sqrt{G_N(p)}$ 对函数的 $C^1$ 误差在任何紧区间上有一致的 Lipschitz 界，起初对 $p\ne0$ 成立。
-用三角多项式在 $C^1$ 中逼近并减去全一处的值，即可将连续延拓传给每个 $f_N$。再用同一界把 $f_N$ 换为 $f$ 并逼近 $f$，得到一致收敛。
-\else
 Apply the spectral theorem on each fiber to the difference of two functions.
 The polynomial case for $1-z_i$ gives, on every compact interval, a uniform Lipschitz bound on the change in $\sqrt{G_N(p)}$ in terms of the $C^1$ error, initially for $p\ne0$.
 Approximation in $C^1$ by trigonometric polynomials with their values at the all-ones point subtracted extends each quotient continuously to zero.
 The same bound allows us to replace $f_N$ by $f$ and then approximate $f$, proving uniform convergence.
-\fi
 \end{proof}

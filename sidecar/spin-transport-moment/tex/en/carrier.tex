@@ -1,0 +1,465 @@
+\section{One-sided spin carrier}\label{sec:carrier}
+
+Cut the chain just before site $x$ and couple an auxiliary spin successively to the physical spins from $x$ to the right. In the limit the auxiliary spin gives a bounded vector operator $\boldsymbol{B}_{u,x}$ on the half-chain, and the physical spins give a transformation $\theta_u$ of the full chain. We shall identify the spatial difference of the carrier with the change in spin density and its time derivative with a difference of currents. The spatial recursion will allow us to compute a current overlap. The time derivative will control the cost of averaging the current.
+
+\subsection{Absorption of the auxiliary spin}
+
+\begin{definition}\label{car:label}
+A label $u=(a,\lambda)$ consists of $a\in\{1,3/2,2,\ldots\}$ and a real rapidity $\lambda$. Write
+\begin{equation}\label{car:parameter}
+    s=a-\tfrac{1}{2},\qquad c_a=s(s+1)=a^2-\tfrac{1}{4},\qquad
+    \chi_a=\frac{c_a}{3},\qquad D=a^2+\lambda^2,\qquad r=1-D^{-1}.
+\end{equation}
+Let $\boldsymbol{J}$ denote the spin matrices in the irreducible spin-$s$ representation $V_s$. Put $\mathcal{A}_a=\operatorname{End}(V_s)$ and $\tr_a=(2a)^{-1}\operatorname{Tr}_{V_s}$. We use normalized traces for the $L^2$ norms on auxiliary factors, physical sites and their tensor products. Define the unitary at site $x$ and the ordered product on an interval by
+\begin{equation}\label{car:gate}
+    L_x=\tfrac{1}{2}I+\boldsymbol{\sigma}_x\cdot\boldsymbol{J},
+    \qquad U_x=\frac{L_x+i\lambda I}{\sqrt{D}},
+    \qquad W_{x,N}=U_x U_{x+1}\cdots U_N .
+\end{equation}
+The empty product is the identity. Every $U_x$ uses the same auxiliary factor.
+\end{definition}
+
+The relations $[J^\alpha,J^\beta]=i\sum_\gamma\epsilon_{\alpha\beta\gamma}J^\gamma$ and Pauli multiplication give $(\boldsymbol{\sigma}_x\cdot\boldsymbol{J})^2=c_a I-\boldsymbol{\sigma}_x\cdot\boldsymbol{J}$, hence $L_x^2=a^2I$. This proves unitarity and $U_x(a,\lambda)^\dagger=U_x(a,-\lambda)$. Each gate commutes with simultaneous rotations of the physical and auxiliary spins. In particular,
+\begin{equation}\label{car:spin}
+    [U_x,\boldsymbol{S}_x+\boldsymbol{J}]=0,
+    \qquad \tr_a J^\alpha=0,\qquad
+    \tr_a(J^\alpha J^\beta)=\chi_a\delta_{\alpha\beta}.
+\end{equation}
+
+\begin{lemma}\label{car:absorption}
+Let $F$ act on the physical interval $[x,y]$ and the auxiliary factor, allowing also any finite-dimensional spectator factor. Write $\Gamma_{x,N}(F)=W_{x,N}^\dagger F W_{x,N}$. As $N\to\infty$, $\Gamma_{x,N}(F)$ converges in $L^2$ to an operator $F_\infty\otimes I$ scalar on the auxiliary factor. There are $C,\gamma>0$ depending only on $u$ such that
+\begin{equation}\label{car:decay}
+    \|\Gamma_{x,N}(F)-F_\infty\otimes I\|_2
+        \le C e^{-\gamma(N-y)}\|F\|_2,\qquad N\ge y .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use $n=2s$ fresh physical sites. We first prove injectivity of the map from auxiliary to physical matrices given by
+\begin{equation*}
+    \mathcal{D}_n(Z)=\tr_a\!\left(W_{1,n}^\dagger(I\otimes Z)W_{1,n}\right).
+\end{equation*}
+For a matrix $P$ on a single physical site $p$, write $\tr_p$ for normalized partial trace over this site and put
+\begin{equation*}
+    \Psi_P(X)=\tr_p\!\left(U_p(P\otimes X)U_p^\dagger\right).
+\end{equation*}
+The Hilbert space adjoint of $\mathcal{D}_n$ acts on $P_1\otimes\cdots\otimes P_n$ by starting at the auxiliary identity and applying $\Psi_{P_n},\ldots,\Psi_{P_1}$ in that order. Put $J_+=J^x+iJ^y$, $\sigma_+=(\sigma^x+i\sigma^y)/2$ and $z=1/2+i\lambda$. Summing the two diagonal blocks and using $[J^z,J_+]=J_+$ gives
+\begin{equation*}
+    2D\,\Psi_{\sigma_+}(J_+^d)
+      =(zI+J^z)J_+^{d+1}+J_+^{d+1}(\bar{z} I-J^z)
+      =(d+2)J_+^{d+1}.
+\end{equation*}
+Since $\Psi_I(I)=I$, the first few steps can be filled with identities. The adjoint range therefore contains all $J_+^d$ for $0\le d\le 2s$ and is invariant under rotations. In the conjugation representation $\mathcal{A}_a\simeq V_s\otimes V_s^*$ each spin $d=0,\ldots,2s$ occurs once, with nonzero highest weight vector $J_+^d$. The spin addition rule used here is
+\begin{equation}\label{car:addition}
+    V_s\otimes V_t\simeq\bigoplus_{F=|s-t|}^{s+t} V_F
+\end{equation}
+in unit steps, with the dual carrying the same spin. Indeed, on adding the magnetic weights of the two factors, the multiplicity of a nonnegative weight $F$ exceeds that of $F+1$ by one precisely on the indicated range of allowed weights, and the difference vanishes elsewhere. This difference counts the copies of spin $F$. Thus the adjoint is onto, proving injectivity.
+
+Let $\mathcal{P}$ be the orthogonal projection given by taking the normalized auxiliary trace and tensoring back the auxiliary identity. The smallest singular value of the finite-dimensional injection has a positive lower bound $\kappa<1$. This bound persists on tensoring with the identity map on all previous physical sites and spectator factors. Thus for any input $G$ supported off the fresh block, projection by $\mathcal{P}$ after its $n$ gates retains at least $\kappa\|G\|_2$ in norm. All subsequent gates fix the part already scalar on the auxiliary space, since it acts only on previous factors. Applying the bound to $(I-\mathcal{P})G$ at the start of the block bounds the squared norm of the remaining auxiliary traceless part by
+\begin{equation*}
+    (1-\kappa^2)\|(I-\mathcal{P})G\|_2^2 .
+\end{equation*}
+A partial block cannot increase the residual norm. Iterating from $y+1$ gives exponential decay. Moving the right endpoint from $N$ to any $N'>N$ changes the conjugate by at most $2\|(I-\mathcal{P})\Gamma_{x,N}(F)\|_2$. This proves convergence and \eqref{car:decay}, independently of the length of the input interval.
+\end{proof}
+
+\subsection{The half-chain embedding and the inverse}
+
+In the enlarged space we identify a physical operator with its tensor product with the auxiliary identity. For $Z\in\mathcal{A}_a$ and a local physical operator $X$ supported in $[x,\infty)$, define
+\begin{equation}\label{car:limit}
+    \iota_{u,x}(Z)=\lim_{N\to\infty}\Gamma_{x,N}(I\otimes Z),
+    \qquad
+    \theta_u X=\lim_{N\to\infty}\Gamma_{x,N}(X\otimes I).
+\end{equation}
+Both limits are taken in $L^2$. The second is independent of the choice of $x$ satisfying the support condition, since gates strictly to the left of the input cancel in the conjugation. Write
+\begin{equation*}
+    \boldsymbol{B}_{u,x}=\iota_{u,x}(\boldsymbol{J}),\qquad
+    B_{u,x}=B_{u,x}^z,\qquad
+    \theta_a=\theta_{(a,0)} .
+\end{equation*}
+
+\begin{lemma}\label{car:automorphism}
+The map $\theta_u$ extends to a trace-preserving automorphism of $\mathcal{M}$ commuting with $T$ and rotations and mapping $\mathcal{M}_{\ge x}$ into itself. The map $\iota_{u,x}$ is a trace-preserving embedding intertwining rotations, with $T\iota_{u,x}=\iota_{u,x+1}$. For $X\in\mathcal{M}_{\ge x}$ and $Z\in\mathcal{A}_a$,
+\begin{equation}\label{car:independence}
+    [\iota_{u,x}(Z),\theta_u X]=0,\qquad
+    \tau\bigl(\iota_{u,x}(Z)\,\theta_u X\bigr)=\tr_a(Z)\,\tau(X).
+\end{equation}
+Both $\theta_u$ and its inverse preserve the class of vectors with exponential $L^2$ tails and act unitarily on physical $L^2$ and on each momentum fiber.
+\end{lemma}
+
+\begin{proof}
+Finite conjugations preserve the operator norm. An operator norm ball is closed under $L^2$ limits, and multiplication on such balls is continuous for $L^2$ convergence. For the first assertion, the left multiplication operators converge strongly on the dense set of bounded local vectors and are uniformly bounded, so their limit belongs to the von Neumann algebra. The second follows from $\|AB\|_2\le\|A\|_\infty\|B\|_2$ and its right multiplication analogue. Thus the common conjugation preserves products, adjoints and traces in the limit, including the commutation and product trace of the two input factors. The isometries extend by local density to $L^2$. Approximating bounded inputs by finite-interval conditional expectations preserves the operator norm bound and gives the corresponding trace-preserving monomorphisms and \eqref{car:independence}. Trace preservation and the faithfulness and normality of the trace imply normality of the maps. The support, translation and rotation properties follow from the finite products.
+
+Let $l\to-\infty$ and $N\to\infty$, using the same interval $[l,N]$ for $\Gamma_{l,N}$ and its inverse. In the inverse conjugation the gates to the right of a local physical input cancel. The remaining gates act from right to left with rapidity $-\lambda$. By reflection of Lemma~\ref{car:absorption}, the inverse conjugation also has a purely physical limit on physical inputs, denoted by $\beta$. Isometry extends both convergences to each fixed physical $L^2$ vector. Consequently,
+\begin{equation*}
+    \|\Gamma_{l,N}^{-1}(\theta_u X)-X\|_2
+       =\|\theta_u X-\Gamma_{l,N}(X)\|_2\longrightarrow0 .
+\end{equation*}
+This proves $\beta\theta_u=I$. Interchanging the two conjugations gives $\theta_u\beta=I$.
+
+For $X$ with exponential $L^2$ tails, first truncate to an interval of radius $\lfloor R/2\rfloor$, then extend the right endpoint to radius $R$ and trace out the auxiliary factor. Isometry controls the first error and \eqref{car:decay} the second, both exponentially in $R$. The inverse uses the left endpoint in the same way. Hence any fixed finite composition of these maps and their inverses preserves exponential tails. For centered vectors with such tails, trace preservation and translation covariance preserve each term of the absolutely convergent series defining $(\cdot,\cdot)_k$. Density and the inverse give unitarity at every $k$.
+\end{proof}
+
+Separate the first gate in \eqref{car:limit}. The remaining product acts on the auxiliary factor by $\iota_{u,x+1}$ in the limit. Define
+\begin{equation*}
+    \widehat{U}_x=\frac{(\tfrac{1}{2}+i\lambda)I+
+                     \boldsymbol{\sigma}_x\cdot\boldsymbol{B}_{u,x+1}}{\sqrt{D}} .
+\end{equation*}
+We obtain
+\begin{equation}\label{car:local}
+    \boldsymbol{B}_{u,x}=\widehat{U}_x^\dagger\boldsymbol{B}_{u,x+1}\widehat{U}_x,
+    \qquad
+    \theta_u\boldsymbol{S}_x=\widehat{U}_x^\dagger\boldsymbol{S}_x\widehat{U}_x .
+\end{equation}
+By \eqref{car:spin},
+\begin{equation}\label{car:exchange}
+    \theta_u\boldsymbol{S}_x-\boldsymbol{S}_x
+        =\boldsymbol{B}_{u,x+1}-\boldsymbol{B}_{u,x}.
+\end{equation}
+In particular, the gate for the fundamental label $(1,0)$ swaps two spins of size $1/2$, so
+\begin{equation}\label{car:fundamental}
+    \boldsymbol{B}_{(1,0),x}=\boldsymbol{S}_x,\qquad \theta_1=T .
+\end{equation}
+
+\subsection{Time evolution and the boundary term}
+
+\begin{lemma}\label{car:dynamics}
+On physical $L^2$ and on every momentum fiber, $\theta_u$ commutes with $\alpha_t$ and with the spectral projections of $\mathcal{L}$. The carrier belongs to the generator domain and satisfies
+\begin{equation}\label{car:generator}
+    \delta B_{u,x}
+      =i\left[h_{x-1}+
+         \frac{\boldsymbol{\sigma}_x\cdot\boldsymbol{B}_{u,x+1}}{2D},
+         B_{u,x}\right]
+      =(I-\theta_u)j_{x-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We start on a finite interval. Let $P$ swap sites $p,p+1$ and write $K_p=\boldsymbol{\sigma}_p\cdot\boldsymbol{J}$. Pauli multiplication gives
+\begin{equation*}
+    (\boldsymbol{\sigma}_p-\boldsymbol{\sigma}_{p+1})P
+       =-i\boldsymbol{\sigma}_p\times\boldsymbol{\sigma}_{p+1},
+    \qquad
+    [K_p,K_{p+1}]
+       =i(\boldsymbol{\sigma}_p\times\boldsymbol{\sigma}_{p+1})
+          \cdot\boldsymbol{J}.
+\end{equation*}
+Hence $[P,K_p K_{p+1}]=[K_{p+1},K_p]P=K_p-K_{p+1}$. Use $h_p=P/2-I/4$ and $[P,K_p+K_{p+1}]=0$ to compute the local commutator. On summing over the interval, the two terms missing the same interior gate have opposite signs. Thus, with $H_{[x,N]}$ the sum of internal bonds,
+\begin{equation*}
+    [h_p,U_p U_{p+1}]=\frac{U_p-U_{p+1}}{2\sqrt{D}},
+    \qquad
+    [H_{[x,N]},W_{x,N}]=\frac{W_{x,N-1}-W_{x+1,N}}{2\sqrt{D}} .
+\end{equation*}
+After multiplication on the left by $W_{x,N}^\dagger$, the scalar parts at the two endpoints cancel, giving
+\begin{equation}\label{car:endpoint}
+    W_{x,N}^\dagger H_{[x,N]}W_{x,N}-H_{[x,N]}
+       =\frac{K_N-K_{x,N}^{\mathrm{L}}}{2D},
+    \qquad
+    K_{x,N}^{\mathrm{L}}=W_{x+1,N}^\dagger K_x W_{x+1,N}.
+\end{equation}
+
+For a fixed local input $F$ which may include the auxiliary factor, let $Y_N=\Gamma_{x,N}(F)$ and let the physical generator act trivially on the auxiliary factor. Including both exterior bonds in the commutator from \eqref{car:endpoint} gives
+\begin{equation}\label{car:finite}
+    \delta Y_N
+      =\Gamma_{x,N}\bigl(i[H_{[x,N]},F]\bigr)
+       +i\left[h_{x-1}+h_N+
+               \frac{K_{x,N}^{\mathrm{L}}-K_N}{2D},Y_N\right].
+\end{equation}
+Here the physical support of $F$ is contained in $[x,N]$. Use the projection $\mathcal{P}$ onto auxiliary scalars from the absorption proof. For sufficiently large $N$, \eqref{car:decay} makes the $L^2$ distance between $Y_N$ and $\mathcal{P} Y_{N-1}$ exponentially small in $N$. The latter involves neither the auxiliary factor nor site $N$ and commutes with both $h_N$ and $K_N$. Their operator norms are bounded uniformly in $N$, so both commutators vanish in the $L^2$ limit. At the left endpoint $K_{x,N}^{\mathrm{L}}$ converges to $\boldsymbol{\sigma}_x\cdot\boldsymbol{B}_{u,x+1}$. For $F=I\otimes J^z$ the first term vanishes. Closedness of the generator now gives the first equality of \eqref{car:generator}.
+
+For a local physical input $F=X$ choose $x$ strictly to the left of its support and $N$ strictly to the right. Then $i[H_{[x,N]},X]=\delta X$ and $Y_N=W_{x+1,N}^\dagger X W_{x+1,N}$. Thus $Y_N$ is disjoint from $h_{x-1}$ and commutes with $K_{x,N}^{\mathrm{L}}$ because $[K_x,X]=0$. Equation \eqref{car:finite} and closedness yield $\delta\theta_u X=\theta_u\delta X$.
+
+All derivatives of a local input are local, so the identity iterates. If the initial support has length $\ell$, each derivative adds at most two sites, whence
+\begin{equation*}
+    \|\delta^n\theta_u X\|_2=\|\delta^n X\|_2
+       \le (2\|h_0\|_\infty)^n
+          \prod_{v=0}^{n-1}(\ell+2v+1)\,\|X\|_2 .
+\end{equation*}
+The norm of the remainder in the time evolution after order $n-1$ is bounded by this expression times $|t|^n/n!$. For $4|t|\|h_0\|_\infty<1$ the remainder tends to zero, giving $\theta_u\alpha_t=\alpha_t\theta_u$. Density and the group law give this identity on physical $L^2$ for all $t$.
+
+Now differentiate the $z$ component of \eqref{car:exchange} in time. Since $\delta S_x^z=j_{x-1}-j_x$, the vector $G_x=\delta B_{u,x}-(I-\theta_u)j_{x-1}$ satisfies $G_{x+1}=G_x$. Also $G_{x+1}=TG_x$ and its trace is zero. In product-trace $L^2$, centered local vectors are orthogonal to their sufficiently distant translates. By density, $\langle T^n G_x,G_x\rangle\to0$. Hence $\|G_x\|_2=0$, giving the second equality of \eqref{car:generator}.
+
+We now pass to momentum fibers. Both fixed-time evolution and the carrier transformation preserve exponential tails, so their commutation holds on a dense subspace of each fiber and hence on the entire fiber. Commutation with spectral projections follows from the spectral theorem. The exponential tail of the carrier gives convergence of its local approximations in the graph norm of the generator, transferring \eqref{car:generator} to every fiber.
+\end{proof}
+
+\subsection{Conditional expectation and current overlap}
+
+To compute the effect of the first gate, suppress the physical site index for a moment. By \eqref{car:gate},
+\begin{equation*}
+    U^\dagger J^\alpha U
+       =J^\alpha+\frac{i\lambda[L,J^\alpha]-
+                         \tfrac{1}{2}[L,[L,J^\alpha]]}{D}.
+\end{equation*}
+Writing $\{A,B\}=AB+BA$, use
+\begin{equation*}
+    [\sigma^\beta J^\beta,\sigma^\gamma J^\nu]
+       =\delta_{\beta\gamma}[J^\beta,J^\nu]
+          +i\sum_\eta\epsilon_{\beta\gamma\eta}\sigma^\eta
+                     \{J^\beta,J^\nu\}
+\end{equation*}
+to evaluate the two commutators as
+\begin{align*}
+    i[L,J^\alpha]&=\sum_{\beta,\gamma}\epsilon_{\alpha\beta\gamma}
+                                 \sigma^\beta J^\gamma,\\
+    \tfrac{1}{2}[L,[L,J^\alpha]]
+       &=J^\alpha-\sum_\beta\sigma^\beta
+               \left(c_a\delta_{\alpha\beta}I-\tfrac{1}{2}\{J^\alpha,J^\beta\}\right).
+\end{align*}
+Embedding the auxiliary factor at cut $x+1$ and writing $\boldsymbol{B}=\boldsymbol{B}_{u,x+1}$ gives
+\begin{equation}\label{car:expansion}
+    B_{u,x}^\alpha
+       =rB^\alpha+\frac{1}{D}\sum_\beta\sigma_x^\beta
+          \left(c_a\delta_{\alpha\beta}I-\tfrac{1}{2}\{B^\alpha,B^\beta\}
+                     +\lambda\sum_\gamma\epsilon_{\alpha\beta\gamma}B^\gamma\right).
+\end{equation}
+At zero rapidity, conservation of the total spin at one gate also gives the expansion of a physical Pauli matrix,
+\begin{equation}\label{car:pauli}
+    U^\dagger(\sigma^\alpha\otimes I)U
+       =I\otimes\frac{2J^\alpha}{a^2}
+        +\sum_\beta\sigma^\beta\otimes
+          \left[\left(-1+\frac{1}{2a^2}\right)\delta_{\alpha\beta}I
+                            +\frac{\{J^\alpha,J^\beta\}}{a^2}\right].
+\end{equation}
+
+\begin{lemma}\label{car:geometry}
+For every label $u$ and cut $x$,
+\begin{equation}\label{car:conditional}
+    \mathbb{E}_{\ge x+1} B_{u,x}=r B_{u,x+1},
+    \qquad
+    \mathbb{E}_{\ge x+1}\delta B_{u,x}=-\frac{\lambda}{D^2}B_{u,x+1}.
+\end{equation}
+Let $Y=B_{u,0}$. With $r^0=1$, for $l\in\mathbb{Z}$ we have
+\begin{equation}\label{car:covariance}
+    \langle T^lY,Y\rangle=\chi_a r^{|l|},\qquad
+    \langle T^l j,Y\rangle=
+       \begin{cases}
+          \chi_a\lambda D^{-2}r^l,& l\ge0,\\
+          0,& l<0 .
+       \end{cases}
+\end{equation}
+Consequently, at every momentum $k$,
+\begin{equation}\label{car:overlap}
+    \|Y\|_k^2=\frac{\chi_a(1-r^2)}{|1-r e^{ik}|^2}
+             \le\chi_a(2D-1),\qquad
+    (j,Y)_k=\frac{\chi_a\lambda}{D^2(1-r e^{ik})}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Tracing out the first site in \eqref{car:expansion} gives the first identity of \eqref{car:conditional}. In \eqref{car:generator}, tracing out site $x-1$ first removes the commutator with $h_{x-1}$. To compute the remaining term, keep $\boldsymbol{B}=\boldsymbol{B}_{u,x+1}$ fixed and vary the rapidity of the first gate alone. Put
+\begin{equation*}
+    K=\tfrac{1}{2}I+\boldsymbol{\sigma}_x\cdot\boldsymbol{B},\qquad
+    A(v)=\frac{K+ivI}{\sqrt{a^2+v^2}},\qquad
+    Z(v)=A(v)^\dagger B^z A(v).
+\end{equation*}
+Since $K^2=a^2I$, we have $A(v)^\dagger A'(v)=iK/(a^2+v^2)$ and hence
+\begin{equation*}
+    -\tfrac{1}{2}Z'(\lambda)=i\left[\frac{K}{2D},B_{u,x}\right],
+    \qquad
+    \tr_x Z(v)=\left(1-\frac{1}{a^2+v^2}\right)B^z .
+\end{equation*}
+The second identity uses the same single-gate expansion. Differentiating it and multiplying by $-1/2$ proves the second identity of \eqref{car:conditional}.
+
+The geometric covariance follows from $\|Y\|_2^2=\tr_a((J^z)^2)=\chi_a$ by iterating the first-site trace. For $l\ge0$ the same iteration reduces the current overlap to $r^l\langle j,Y\rangle$. For $l<0$ an unpaired Pauli matrix at the leftmost site of $j_l$ makes the overlap zero. For $l=0$, first use \eqref{car:expansion} and \eqref{car:spin} to obtain
+\begin{equation*}
+    \tau(\sigma_1^\beta B_{u,1}^\gamma)
+       =\frac{c_a-\chi_a}{D}\delta_{\beta\gamma}
+       =\frac{2\chi_a}{D}\delta_{\beta\gamma}.
+\end{equation*}
+Trace out site $0$ in the product of $j=(\sigma_0^x\sigma_1^y-\sigma_0^y\sigma_1^x)/4$ with $Y$. Both anticommutator contributions vanish under the remaining trace. For example, a rotation through $\pi/2$ about the $y$ axis fixes $\sigma_1^y$ and negates $\{B_{u,1}^z,B_{u,1}^x\}$. Use the $x$ axis for the other term. This leaves
+\begin{equation*}
+    \langle j,Y\rangle
+       =\frac{\lambda}{4D}\tau\bigl(\sigma_1^y B_{u,1}^y+
+                                      \sigma_1^x B_{u,1}^x\bigr)
+       =\frac{\lambda\chi_a}{D^2}.
+\end{equation*}
+This proves \eqref{car:covariance}. Summing the two geometric series, with $0\le r<1$, gives \eqref{car:overlap}.
+\end{proof}
+
+At zero rapidity \eqref{car:overlap} gives $\sup_k\|B_{(a,0),0}\|_k\le C a^2$. For real rapidity $\lambda=A$ and $a=A$, we have $D=2A^2$ and $1-r=1/(2A^2)$. On $|k|\le A^{-2}$ use $|1-re^{ik}|\le 1-r+|k|$ to obtain, with absolute $C,c>0$,
+\begin{equation}\label{car:probe}
+    \sup_k\|B_{(A,A),0}\|_k\le C A^2,
+    \qquad
+    \inf_{|k|\le A^{-2}} |(j,B_{(A,A),0})_k|\ge cA .
+\end{equation}
+
+\subsection{An ordered list at one cut}
+
+Take a finite ordered list $\mathcal{I}=(u_1,\ldots,u_m)$ with $u_i=(a_i,\lambda_i)$. Assign a distinct auxiliary factor to each position even when labels coincide. Write
+\begin{equation*}
+    \mathcal{A}_{\mathcal{I}}=\bigotimes_{i=1}^m\mathcal{A}_{a_i},\qquad
+    \tr_{\mathcal{I}}=\bigotimes_{i=1}^m\tr_{a_i},\qquad
+    \theta_{\mathcal{I}}=\theta_{u_1}\cdots\theta_{u_m}.
+\end{equation*}
+The empty list gives the scalar algebra and the identity transformation. Let $U_{i,p}$ couple auxiliary factor $i$ to physical site $p$. In the product at one site the first label stands furthest to the right. Write
+\begin{equation}\label{car:order}
+    V_{\mathcal{I},p}=U_{m,p}\cdots U_{1,p},\qquad
+    V_{\mathcal{I},[x,y]}=V_{\mathcal{I},x}\cdots V_{\mathcal{I},y}.
+\end{equation}
+We write $V_{\mathcal{I}}$ when the site is understood.
+
+\begin{lemma}\label{car:list}
+There is a trace-preserving embedding $\iota_{\mathcal{I},x}$ of $\mathcal{A}_{\mathcal{I}}$ into $\mathcal{M}_{\ge x}$. Its image commutes with $\theta_{\mathcal{I}}(\mathcal{M}_{\ge x})$, and the two have product trace. For $Z_i\in\mathcal{A}_{a_i}$,
+\begin{equation}\label{car:word}
+    \iota_{\mathcal{I},x}\!\left(\bigotimes_{i=1}^m Z_i\right)
+       =\prod_{i=1}^m
+          \bigl(\theta_{u_1}\cdots\theta_{u_{i-1}}\bigr)
+                    \bigl(\iota_{u_i,x}(Z_i)\bigr).
+\end{equation}
+The embedding intertwines rotations, satisfies $T\iota_{\mathcal{I},x}=\iota_{\mathcal{I},x+1}$, and gives exponential $L^2$ tails for each image vector. For a physical matrix $X$ at site $x$ and $Z\in\mathcal{A}_{\mathcal{I}}$ the single-site recursion is
+\begin{equation}\label{car:recursion}
+    (\theta_{\mathcal{I}} X)\,\iota_{\mathcal{I},x}(Z)
+       =(\id_x\otimes\iota_{\mathcal{I},x+1})
+          \bigl[V_{\mathcal{I},x}^\dagger(X\otimes Z)V_{\mathcal{I},x}\bigr].
+\end{equation}
+For $X$ supported in $[x,y]$, the formula holds with $\id_x$, $\iota_{\mathcal{I},x+1}$ and $V_{\mathcal{I},x}$ on the right replaced by $\id_{[x,y]}$, $\iota_{\mathcal{I},y+1}$ and $V_{\mathcal{I},[x,y]}$, respectively.
+\end{lemma}
+
+\begin{proof}
+Iterate \eqref{car:independence}. The image of the first factor commutes with the images under $\theta_{u_1}$ of the remaining factors and the physical input, with factorization of the trace. Induction on the remaining list proves that \eqref{car:word} defines the stated embedding with product trace against $\theta_{\mathcal{I}}(\mathcal{M}_{\ge x})$. Translation and rotation covariance hold factor by factor. The individual images are bounded with exponential tails. Truncating by conditional expectations, which preserve the operator norm bound, and telescoping differences of finite products gives exponential tails for the entire image.
+
+To check the order in the recursion, set $W^{(i)}_{x,N}=U_{i,x}\cdots U_{i,N}$. Gates with distinct auxiliary factors and distinct physical sites commute, so
+\begin{equation*}
+    V_{\mathcal{I},[x,N]}=W^{(m)}_{x,N}\cdots W^{(1)}_{x,N}.
+\end{equation*}
+The two sides give the same limit upon conjugating $X\otimes Z$. On the right, start with the innermost conjugation, that of factor $m$, and successively replace the inner result by its fixed limit. Outer finite conjugations are isometries and leave the error unchanged. The next conjugation converges on the resulting fixed half-chain $L^2$ input by local density and Lemma~\ref{car:absorption}, with the unused auxiliary factors as spectators. Thus the limit with a common right endpoint $N$ is $(\theta_{\mathcal{I}}X)\,\iota_{\mathcal{I},x}(Z)$. On the left, separate the product over $[x,y]$. For the remaining product apply the limit just proved to its auxiliary inputs. This gives the interval formula, and $y=x$ gives \eqref{car:recursion}.
+\end{proof}
+
+In particular, appending labels leaves the earlier factors unchanged. Prepending a fixed list $\mathcal{J}$ applies $\theta_{\mathcal{J}}$ to the image of every original factor. More generally, for the concatenation of two lists, \eqref{car:word} gives
+\begin{equation}\label{car:prefix}
+    \iota_{(\mathcal{J},\mathcal{I}),x}(Z'\otimes Z)
+       =\iota_{\mathcal{J},x}(Z')\,
+           \theta_{\mathcal{J}}\bigl(\iota_{\mathcal{I},x}(Z)\bigr).
+\end{equation}
+
+\subsection{Change of order at arbitrary real rapidity}
+
+When reordering, we keep the auxiliary tensor factors identified by their original slots and change the order in which the gates act. Suppose two adjacent slots occur in the order $u=(a,\lambda)$, $v=(b,\mu)$ before an interchange. Write $\boldsymbol{A},\boldsymbol{B}$ for their spins and $P_F$ for the spin-$F$ projection of the total spin $\boldsymbol{J}=\boldsymbol{A}+\boldsymbol{B}$. Put $\zeta=\lambda-\mu$ and define
+\begin{equation}\label{car:phase}
+    \mathbb{R}_{u,v}
+       =\sum_{F=|a-b|}^{a+b-1} r_F(\zeta)P_F,\qquad
+    r_F(\zeta)=\prod_{l=F+1}^{a+b-1}\frac{\zeta+il}{\zeta-il}.
+\end{equation}
+The sum and product proceed in unit steps. This is a rotation-invariant unitary and, on the same pair of slots, $\mathbb{R}_{v,u}=\mathbb{R}_{u,v}^\dagger$.
+
+\begin{lemma}\label{car:interchange}
+Let $U_u,U_v$ be the gates of the two slots at the same physical site and let $R=\mathbb{R}_{u,v}$. Then
+\begin{equation}\label{car:two}
+    R U_u U_v=U_v U_u R,\qquad
+    V_{(v,u)}=R^\dagger V_{(u,v)}R .
+\end{equation}
+For a reordering $\pi$ of $\mathcal{I}$ choose a sequence of adjacent interchanges taking $\mathcal{I}$ to $\pi$. At each step use \eqref{car:phase} in the order before that interchange, obtaining $R_1,\ldots,R_h$ in succession. Put $\mathscr{R}_\pi=(R_1\cdots R_h)^\dagger$. Then
+\begin{equation}\label{car:reorder}
+    V_\pi=\mathscr{R}_\pi V_{\mathcal{I}}\mathscr{R}_\pi^\dagger,\qquad
+    \theta_\pi=\theta_{\mathcal{I}},\qquad
+    \iota_{\pi,x}(Z)=
+      \iota_{\mathcal{I},x}(\mathscr{R}_\pi^\dagger Z\mathscr{R}_\pi).
+\end{equation}
+In particular, all $\theta_u$ commute pairwise and the image algebra of $\iota_{\mathcal{I},x}$ is independent of the order.
+\end{lemma}
+
+\begin{proof}
+Set $z_u=1/2+i\lambda$, $z_v=1/2+i\mu$. Omitting the common denominator, the physical scalar part of both $U_u U_v$ and $U_v U_u$ is $z_u z_v I+\boldsymbol{A}\cdot\boldsymbol{B}$. Their Pauli coefficients are, respectively,
+\begin{equation*}
+    \frac{z_u+z_v}{2}\boldsymbol{J}
+      -\frac{i\zeta}{2}(\boldsymbol{A}-\boldsymbol{B})
+      \ \pm\ i\boldsymbol{A}\times\boldsymbol{B}.
+\end{equation*}
+The scalar part and total spin commute with $R$. For the other terms use
+\begin{equation*}
+    [\boldsymbol{J}^2,\boldsymbol{A}-\boldsymbol{B}]
+        =4i\boldsymbol{A}\times\boldsymbol{B}.
+\end{equation*}
+A nonzero block of the vector operator $\boldsymbol{A}-\boldsymbol{B}$ from spin $F$ to $F'$ requires $V_{F'}$ to occur in $V_1\otimes V_F$, since the three components transform as a spin-one tensor under simultaneous rotations. By \eqref{car:addition}, $|F-F'|\le1$. The cross product vanishes on diagonal blocks. On the block from $F$ to $F+1$, put $l=F+1$. The block of $i\boldsymbol{A}\times\boldsymbol{B}$ is $l/2$ times that of $\boldsymbol{A}-\boldsymbol{B}$. Thus the required relation for \eqref{car:two} is
+\begin{equation*}
+    r_{F+1}(\zeta)(-i\zeta+l)=r_F(\zeta)(-i\zeta-l),
+    \qquad \frac{r_{F+1}(\zeta)}{r_F(\zeta)}
+       =\frac{\zeta-il}{\zeta+il}.
+\end{equation*}
+This is precisely \eqref{car:phase}, and the reverse block gives the same equation. Using $V_{(u,v)}=U_v U_u$ gives the second identity in \eqref{car:two}.
+
+The two-body matrix commutes with gates in all other slots, so successive interchanges give the first identity of \eqref{car:reorder}. The auxiliary unitary is the same at every physical site. In the product over a finite interval all interior pairs $\mathscr{R}_\pi^\dagger\mathscr{R}_\pi$ cancel. With $V=V_{\mathcal{I},[x,N]}$ we get
+\begin{equation*}
+    V_{\pi,[x,N]}^\dagger (X\otimes Z)V_{\pi,[x,N]}
+      =\mathscr{R}_\pi V^\dagger
+         (X\otimes \mathscr{R}_\pi^\dagger Z\mathscr{R}_\pi)
+            V\mathscr{R}_\pi^\dagger .
+\end{equation*}
+Let $N\to\infty$. By the common limit in the proof of Lemma~\ref{car:list}, the outer conjugation acts trivially on the auxiliary scalar that remains. Taking $Z=I$ and $X=I$ in turn gives the other two identities. In particular, when an operator in the new order is written in the original coordinates, the matrix on its left is $R_1\cdots R_h$. Injectivity of the original embedding makes this conjugation depend only on the final order of the slots.
+\end{proof}
+
+If both lists are reversed and the interchanges are performed at the reflected positions in the same sequence, each pair starts in the opposite order. Thus $R_j$ is replaced by $R_j^\dagger$. When $\lambda=\mu$ the two-body phases reduce to real signs, and we abbreviate the matrix to
+\begin{equation}\label{car:R}
+    \mathbb{R}_{a,b}
+       =\sum_{F=|a-b|}^{a+b-1}(-1)^{a+b-1-F}P_F
+       =\mathbb{R}_{a,b}^\dagger .
+\end{equation}
+Consequently, for a list with a common rapidity, the same $\mathscr{R}_\pi$ in \eqref{car:reorder} also works for the reversed lists, even though the product $\mathscr{R}_\pi$ need not be self-adjoint. At zero rapidity we abbreviate $(a,0)$ to $a$. In this case each physical gate is also self-adjoint, giving
+\begin{equation}\label{car:reverse}
+    V_{\operatorname{rev}\mathcal{I}}=V_{\mathcal{I}}^\dagger,\qquad
+    V_{\operatorname{rev}\pi}
+       =\mathscr{R}_\pi V_{\mathcal{I}}^\dagger\mathscr{R}_\pi^\dagger .
+\end{equation}
+For two identical labels, $\mathbb{R}_{a,a}$ is exactly the flip of the two slots. Indeed the flip also implements \eqref{car:two}, so \eqref{car:reorder} and injectivity of the embedding give the same conjugation on the full matrix algebra. The two unitaries differ at most by a phase, and both fix the tensor product of the two highest weight vectors.
+
+\subsection{Action on a spin and projection onto the half-chain}
+
+We first compute the effect of one interchange on spin matrices at arbitrary real rapidities. Use the ordered pair of \eqref{car:phase} and set $\mathcal{M}_J X=(\boldsymbol{J}^2 X+X\boldsymbol{J}^2)/2$, acting componentwise on vector operators. Since $R=\mathbb{R}_{u,v}$ fixes $\boldsymbol{J}$, it suffices to compute the first spin.
+
+\begin{lemma}\label{car:vector}
+In the original coordinates the spin after interchange satisfies
+\begin{equation}\label{car:action}
+    \begin{aligned}
+    (\zeta^2+\mathcal{M}_J)(R\boldsymbol{A}R^\dagger)
+       &=(\zeta^2-\mathcal{M}_J)\boldsymbol{A}
+          +(\boldsymbol{J}^2+(c_a-c_b)I)\boldsymbol{J}\\
+       &\quad+2\zeta\,\boldsymbol{A}\times\boldsymbol{B}.
+    \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{car:addition}, $\boldsymbol{A}$ connects only equal or adjacent total spins. On the block from $F$ to $F+1$, $\mathcal{M}_J$ multiplies by $l^2$, where $l=F+1$. By $[\boldsymbol{J}^2,\boldsymbol{A}]=2i\boldsymbol{A}\times\boldsymbol{B}$ the right side is the corresponding block of $\boldsymbol{A}$ times $(\zeta-il)^2$. On the left, \eqref{car:phase} gives the same coefficient $(\zeta^2+l^2)r_{F+1}(\zeta)/r_F(\zeta)$. The reverse block follows by taking adjoints.
+
+For a diagonal block with $F>0$, $\operatorname{End}(V_F)$ contains spin one exactly once, so $P_F\boldsymbol{A}P_F$ is proportional to $P_F\boldsymbol{J}$. Taking the dot product with $\boldsymbol{J}$ and using $2\boldsymbol{J}\cdot\boldsymbol{A}=\boldsymbol{J}^2+(c_a-c_b)I$ gives
+\begin{equation*}
+    2F(F+1)P_F\boldsymbol{A}P_F
+       =\bigl(F(F+1)+c_a-c_b\bigr)P_F\boldsymbol{J}.
+\end{equation*}
+The cross product has zero diagonal blocks, so this gives the diagonal part of \eqref{car:action}. If the spin-zero sector occurs, every vector operator vanishes upon compression to that sector.
+\end{proof}
+
+Let $\mathsf{F}_x$ be reflection across the cut, acting on sites by $p\mapsto 2x-1-p$, and let $\mathcal{I}^-$ denote the list obtained by negating all rapidities in $\mathcal{I}$. Auxiliary matrices remain indexed by their original slots under reversal. Write $\mathcal{M}_{<x}$ for the algebra of the left half-chain $(-\infty,x-1]$.
+
+\begin{lemma}\label{car:projection}
+For $Z'\in\mathcal{A}_{\mathcal{I}}$,
+\begin{equation}\label{car:left}
+    \theta_{\mathcal{I}}^{-1}\bigl(\iota_{\mathcal{I},x}(Z')\bigr)
+       =\mathsf{F}_x\bigl(\iota_{\operatorname{rev}(\mathcal{I}^-),x}(Z')\bigr)
+       \in\mathcal{M}_{<x}.
+\end{equation}
+More generally, if $Y\in\mathcal{M}$ commutes with $\theta_{\mathcal{I}}(\mathcal{M}_{\ge x})$, then $\theta_{\mathcal{I}}^{-1}Y\in\mathcal{M}_{<x}$. For a further label $u=(a,\lambda)$ and $Z\in\mathcal{A}_a$, put $V=\mathbb{R}_{u,u_1}\cdots\mathbb{R}_{u,u_m}$. Then
+\begin{equation}\label{car:column}
+    \mathbb{E}_{\ge x}\theta_{\mathcal{I}}\theta_u^{-1}
+            \bigl(\iota_{u,x}(Z)\bigr)
+       =\iota_{\mathcal{I},x}\!\left(\tr_a
+               \bigl[V(Z\otimes I)V^\dagger\bigr]\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $l<x\le N$. Conjugate $Z'$ on $[x,N]$ and apply the inverse conjugation on $[l,N]$. Exact cancellation gives
+\begin{equation*}
+    V_{\mathcal{I},[l,N]}
+       \bigl(V_{\mathcal{I},[x,N]}^\dagger Z' V_{\mathcal{I},[x,N]}\bigr)
+       V_{\mathcal{I},[l,N]}^\dagger
+       =V_{\mathcal{I},[l,x-1]}Z' V_{\mathcal{I},[l,x-1]}^\dagger .
+\end{equation*}
+Let the endpoints tend to minus and plus infinity, respectively. On the left, use isometry to replace the parenthesized term by its fixed physical limit, then use convergence of the inverse maps one at a time. On the right, $V_{\operatorname{rev}(\mathcal{I}^-),p}=V_{\mathcal{I},p}^\dagger$, so reflection of the sites gives exactly the embedding in \eqref{car:left}. The general commutation assertion follows from $\mathcal{M}_{\ge x}'\cap\mathcal{M}=\mathcal{M}_{<x}$. Indeed, projecting an operator commuting with the right half-chain onto $[l,N]$ leaves it commuting with the full matrix algebra on $[x,N]$, so it acts only on $[l,x-1]$. Now take the $L^2$ limit.
+
+Start with the list $(u,\mathcal{I})$ and move the first slot $u$ to the end by successive interchanges. By \eqref{car:prefix} and \eqref{car:reorder},
+\begin{equation*}
+    \theta_{\mathcal{I}}\bigl(\iota_{u,x}(Z)\bigr)
+      =\iota_{(u,\mathcal{I}),x}\bigl(V(Z\otimes I)V^\dagger\bigr).
+\end{equation*}
+Apply $\theta_u^{-1}$ to both sides. It commutes with $\theta_{\mathcal{I}}$. On the right, the $u$ factor moves to the left half-chain by \eqref{car:left}, and the remaining factors lie in the image of $\iota_{\mathcal{I},x}$ on the right half-chain by \eqref{car:prefix}. Thus $\mathbb{E}_{\ge x}$ takes exactly the normalized trace over the $u$ factor, proving \eqref{car:column}.
+\end{proof}
