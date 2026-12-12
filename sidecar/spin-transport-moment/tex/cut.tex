@@ -1,0 +1,461 @@
+\section{\lang{Cancellation at a common cut}{公共切口上的消去}}\label{sec:cut}
+
+\ifChinese
+本节研究 \eqref{ten:average} 中的平均算子如何作用于流，并把乘积迹下的估计推广到每个动量。先对首站取偏迹，算出这一步保留下来的平方范数。再对第二站取偏迹，余下的流可以在公共切口上与另一个流配对。在各前段之前加上同一串标签，再用一次配对估计，两式相减就能消去配对中多出的项。下文所有条件期望都先在乘积迹的 $L^2$ 空间中作用。
+\else
+For the averages in \eqref{ten:average}, we pass from bounds on the current in the product trace to bounds at every momentum. We first compute the squared norm that survives the partial trace at the first site. After tracing out the second site, we can pair the remaining current with another current at a common cut. We cancel the extra term by applying the estimate twice, once before and once after prepending the same fixed list of labels to every initial segment. All conditional expectations below act in the product-trace $L^2$ space before passage to a momentum fiber.
+\fi
+
+\begin{lemma}[\lang{Uniform estimate in momentum}{全动量估计}]\label{cut:uniform}
+\ifChinese
+设 $d\geq 1$，$a_1,\ldots,a_d$ 为零快度标签，$m_1,\ldots,m_d$ 为正整数。取 $\Theta_i=\theta_{a_i}$，记
+\else
+Let $d\geq 1$, let $a_1,\ldots,a_d$ be labels at zero rapidity, and let $m_1,\ldots,m_d$ be positive integers. Set $\Theta_i=\theta_{a_i}$ and write
+\fi
+\begin{equation*}
+    P=\prod_{r=1}^{d}P_{a_r,m_r},\qquad
+    P_{>i}=\prod_{r=i+1}^{d}P_{a_r,m_r},\qquad
+    M=\prod_{r=1}^{d}m_r,\qquad
+    M_{>i}=\prod_{r=i+1}^{d}m_r.
+\end{equation*}
+\ifChinese
+假设对某个 $K\geq 1$，每个后缀都满足
+\else
+Assume that for some $K\geq 1$ every suffix satisfies
+\fi
+\begin{equation}\label{cut:point}
+    \bigl\|P_{a_i,\ell}P_{>i}j\bigr\|_2^2
+    \leq \frac{K}{\ell M_{>i}}
+    \qquad (1\leq i\leq d,\quad 1\leq\ell\leq m_i).
+\end{equation}
+\ifChinese
+则有绝对常数 $C_0$ 使得
+\else
+Then for an absolute constant $C_0$,
+\fi
+\begin{equation}\label{cut:bound}
+    \sup_k\|Pj\|_k
+    \leq C_0^d\sqrt{K}
+    \left(\frac{1}{\sqrt{M}}+
+    \log(eM)\sum_{i=1}^{d}\frac{1}{a_i\sqrt{M_{>i}}}\right).
+\end{equation}
+\end{lemma}
+
+\subsection{\lang{Partial trace at the first site}{首站偏迹}}
+
+\ifChinese
+在 $L^2(\mathcal{M}_{\geq 0})$ 上记 $E_1=\mathbb{E}_{\geq 1}$、$E_2=\mathbb{E}_{\geq 2}$ 以及 $\Delta_0=I-E_1$。先固定 $\Theta=\theta_a$，记 $U$ 为相应的单站门。由 \eqref{car:pauli}，物理站 $p$ 上的标量部分与 Pauli 部分分别由下式给出
+\else
+On $L^2(\mathcal{M}_{\geq 0})$ put $E_1=\mathbb{E}_{\geq 1}$, $E_2=\mathbb{E}_{\geq 2}$ and $\Delta_0=I-E_1$. First fix $\Theta=\theta_a$ and let $U$ be its single-site gate. By \eqref{car:pauli}, the scalar and Pauli parts at the physical site $p$ are given by
+\fi
+\begin{equation*}
+    R^\alpha=\tr_p\bigl[U^\dagger(\sigma^\alpha\otimes I)U\bigr]
+    =\frac{2J^\alpha}{a^2},\qquad
+    L^\alpha=U^\dagger(\sigma^\alpha\otimes I)U-I\otimes R^\alpha .
+\end{equation*}
+\ifChinese
+共轭保持 Pauli 矩阵的正交归一性。由于 $\tr_p L^\alpha=0$，并且旋转不变性和 Casimir 恒等式给出 $\tr_a(J^\alpha J^\beta)=\chi_a\delta_{\alpha\beta}$，故 Pauli 部分的 Gram 矩阵为
+\else
+Conjugation preserves the orthonormality of the Pauli matrices. Since $\tr_p L^\alpha=0$ and rotational invariance and the Casimir identity give $\tr_a(J^\alpha J^\beta)=\chi_a\delta_{\alpha\beta}$, the Gram matrix of the Pauli parts is
+\fi
+\begin{equation}\label{cut:gram}
+    \langle L^\alpha,L^\beta\rangle
+    =\delta_{\alpha\beta}-\tr_a(R^\alpha R^\beta)
+    =t_a\delta_{\alpha\beta},\qquad
+    t_a=1-\frac{4\chi_a}{a^4}\in[0,1].
+\end{equation}
+
+\ifChinese
+若 $E_1X=0$，则 $X=\sum_\alpha \sigma_0^\alpha X_\alpha$，其中 $X_\alpha$ 支撑于 $[1,\infty)$。由 \eqref{car:recursion}，
+\else
+If $E_1X=0$, write $X=\sum_\alpha \sigma_0^\alpha X_\alpha$ with $X_\alpha$ supported in $[1,\infty)$. By \eqref{car:recursion},
+\fi
+\begin{equation*}
+    \Delta_0\Theta X
+    =\sum_\alpha(\id_0\otimes\iota_{(a,0),1})(L^\alpha)\,\Theta X_\alpha .
+\end{equation*}
+\ifChinese
+切口 $1$ 的辅助因子与变换后的右尾对易，且迹因子化，见 \eqref{car:independence}。因此 \eqref{cut:gram} 给出 $\|\Delta_0\Theta X\|_2^2=t_a\sum_\alpha\|X_\alpha\|_2^2=t_a\|X\|_2^2$，先对局域系数成立，再由稠密性推广到 $L^2$。又因 $\Theta$ 保持右半链，$\Delta_0\Theta E_1=0$。极化并迭代可知，对任意 $Y,Z$ 和整数 $r\geq 0$，
+\else
+The auxiliary factor at cut $1$ commutes with the transformed right tail and their traces factorize by \eqref{car:independence}. Thus \eqref{cut:gram} gives $\|\Delta_0\Theta X\|_2^2=t_a\sum_\alpha\|X_\alpha\|_2^2=t_a\|X\|_2^2$, first for local coefficients and then by density in $L^2$. Also $\Delta_0\Theta E_1=0$ since $\Theta$ preserves the right half-chain. Polarization and iteration give, for arbitrary $Y,Z$ and integers $r\geq 0$,
+\fi
+\begin{equation*}
+    \langle \Delta_0\Theta^rY,\Delta_0\Theta^rZ\rangle
+    =t_a^r\langle \Delta_0Y,\Delta_0Z\rangle .
+\end{equation*}
+\ifChinese
+这里 $t_a^0=1$，包括 $a=1$ 的情形。当 $E_1X=0$ 且 $0\leq r\leq s$ 时，取 $Y=X$、$Z=\Theta^{s-r}X$，由正交分解得到
+\else
+Here $t_a^0=1$ also for $a=1$. For $E_1X=0$ and $0\leq r\leq s$, take $Y=X$ and $Z=\Theta^{s-r}X$. Orthogonal decomposition yields
+\fi
+\begin{equation*}
+    \langle E_1\Theta^rX,E_1\Theta^sX\rangle
+    =(1-t_a^r)\langle X,\Theta^{s-r}X\rangle .
+\end{equation*}
+\ifChinese
+对 $0\leq r,s<\ell$ 将幂次同时平移非负整数 $h$，再展开系数 $1-t_a^{h+\min(r,s)}$。常数项 $1-t_a^h$ 作用于整个求和方阵，第 $u$ 个增量 $(1-t_a)t_a^{h+u-1}$ 作用于 $r,s\geq u$ 的子方阵。用 $\Theta$ 的等距性移去公共幂次，得到
+\else
+For $0\leq r,s<\ell$ shift both powers by a nonnegative integer $h$ and expand the coefficient $1-t_a^{h+\min(r,s)}$. The constant term $1-t_a^h$ occurs throughout the square of summation, and the $u$th increment $(1-t_a)t_a^{h+u-1}$ occurs on the subsquare $r,s\geq u$. Removing the common powers by isometry gives
+\fi
+\begin{equation}\label{cut:loss}
+    \begin{aligned}
+    \|E_1\Theta^hP_{a,\ell}X\|_2^2
+    &=(1-t_a^h)\|P_{a,\ell}X\|_2^2\\
+    &\quad+\sum_{u=1}^{\ell-1}(1-t_a)t_a^{h+u-1}
+    \frac{(\ell-u)^2}{\ell^2}\|P_{a,\ell-u}X\|_2^2 .
+    \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{cut:shift}
+\ifChinese
+在 \eqref{cut:point} 的条件下，设 $1\leq\ell\leq m_i$，各整数偏移量满足 $0\leq h_i\leq\ell$ 和 $0\leq h_r\leq m_r$（$r>i$）。则
+\else
+Under \eqref{cut:point}, let $1\leq\ell\leq m_i$ and take integer offsets $0\leq h_i\leq\ell$ and $0\leq h_r\leq m_r$ for $r>i$. Then
+\fi
+\begin{equation}\label{cut:offset}
+    \left\|E_1\Theta_i^{h_i}P_{a_i,\ell}
+    \prod_{r=i+1}^{d}\bigl(\Theta_r^{h_r}P_{a_r,m_r}\bigr)j\right\|_2
+    \leq \varepsilon_i,\qquad
+    \varepsilon_i=3^{d-i+1}\sqrt{K}
+    \sum_{r=i}^{d}\frac{1}{a_r\sqrt{M_{>r}}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\ifChinese
+记 $Y=\prod_{r=i+1}^{d}(\Theta_r^{h_r}P_{a_r,m_r})j$、$e=\|E_1Y\|_2$、$X=\Delta_0Y$。各 $\Theta_r$ 对易且等距，因此在估计 $P_{a_i,v}Y$ 时可以移去全部偏移量。由 \eqref{cut:point} 和平均算子的收缩性，
+\else
+Put $Y=\prod_{r=i+1}^{d}(\Theta_r^{h_r}P_{a_r,m_r})j$, $e=\|E_1Y\|_2$ and $X=\Delta_0Y$. The $\Theta_r$ are commuting isometries, so all offsets drop out of the norm of $P_{a_i,v}Y$. By \eqref{cut:point} and contractivity of the averages,
+\fi
+\begin{equation*}
+    \|P_{a_i,v}X\|_2^2\leq\frac{2K}{vM_{>i}}+2e^2
+    \qquad (1\leq v\leq\ell).
+\end{equation*}
+\ifChinese
+将此式代入 \eqref{cut:loss}，取 $a=a_i$、$h=h_i$。含 $K$ 的各项之和至多为
+\else
+Insert this bound in \eqref{cut:loss} with $a=a_i$ and $h=h_i$. The terms containing $K$ sum to at most
+\fi
+\begin{equation*}
+    \frac{2K(1-t_a)}{M_{>i}}
+    \left(\frac{h}{\ell}+\frac{1}{\ell^2}\sum_{u=1}^{\ell-1}(\ell-u)\right)
+    \leq \frac{3K(1-t_a)}{M_{>i}}.
+\end{equation*}
+\ifChinese
+这里用到了 $h\leq\ell$。其余各项中 $2e^2$ 的权重之和至多为 $1-t_a^{h+\ell-1}\leq 1$。取平方根，利用 $1-t_a\leq 4/(3a^2)$，再计入 $E_1Y$ 的贡献，得到
+\else
+Here we used $h\leq\ell$. The weights multiplying $2e^2$ sum to at most $1-t_a^{h+\ell-1}\leq 1$. Taking square roots, using $1-t_a\leq 4/(3a^2)$ and adding the contribution of $E_1Y$ gives
+\fi
+\begin{equation*}
+    \|E_1\Theta_i^{h_i}P_{a_i,\ell}Y\|_2
+    \leq \frac{2\sqrt{K}}{a_i\sqrt{M_{>i}}}+(1+\sqrt{2})e .
+\end{equation*}
+\ifChinese
+由 $E_1j=0$ 从最后一层向前迭代即得 \eqref{cut:offset}。
+\else
+Iterating from the last layer back to $i$, starting with $E_1j=0$, proves \eqref{cut:offset}.
+\fi
+\end{proof}
+
+\subsection{\lang{A fiber estimate for a partial trace}{偏迹的纤维估计}}
+
+\ifChinese
+固定有序标签表 $\mathcal{I}$，其单站乘积记为 $V=V_{\mathcal{I}}$，首个标签的门位于最右端。对于物理站 $p$ 和辅助代数 $\mathcal{A}_{\mathcal{I}}$ 上的矩阵 $F$ 以及辅助矩阵 $X$，记
+\else
+Fix an ordered list $\mathcal{I}$ with single-site product $V=V_{\mathcal{I}}$, the gate of the first label standing at the far right. For a matrix $F$ on the physical site $p$ and the auxiliary algebra $\mathcal{A}_{\mathcal{I}}$, and an auxiliary matrix $X$, write
+\fi
+\begin{equation*}
+    \mathcal{J}_V(F)=\tr_p(V^\dagger F V),\qquad
+    \mathcal{E}_V(X)=\mathcal{J}_V(I\otimes X).
+\end{equation*}
+\ifChinese
+映射 $\mathcal{E}_V$ 是保迹的 $L^2$ 收缩。取 $\xi=e^{ik}$、$\zeta=\overline{\xi}$。
+\else
+The map $\mathcal{E}_V$ is a trace-preserving $L^2$ contraction. Put $\xi=e^{ik}$ and $\zeta=\overline{\xi}$.
+\fi
+
+\begin{lemma}\label{cut:dirichlet}
+\ifChinese
+若 $Z=\mathcal{J}_V(F)-\zeta\tr_p F$ 的辅助迹为零，则
+\else
+If $Z=\mathcal{J}_V(F)-\zeta\tr_p F$ has zero auxiliary trace, then
+\fi
+\begin{equation}\label{cut:dirichlet-bound}
+    \|\iota_{\mathcal{I},2}(Z)\|_k\leq 2\|F\|_2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\ifChinese
+定义 $\mathfrak{d}_\xi(X)=\operatorname{Re}\langle X,(I-\xi\mathcal{E}_V)X\rangle$。内积对第二个变量线性，故
+\else
+Define $\mathfrak{d}_\xi(X)=\operatorname{Re}\langle X,(I-\xi\mathcal{E}_V)X\rangle$. Linearity in the second variable gives
+\fi
+\begin{equation*}
+    \langle Z,X\rangle
+    =\langle F,V(I\otimes X)V^\dagger-\xi(I\otimes X)\rangle .
+\end{equation*}
+\ifChinese
+右侧差的平方范数为 $2\mathfrak{d}_\xi(X)$，因为交叉项中的内积为 $\langle V(I\otimes X)V^\dagger,I\otimes X\rangle=\langle X,\mathcal{E}_V X\rangle$。取 $0<\rho<1$ 及 $X_\rho=(I-\rho\xi\mathcal{E}_V)^{-1}Z$。由 Cauchy--Schwarz 不等式及恒等式
+\else
+The squared norm of the difference on the right is $2\mathfrak{d}_\xi(X)$, since the inner product in the cross term is $\langle V(I\otimes X)V^\dagger,I\otimes X\rangle=\langle X,\mathcal{E}_V X\rangle$. Take $0<\rho<1$ and $X_\rho=(I-\rho\xi\mathcal{E}_V)^{-1}Z$. By Cauchy--Schwarz and the identity
+\fi
+\begin{equation*}
+    \operatorname{Re}\langle Z,X_\rho\rangle
+    =(1-\rho)\|X_\rho\|_2^2+\rho\mathfrak{d}_\xi(X_\rho),
+\end{equation*}
+\ifChinese
+可得 $(\operatorname{Re}\langle Z,X_\rho\rangle)^2\leq 2\|F\|_2^2\mathfrak{d}_\xi(X_\rho)$，从而 $\operatorname{Re}\langle Z,X_\rho\rangle\leq 2\|F\|_2^2/\rho$。
+\else
+we have $(\operatorname{Re}\langle Z,X_\rho\rangle)^2\leq 2\|F\|_2^2\mathfrak{d}_\xi(X_\rho)$ and hence $\operatorname{Re}\langle Z,X_\rho\rangle\leq 2\|F\|_2^2/\rho$.
+\fi
+
+\ifChinese
+由 \eqref{car:recursion}，依次迹掉站点 $2,\ldots,1+n$ 给出
+\else
+By \eqref{car:recursion}, successively tracing out sites $2,\ldots,1+n$ gives
+\fi
+\begin{equation*}
+    \langle\iota_{\mathcal{I},2+n}(Z),\iota_{\mathcal{I},2}(Z)\rangle
+    =\langle Z,\mathcal{E}_V^n Z\rangle\qquad(n\geq 0).
+\end{equation*}
+\ifChinese
+固定标签表时，中心化嵌入具有指数 $L^2$ 尾，故 \eqref{space:fiber} 中的平移关联绝对可和。将预解式展开为几何级数，利用 $T^n\iota_{\mathcal{I},2}=\iota_{\mathcal{I},2+n}$ 并令 $\rho\uparrow 1$，得到
+\else
+For a fixed list the centered embedding has exponential $L^2$ tails, so its translation correlations in \eqref{space:fiber} are absolutely summable. Expanding the resolvent in a geometric series, using $T^n\iota_{\mathcal{I},2}=\iota_{\mathcal{I},2+n}$ and letting $\rho\uparrow 1$ gives
+\fi
+\begin{equation*}
+    \|\iota_{\mathcal{I},2}(Z)\|_k^2
+    =\lim_{\rho\uparrow 1}\bigl(2\operatorname{Re}\langle Z,X_\rho\rangle-\|Z\|_2^2\bigr)
+    \leq 4\|F\|_2^2 .\qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{\lang{Pairing the two segments}{前后两段的配对}}
+
+\ifChinese
+对分属不同因子的向量定义 $\mathfrak{b}(v,w)=(v^yw^x-v^xw^y)/4$，这样 $j=\mathfrak{b}(\boldsymbol{\sigma}_1,\boldsymbol{\sigma}_0)$。记
+\else
+For vectors on distinct factors set $\mathfrak{b}(v,w)=(v^yw^x-v^xw^y)/4$, so $j=\mathfrak{b}(\boldsymbol{\sigma}_1,\boldsymbol{\sigma}_0)$. Put
+\fi
+\begin{equation*}
+    \boldsymbol{r}(V)=\mathcal{J}_V(\boldsymbol{\sigma}\otimes I),\qquad
+    \mathfrak{s}(V)=\mathcal{J}_V\bigl(\mathfrak{b}(\boldsymbol{\sigma},\boldsymbol{r}(V))\bigr).
+\end{equation*}
+\ifChinese
+空表的两个量均为零。对任意表 $A$，在站点 $0,1$ 上的共轭所用乘积为 $V_{A,0}V_{A,1}$，见 \eqref{car:recursion}。迹掉站点 $0$ 将 $\boldsymbol{\sigma}_0$ 换为 $\boldsymbol{r}(V_A)$。只迹掉首站和迹掉前两站的结果分别为
+\else
+Both quantities vanish for the empty list. For any list $A$ the conjugation on sites $0,1$ uses the product $V_{A,0}V_{A,1}$ by \eqref{car:recursion}. Tracing out site $0$ replaces $\boldsymbol{\sigma}_0$ by $\boldsymbol{r}(V_A)$. The partial traces over site $0$ and over the pair of sites are therefore
+\fi
+\begin{equation}\label{cut:current}
+    \begin{aligned}
+    E_1\theta_A j
+    &=(\id_1\otimes\iota_{A,2})
+    \bigl[V_A^\dagger\mathfrak{b}(\boldsymbol{\sigma},\boldsymbol{r}(V_A))V_A\bigr],\\
+    E_2\theta_A j&=\iota_{A,2}\bigl(\mathfrak{s}(V_A)\bigr).
+    \end{aligned}
+\end{equation}
+\ifChinese
+特别地，$\mathfrak{s}(V_A)$ 的辅助迹为零。
+\else
+In particular $\mathfrak{s}(V_A)$ has zero auxiliary trace.
+\fi
+
+\ifChinese
+把 $\mathcal{I}$ 的各个位置视为可区分的，即使某些标签相同。选定一种重排 $\pi=AB$，将表分成前段 $A$ 和后段 $B$，允许任一段为空。此时 $V_\pi=V_BV_A$。记 $r=\boldsymbol{r}(V_A)$、$s=\boldsymbol{r}(V_B^\dagger)$，并在这个次序下构造两个矩阵
+\else
+Distinguish the slots of $\mathcal{I}$ even when their labels coincide. Choose a reordering $\pi=AB$, splitting the list into an initial segment $A$ and a final segment $B$, either of which may be empty. Then $V_\pi=V_BV_A$. Put $r=\boldsymbol{r}(V_A)$, $s=\boldsymbol{r}(V_B^\dagger)$ and form two matrices in this order,
+\fi
+\begin{equation*}
+    F_\pi=V_B\mathfrak{b}(\boldsymbol{\sigma},r)V_B^\dagger,\qquad
+    G_\pi=V_B\mathfrak{b}(\boldsymbol{\sigma},s)V_B^\dagger.
+\end{equation*}
+\ifChinese
+由于 $r$ 与 $s$ 分属不交的辅助因子，$\mathfrak{b}(r,s)=-\mathfrak{b}(s,r)$。例如，$\mathcal{J}_{V_\pi}(G_\pi)$ 中的 $V_B$ 相消，而 $s$ 与 $V_A$ 对易，结果为 $\mathfrak{b}(r,s)$。四个偏迹为
+\else
+The vectors $r,s$ belong to disjoint auxiliary factors, so $\mathfrak{b}(r,s)=-\mathfrak{b}(s,r)$. For example, in $\mathcal{J}_{V_\pi}(G_\pi)$ the factors $V_B$ cancel and $s$ commutes with $V_A$, leaving $\mathfrak{b}(r,s)$. The four partial traces are
+\fi
+\begin{equation*}
+    \begin{array}{c|cc}
+             &\mathcal{J}_{V_\pi}&\tr_p\\ \hline
+        F_\pi&\mathfrak{s}(V_A)&\mathfrak{b}(s,r)\\
+        G_\pi&-\mathfrak{b}(s,r)&\mathfrak{s}(V_B^\dagger)
+    \end{array}
+\end{equation*}
+\ifChinese
+因此混合项精确抵消，留下
+\else
+Thus the mixed terms cancel exactly, leaving
+\fi
+\begin{equation}\label{cut:pair}
+    (\mathcal{J}_{V_\pi}-\zeta\tr_p)(F_\pi-\zeta G_\pi)
+    =\mathfrak{s}(V_A)+\zeta^2\mathfrak{s}(V_B^\dagger).
+\end{equation}
+
+\ifChinese
+将后段项嵌入原方向的物理半链，记作
+\else
+Embed the term from the final segment in the forward order by setting
+\fi
+\begin{equation}\label{cut:reverse-source}
+    D_{\mathcal{I}}(\pi)=\iota_{\pi,2}\bigl(\mathfrak{s}(V_B^\dagger)\bigr),
+    \qquad \pi=AB .
+\end{equation}
+\ifChinese
+这里及下文把 $\pi$ 理解为连同切分位置一起指定的重排，未出现的辅助因子上补恒等矩阵。由于零快度门自伴，$V_B^\dagger$ 是反序表的单站乘积，故 \eqref{cut:current} 保证 \eqref{cut:reverse-source} 中的矩阵也中心化。
+\else
+Here and below $\pi$ specifies both the reordering and the split position, and we insert identities on unused factors. Since the gates at zero rapidity are self-adjoint, $V_B^\dagger$ is the product for the reversed list. Thus \eqref{cut:current} guarantees that the matrix in \eqref{cut:reverse-source} is centered as well.
+\fi
+
+\begin{lemma}\label{cut:joint}
+\ifChinese
+固定 $\mathcal{I}$。对任意一族切分 $\pi=AB$ 及概率权重 $p_\pi$，有
+\else
+Fix $\mathcal{I}$. For any family of splits $\pi=AB$ and probability weights $p_\pi$,
+\fi
+\begin{equation}\label{cut:joint-bound}
+    \begin{aligned}
+    &\left\|\sum_{\pi=AB} p_\pi
+    \bigl[E_2\theta_A j+\zeta^2D_{\mathcal{I}}(\pi)\bigr]\right\|_k\\
+    &\qquad\leq 2\left(
+    \left\|E_1\sum_{\pi=AB}p_\pi\theta_A j\right\|_2
+    +\left\|E_1\sum_{\pi=AB}p_\pi\theta_B j\right\|_2
+    \right).
+    \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\ifChinese
+各前段所占的位置可以交叠，无须彼此包含。为在取范数之前求和，按 \eqref{car:reorder} 为每个 $\pi$ 选择换序酉矩阵 $\mathscr{R}_\pi$，使
+\else
+The slots of the initial segments may overlap without being nested. To sum before taking norms, choose a reordering unitary $\mathscr{R}_\pi$ for each $\pi$ as in \eqref{car:reorder}, so that
+\fi
+\begin{equation*}
+    V_\pi=\mathscr{R}_\pi V_{\mathcal{I}}\mathscr{R}_\pi^\dagger,
+    \qquad
+    \iota_{\pi,x}(Z)=
+    \iota_{\mathcal{I},x}(\mathscr{R}_\pi^\dagger Z\mathscr{R}_\pi).
+\end{equation*}
+\ifChinese
+用 $\operatorname{rev}$ 表示反序。对第一个等式取伴随可知，同一个 $\mathscr{R}_\pi$ 把 $V_{\operatorname{rev}\mathcal{I}}$ 共轭为 $V_{\operatorname{rev}\pi}$。在每个站点应用此式并取半链极限，第二个等式也对两个反序表成立。这里只用到了 $\mathscr{R}_\pi$ 的酉性。
+\else
+Write $\operatorname{rev}$ for reversal. Taking adjoints in the first identity shows that the same $\mathscr{R}_\pi$ conjugates $V_{\operatorname{rev}\mathcal{I}}$ to $V_{\operatorname{rev}\pi}$. Applying this relation at each site and passing to the half-chain limit gives the second identity for the two reversed lists as well. This uses only unitarity of $\mathscr{R}_\pi$.
+\fi
+
+\ifChinese
+将 $F_\pi,G_\pi$ 分别用 $\mathscr{R}_\pi^\dagger(\cdot)\mathscr{R}_\pi$ 变回公共坐标，记作 $\widetilde{F}_\pi,\widetilde{G}_\pi$。取 $V=V_{\mathcal{I}}$。用两个分别与 $\pi$ 无关的等距映射，可得
+\else
+Transport $F_\pi,G_\pi$ to common coordinates by $\mathscr{R}_\pi^\dagger(\cdot)\mathscr{R}_\pi$, writing the results as $\widetilde{F}_\pi,\widetilde{G}_\pi$. Put $V=V_{\mathcal{I}}$. The two isometries on the left are independent of $\pi$ and satisfy
+\fi
+\begin{equation}\label{cut:lift}
+    \begin{aligned}
+    (\id_1\otimes\iota_{\mathcal{I},2})
+    \bigl[V^\dagger\widetilde{F}_\pi V\bigr]&=E_1\theta_A j,\\
+    (\id_1\otimes\iota_{\operatorname{rev}\mathcal{I},2})
+    \bigl[\widetilde{G}_\pi\bigr]&=E_1\theta_B j .
+    \end{aligned}
+\end{equation}
+\ifChinese
+第一行在 $\pi$ 坐标中用到 $V_\pi^\dagger F_\pi V_\pi=V_A^\dagger\mathfrak{b}(\boldsymbol{\sigma},r)V_A$。由 \eqref{car:word}，前段的嵌入与单独嵌入相同，故可用 \eqref{cut:current}。第二行在 $\operatorname{rev}\pi$ 坐标中以前段 $\operatorname{rev}B$ 开始，其单站乘积为 $V_B^\dagger$，所以 \eqref{cut:current} 中的矩阵正是 $G_\pi$。又因各变换对易，$\theta_{\operatorname{rev}B}=\theta_B$。
+\else
+For the first line, in the coordinates of $\pi$ we have $V_\pi^\dagger F_\pi V_\pi=V_A^\dagger\mathfrak{b}(\boldsymbol{\sigma},r)V_A$. The initial segment embeds just as it does on its own by \eqref{car:word}, so \eqref{cut:current} applies. For the second line, the order $\operatorname{rev}\pi$ begins with $\operatorname{rev}B$, whose product is $V_B^\dagger$. Thus the matrix in \eqref{cut:current} is exactly $G_\pi$. The transformations commute, giving $\theta_{\operatorname{rev}B}=\theta_B$.
+\fi
+
+\ifChinese
+现在取 $F=\sum_\pi p_\pi(\widetilde{F}_\pi-\zeta\widetilde{G}_\pi)$。辅助换序与物理偏迹相容，由 \eqref{cut:pair} 和 \eqref{cut:current} 得
+\else
+Now take $F=\sum_\pi p_\pi(\widetilde{F}_\pi-\zeta\widetilde{G}_\pi)$. Auxiliary changes of coordinates commute with physical partial trace, so \eqref{cut:pair} and \eqref{cut:current} give
+\fi
+\begin{equation*}
+    \iota_{\mathcal{I},2}\bigl((\mathcal{J}_V-\zeta\tr_p)F\bigr)
+    =\sum_{\pi=AB}p_\pi\bigl[E_2\theta_A j+\zeta^2D_{\mathcal{I}}(\pi)\bigr].
+\end{equation*}
+\ifChinese
+用 \eqref{cut:dirichlet-bound} 估计左侧的纤维范数。对 $F$ 的两部分分别求和后应用 \eqref{cut:lift}，再用三角不等式，即得 \eqref{cut:joint-bound}。
+\else
+Apply \eqref{cut:dirichlet-bound} to the left side. Using \eqref{cut:lift} on the two sums defining $F$ and then the triangle inequality proves \eqref{cut:joint-bound}.
+\fi
+\end{proof}
+
+\ifChinese
+在整张表及每个前段之前加上固定表 $A_0$，保留原来各位置的重排。此时 \eqref{cut:reverse-source} 中的矩阵仍只作用于 $B$，故由 \eqref{car:prefix}，
+\else
+Prepend a fixed list $A_0$ to the full list and to every initial segment, keeping the chosen reordering of the original slots. The matrix in \eqref{cut:reverse-source} still acts only on $B$, so \eqref{car:prefix} gives
+\fi
+\begin{equation}\label{cut:prepend}
+    D_{A_0\mathcal{I}}(A_0\pi)=\theta_{A_0}D_{\mathcal{I}}(\pi).
+\end{equation}
+\ifChinese
+这一等式使用的是 \eqref{cut:reverse-source} 中的正序嵌入。反序嵌入在 \eqref{cut:lift} 中用来计算第二个和的 $L^2$ 范数。
+\else
+This identity uses the forward embedding in \eqref{cut:reverse-source}. The reversed embedding in \eqref{cut:lift} serves to compute the $L^2$ norm of the second sum.
+\fi
+
+\subsection{\lang{Bisection of a suffix}{后缀二分}}
+
+\begin{proof}[\lang{Proof of Lemma~\ref{cut:uniform}}{引理~\ref{cut:uniform} 的证明}]
+\ifChinese
+记 $Z_i(\ell)=E_2P_{a_i,\ell}P_{>i}j$。固定 $2\leq\ell\leq m_i$ 并取
+\else
+Write $Z_i(\ell)=E_2P_{a_i,\ell}P_{>i}j$. Fix $2\leq\ell\leq m_i$ and take
+\fi
+\begin{equation*}
+    L=\lfloor\ell/2\rfloor,\qquad N=\ell-L,\qquad
+    n_i=N,\qquad n_r=m_r\quad (r>i).
+\end{equation*}
+\ifChinese
+在表 $\mathcal{I}$ 中按 $r=i,\ldots,d$ 依次放入 $n_r$ 个 $a_r$ 标签。各组独立地在 $\{0,\ldots,n_r-1\}$ 中均匀选取 $\nu_r$。把每组前 $\nu_r$ 个位置合成前段 $A$，其余位置合成后段 $B$，各段内保持原次序。用横线表示对这些切分取平均，令 $P_*=P_{a_i,N}P_{>i}$。后段次数 $n_r-\nu_r$ 均匀分布在 $\{1,\ldots,n_r\}$，故
+\else
+Form $\mathcal{I}$ from successive groups of $n_r$ copies of $a_r$, for $r=i,\ldots,d$. Independently in each group, choose $\nu_r$ uniformly in $\{0,\ldots,n_r-1\}$. Collect the first $\nu_r$ slots of each group into $A$ and all remaining slots into $B$, retaining the original order within each segment. Denote averaging over these splits by a bar and put $P_*=P_{a_i,N}P_{>i}$. The counts $n_r-\nu_r$ in the final segment are uniform in $\{1,\ldots,n_r\}$, so
+\fi
+\begin{equation*}
+    \overline{\theta_A}=P_*,\qquad
+    \overline{\theta_B}=\left(\prod_{r=i}^{d}\Theta_r\right)P_* .
+\end{equation*}
+\ifChinese
+先对 $\mathcal{I}$ 用 \eqref{cut:joint-bound}，再在表和各前段之前都加上 $L$ 个 $a_i$ 标签，用同一动量 $k$ 再估计一次。两次后段的平均每一层都偏移一格，包括 $n_r=1$ 的情形。第二次前段的首层偏移为 $L\leq N$。这些偏移都符合 \eqref{cut:offset} 的要求。记 $\overline{D}=\overline{D_{\mathcal{I}}(\pi)}$，利用 \eqref{cut:prepend} 得
+\else
+Apply \eqref{cut:joint-bound} first to $\mathcal{I}$ and then at the same momentum $k$ after prepending $L$ copies of $a_i$ to the list and to each initial segment. In both applications the average for the final segment has offset one in every layer, including when $n_r=1$. In the second application the initial segment has offset $L\leq N$ in the first layer. All these offsets are allowed by \eqref{cut:offset}. Writing $\overline{D}=\overline{D_{\mathcal{I}}(\pi)}$ and using \eqref{cut:prepend}, we get
+\fi
+\begin{equation*}
+    \begin{aligned}
+    \|Z_i(N)+\zeta^2\overline{D}\|_k&\leq 4\varepsilon_i,\\
+    \|E_2\Theta_i^L P_* j+\zeta^2\Theta_i^L\overline{D}\|_k&\leq 4\varepsilon_i .
+    \end{aligned}
+\end{equation*}
+\ifChinese
+对第一行中的向量施以纤维等距映射 $\Theta_i^L$，再从第二行中的向量减去它。后段的相位同为 $\zeta^2$，故
+\else
+Apply the fiber isometry $\Theta_i^L$ to the vector in the first line and subtract it from the vector in the second. The common phase $\zeta^2$ of the two final segments gives
+\fi
+\begin{equation}\label{cut:cancel}
+    \|E_2\Theta_i^L P_* j-\Theta_i^L Z_i(N)\|_k\leq 8\varepsilon_i .
+\end{equation}
+\ifChinese
+将长度 $\ell$ 的平均分为两块，得到
+\else
+Splitting the average of length $\ell$ into two blocks now gives
+\fi
+\begin{equation*}
+    \begin{aligned}
+    Z_i(\ell)&=\frac{L}{\ell}Z_i(L)+\frac{N}{\ell}E_2\Theta_i^L P_* j,\\
+    \|Z_i(\ell)\|_k&\leq
+    \max\{\|Z_i(L)\|_k,\|Z_i(N)\|_k\}+8\varepsilon_i .
+    \end{aligned}
+\end{equation*}
+\ifChinese
+从长度 $m_i$ 开始，至多 $\lceil\log_2 m_i\rceil$ 次二分即可到达长度一。此时 $Z_i(1)=Z_{i+1}(m_{i+1})$ 对 $i<d$ 成立，而 $Z_d(1)=E_2j=0$。迭代所有层，得到
+\else
+Starting from length $m_i$, at most $\lceil\log_2 m_i\rceil$ bisections reduce the length to one. At that point $Z_i(1)=Z_{i+1}(m_{i+1})$ for $i<d$, and $Z_d(1)=E_2j=0$. Iterating through all layers yields
+\fi
+\begin{equation*}
+    \|E_2Pj\|_k\leq 8\sum_{i=1}^{d}\lceil\log_2 m_i\rceil\,\varepsilon_i .
+\end{equation*}
+
+\ifChinese
+最后，$\Delta_0Pj$ 与 $(E_1-E_2)Pj$ 分别支撑于从站点 $0$ 与 $1$ 开始的右半链，且对各自首站的偏迹为零。因此每个向量都与自身的所有严格右移正交，左移也由平移不变性得到同样的结论。它们的纤维范数各等于自身的 $L^2$ 范数，由 \eqref{cut:point} 至多为 $\sqrt{K/M}$。合并三项，并用 $\sum_i\lceil\log_2 m_i\rceil\leq 2\log_2 M$ 和 \eqref{cut:offset}，即得 \eqref{cut:bound}。
+\else
+Finally, $\Delta_0Pj$ and $(E_1-E_2)Pj$ are supported on the right half-chains starting at sites $0$ and $1$, respectively, and each has zero partial trace at its own first site. Each vector is therefore orthogonal to every strictly positive translate of itself, and by translation invariance also to every strictly negative translate. Its fiber norm equals its $L^2$ norm, at most $\sqrt{K/M}$ by \eqref{cut:point}. Combining the three terms and using $\sum_i\lceil\log_2 m_i\rceil\leq 2\log_2 M$ and \eqref{cut:offset} proves \eqref{cut:bound}.
+\fi
+\end{proof}
