@@ -40,19 +40,15 @@ The arguments remain subject to mathematical review. The recorded formal stateme
 
 The [TeX tree](tex/) suffices to build all four documents. The supplied PDFs use XeLaTeX, TeX Live 2025 and latexmk 4.87. The theorem style loads `yurie-thm` if installed and otherwise uses `amsthm`. A separate build with an empty `TEXMFHOME` also passed. On that installation the English article used one extra page. The article numbering was unchanged. A rebuild of the historical Chinese note preserves the text, though line breaks and PDF bytes can differ.
 
-Use a full TeX Live installation with STIX Two, Fandol, Libertinus Sans, `unicode-math` and `xeCJK`. The following commands rebuild one document at a time without overwriting the PDFs in `output/pdf/`. On a shared macOS host set `TEX_LOCK` to the existing TeX lock path before entering the loop. There is only one lock acquisition per document.
+Use a full TeX Live installation with STIX Two, Fandol, Libertinus Sans, `unicode-math` and `xeCJK`. The following commands rebuild one document at a time without overwriting the PDFs in `output/pdf/`.
 
 ```sh
 (
     set -e
     cd tex
     export SOURCE_DATE_EPOCH=1797033600 TZ=UTC
-    set --
-    if test -n "${TEX_LOCK:-}"; then
-        set -- /usr/bin/lockf -k "$TEX_LOCK" /usr/bin/nice -n 12
-    fi
     for source in paper-en.tex paper-zh.tex significance-en.tex significance-zh.tex; do
-        "$@" latexmk -norc -xelatex -outdir=.aux -halt-on-error -interaction=nonstopmode -file-line-error "$source"
+        latexmk -norc -xelatex -outdir=.aux -halt-on-error -interaction=nonstopmode -file-line-error "$source"
     done
 )
 ```
