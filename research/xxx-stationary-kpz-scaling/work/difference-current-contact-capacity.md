@@ -43,7 +43,7 @@ Differentiating once more at zero field therefore yields
 \tag{2}
 \]
 
-The reciprocity derivation is the continuous-time counterpart of [the discrete current–charge identity](residual-carrier-spectrum.md#A-discrete-current-charge-reciprocity-identity). Fixed-label exponential tails justify its first spatial moment and the two magnetic derivatives. Equivalently the differentiated identities may be proved at $h=0$ with polynomially weighted range sums; no uniform field window as $a,b$ grow is assumed.
+The reciprocity derivation is the continuous-time counterpart of [the discrete current–charge identity](residual-carrier-spectrum.md#a-discrete-currentcharge-reciprocity-identity). Fixed-label exponential tails justify its first spatial moment and the two magnetic derivatives. Equivalently the differentiated identities may be proved at $h=0$ with polynomially weighted range sums; no uniform field window as $a,b$ grow is assumed.
 
 ## Fused-phase evaluation
 

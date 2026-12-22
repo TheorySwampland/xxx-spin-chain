@@ -180,7 +180,7 @@ H\in\overline{\operatorname{Ran}(I-\Phi)}.
 \tag{16}
 \]
 
-This pair is exactly centered for every auxiliary size, without any arithmetic condition on $v_b$. It also preserves spatial reflection. Indeed the [inverse identity](boundary-spin-transform.md#two-sided-automorphism) $\Theta_\lambda^{-1}=\mathsf R\Theta_{-\lambda}\mathsf R$ gives
+This pair is exactly centered for every auxiliary size, without any arithmetic condition on $v_b$. It also preserves spatial reflection. Indeed the [inverse identity](boundary-spin-transform.md) $\Theta_\lambda^{-1}=\mathsf R\Theta_{-\lambda}\mathsf R$ gives
 
 \[
 \boxed{\mathsf R\Phi\mathsf R=\Phi.}
