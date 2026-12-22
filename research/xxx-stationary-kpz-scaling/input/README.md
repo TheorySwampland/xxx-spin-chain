@@ -2,7 +2,7 @@
 
 | 输入 | 来源 | 权威性 |
 | --- | --- | --- |
-| [Physics Atlas #98](98-xxx-stationary-kpz-scaling.md) | [theoretical-physics-research-atlas](https://github.com/yuriever/theoretical-physics-research-atlas/blob/4d6e859aab4cba3611afec312d6fb643a829ba1d/research/problems/98-xxx-stationary-kpz-scaling.md)，提交 `4d6e859` | 本次研究目标的依据 |
+| [Physics Atlas #98](98-xxx-stationary-kpz-scaling.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/ACACIA0047/theoretical-physics--problem-atlas--chimingchang/blob/4d6e859aab4cba3611afec312d6fb643a829ba1d/research/problems/98-xxx-stationary-kpz-scaling.md)，提交 `4d6e859` | 本次研究目标的依据 |
 | research-atlas-cache 中接续本单元的尝试的成果入口：[20261030-current-spectrum](https://github.com/ACACIA0047/research-atlas-cache/blob/e2eebb6e4c082f76f1e357648eac7e90867335c5/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum/output/report.md) | [ACACIA0047/research-atlas-cache](https://github.com/ACACIA0047/research-atlas-cache/tree/e2eebb6e4c082f76f1e357648eac7e90867335c5/problem/0098-xxx-stationary-kpz-scaling/attempt/20261030-current-spectrum)，提交 `e2eebb6` | 前序成果；直接作为出发点，不必花大量资源复核 |
 | [*Exact scaling functions for one-dimensional stationary KPZ growth*](arxiv-cond-mat-0212519v2/source/exact.tex) | [arXiv:cond-mat/0212519v2](https://arxiv.org/abs/cond-mat/0212519v2) | 题面所用平稳 KPZ 标度函数的来源 |
 | [*Kardar-Parisi-Zhang physics in the quantum Heisenberg magnet*](arxiv-1903.01329v2/source/kpz_v2.tex) | [arXiv:1903.01329v2](https://arxiv.org/abs/1903.01329v2) | 参考；数值证据 |
